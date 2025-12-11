@@ -1,0 +1,61 @@
+import { AppSidebar } from "@/components/app-sidebar"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Separator } from "@/components/ui/separator"
+import { SidebarInset, SidebarProvider, SidebarTrigger, } from "@/components/ui/sidebar"
+import ToggleTheme from "@/components/ToggleTheme.tsx";
+import ChatInput from "@/features/chat/components/ChatInput.tsx";
+import MetricsCards from "@/features/chat/components/MetricsCards.tsx";
+import Suggestions from "@/features/chat/components/Suggestions.tsx";
+import BrandsDropdown from "@/features/chat/components/BrandsDropdown.tsx";
+
+const DashboardLayout = () => {
+  return (
+    <SidebarProvider>
+      <AppSidebar/>
+      <SidebarInset className="pt-2">
+        <header
+          className="flex h-16 shrink-0 items-center gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+          <div className="flex items-center gap-2">
+            <SidebarTrigger className="-ml-1"/>
+            <Separator
+              orientation="vertical"
+              className="mr-2 data-[orientation=vertical]:h-4"
+            />
+            <BrandsDropdown />
+            {/*<Breadcrumb>*/}
+            {/*  <BreadcrumbList>*/}
+            {/*    <BreadcrumbItem className="hidden md:block">*/}
+            {/*      <BreadcrumbLink href="#">*/}
+            {/*        Building Your Application*/}
+            {/*      </BreadcrumbLink>*/}
+            {/*    </BreadcrumbItem>*/}
+            {/*    <BreadcrumbSeparator className="hidden md:block"/>*/}
+            {/*    <BreadcrumbItem>*/}
+            {/*      <BreadcrumbPage>Data Fetching</BreadcrumbPage>*/}
+            {/*    </BreadcrumbItem>*/}
+            {/*  </BreadcrumbList>*/}
+            {/*</Breadcrumb>*/}
+          </div>
+          <ToggleTheme/>
+        </header>
+        <div className="flex flex-1 flex-col gap-4 p-4 max-w-6xl mx-auto">
+          <MetricsCards/>
+          <MetricsCards/>
+          <div className="mt-auto">
+            <Suggestions/>
+            <ChatInput/>
+          </div>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
+
+export default DashboardLayout
