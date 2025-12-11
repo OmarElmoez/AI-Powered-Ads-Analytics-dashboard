@@ -6,7 +6,7 @@ definitions:
 
 pipelines:
   branches:
-    master:
+    main:
       - step:
           name: Deploy via SSH with SSH Key
           script:
