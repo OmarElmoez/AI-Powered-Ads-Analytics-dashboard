@@ -40,11 +40,24 @@ const ChatInput = () => {
   };
   return (
     <div className='py-8 w-full'>
-      <PromptInput onSubmit={handleSubmit}>
+      <PromptInput onSubmit={handleSubmit} className="flex items-center px-2">
+        <PromptInputModelSelect onValueChange={setModel} value={model}>
+          <PromptInputModelSelectTrigger>
+            <PromptInputModelSelectValue />
+          </PromptInputModelSelectTrigger>
+          <PromptInputModelSelectContent>
+            {models.map((model) => (
+              <PromptInputModelSelectItem key={model.id} value={model.id}>
+                {model.name}
+              </PromptInputModelSelectItem>
+            ))}
+          </PromptInputModelSelectContent>
+        </PromptInputModelSelect>
         <PromptInputTextarea
           onChange={(e: { target: { value: SetStateAction<string>; }; }) => setText(e.target.value)}
           value={text}
           placeholder="Write your question..."
+          className="min-h-0"
         />
         <PromptInputToolbar className="p-2">
           <PromptInputTools>
@@ -55,20 +68,8 @@ const ChatInput = () => {
             {/*  <MicIcon size={16} />*/}
             {/*  <span>Voice</span>*/}
             {/*</PromptInputButton>*/}
-            <PromptInputModelSelect onValueChange={setModel} value={model}>
-              <PromptInputModelSelectTrigger>
-                <PromptInputModelSelectValue />
-              </PromptInputModelSelectTrigger>
-              <PromptInputModelSelectContent>
-                {models.map((model) => (
-                  <PromptInputModelSelectItem key={model.id} value={model.id}>
-                    {model.name}
-                  </PromptInputModelSelectItem>
-                ))}
-              </PromptInputModelSelectContent>
-            </PromptInputModelSelect>
           </PromptInputTools>
-          <PromptInputSubmit disabled={!text} status={status} />
+          <PromptInputSubmit disabled={!text} status={status} className="rounded-full" />
         </PromptInputToolbar>
       </PromptInput>
     </div>
