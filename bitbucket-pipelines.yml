@@ -30,11 +30,11 @@ pipelines:
                   cd new-frontend-shadcn;
                 else
                   echo \"Repository exists, pulling latest changes...\";
-                  cd new-frontend-shadcn && git pull \"$REPO_URL\" master;
+                  cd new-frontend-shadcn && git pull \"$REPO_URL\" main;
                 fi;
                 
-                echo \"Checking out master branch...\";
-                git checkout master;
+                echo \"Checking out main branch...\";
+                git checkout main;
                 echo \"Stopping existing containers...\";
                 sudo docker-compose down || true;
                 sudo docker-compose build;
