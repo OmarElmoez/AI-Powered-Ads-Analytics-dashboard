@@ -1,12 +1,12 @@
 import { AppSidebar } from "@/components/app-sidebar"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+// import {
+//   Breadcrumb,
+//   BreadcrumbItem,
+//   BreadcrumbLink,
+//   BreadcrumbList,
+//   BreadcrumbPage,
+//   BreadcrumbSeparator,
+// } from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger, } from "@/components/ui/sidebar"
 import ToggleTheme from "@/components/ToggleTheme.tsx";
@@ -33,7 +33,7 @@ const DashboardLayout = () => {
             {/*  <BreadcrumbList>*/}
             {/*    <BreadcrumbItem className="hidden md:block">*/}
             {/*      <BreadcrumbLink href="#">*/}
-            {/*        Building Your Application*/}
+            {/*        New Chat*/}
             {/*      </BreadcrumbLink>*/}
             {/*    </BreadcrumbItem>*/}
             {/*    <BreadcrumbSeparator className="hidden md:block"/>*/}
