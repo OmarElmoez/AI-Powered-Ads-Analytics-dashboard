@@ -1,4 +1,3 @@
-import * as React from "react"
 import {
   AudioWaveform,
   BookOpen,
@@ -9,15 +8,23 @@ import {
   Map,
   PieChart,
   Settings2,
+  SquarePen,
   SquareTerminal,
 } from "lucide-react"
 
 import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
-  SidebarFooter, SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { TeamSwitcher } from "@/components/team-switcher.tsx";
+import { Link } from "react-router-dom";
+import type { ComponentProps } from "react";
 
 // This is sample data.
 const data = {
@@ -149,21 +156,28 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" {...props}>
       <></>
       <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+        <TeamSwitcher teams={data.teams}/>
       </SidebarHeader>
-      {/*<SidebarContent>*/}
-      {/*  <NavMain items={data.navMain} />*/}
-      {/*  <NavProjects projects={data.projects} />*/}
-      {/*</SidebarContent>*/}
+      <SidebarContent className="mt-4">
+        <SidebarMenu>
+        <SidebarMenuItem className="flex justify-center">
+          <SidebarMenuButton tooltip="New Chat" asChild>
+            <Link to="/">
+              <SquarePen size={18} />
+              <span>New Chat</span>
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarContent>
       <SidebarFooter className="mt-auto">
-        <NavUser user={data.user} />
+        <NavUser user={data.user}/>
       </SidebarFooter>
-      {/*<SidebarRail />*/}
     </Sidebar>
   )
 }

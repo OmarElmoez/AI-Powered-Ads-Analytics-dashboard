@@ -1,9 +1,9 @@
-import DashboardLayout from "@/layouts/Dashboard.tsx";
 import { ThemeProvider } from "@/providers/Theme.tsx";
 import { isApiError } from "@/lib/api-helper.ts";
 import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Toaster } from "./components/ui/sonner";
+import Routes from "@/routes";
 
 const App = () => {
 
@@ -38,7 +38,7 @@ const App = () => {
   return (
     <QueryClientProvider client={client}>
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-        <DashboardLayout/>
+        <Routes />
       </ThemeProvider>
       <Toaster richColors position="top-center"/>
     </QueryClientProvider>
