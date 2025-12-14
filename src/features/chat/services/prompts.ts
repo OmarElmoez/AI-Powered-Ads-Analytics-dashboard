@@ -1,6 +1,6 @@
 import { zRequest } from "@/lib/api-helper";
-import apiClient from "@/lib/axios";
 import { promptSchema, promptsInitialSchema } from "../schema/prompts";
+import { promptClient } from "@/lib/axios";
 
 
 export type TResponsePromptsInitial = {
@@ -11,7 +11,7 @@ export type TResponsePromptsInitial = {
 export const PromptsInitialAPI = async (
     signal: AbortSignal
 ) => {
-    return zRequest(promptsInitialSchema, apiClient.get(`/prompts/suggestions?limit=5`, { signal }));
+    return zRequest(promptsInitialSchema, promptClient.get(`/prompts/suggestions?limit=5`, { signal }));
 
 }
 
@@ -27,6 +27,6 @@ export const PromptsAPI = async (
     if (selectedCategory !== "all") {
         queryParams.append("category", selectedCategory);
     }
-    return zRequest(promptSchema, apiClient.get(`/prompts?${queryParams.toString()}`, { signal }))
+    return zRequest(promptSchema, promptClient.get(`/prompts?${queryParams.toString()}`, { signal }))
 
 }

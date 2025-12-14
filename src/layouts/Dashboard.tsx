@@ -10,7 +10,7 @@ const DashboardLayout = ({ children }: PropsWithChildren) => {
       <AppSidebar />
       <SidebarInset className="pt-2">
         {children || <Header />}
-        <div className="flex flex-1 flex-col gap-4 p-4 max-w-6xl mx-auto">
+        <div className="flex flex-1 flex-col gap-4 p-4 w-full max-w-6xl mx-auto ">
           <Outlet />
         </div>
       </SidebarInset>
