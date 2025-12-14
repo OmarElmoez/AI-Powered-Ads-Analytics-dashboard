@@ -2,6 +2,7 @@ import { ThemeProvider } from "@/providers/Theme.tsx";
 import { isApiError } from "@/lib/api-helper.ts";
 import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { Toaster } from "./components/ui/sonner";
 import Routes from "@/routes";
 
 const App = () => {
@@ -39,6 +40,7 @@ const App = () => {
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
         <Routes />
       </ThemeProvider>
+      <Toaster richColors position="top-center"/>
     </QueryClientProvider>
   );
 };

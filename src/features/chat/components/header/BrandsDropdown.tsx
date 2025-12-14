@@ -51,7 +51,7 @@ const BrandsDropdown = () => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          className={cn("w-[200px] justify-between ")}
         >
           {value
             ? frameworks.find((framework) => framework.value === value)?.label

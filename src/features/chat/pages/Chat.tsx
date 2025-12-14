@@ -1,7 +1,7 @@
 import MetricsCards from "@/features/chat/components/MetricsCards.tsx";
-import Suggestions from "@/features/chat/components/Suggestions.tsx";
 import ChatInput from "@/features/chat/components/ChatInput.tsx";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import Suggestions from "../components/suggestions/Suggestions";
 
 const ChatPage = () => {
 
@@ -12,7 +12,7 @@ const ChatPage = () => {
       <MetricsCards/>
       <MetricsCards/>
       <div className="mt-auto">
-        <Suggestions setQuestion={setQuestion} />
+        <Suggestions />
         <ChatInput question={question} setQuestion={setQuestion} />
       </div>
     </>
