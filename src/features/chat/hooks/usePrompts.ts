@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { PromptsAPI, PromptsInitialAPI } from "../services/prompts";
-import { promptKeys } from "@/lib/query-keys";
 import { useState } from "react";
+import { chatKeys } from "@/lib/query-keys";
 
 export const useInitialPrompts = () => {
     return useQuery({
-        queryKey: promptKeys.intialPrompts(),
+        queryKey: chatKeys.intialPrompts(),
         queryFn: ({ signal }) => PromptsInitialAPI(signal),
     });
 };
@@ -18,7 +18,7 @@ export const usePrompts = (enabled: boolean) => {
     const [selectedCategory, setSelectedCategory] = useState("all");
 
     const { data, isLoading } = useQuery({
-        queryKey: promptKeys.allPrompts(page, selectedCategory),
+        queryKey: chatKeys.allPrompts(page, selectedCategory),
         queryFn: ({ signal }) => PromptsAPI(page, selectedCategory, signal),
         enabled
     });

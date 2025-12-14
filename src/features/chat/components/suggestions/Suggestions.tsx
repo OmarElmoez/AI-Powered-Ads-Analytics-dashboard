@@ -1,12 +1,12 @@
 import { Suggestion, Suggestions as ShadcnSuggestions } from "@/components/ui/shadcn-io/ai/suggestion";
 import SuggestionsDialog from "./SuggestionsDialog";
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { Button } from "@/components/ui/button";
 import { Eye } from "lucide-react";
 import { useInitialPrompts } from "../../hooks/usePrompts";
 
 
-const Suggestions = () => {
+const Suggestions = ({ setQuestion }: { setQuestion: Dispatch<SetStateAction<string>> }) => {
   const [open, setOpen] = useState(false);
   const { data } = useInitialPrompts();
 
@@ -14,7 +14,7 @@ const Suggestions = () => {
     <section className="flex items-center relative mb-3  pr-6">
       <ShadcnSuggestions className="w-full justify-center">
         {data?.map((item) => (
-          <Suggestion key={item.title} suggestion={item?.title} />
+          <Suggestion key={item.title} suggestion={item?.title} onClick={() => setQuestion(item.title)} />
         ))}
 
       </ShadcnSuggestions>
