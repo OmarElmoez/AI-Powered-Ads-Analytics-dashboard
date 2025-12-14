@@ -29,6 +29,7 @@ const ChatInput = ({question, setQuestion}: ChatInputProps) => {
   const [status, setStatus] = useState<
     'submitted' | 'streaming' | 'ready' | 'error'
   >('ready');
+  console.log(text,setText,setStatus)
   const handleSubmit: FormEventHandler<HTMLFormElement> = (event) => {
     event.preventDefault();
     if (!question) {
