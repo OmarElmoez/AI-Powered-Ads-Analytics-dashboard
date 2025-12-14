@@ -12,18 +12,23 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer"
+import type { Dispatch, SetStateAction } from "react";
 
-const Suggestions = () => {
+type SuggestionProps = {
+  setQuestion: Dispatch<SetStateAction<string>>;
+}
+
+const Suggestions = ({setQuestion}: SuggestionProps) => {
   return (
     <section className="flex">
       <ShadcnSuggestions className="w-full justify-center">
-        <Suggestion suggestion={"Why is MER trending down despite stable or increasing ad spend?"}/>
-        <Suggestion suggestion="Why is customer acquisition cost (CAC) rising over time?"/>
-        <Suggestion
+        <Suggestion onClick={setQuestion} suggestion={"Why is MER trending down despite stable or increasing ad spend?"}/>
+        <Suggestion onClick={setQuestion} suggestion="Why is customer acquisition cost (CAC) rising over time?"/>
+        <Suggestion onClick={setQuestion}
           suggestion="Why are conversions increasing but profitability (Pre-Tax Profit or Blended ROAS) not improving?"/>
-        <Suggestion suggestion={"Why is MER trending down despite stable or increasing ad spend?"}/>
-        <Suggestion suggestion="Why is customer acquisition cost (CAC) rising over time?"/>
-        <Suggestion
+        <Suggestion onClick={setQuestion} suggestion={"Why is MER trending down despite stable or increasing ad spend?"}/>
+        <Suggestion onClick={setQuestion} suggestion="Why is customer acquisition cost (CAC) rising over time?"/>
+        <Suggestion onClick={setQuestion}
           suggestion="Why are conversions increasing but profitability (Pre-Tax Profit or Blended ROAS) not improving?"/>
       </ShadcnSuggestions>
       <Drawer direction="right">

@@ -1,4 +1,3 @@
-import * as React from "react"
 import {
   AudioWaveform,
   BookOpen,
@@ -25,8 +24,7 @@ import {
 } from "@/components/ui/sidebar"
 import { TeamSwitcher } from "@/components/team-switcher.tsx";
 import { Link } from "react-router-dom";
-import { NavMain } from "@/components/nav-main.tsx";
-import { Collapsible } from "@/components/ui/collapsible.tsx";
+import type { ComponentProps } from "react";
 
 // This is sample data.
 const data = {
@@ -158,7 +156,7 @@ const data = {
   ],
 }
 
-export function AppSidebar({...props}: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" {...props}>
       <></>

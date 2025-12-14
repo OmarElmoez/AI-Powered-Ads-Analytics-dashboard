@@ -10,7 +10,7 @@ import {
   PromptInputToolbar,
   PromptInputTools,
 } from '@/components/ui/shadcn-io/ai/prompt-input';
-import { type FormEventHandler, type SetStateAction, useState } from 'react';
+import { type Dispatch, type FormEventHandler, type SetStateAction, useState } from 'react';
 
 const models = [
   {id: 'gpt-4o', name: 'GPT-4o'},
@@ -18,7 +18,12 @@ const models = [
   {id: 'gemini-1.5-pro', name: 'Gemini 1.5 Pro'},
 ];
 
-const ChatInput = () => {
+type ChatInputProps = {
+  question: string;
+  setQuestion: Dispatch<SetStateAction<string>>
+}
+
+const ChatInput = ({question, setQuestion}: ChatInputProps) => {
   const [text, setText] = useState<string>('');
   const [model, setModel] = useState<string>(models[0].id);
   const [status, setStatus] = useState<
@@ -26,17 +31,11 @@ const ChatInput = () => {
   >('ready');
   const handleSubmit: FormEventHandler<HTMLFormElement> = (event) => {
     event.preventDefault();
-    if (!text) {
+    if (!question) {
       return;
     }
-    setStatus('submitted');
-    setTimeout(() => {
-      setStatus('streaming');
-    }, 200);
-    setTimeout(() => {
-      setStatus('ready');
-      setText('');
-    }, 2000);
+    console.log('from chat input: ', question);
+    setQuestion("");
   };
   return (
     <div className='py-8 w-full'>
@@ -54,8 +53,8 @@ const ChatInput = () => {
           </PromptInputModelSelectContent>
         </PromptInputModelSelect>
         <PromptInputTextarea
-          onChange={(e: { target: { value: SetStateAction<string>; }; }) => setText(e.target.value)}
-          value={text}
+          onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
+          value={question}
           placeholder="Write your question..."
           className="min-h-0"
         />
@@ -69,7 +68,7 @@ const ChatInput = () => {
             {/*  <span>Voice</span>*/}
             {/*</PromptInputButton>*/}
           </PromptInputTools>
-          <PromptInputSubmit disabled={!text} status={status} className="rounded-full" />
+          <PromptInputSubmit disabled={!question} status={status} className="rounded-full" />
         </PromptInputToolbar>
       </PromptInput>
     </div>

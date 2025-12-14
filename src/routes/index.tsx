@@ -1,15 +1,21 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import DashboardLayout from "@/layouts/Dashboard.tsx";
-import NewChat from "@/features/chat/pages/NewChat.tsx";
+import ChatPage from "@/features/chat/pages/Chat.tsx";
+import Header from "@/components/Header.tsx";
+import BrandsDropdown from "@/features/chat/components/BrandsDropdown.tsx";
 
 const routes = createBrowserRouter([
   {
     path: "/",
-    element: <DashboardLayout />,
+    element: (<DashboardLayout>
+      <Header>
+        <BrandsDropdown/>
+      </Header>
+    </DashboardLayout>),
     children: [
       {
         index: true,
-        element: <NewChat />
+        element: <ChatPage/>
       }
     ]
   }
@@ -17,7 +23,7 @@ const routes = createBrowserRouter([
 
 const Routes = () => {
   return (
-    <RouterProvider router={routes} />
+    <RouterProvider router={routes}/>
   )
 }
 
