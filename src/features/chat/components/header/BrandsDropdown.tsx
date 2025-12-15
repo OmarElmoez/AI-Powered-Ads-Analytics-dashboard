@@ -1,4 +1,4 @@
-import { Check, ChevronsUpDown } from "lucide-react"
+import { Check, ChevronsUpDown, Dice2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom"
 
 const frameworks = [
   {
@@ -43,6 +44,8 @@ const frameworks = [
 const BrandsDropdown = () => {
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState("")
+  const [searchParams] = useSearchParams();
+  const chatId = searchParams.get("chatId");
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -51,12 +54,17 @@ const BrandsDropdown = () => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className={cn("w-[200px] justify-between ")}
+          className={cn("w-[200px] justify-between ", chatId && "w-fit")}
         >
-          {value
-            ? frameworks.find((framework) => framework.value === value)?.label
-            : "Select Brand..."}
-          <ChevronsUpDown className="opacity-50" />
+          {!chatId ?
+            value
+              ? frameworks.find((framework) => framework.value === value)?.label
+              : "Select Brand..." : ""}
+          {!chatId ?
+            <ChevronsUpDown className="opacity-50" />
+            :
+            <Dice2 />
+          }
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">

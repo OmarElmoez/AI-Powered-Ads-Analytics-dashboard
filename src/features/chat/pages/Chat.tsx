@@ -1,4 +1,4 @@
-import MetricsCards from "@/features/chat/components/MetricsCards.tsx";
+import MetricsCards from "@/features/chat/components/Metrics/MetricsCards";
 import ChatInput from "@/features/chat/components/ChatInput.tsx";
 import { useEffect, useState } from "react";
 import Suggestions from "../components/suggestions/Suggestions";
@@ -19,10 +19,8 @@ const ChatPage = () => {
   }, []);
 
   return (
-    <div className={cn( chatId ? "h-full max-h-[88vh]":"h-full" , "flex flex-col justify-between  gap-1 ")}>
-      {!chatId &&
+    <div className={cn("flex flex-col justify-between h-full ")}>
         <MetricsCards />
-      }
       
       {
         chatId && <ResponseChat

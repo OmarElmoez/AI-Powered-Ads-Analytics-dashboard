@@ -1,0 +1,14 @@
+import { useQuery } from "@tanstack/react-query";
+import { getMetrics } from "../services/metrices";
+import { chatKeys } from "@/lib/query-keys";
+import { useChatStore } from "../store/chat";
+
+export const useMetrices = () => {
+    const { platform, rangeFrom, rangeTo } = useChatStore()
+    const { data: metrics, isLoading } = useQuery({
+        queryKey: chatKeys.metrics(platform, rangeFrom, rangeTo),
+        queryFn: ({ signal }) => getMetrics(signal, platform, rangeFrom, rangeTo),
+    });
+    return {metrics , isLoading}
+};
+

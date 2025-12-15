@@ -20,7 +20,7 @@ const ResponseChat = ({messages}: { messages: TMessages[] }) => {
     setTimeout(() => setCopiedIndex(null), 1500);
   };
   return (
-    <div className="flex flex-col gap-4 p-8 w-full max-h-full  max-w-full  overflow-y-auto">
+    <div className="flex flex-col gap-4 p-8 pt-0 w-full h-[70vh] max-w-full  overflow-y-auto">
       {messages?.map((item, index) => (
         <Fragment key={index}>
           <Message from="user">
