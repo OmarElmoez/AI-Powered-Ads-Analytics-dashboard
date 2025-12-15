@@ -100,7 +100,7 @@ const MetricsCards = () => {
               onClick={() => setMetricDataOpen(key)}
             >
               <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2")}>
-                <CardTitle className="text-sm font-medium">{key || ""}</CardTitle>
+                <CardTitle className="text-sm font-medium truncate">{key || ""}</CardTitle>
                 {/* {item.increase ?
                 <TrendingUpIcon className="h-4 w-4 text-green-500" /> :
                 <TrendingDown className="h-4 w-4 text-red-500" />
