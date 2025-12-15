@@ -1,10 +1,22 @@
+import { cn } from "@/lib/utils"
 import { Skeleton } from "../ui/skeleton"
+import { useSearchParams } from "react-router-dom"
 
-const SkeletonCard = ({ count }: { count: number }) => {
+const SkeletonCard = ({
+    count,
+    isLarge = false,
+    height
+}: {
+    count: number,
+    isLarge?: boolean,
+    height?: number
+}) => {
+    const [searchParams] = useSearchParams();
+    const chatId = searchParams.get("chatId");
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className={cn("grid grid-cols-1 md:grid-cols-2 gap-5 ", chatId ? "w-xl mx-auto":"w-full" ,isLarge ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
             {Array.from({ length: count }).map((_, index) => (
-                <Skeleton key={index} className="h-54 rounded-md" />
+                <Skeleton key={index} className="rounded-md" style={{ height: height ? height : 190 }} />
             ))}
 
         </div>
