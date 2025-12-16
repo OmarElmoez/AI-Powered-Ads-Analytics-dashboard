@@ -218,7 +218,7 @@ const DateRanges = () => {
 
             <PopoverContent className="w-auto p-0 flex flex-col">
                 <div className="p-2 border-b  items-center justify-between gap-2 flex">
-                    <div className="p-3 flex flex-col bg-gray-100 text-sm rounded-md w-[51%]">
+                    <div className="p-3 flex flex-col bg-gray-100 dark:bg-gray-800 text-sm rounded-md w-[51%]">
                         <p>
                             Current Period
                         </p>
@@ -233,7 +233,7 @@ const DateRanges = () => {
                     <div className=" flex justify-center">
                         <p className="border rounded-sm p-2 text-[10px]">VS</p>
                     </div>
-                    <div className="p-3 flex flex-col bg-gray-100 text-sm rounded-md col-span-4 w-[49.5%]">
+                    <div className="p-3 flex flex-col bg-gray-100 dark:bg-gray-800 text-sm rounded-md col-span-4 w-[49.5%]">
                         <p>
                             Compared Period
                         </p>
