@@ -15,7 +15,19 @@ const DateRanges = () => {
     const [currentPeriodFrom, setCurrentPeriodFrom] = useState("");
     const [currentPeriodTo, setCurrentPeriodTo] = useState("Previous period");
     const [open, setOpen] = useState(false);
-    const DATE_PREDIFINED_FROM = ["Today", "Yesterday", "Today and yesterday", "Last 7 days", "Last 14 days", "Last 28 days", "Last 30 days", "This week", "Last week", "This month", "Last month"];
+    const DATE_PREDIFINED_FROM = [
+        "Today",
+        "Yesterday",
+        "Today and yesterday",
+        "Last 7 days",
+        "Last 14 days",
+        "Last 28 days",
+        "Last 30 days",
+        // "This week",
+        // "Last week",
+        // "This month",
+        // "Last month"
+    ];
     const DATA_PREDIFINED_TO = ["Previous period", "Previous month", "Previous year"];
     const chatId = searchParams.get("chatId")
     const rangeFrom = useChatStore((s) => s.rangeFrom);
