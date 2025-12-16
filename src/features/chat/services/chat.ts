@@ -61,7 +61,6 @@ export const streamMessage = async (
             if (!json) continue;
             try {
                 const parsed = JSON.parse(json);
-                console.log(parsed, 'po')
                 if (parsed.type === "token" && parsed.node === "model_request") {
                     onToken(parsed.content);
                 }

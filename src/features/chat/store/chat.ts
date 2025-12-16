@@ -20,16 +20,16 @@ export const useChatStore = create<ChatStore>((set) => ({
 
     rangeFrom: [
         {
-            startDate: startOfMonth(prevMonth),
-            endDate: endOfMonth(prevMonth),
+            startDate: startOfMonth(now),
+            endDate: endOfMonth(now),
             key: "selection",
         },
     ],
 
     rangeTo: [
         {
-            startDate: startOfMonth(now),
-            endDate: endOfMonth(now),
+            startDate: startOfMonth(prevMonth),
+            endDate: endOfMonth(prevMonth),
             key: "selection",
         },
     ],

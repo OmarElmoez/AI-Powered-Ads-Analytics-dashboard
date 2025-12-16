@@ -1,24 +1,29 @@
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis } from "recharts";
 
 
 
 const ChartChat = ({ chart }: { chart: any }) => {
-    let data: { name: string; value: number }[] = [];
-    const parsed = JSON.parse(chart);
-    const [firstKey, secondKey] = Object.keys(parsed?.data[0]);
-    try {
+    let data;
+    let parsed;
+    let firstKey: string | undefined;
+    let secondKey: string | undefined;
 
-        console.log(parsed)
+    try {
+        parsed = JSON?.parse(chart);
+        if (parsed.data && parsed.data.length > 0) {
+            [firstKey, secondKey] = Object.keys(parsed.data[0]);
+        }
         data = parsed?.data?.map((item: any) => ({
-            [firstKey]: item[firstKey],
-            [secondKey]: item[secondKey],
+            [firstKey!]: item[firstKey!],
+            [secondKey!]: item[secondKey!],
         }));
-    } catch {
+    } catch (err) {
+        console.log(err, 'erro')
     }
 
-    console.log(data, 'hgh trtr')
-    console.log(parsed)
+
+    console.log(data, parsed, 'hgh trtr')
 
 
     const COLORS = [
@@ -31,29 +36,31 @@ const ChartChat = ({ chart }: { chart: any }) => {
         "#2dd4bf",
     ];
 
+
+
     switch (parsed?.type) {
         case "line":
             return (
-                <div className="w-full h-[450px]">
+                <div className="w-full mb-20">
                     <ChartContainer config={{}} className="w-full h-[250px]">
                         <LineChart
                             accessibilityLayer
                             data={data}
 
                         >
-                            <CartesianGrid vertical={true} />
+                            <CartesianGrid vertical={false} />
                             <XAxis
                                 dataKey={firstKey}
                                 tickLine={false}
                                 axisLine={false}
                                 tickMargin={8}
-                                tickFormatter={(value) => value?.slice(0, 7)}
+                                tickFormatter={(value) => typeof value === "string" ? value.slice(0, 10) : value}
                             />
                             <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                             <Line
                                 dataKey={secondKey}
                                 type="monotone"
-                                stroke="#ccc"
+                                stroke="#000"
                                 strokeWidth={2}
                                 dot={false}
                             />
@@ -63,7 +70,7 @@ const ChartChat = ({ chart }: { chart: any }) => {
             )
         case "pie":
             return (
-                <div className="w-full  flex justify-center items-center">
+                <div className="w-full  flex justify-center items-center mb-20">
                     <ChartContainer config={{}} className="aspect-square w-80 h-80 ">
                         <PieChart>
                             <ChartTooltip
@@ -73,11 +80,11 @@ const ChartChat = ({ chart }: { chart: any }) => {
 
                             <Pie
                                 data={data}
-                                dataKey={firstKey}
-                                nameKey={secondKey}
+                                dataKey={secondKey!}
+                                nameKey={firstKey}
                                 outerRadius={100}
                             >
-                                {data.map((_, index) => (
+                                {data?.map((_: any, index: number) => (
                                     <Cell
                                         key={`cell-${index}`}
                                         fill={COLORS[index % COLORS.length]}
@@ -91,31 +98,20 @@ const ChartChat = ({ chart }: { chart: any }) => {
 
         case "default":
             return (
-                <div className="w-full h-[450px]">
-                    <ChartContainer config={{}} className="h-[400px] w-fit">
+                <div >
+                    <ChartContainer config={{}} className="h-[400px] w-fit mb-20">
                         <BarChart
                             accessibilityLayer
                             data={data}
-                            layout="vertical"
                             margin={{ left: 10 }}
                         >
-                            <CartesianGrid horizontal={false} />
-
-                            <YAxis
-                                dataKey={firstKey}
-                                type="category"
-                                tickLine={false}
-                                axisLine={false}
-                                tickFormatter={(value) =>
-                                    value.length > 10 ? value?.slice(0, 10) + "…" : value
-                                }
-                                width={200}
-                            />
+                            <CartesianGrid vertical={false} />
 
                             <XAxis
-                                type="number"
+                                dataKey={firstKey!}
                                 tickLine={false}
                                 axisLine={false}
+
                             />
 
                             <ChartTooltip
@@ -124,7 +120,7 @@ const ChartChat = ({ chart }: { chart: any }) => {
                             />
 
                             <Bar
-                                dataKey={secondKey}
+                                dataKey={secondKey!}
                                 radius={6}
                                 fill="#9ca3af"
                             />
