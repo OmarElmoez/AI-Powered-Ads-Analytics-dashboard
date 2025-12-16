@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getMetrics } from "../services/metrices";
+import { getMetricChart, getMetrics } from "../services/metrices";
 import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
 
@@ -9,6 +9,17 @@ export const useMetrices = () => {
         queryKey: chatKeys.metrics(platform, rangeFrom, rangeTo),
         queryFn: ({ signal }) => getMetrics(signal, platform, rangeFrom, rangeTo),
     });
-    return {metrics , isLoading}
+    return { metrics, isLoading }
 };
 
+
+
+export const useMetriceChart = (metric: string | null) => {
+    const { platform, rangeFrom, rangeTo } = useChatStore()
+    const { data: metricChart, isLoading } = useQuery({
+        queryKey: chatKeys.metricChart(rangeFrom, rangeTo, metric),
+        queryFn: ({ signal }) => getMetricChart(signal, platform, rangeFrom, rangeTo, metric),
+        enabled: !!metric
+    });
+    return { metricChart, isLoading }
+};

@@ -1,6 +1,7 @@
 import { zRequest } from "@/lib/api-helper";
 import { apiClient } from "@/lib/axios";
 import { aiModelsListSchema } from "../schema/chat";
+import { format } from "date-fns";
 
 
 export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
@@ -15,12 +16,26 @@ export const streamMessage = async (
     message: string,
     chatId: string,
     model: string,
-    onToken: (token: string) => void
+    onToken: (token: string) => void,
+    onTool: (content: string) => void,
+    onChart: (chart: string) => void,
+    rangeFrom: any,
+    signal?: AbortSignal
 ) => {
+    const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
+    const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
+
     const res = await fetch(`${import.meta.env.VITE_API_URL}/agent/stream`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, threadId: chatId, model: model }),
+        body: JSON.stringify({
+            message,
+            threadId: chatId,
+            model: model,
+            startDate: startFrom,
+            endDate: endFrom
+        }),
+        signal
     });
 
     if (!res.body) return;
@@ -33,6 +48,7 @@ export const streamMessage = async (
     while (!done) {
         const { value, done: doneReading } = await reader.read();
         done = doneReading;
+        if (signal?.aborted) break;
         const chunk = decoder.decode(value, { stream: true });
         buffer += chunk;
 
@@ -45,8 +61,15 @@ export const streamMessage = async (
             if (!json) continue;
             try {
                 const parsed = JSON.parse(json);
-                if (parsed.type === "token") {
+                console.log(parsed, 'po')
+                if (parsed.type === "token" && parsed.node === "model_request") {
                     onToken(parsed.content);
+                }
+                if (parsed.node === "tool") {
+                    onTool(parsed.content)
+                }
+                if (parsed.node === "chart") {
+                    onChart(parsed.content)
                 }
             } catch (err) {
                 console.warn("Invalid JSON chunk, waiting for more data:", json);

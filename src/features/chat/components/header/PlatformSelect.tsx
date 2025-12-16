@@ -31,6 +31,16 @@ const PlatformSelect = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="start">
 
+                <DropdownMenuItem onClick={() => setPlatform("ecomm_health")}>
+                    E-commerce Health
+                    {platform === "ecomm_health" && <Check className="ml-auto h-4 w-4" />}
+                </DropdownMenuItem>
+
+                <DropdownMenuItem onClick={() => setPlatform("shopify")}>
+                    Shopify
+                    {platform === "shopify" && <Check className="ml-auto h-4 w-4" />}
+                </DropdownMenuItem>
+
                 <DropdownMenuItem onClick={() => setPlatform("meta")}>
                     Meta
                     {platform === "meta" && <Check className="ml-auto h-4 w-4" />}
@@ -40,15 +50,7 @@ const PlatformSelect = () => {
                     Google
                     {platform === "google" && <Check className="ml-auto h-4 w-4" />}
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setPlatform("shopify")}>
-                    Shopify
-                    {platform === "shopify" && <Check className="ml-auto h-4 w-4" />}
-                </DropdownMenuItem>
 
-                <DropdownMenuItem onClick={() => setPlatform("ecomm_health")}>
-                    E-commerce Health
-                    {platform === "ecomm_health" && <Check className="ml-auto h-4 w-4" />}
-                </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     )

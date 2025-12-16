@@ -16,7 +16,7 @@ const now = new Date();
 const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
-    platform: "google",
+    platform: "ecomm_health",
 
     rangeFrom: [
         {

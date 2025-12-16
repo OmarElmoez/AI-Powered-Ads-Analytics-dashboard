@@ -91,7 +91,7 @@
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: #ff6467;
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -114,7 +114,29 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
 }
+
+
+/* scrollbar */
+.scrollbar_small::-webkit-scrollbar {
+  width: 5px;
+  height: 4px;
+}
+
+.scrollbar_small::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+.scrollbar_small::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.scrollbar_small::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+

@@ -13,15 +13,15 @@ const ChatPage = () => {
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const navigate = useNavigate();
-  const { sendMessage, messages, status, models, model, setModel } = useChat();
+  const { sendMessage, messages, status, models, model, setModel, controllerRef } = useChat();
   useEffect(() => {
     if (!question) navigate("/");
   }, []);
 
   return (
     <div className={cn("flex flex-col justify-between h-full ")}>
-        <MetricsCards />
-      
+      <MetricsCards />
+
       {
         chatId && <ResponseChat
           messages={messages}
@@ -29,7 +29,7 @@ const ChatPage = () => {
       }
 
       <div className="max-w-full">
-        {!chatId && <Suggestions setQuestion={setQuestion} />}
+        {!chatId && <Suggestions sendMessage={sendMessage}/>}
         <ChatInput
           question={question}
           setQuestion={setQuestion}
@@ -38,6 +38,7 @@ const ChatPage = () => {
           models={models}
           model={model}
           setModel={setModel}
+          controllerRef={controllerRef}
         />
       </div>
 

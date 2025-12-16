@@ -21,10 +21,12 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import { TeamSwitcher } from "@/components/team-switcher.tsx";
 import { Link } from "react-router-dom";
 import type { ComponentProps } from "react";
+import { cn } from "@/lib/utils";
 
 // This is sample data.
 const data = {
@@ -157,13 +159,14 @@ const data = {
 }
 
 export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
+  const {state} = useSidebar()
   return (
     <Sidebar collapsible="icon" {...props}>
       <></>
       <SidebarHeader>
         <TeamSwitcher teams={data.teams}/>
       </SidebarHeader>
-      <SidebarContent className="mt-4">
+      <SidebarContent className={cn("mt-4",state === "expanded" && "px-3")}>
         <SidebarMenu>
         <SidebarMenuItem className="flex justify-center">
           <SidebarMenuButton tooltip="New Chat" asChild>

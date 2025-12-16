@@ -1,17 +1,44 @@
 import { zRequest } from "@/lib/api-helper"
 import { apiClient } from "@/lib/axios"
-import { metricsSchema } from "../schema/metrics"
+import { metricChartSchema, metricsSchema } from "../schema/metrics"
+import { format } from "date-fns"
 
 export const getMetrics = async (signal: AbortSignal, platform: string, rangeFrom: any, rangeTo: any) => {
-    const startFrom = new Date(rangeFrom[0].startDate).toISOString().split("T")[0]
-    const endFrom = new Date(rangeFrom[0].endDate).toISOString().split("T")[0]
-    console.log(rangeTo)
+
+    const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
+    const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
+    const startTo = format(rangeTo[0].startDate, "yyyy-MM-dd");
+    const endTo = format(rangeTo[0].endDate, "yyyy-MM-dd");
+
     return zRequest(
         metricsSchema,
         apiClient.post('/insights', {
             channel: platform,
             startDate: startFrom,
-            endDate: endFrom
+            endDate: endFrom,
+            comparisonStartDate: startTo,
+            comparisonEndDate: endTo
+        }, { signal })
+    )
+}
+
+
+export const getMetricChart = async (signal: AbortSignal, platform: string, rangeFrom: any, rangeTo: any, metric: string | null) => {
+
+    const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
+    const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
+    const startTo = format(rangeTo[0].startDate, "yyyy-MM-dd");
+    const endTo = format(rangeTo[0].endDate, "yyyy-MM-dd");
+    
+    return zRequest(
+        metricChartSchema,
+        apiClient.post('/insights/chart', {
+            channel: platform,
+            metric: metric,
+            startDate: startFrom,
+            endDate: endFrom,
+            comparisonStartDate: startTo,
+            comparisonEndDate: endTo
         }, { signal })
     )
 }

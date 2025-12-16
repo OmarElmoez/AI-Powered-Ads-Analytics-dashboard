@@ -8,9 +8,8 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
-  PromptInputTools,
 } from '@/components/ui/shadcn-io/ai/prompt-input';
-import { type Dispatch, type FormEventHandler, type SetStateAction } from 'react';
+import { type Dispatch, type FormEventHandler, type RefObject, type SetStateAction } from 'react';
 import type { TAiModels } from '../types';
 
 type ChatInputProps = {
@@ -19,8 +18,9 @@ type ChatInputProps = {
   sendMessage: (question: string) => Promise<void>;
   status: "submitted" | "streaming" | "ready" | "error",
   models: TAiModels[] | undefined,
-  model:string,
-  setModel:Dispatch<SetStateAction<string>>
+  model: string,
+  setModel: Dispatch<SetStateAction<string>>,
+  controllerRef: RefObject<AbortController | null>
 }
 
 const ChatInput = ({
@@ -30,7 +30,8 @@ const ChatInput = ({
   status,
   models,
   model,
-  setModel
+  setModel,
+  controllerRef
 }: ChatInputProps) => {
 
 
@@ -39,14 +40,18 @@ const ChatInput = ({
     if (!question || !model) return;
     sendMessage(question);
     setQuestion("");
-
   };
 
+
+  const handleStopStream = () => {
+    if (status !== "streaming" || !controllerRef) return
+    controllerRef.current?.abort()
+  }
 
 
   return (
     <div className='pt-8 w-full pb-3'>
-      <PromptInput onSubmit={handleSubmit} className="flex items-center px-2">
+      <PromptInput onSubmit={handleSubmit} className="flex items-center px-2 rounded-3xl">
         <PromptInputModelSelect onValueChange={setModel} value={model}>
           <PromptInputModelSelectTrigger>
             <PromptInputModelSelectValue />
@@ -65,12 +70,10 @@ const ChatInput = ({
           onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
           value={question}
           placeholder="Write your question..."
-          className="min-h-0"
+          className="min-h-0 py-4"
         />
-        <PromptInputToolbar className="p-2">
-          <PromptInputTools>
-          </PromptInputTools>
-          <PromptInputSubmit disabled={!question || !model || status !== "ready"} status={status} className="rounded-full" />
+        <PromptInputToolbar className="  p-0" onClick={handleStopStream}>
+          <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
         </PromptInputToolbar>
       </PromptInput>
     </div>

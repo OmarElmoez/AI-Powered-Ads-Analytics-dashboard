@@ -1,19 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getAiModels, streamMessage } from "../services/chat";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { chatKeys } from "@/lib/query-keys";
+import { useChatStore } from "../store/chat";
 
 
 export type TMessages = {
     user: string;
-    ai: string
-    isLoading: boolean
+    ai: {
+        text?: string | null,
+        chart?: any | null
+    }[]
+    isLoading: boolean,
+    useTool: boolean,
+    isFinished: boolean,
+    messageTool: string
 }
 
 export const useChat = () => {
-
+    const controllerRef = useRef<AbortController | null>(null);
     const [messages, setMessages] = useState<TMessages[]>([]);
+    const { rangeFrom } = useChatStore();
     const [searchParams, setSearchParams] = useSearchParams();
     let chatId = searchParams.get("chatId");
     const [status, setStatus] = useState<'submitted' | 'streaming' | 'ready' | 'error'>('ready');
@@ -45,32 +53,85 @@ export const useChat = () => {
             setMessages([])
             setSearchParams(params);
         }
-        setMessages((prev) => [...prev, { user: question, ai: "", isLoading: true }]);
+        const controller = new AbortController();
+        controllerRef.current = controller;
+        setMessages((prev) => [...prev, { user: question, ai: [{ text: null, chart: null }], isLoading: true, useTool: false, isFinished: false, messageTool: "" }]);
         setStatus('submitted');
 
         try {
             setStatus('streaming');
-            await streamMessage(question, chatId, model, (token) => {
-                setMessages((prev) => {
-                    const last = prev[prev.length - 1];
-                    const updated = { ...last, ai: (last.ai || "") + token, isLoading: false };
-                    return [...prev.slice(0, -1), updated];
-                });
-            });
+            await streamMessage(
+                question,
+                chatId,
+                model,
+                (token) => {
+                    setMessages((prev) => {
+                        const last = prev[prev.length - 1];
+                        const updated = {
+                            ...last,
+                            ai: [
+                                ...last.ai.slice(0, -1),
+                                {
+                                    text: (last.ai[last.ai.length - 1]?.text || "") + token,
+                                    chart: last.ai[last.ai.length - 1]?.chart || null
+                                }
+                            ],
+                            isLoading: false,
+                            useTool: false
+                        };
+                        return [...prev.slice(0, -1), updated];
+                    });
+                }
+                ,
+                (content) => {
+                    setMessages((prev) => {
+                        const last = prev[prev.length - 1];
+                        const updated = { ...last, useTool: true, messageTool: content };
+                        return [...prev.slice(0, -1), updated];
+                    });
+                },
+
+                (chart) => {
+
+                    setMessages((prev) => {
+                        const last = prev[prev.length - 1];
+
+                        const updated = {
+                            ...last,
+                            ai: [
+                                ...last.ai,
+                                { text: null, chart },
+                                { text: "", chart: null }
+                            ],
+                            useTool: false,
+                            isLoading: false
+                        };
+
+                        return [...prev.slice(0, -1), updated];
+                    });
+                }
+                ,
+                rangeFrom,
+                controller.signal
+            );
 
             setStatus('ready');
-        } catch (err) {
-            console.error(err);
-            setStatus('error');
             setMessages((prev) => {
                 const last = prev[prev.length - 1];
-                const updated = { ...last, isLoading: false };
+                const updated = { ...last, isLoading: false, useTool: false, isFinished: true };
                 return [...prev.slice(0, -1), updated];
             });
+        } catch (err) {
+            setStatus("ready");
+            setMessages((prev) => {
+                const last = prev[prev.length - 1];
+                const updated = { ...last, isLoading: false, useTool: false, isFinished: true };
+                return [...prev.slice(0, -1), updated];
+            })
         }
     };
 
-    return { sendMessage, status, models, model, setModel, messages };
+    return { sendMessage, status, models, model, setModel, messages, controllerRef };
 
 };
 

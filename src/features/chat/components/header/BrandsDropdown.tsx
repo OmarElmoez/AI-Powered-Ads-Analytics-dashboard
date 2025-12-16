@@ -20,8 +20,8 @@ import { useSearchParams } from "react-router-dom"
 
 const frameworks = [
   {
-    value: "next.js",
-    label: "Next.js",
+    value: "SPRWMN",
+    label: "SPRWMN",
   },
   {
     value: "sveltekit",
