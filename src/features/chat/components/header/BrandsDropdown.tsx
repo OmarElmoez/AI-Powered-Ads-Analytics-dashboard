@@ -23,22 +23,6 @@ const frameworks = [
     value: "SPRWMN",
     label: "SPRWMN",
   },
-  {
-    value: "sveltekit",
-    label: "SvelteKit",
-  },
-  {
-    value: "nuxt.js",
-    label: "Nuxt.js",
-  },
-  {
-    value: "remix",
-    label: "Remix",
-  },
-  {
-    value: "astro",
-    label: "Astro",
-  },
 ]
 
 const BrandsDropdown = () => {
