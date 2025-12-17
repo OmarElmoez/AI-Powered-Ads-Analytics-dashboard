@@ -139,3 +139,44 @@
 .scrollbar_small::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+
+/* date picker */
+.rdrCalendarWrapper {
+  background-color: var(--popover) !important;
+}
+
+.rdrDayDisabled {
+  background-color: var(--accent) !important;
+}
+
+.rdrYearPicker select , .rdrMonthPicker select {
+  color: var(--accent-foreground) !important;
+}
+.rdrYearPicker select option , .rdrMonthPicker select option{
+  color: black !important;
+}
+.rdrMonthPicker,
+.rdrYearPicker {
+  position: relative;
+}
+
+.rdrMonthPicker::after,
+.rdrYearPicker::after {
+  content: "▼";
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--accent-foreground);
+  font-size: 0.8rem;
+}
+
+
+.rdrDayNumber span{
+  color: var(--accent-foreground) !important
+}
+.rdrDayPassive span{
+  color: #cccccc !important;
+}

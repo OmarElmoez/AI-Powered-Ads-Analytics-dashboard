@@ -51,6 +51,7 @@
     "tailwind-merge": "^3.4.0",
     "use-stick-to-bottom": "^1.1.1",
     "vaul": "^1.1.2",
+    "vite-plugin-svgr": "^4.5.0",
     "zustand": "^5.0.9"
   },
   "devDependencies": {

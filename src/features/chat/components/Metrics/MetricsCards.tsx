@@ -11,7 +11,7 @@ import SkeletonCard from "@/components/shared/SkeletonCard"
 import { cn } from "@/lib/utils"
 import { useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { ChevronDown, TrendingDown, TrendingUpIcon } from "lucide-react"
+import { ChevronDown, ChevronUp, TrendingDown, TrendingUpIcon } from "lucide-react"
 
 const MetricsCards = () => {
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
@@ -23,7 +23,7 @@ const MetricsCards = () => {
   return (
     <section className={cn(chatId && "-mt-14 transition-all duration-300 ")}>
       {
-        isLoading && <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={!chatId ? 160 : 80} />
+        isLoading && <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={80} />
       }
       {!isLoading &&
         <div className={cn("grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full", chatId && "mx-auto w-fit")}>
@@ -33,15 +33,15 @@ const MetricsCards = () => {
             return (
               <Card
                 key={key}
-                className={cn("cursor-pointer", chatId && "py-2! pr-3")}
+                className={cn("cursor-pointer py-3", chatId && "py-2! pr-3", metricDataOpen === key && "border border-muted-foreground")}
                 onClick={() => setMetricDataOpen(key)}
               >
                 <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2")}>
                   <CardTitle className="text-sm font-medium truncate">{key || ""}</CardTitle>
 
                 </CardHeader>
-                <CardContent className={cn(chatId ? "-mt-7" : "-mt-5", "flex items-center justify-between")}>
-                  <div className={cn("text-2xl font-bold", chatId && "text-lg")}>{value?.toFixed(2) || ""}</div>
+                <CardContent className={cn("flex items-center justify-between -mt-7")}>
+                  <div className={cn("text-xl font-bold", chatId && "text-lg")}>{value?.toFixed(2) || ""}</div>
                   <div className="flex gap-2 items-center">
                     {isIncrease ?
                       <TrendingUpIcon className="h-4 w-4 text-green-500" /> :
@@ -60,17 +60,23 @@ const MetricsCards = () => {
           })}
         </div>
       }
-      {
-        metricDataOpen && <MetricsChart metricDataOpen={metricDataOpen} setMetricDataOpen={setMetricDataOpen} />
-      }
 
       {chatId &&
         <div className="text-center mt-0.5">
           <Button variant={"ghost"} onClick={() => setExpandMatrics(!expandMatrics)}>
-            <ChevronDown />
+            {
+              expandMatrics ?  <ChevronUp  /> : <ChevronDown /> 
+            }
+
           </Button>
         </div>
       }
+
+      {
+        metricDataOpen && <MetricsChart metricDataOpen={metricDataOpen} setMetricDataOpen={setMetricDataOpen} />
+      }
+
+
 
     </section>
   )

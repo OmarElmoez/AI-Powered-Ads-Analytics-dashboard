@@ -49,7 +49,7 @@ const MetricsChart = ({
 
     return (
         <div className="my-10">
-            <section className="flex items-center justify-between mb-6">
+            <section className="flex items-center justify-end mb-6">
                 <Button variant={"ghost"} onClick={() => setMetricDataOpen(null)}><X /></Button>
             </section>
             <section className="flex-1 flex items-center justify-center min-h-0">
@@ -71,7 +71,7 @@ const MetricsChart = ({
                         <Line
                             dataKey="primary"
                             type="monotone"
-                            stroke="#ccc"
+                            stroke="#000"
                             strokeWidth={2}
                             dot={false}
                         />
@@ -80,7 +80,7 @@ const MetricsChart = ({
                         <Line
                             dataKey="comparison"
                             type="monotone"
-                            stroke="#000"
+                            stroke="#ccc"
                             strokeWidth={2}
                             dot={false}
                         />

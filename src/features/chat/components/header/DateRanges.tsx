@@ -9,12 +9,14 @@ import { useChatStore } from "../../store/chat";
 import { useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { useTheme } from "@/providers/Theme";
 
 const DateRanges = () => {
     const [searchParams] = useSearchParams();
     const [currentPeriodFrom, setCurrentPeriodFrom] = useState("");
     const [currentPeriodTo, setCurrentPeriodTo] = useState("Previous period");
     const [open, setOpen] = useState(false);
+    const { theme } = useTheme();
     const DATE_PREDIFINED_FROM = [
         "Today",
         "Yesterday",
@@ -23,10 +25,7 @@ const DateRanges = () => {
         "Last 14 days",
         "Last 28 days",
         "Last 30 days",
-        // "This week",
-        // "Last week",
-        // "This month",
-        // "Last month"
+        "Last 365 days"
     ];
     const DATA_PREDIFINED_TO = ["Previous period", "Previous month", "Previous year"];
     const chatId = searchParams.get("chatId")
@@ -71,32 +70,11 @@ const DateRanges = () => {
                 start.setDate(today.getDate() - 29);
                 break;
 
-            case "This week": {
-                const day = today.getDay();
-                const diff = day === 6 ? 0 : day + 1
-
-                start.setDate(today.getDate() - diff);
-                break;
-            }
-            case "Last week": {
-                const day = today.getDay();
-                const diff = day === 6 ? 0 : day + 1;
-
-                end.setDate(today.getDate() - diff - 1);
-
-                start = new Date(end);
-                start.setDate(end.getDate() - 6);
+            case "Last 365 days": {
+                start.setDate(end.getDate() - 364);
                 break;
             }
 
-            case "This month":
-                start = new Date(today.getFullYear(), today.getMonth(), 1);
-                break;
-
-            case "Last month":
-                start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-                end = new Date(today.getFullYear(), today.getMonth(), 0);
-                break;
         }
 
         const newRangeFrom = [
@@ -114,8 +92,6 @@ const DateRanges = () => {
 
     };
 
-
-
     const handlePredefinedRangeTo = (
         label: string,
         newRangeFrom = rangeFrom
@@ -129,8 +105,6 @@ const DateRanges = () => {
 
                 const startFrom = new Date(from.startDate);
                 const endFrom = new Date(from.endDate);
-
-                // const ONE_DAY = 24 * 60 * 60 * 1000;
 
                 const duration =
                     endFrom.getTime() - startFrom.getTime();
@@ -189,6 +163,7 @@ const DateRanges = () => {
             }
         }
     }
+    const colorRange = theme === "light" ? ["#9CA3AF"] : ["#4B5563"];
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
@@ -205,7 +180,10 @@ const DateRanges = () => {
                         <div>
                             {rangeFrom[0]?.startDate ? format(rangeFrom[0].startDate, "PP") : "__"} → {rangeFrom[0]?.endDate ? format(rangeFrom[0]?.endDate, "PP") : "__"}
                         </div>
-                        -
+                        <span className="text-black dark:text-white font-semibold">
+                            vs
+                        </span>
+
                         <div>
                             {rangeTo[0]?.startDate ? format(rangeTo[0].startDate, "PP") : "__"} → {rangeTo[0]?.endDate ? format(rangeTo[0]?.endDate, "PP") : "__"}
                         </div>
@@ -218,7 +196,7 @@ const DateRanges = () => {
 
             <PopoverContent className="w-auto p-0 flex flex-col">
                 <div className="p-2 border-b  items-center justify-between gap-2 flex">
-                    <div className="p-3 flex flex-col bg-gray-100 dark:bg-gray-800 text-sm rounded-md w-[51%]">
+                    <div className="p-3 flex flex-col bg-popover border border-accent-foreground text-sm rounded-md w-[51%]">
                         <p>
                             Current Period
                         </p>
@@ -231,9 +209,9 @@ const DateRanges = () => {
                     </div>
 
                     <div className=" flex justify-center">
-                        <p className="border rounded-sm p-2 text-[10px]">VS</p>
+                        <p className="border rounded-sm p-2 text-[10px] font-semibold">VS</p>
                     </div>
-                    <div className="p-3 flex flex-col bg-gray-100 dark:bg-gray-800 text-sm rounded-md col-span-4 w-[49.5%]">
+                    <div className="p-3 flex flex-col bg-popover border border-accent-foreground text-sm rounded-md col-span-4 w-[49.5%]">
                         <p>
                             Compared Period
                         </p>
@@ -279,7 +257,7 @@ const DateRanges = () => {
                             }}
                             maxDate={new Date()}
                             showDateDisplay={false}
-                            rangeColors={["#4B5563"]}
+                            rangeColors={colorRange}
                         />
 
                     </div>
@@ -311,7 +289,7 @@ const DateRanges = () => {
                             onChange={(item) => setRangeTo([item.selection])}
                             maxDate={new Date()}
                             showDateDisplay={false}
-                            rangeColors={["#4B5563"]}
+                            rangeColors={colorRange}
                         />
 
                     </div>

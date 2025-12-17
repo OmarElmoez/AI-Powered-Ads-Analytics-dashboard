@@ -36,16 +36,15 @@ export const useChat = () => {
         gcTime: 1000 * 60 * 60
     })
 
-
     useEffect(() => {
         if (models) {
-            setModel(models[0]?.models[0])
+            setModel(models[models.length - 1]?.models[0])
         }
     }, [models])
 
 
     const sendMessage = async (question: string) => {
-        if (!question) return;
+        if (!question || !model) return;
         if (!chatId) {
             chatId = `user-${crypto.randomUUID()}`;
             const params = new URLSearchParams(searchParams);
