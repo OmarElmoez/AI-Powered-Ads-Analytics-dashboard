@@ -72,10 +72,10 @@ const ChatInput = ({
   }, []);
 
   return (
-    <div className='pt-4 w-full pb-5 bg-background  fixed left-1/2 -translate-x-1/2  bottom-0 max-w-3xl lg:max-w-4xl mx-auto'>
+    <div className='pt-4 w-full pb-5 bg-background  fixed left-1/2 -translate-x-1/2  bottom-0 max-w-3xl lg:max-w-5xl mx-auto'>
       {showButton && chatId &&
         <Button
-          variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full border border-gray-300 px-2! hover:bg-transparent"
+          variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white border border-gray-300 px-2! hover:bg-transparent"
           size={"sm"}
           onClick={handleScrollBottom}>
           <ArrowDown />
