@@ -1,10 +1,11 @@
 import type { Dispatch, SetStateAction } from "react"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+import { ChartContainer, ChartTooltip } from "@/components/ui/chart"
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
 import { Button } from "@/components/ui/button"
 import { X } from "lucide-react"
 import { useMetriceChart } from "../../hooks/useMertics"
 import { Spinner } from "@/components/ui/spinner"
+import { useTheme } from "@/providers/Theme"
 
 const MetricsChart = ({
     metricDataOpen,
@@ -14,6 +15,8 @@ const MetricsChart = ({
     setMetricDataOpen: Dispatch<SetStateAction<string | null>>
 }) => {
     const { isLoading, metricChart } = useMetriceChart(metricDataOpen);
+    const {theme} = useTheme();
+
 
     const chartDataPrimary = metricChart ? metricChart.primary.map(item => ({
         date: item.date,
@@ -26,17 +29,20 @@ const MetricsChart = ({
     })) : [];
 
 
-    const allDates = Array.from(new Set([
-        ...chartDataPrimary.map(d => d.date),
-        ...chartDataComparison.map(d => d.date)
-    ])).sort();
 
+    const maxLength = Math.max(
+        chartDataPrimary.length,
+        chartDataComparison.length
+    );
 
-    const mergedChartData = allDates.map(date => ({
-        date,
-        primary: chartDataPrimary.find(d => d.date === date)?.value ?? null,
-        comparison: chartDataComparison.find(d => d.date === date)?.value ?? null,
+    const chartData = Array.from({ length: maxLength }).map((_, index) => ({
+        index: index + 1,
+        primary: chartDataPrimary[index]?.value ?? null,
+        comparison: chartDataComparison[index]?.value ?? null,
+        primaryDate: chartDataPrimary[index]?.date,
+        comparisonDate: chartDataComparison[index]?.date,
     }));
+
 
 
 
@@ -56,22 +62,35 @@ const MetricsChart = ({
                 <ChartContainer config={{}} className="w-full h-[250px]">
                     <LineChart
                         accessibilityLayer
-                        data={mergedChartData}
+                        data={chartData}
 
                     >
                         <CartesianGrid vertical={true} />
                         <XAxis
-                            dataKey="date"
+                            dataKey="index"
                             tickLine={false}
                             axisLine={false}
                             tickMargin={8}
-                            tickFormatter={(value) => value.slice(0, 7)}
                         />
-                        <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+                        <ChartTooltip
+                            content={({ payload }) => {
+                                if (!payload?.length) return null;
+                                const data = payload[0].payload;
+
+                                return (
+                                    <div className="rounded-md border bg-background p-2 text-xs space-y-1">
+                                        <div><b>Day {data.index}</b></div>
+                                        <div>Primary: {data?.primary?.toFixed(2)} ({data.primaryDate})</div>
+                                        <div>Comparison: {data?.comparison?.toFixed(2)} ({data.comparisonDate})</div>
+                                    </div>
+                                );
+                            }}
+                        />
+
                         <Line
                             dataKey="primary"
                             type="monotone"
-                            stroke="#000"
+                            stroke={theme === "dark" ? "#EEE" : "#000"}
                             strokeWidth={2}
                             dot={false}
                         />
@@ -80,7 +99,7 @@ const MetricsChart = ({
                         <Line
                             dataKey="comparison"
                             type="monotone"
-                            stroke="#ccc"
+                            stroke={theme === "dark" ? "#888" : "#CCC"}
                             strokeWidth={2}
                             dot={false}
                         />

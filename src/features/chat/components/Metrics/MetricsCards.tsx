@@ -21,15 +21,16 @@ const MetricsCards = () => {
   const chatId = searchParams.get("chatId");
 
   return (
-    <section className={cn(chatId && "-mt-14 transition-all duration-300 ")}>
+    <section className={cn(chatId && "-mt-6 lg:-mt-15  transition-all duration-300")}>
       {
         isLoading && <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={80} />
       }
       {!isLoading &&
         <div className={cn("grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full", chatId && "mx-auto w-fit")}>
           {metrics?.data[0] && Object.entries(metrics?.data[0]).slice(0, chatId && !expandMatrics ? 4 : undefined).map(([key, value]) => {
-            const percentageCompare = metrics?.comparison[key];
-            const isIncrease = percentageCompare > 0 ? true : false
+            const percentageCompare = metrics?.comparison[key]?.value;
+            const isIncrease = metrics?.comparison[key]?.direction === "up" ? true : false
+            const isPositive = percentageCompare > 0;
             return (
               <Card
                 key={key}
@@ -49,7 +50,7 @@ const MetricsCards = () => {
                     }
 
                     <p className="text-xs text-muted-foreground">
-                      {isIncrease ? "+" : ""}{percentageCompare.toFixed(2)}%
+                      {isPositive ? "+" : ""}{percentageCompare.toFixed(2)}%
                     </p>
                   </div>
 

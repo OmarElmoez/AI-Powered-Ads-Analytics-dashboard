@@ -28,6 +28,9 @@ const ChatPage = () => {
         />
       }
 
+
+
+
       <div className="max-w-full">
         {!chatId && <Suggestions sendMessage={sendMessage} />}
         <ChatInput

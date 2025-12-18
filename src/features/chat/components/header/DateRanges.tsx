@@ -163,6 +163,7 @@ const DateRanges = () => {
             }
         }
     }
+    
     const colorRange = theme === "light" ? ["#9CA3AF"] : ["#4B5563"];
 
     return (
@@ -175,7 +176,7 @@ const DateRanges = () => {
                 >
                     <CalendarIcon />
                     <div
-                        className={cn("mt-2 text-sm  flex flex-wrap max-w-fit gap-2 -translate-y-1.5 text-muted-foreground", chatId && "hidden")}
+                        className={cn("mt-2 text-sm hidden  lg:flex flex-wrap max-w-fit gap-2 -translate-y-1.5 text-muted-foreground ", chatId && "hidden!")}
                     >
                         <div>
                             {rangeFrom[0]?.startDate ? format(rangeFrom[0].startDate, "PP") : "__"} → {rangeFrom[0]?.endDate ? format(rangeFrom[0]?.endDate, "PP") : "__"}

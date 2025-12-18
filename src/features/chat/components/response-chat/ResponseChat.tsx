@@ -25,7 +25,7 @@ const ResponseChat = ({ messages }: { messages: TMessages[] }) => {
   };
 
   return (
-    <div className="flex flex-col gap-4 min-h-[80vh] p-8 pt-0 w-full max-w-full  overflow-y-auto pb-24">
+    <div className="flex flex-col gap-4 min-h-[80vh]  pt-0 w-full  overflow-y-auto pb-56">
       {messages?.map((item, index) => (
         <Fragment key={index}>
           <Message from="user">

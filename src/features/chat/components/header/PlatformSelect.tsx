@@ -16,35 +16,40 @@ const PlatformSelect = () => {
     const { theme } = useTheme()
 
     const icon =
-        platform === "ecomm_health" ?
-            <ECommerceLogo fill={theme === "dark" ? "white" : ""} /> :
-            platform === "shopify" ?
-                <ShopifyLogo fill={theme === "dark" ? "white" : ""} /> :
-                platform === "meta" ?
-                    <MetaLogo fill={theme === "dark" ? "white" : ""} /> :
-                    platform === "google" ?
-                        <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} /> :
+        platform === "ecomm_health" ? <ECommerceLogo fill={theme === "dark" ? "white" : ""} /> :
+            platform === "shopify" ? <ShopifyLogo fill={theme === "dark" ? "white" : ""} /> :
+                platform === "meta" ? <MetaLogo fill={theme === "dark" ? "white" : ""} /> :
+                    platform === "google" ? <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} /> :
                         ""
+
+    const displayPlatform = platform === "ecomm_health" ? "E-commerce Health" :
+        platform === "shopify" ? "Shopify" :
+            platform === "meta" ? "Meta" :
+                platform === "google" ? "Google Ads" :
+                    ""
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button
                     variant="outline"
-                    className={cn("w-[200px] justify-between ", chatId && "w-fit")}
+                    className={cn("justify-between ", chatId ? "w-fit" : "lg:w-[200px]")}
                 >
-                    {!chatId ? platform !== "all"
-                        ?
-                        <div className="flex items-center gap-1">
-                            {icon}
-                            {platform}
-                        </div>
-
-                        : "Select Platform..." : ""}
                     {!chatId ?
-                        <ChevronsUpDown className="opacity-50" />
+                        <div className="lg:flex items-center gap-1 hidden">
+                            {icon}
+                            {displayPlatform}
+                        </div> :
+                        ""}
+
+                    {!chatId ?
+                        <>
+                            <LayoutTemplate className="block lg:hidden"/>
+                            <ChevronsUpDown className="opacity-50 hidden lg:block" />
+                        </>
                         :
-                        <LayoutTemplate />
+                            <LayoutTemplate />
                     }
+
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="start">
@@ -76,12 +81,12 @@ const PlatformSelect = () => {
                 <DropdownMenuItem
                     onClick={() => setPlatform("google")}>
                     <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} />
-                    Google
+                    Google Ads
                     {platform === "google" && <Check className="ml-auto h-4 w-4" />}
                 </DropdownMenuItem>
 
             </DropdownMenuContent>
-        </DropdownMenu>
+        </DropdownMenu >
     )
 }
 

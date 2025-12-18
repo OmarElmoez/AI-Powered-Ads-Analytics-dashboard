@@ -18,14 +18,31 @@ export type TMessages = {
     messageTool: string
 }
 
+
 export const useChat = () => {
     const controllerRef = useRef<AbortController | null>(null);
     const [messages, setMessages] = useState<TMessages[]>([]);
     const { rangeFrom } = useChatStore();
     const [searchParams, setSearchParams] = useSearchParams();
+    const scrollRef = useRef(false);
     let chatId = searchParams.get("chatId");
     const [status, setStatus] = useState<'submitted' | 'streaming' | 'ready' | 'error'>('ready');
     const [model, setModel] = useState<string>("");
+
+
+    useEffect(() => {
+        if (scrollRef.current) {
+            window.scrollTo({
+                top: document.body.scrollHeight,
+                behavior: "smooth",
+            });
+
+            scrollRef.current = false;
+            return;
+        }
+    }, [messages]);
+
+
 
     const { data: models } = useQuery({
         queryKey: chatKeys.aiModels(),
@@ -43,6 +60,8 @@ export const useChat = () => {
     }, [models])
 
 
+
+
     const sendMessage = async (question: string) => {
         if (!question || !model) return;
         if (!chatId) {
@@ -54,6 +73,7 @@ export const useChat = () => {
         }
         const controller = new AbortController();
         controllerRef.current = controller;
+        scrollRef.current = true;
         setMessages((prev) => [...prev, { user: question, ai: [{ text: null, chart: null }], isLoading: true, useTool: false, isFinished: false, messageTool: "" }]);
         setStatus('submitted');
 

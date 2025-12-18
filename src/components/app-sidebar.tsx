@@ -161,12 +161,12 @@ const data = {
 export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
   const {state} = useSidebar()
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar collapsible="icon" {...props} className="">
       <></>
       <SidebarHeader>
         <TeamSwitcher teams={data.teams}/>
       </SidebarHeader>
-      <SidebarContent className={cn("mt-4",state === "expanded" && "px-3")}>
+      <SidebarContent className={cn("mt-4",state === "expanded" && "px-3 ")}>
         <SidebarMenu>
         <SidebarMenuItem className="flex justify-center">
           <SidebarMenuButton tooltip="New Chat" asChild>

@@ -180,3 +180,10 @@
 .rdrDayPassive span{
   color: #cccccc !important;
 }
+
+
+
+.break-lines {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}

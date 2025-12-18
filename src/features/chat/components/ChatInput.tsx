@@ -9,11 +9,14 @@ import {
   PromptInputTextarea,
   PromptInputToolbar,
 } from '@/components/ui/shadcn-io/ai/prompt-input';
-import { useEffect, useState, type Dispatch, type FormEventHandler, type RefObject, type SetStateAction } from 'react';
+import { useEffect, useRef, useState, type Dispatch, type FormEventHandler, type RefObject, type SetStateAction } from 'react';
 import type { TAiModels } from '../types';
 import { Button } from '@/components/ui/button';
 import { ArrowDown } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { useSidebar } from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
+import SuggestionsPopver from './suggestions/SuggestionsPopver';
 
 type ChatInputProps = {
   question: string;
@@ -34,12 +37,16 @@ const ChatInput = ({
   models,
   model,
   setModel,
-  controllerRef
+  controllerRef,
 }: ChatInputProps) => {
 
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { isMobileSidebar, state } = useSidebar();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
+  const [open, setOpen] = useState(false);
+
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
     sendMessage(question);
@@ -71,41 +78,88 @@ const ChatInput = ({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <div className='pt-4 w-full pb-5 bg-background  fixed left-1/2 -translate-x-1/2  bottom-0 max-w-3xl lg:max-w-5xl mx-auto'>
-      {showButton && chatId &&
-        <Button
-          variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white border border-gray-300 px-2! hover:bg-transparent"
-          size={"sm"}
-          onClick={handleScrollBottom}>
-          <ArrowDown />
-        </Button>
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
       }
-      <PromptInput onSubmit={handleSubmit} className="flex items-center px-2 rounded-3xl ">
-        <PromptInputModelSelect onValueChange={setModel} value={model}>
-          <PromptInputModelSelectTrigger>
-            <PromptInputModelSelectValue />
-          </PromptInputModelSelectTrigger>
-          <PromptInputModelSelectContent>
-            {models?.map((model) => (
-              <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}
-                onClick={() => setModel(model?.models[0])}
-              >
-                {model?.models[0]}
-              </PromptInputModelSelectItem>
-            ))}
-          </PromptInputModelSelectContent>
-        </PromptInputModelSelect>
-        <PromptInputTextarea
-          onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
-          value={question}
-          placeholder="Write your question..."
-          className="min-h-0 py-4"
-        />
-        <PromptInputToolbar className="  p-0" onClick={handleStopStream}>
-          <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
-        </PromptInputToolbar>
-      </PromptInput>
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [open]);
+
+  return (
+    <div
+
+      className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5',
+        !isMobileSidebar ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
+      )}>
+
+      <div
+        ref={containerRef}
+        className={cn('pt-2 w-full text-center max-w-4xl lg:max-w-5xl')}
+      >
+
+        {showButton && chatId &&
+          <Button
+            variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white border border-gray-300 px-2!"
+            size={"sm"}
+            onClick={handleScrollBottom}>
+            <ArrowDown />
+          </Button>
+        }
+
+        {!chatId &&
+          <Button
+            variant="link"
+            className='-translate-y-2 py-0! h-0!'
+            onClick={() => setOpen(true)}
+          >
+            View more...
+          </Button>
+        }
+        <div className='relative'>
+          {!chatId &&
+            <SuggestionsPopver sendMessage={sendMessage} open={open} setOpen={setOpen} />
+          }
+        </div>
+
+        <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", open && "rounded-t-none")}>
+          <PromptInputModelSelect onValueChange={setModel} value={model}>
+            <PromptInputModelSelectTrigger>
+              <PromptInputModelSelectValue />
+            </PromptInputModelSelectTrigger>
+            <PromptInputModelSelectContent>
+              {models?.map((model) => (
+                <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}
+                  onClick={() => setModel(model?.models[0])}
+                >
+                  {model?.models[0]}
+                </PromptInputModelSelectItem>
+              ))}
+            </PromptInputModelSelectContent>
+          </PromptInputModelSelect>
+          <PromptInputTextarea
+            onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
+            value={question}
+            placeholder="Write your question..."
+            className="min-h-0 py-4"
+          />
+          <PromptInputToolbar className="  p-0" onClick={handleStopStream}>
+            <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
+          </PromptInputToolbar>
+        </PromptInput>
+
+      </div>
     </div>
   );
 };

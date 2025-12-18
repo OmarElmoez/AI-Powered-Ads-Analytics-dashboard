@@ -2,9 +2,20 @@ import z from "zod";
 
 const metricSchema = z.record(z.string(), z.number());
 
+const comparisonValueSchema = z.object({
+    value: z.number(),
+    direction: z.enum(["up", "down"]),
+});
+
+const comparisonSchema = z.record(
+    z.string(),
+    comparisonValueSchema
+);
+
+
 export const metricsSchema = z.object({
     data: z.array(metricSchema),
-    comparison: metricSchema,
+    comparison: comparisonSchema,
     source: z.string(),
 });
 
