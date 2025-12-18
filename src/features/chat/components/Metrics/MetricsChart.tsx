@@ -80,8 +80,8 @@ const MetricsChart = ({
                                 return (
                                     <div className="rounded-md border bg-background p-2 text-xs space-y-1">
                                         <div><b>Day {data.index}</b></div>
-                                        <div>Primary: {data?.primary?.toFixed(2)} ({data.primaryDate})</div>
-                                        <div>Comparison: {data?.comparison?.toFixed(2)} ({data.comparisonDate})</div>
+                                        <div>Primary: {data?.primary?.toFixed(2)} - {data?.primaryDate}</div>
+                                        <div>Comparison: {data?.comparison?.toFixed(2)} - {data?.comparisonDate}</div>
                                     </div>
                                 );
                             }}
