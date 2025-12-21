@@ -14,7 +14,7 @@ const ChatHistory = () => {
                     <SidebarMenuItem key={i}>
                         <SidebarMenuButton asChild >
                             <Link to="/#">
-                                <span className=" text-black dark:text-white text-[13px]">{i < 5 ? item : "Lorem ipsum dolor sit"} </span>
+                                <span className=" text-black dark:text-white text-[13px]">{i < 5 ? item : "Lorem ipsum dolor siti"} </span>
                             </Link>
                         </SidebarMenuButton>
 
