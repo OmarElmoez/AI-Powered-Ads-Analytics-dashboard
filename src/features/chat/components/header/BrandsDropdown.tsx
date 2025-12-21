@@ -38,7 +38,7 @@ const BrandsDropdown = () => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className={cn("justify-between",chatId ? "w-fit" : "lg:w-[200px]")}
+          className={cn("justify-between", chatId ? "w-fit" : "lg:w-[200px]")}
         >
           {!chatId ?
             <div className=" hidden lg:block">
@@ -49,7 +49,10 @@ const BrandsDropdown = () => {
             </div> : ""
           }
           {!chatId ?
-            <ChevronsUpDown className="opacity-50" />
+            <>
+              <ChevronsUpDown className="opacity-50 hidden lg:block" />
+              <Dice2 className="block lg:hidden"/>
+            </>
             :
             <Dice2 />
           }
