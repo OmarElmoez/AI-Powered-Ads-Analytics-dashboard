@@ -14,6 +14,7 @@ const ChatPage = () => {
   const chatId = searchParams.get("chatId");
   const navigate = useNavigate();
   const { sendMessage, messages, status, models, model, setModel, controllerRef } = useChat();
+  const [openٍMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   useEffect(() => {
     if (!question) navigate("/");
   }, []);
@@ -32,7 +33,7 @@ const ChatPage = () => {
 
 
       <div className="max-w-full">
-        {!chatId && <Suggestions sendMessage={sendMessage} />}
+        {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
         <ChatInput
           question={question}
           setQuestion={setQuestion}
@@ -42,6 +43,8 @@ const ChatPage = () => {
           model={model}
           setModel={setModel}
           controllerRef={controllerRef}
+          openٍMoreSuggestions={openٍMoreSuggestions}
+          setOpenMoreSuggestions={setOpenMoreSuggestions}
         />
       </div>
 

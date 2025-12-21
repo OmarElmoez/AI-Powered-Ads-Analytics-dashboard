@@ -1,12 +1,16 @@
 import { Suggestion, Suggestions as ShadcnSuggestions } from "@/components/ui/shadcn-io/ai/suggestion";
 import { useInitialPrompts } from "../../hooks/usePrompts";
+import { Button } from "@/components/ui/button";
+import { useSearchParams } from "react-router-dom";
 
 
-const Suggestions = ({ sendMessage }: { sendMessage: (question: string) => void }) => {
+const Suggestions = ({ sendMessage, setOpenMoreSuggestions }: { sendMessage: (question: string) => void, setOpenMoreSuggestions: (open: boolean) => void }) => {
   const { data } = useInitialPrompts();
+  const [searchParams] = useSearchParams();
+  const chatId = searchParams.get("chatId");
 
   return (
-    <section className="flex flex-col items-center relative  pb-25">
+    <section className="flex flex-col items-center relative  pb-25 ">
       <ShadcnSuggestions className="w-full justify-center flex-wrap">
         {data?.map((item, index) => (
           <Suggestion key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title)} />
@@ -14,6 +18,15 @@ const Suggestions = ({ sendMessage }: { sendMessage: (question: string) => void 
 
 
       </ShadcnSuggestions>
+      {!chatId &&
+        <Button
+          variant="link"
+          className='py-0! h-0! translate-y-3'
+          onClick={() => setOpenMoreSuggestions(true)}
+        >
+          View more...
+        </Button>
+      }
     </section>
   )
 }

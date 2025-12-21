@@ -7,7 +7,14 @@ import SkeletonCard from "@/components/shared/SkeletonCard"
 import { CARD_COLORS, CATEGORY } from "../../constants"
 import { usePrompts } from "../../hooks/usePrompts"
 
-const SuggestionsPopver = ({ open, setOpen, sendMessage }: { open: boolean, setOpen: Dispatch<SetStateAction<boolean>>, sendMessage: (question: string) => void }) => {
+const SuggestionsPopver = ({
+    openٍMoreSuggestions,
+    setOpenMoreSuggestions,
+    sendMessage }: {
+        openٍMoreSuggestions: boolean,
+        setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
+        sendMessage: (question: string) => void
+    }) => {
 
     const {
         setPage,
@@ -17,13 +24,13 @@ const SuggestionsPopver = ({ open, setOpen, sendMessage }: { open: boolean, setO
         isLoading,
         currentPage,
         totalPages
-    } = usePrompts(open);
+    } = usePrompts(openٍMoreSuggestions);
 
     return (
         <section className={cn("bg-popover absolute bottom-10  shadow w-full",
             "px-6 translate-y-10  rounded-t-xl transition-all border-t duration-300",
-            open && "max-h-[90vh] overflow-y-auto p-6 opacity-100",
-            !open && "h-0 py-0 overflow-hidden opacity-0"
+            openٍMoreSuggestions && "max-h-[90vh] overflow-y-auto p-6 opacity-100",
+            !openٍMoreSuggestions && "h-0 py-0 overflow-hidden opacity-0"
         )}>
 
             <h4 className="font-medium text-lg text-start mb-7">Get started with Prompt library</h4>
@@ -52,7 +59,7 @@ const SuggestionsPopver = ({ open, setOpen, sendMessage }: { open: boolean, setO
                         {prompts?.map((item, index) => (
                             <Card key={item.id}
                                 onClick={() => {
-                                    setOpen(false);
+                                    setOpenMoreSuggestions(false);
                                     sendMessage(item?.title)
                                 }}
                                 className="cursor-pointer"

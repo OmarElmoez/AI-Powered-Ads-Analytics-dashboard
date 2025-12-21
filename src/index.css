@@ -133,7 +133,6 @@
 
 .scrollbar_small::-webkit-scrollbar-thumb {
   background: #888;
-  border-radius: 10px;
 }
 
 .scrollbar_small::-webkit-scrollbar-thumb:hover {
@@ -181,9 +180,3 @@
   color: #cccccc !important;
 }
 
-
-
-.break-lines {
-  word-break: break-word;
-  overflow-wrap: break-word;
-}
