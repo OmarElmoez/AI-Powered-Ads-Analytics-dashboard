@@ -1,0 +1,32 @@
+import { z } from "zod"
+
+// ======================= Global Schemas =======================
+const passwordSchema = z.string()
+.min(8, "Password must be at least 8 characters long")
+
+.regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+
+.regex(/[a-z]/, "Password must contain at least one lowercase letter")
+
+.regex(/[0-9]/, "Password must contain at least one number")
+
+.regex(/[^a-zA-Z0-9\s]/, "Password must contain at least one special character (e.g., !@#$%^&*)");
+
+// ======================= Sign-UP =======================
+export const signUpSchema = z.object({
+  firstName: z.string().trim().min(1, "First name is required").max(255),
+  lastName: z.string().trim().min(1, "Last name is required").max(255),
+  email: z.email({
+    message: "Invalid email address",
+  }),
+  password: passwordSchema,
+})
+export type TSignUpValues = z.infer<typeof signUpSchema>
+
+
+// ======================= Role =======================
+export const roleSchema = z.object({
+  organization_type: z.string().min(1, "You must define your organization type"),
+  role: z.enum(["owner", "admin"])
+})
+export type TRoleValues = z.infer<typeof roleSchema>

@@ -1,6 +1,12 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import DashboardLayout from "@/layouts/Dashboard.tsx";
 import ChatPage from "@/features/chat/pages/Chat.tsx";
+import AuthLayout from "@/layouts/Auth.tsx";
+import SignUp from "@/features/auth/pages/SignUp.tsx";
+import OrganizationType from "@/features/auth/pages/OrganizationType.tsx";
+import SetupBrand from "@/features/auth/pages/SetupBrand.tsx";
+import Plans from "@/features/auth/pages/Plans.tsx";
+import EmptyLayout from "@/layouts/Empty.tsx";
 
 const routes = createBrowserRouter([
   {
@@ -10,6 +16,34 @@ const routes = createBrowserRouter([
       {
         index: true,
         element: <ChatPage />
+      }
+    ]
+  },
+  {
+    path: "/auth",
+    element: (<AuthLayout />),
+    children: [
+      {
+        index: true,
+        element: <SignUp />
+      },
+      {
+        path: 'organization-type',
+        element: <OrganizationType />
+      },
+      {
+        path: 'setup-brand',
+        element: <SetupBrand />
+      }
+    ]
+  },
+  {
+    path: "/plans",
+    element: <EmptyLayout />,
+    children: [
+      {
+        index: true,
+        element: <Plans />
       }
     ]
   }
