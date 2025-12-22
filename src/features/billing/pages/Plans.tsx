@@ -1,10 +1,10 @@
-import PlansList from "@/features/auth/components/PlansList.tsx";
+import PlansList from "@/features/billing/components/PlansList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 
 const Plans = () => {
   return (
     <>
-      <header className="text-center mt-4">
+      <header className="text-center">
         <h1 className="text-main-heading font-semibold text-xl md:text-2xl lg:text-[32px]">plans that support
           your growth</h1>
         <p className="text-muted-foreground font-medium text-base md:text-lg mt-3 md:mt-4">our pricing plans provide the
@@ -13,17 +13,16 @@ const Plans = () => {
       </header>
 
       <Tabs defaultValue="monthly" className="mt-10 items-center">
-        <TabsList>
+        <TabsList >
           <TabsTrigger value="monthly">Monthly</TabsTrigger>
           <TabsTrigger value="annually">Annually</TabsTrigger>
         </TabsList>
         <TabsContent value="annually">
-          <PlansList mode="annually"/>
+          <PlansList mode="annually" />
         </TabsContent>
         <TabsContent value="monthly">
-          <PlansList mode="monthly"/>
+          <PlansList mode="monthly" />
         </TabsContent>
-
       </Tabs>
     </>
   );

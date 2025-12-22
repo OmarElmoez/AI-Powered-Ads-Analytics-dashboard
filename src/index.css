@@ -133,6 +133,7 @@
 
 .scrollbar_small::-webkit-scrollbar-thumb {
   background: #888;
+  border-radius: 7px;
 }
 
 .scrollbar_small::-webkit-scrollbar-thumb:hover {
