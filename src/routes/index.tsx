@@ -10,6 +10,7 @@ import DashboardLayout from "@/layouts/Dashboard";
 import Billing from "@/features/billing/pages/Billing";
 import Collaboration from "@/features/collaboration/pages/Collaboration";
 
+import SignIn from "@/features/auth/pages/SignIn.tsx";
 
 const routes = createBrowserRouter([
 
@@ -20,6 +21,10 @@ const routes = createBrowserRouter([
       {
         index: true,
         element: <SignUp />
+      },
+      {
+        path: "sign-in",
+        element: <SignIn />
       },
       {
         path: 'organization-type',
