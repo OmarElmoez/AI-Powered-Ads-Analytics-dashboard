@@ -26,7 +26,9 @@ type ChatInputProps = {
   models: TAiModels[] | undefined,
   model: string,
   setModel: Dispatch<SetStateAction<string>>,
-  controllerRef: RefObject<AbortController | null>
+  controllerRef: RefObject<AbortController | null>,
+  openٍMoreSuggestions: boolean,
+  setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
 }
 
 const ChatInput = ({
@@ -38,6 +40,8 @@ const ChatInput = ({
   model,
   setModel,
   controllerRef,
+  openٍMoreSuggestions,
+  setOpenMoreSuggestions
 }: ChatInputProps) => {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -45,7 +49,6 @@ const ChatInput = ({
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const [open, setOpen] = useState(false);
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
@@ -87,7 +90,7 @@ const ChatInput = ({
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
       ) {
-        setOpen(false);
+        setOpenMoreSuggestions(false);
       }
     };
 
@@ -98,9 +101,7 @@ const ChatInput = ({
   }, [open]);
 
   return (
-    <div
-
-      className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5',
+    <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5 bg-background',
         !isMobileSidebar ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
       )}>
 
@@ -118,30 +119,23 @@ const ChatInput = ({
           </Button>
         }
 
-        {!chatId &&
-          <Button
-            variant="link"
-            className='-translate-y-2 py-0! h-0!'
-            onClick={() => setOpen(true)}
-          >
-            View more...
-          </Button>
-        }
+
         <div className='relative'>
           {!chatId &&
-            <SuggestionsPopver sendMessage={sendMessage} open={open} setOpen={setOpen} />
+            <SuggestionsPopver sendMessage={sendMessage} openٍMoreSuggestions={openٍMoreSuggestions} setOpenMoreSuggestions={setOpenMoreSuggestions} />
           }
         </div>
 
-        <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", open && "rounded-t-none")}>
+        <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openٍMoreSuggestions && "rounded-t-none")}>
           <PromptInputModelSelect onValueChange={setModel} value={model}>
-            <PromptInputModelSelectTrigger>
+            <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
               <PromptInputModelSelectValue />
             </PromptInputModelSelectTrigger>
             <PromptInputModelSelectContent>
               {models?.map((model) => (
                 <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}
                   onClick={() => setModel(model?.models[0])}
+                  className=''
                 >
                   {model?.models[0]}
                 </PromptInputModelSelectItem>
@@ -152,7 +146,7 @@ const ChatInput = ({
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
             value={question}
             placeholder="Write your question..."
-            className="min-h-0 py-4"
+            className="min-h-0 py-4 placeholder:text-sm translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
           <PromptInputToolbar className="p-0" onClick={handleStopStream}>
             <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
