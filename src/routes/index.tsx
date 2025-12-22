@@ -7,6 +7,7 @@ import OrganizationType from "@/features/auth/pages/OrganizationType.tsx";
 import SetupBrand from "@/features/auth/pages/SetupBrand.tsx";
 import Plans from "@/features/auth/pages/Plans.tsx";
 import EmptyLayout from "@/layouts/Empty.tsx";
+import Connections from "@/features/connections/pages/Connections.tsx";
 
 const routes = createBrowserRouter([
   {
@@ -16,6 +17,10 @@ const routes = createBrowserRouter([
       {
         index: true,
         element: <ChatPage />
+      },
+      {
+        path: 'connections',
+        element: <Connections />
       }
     ]
   },
