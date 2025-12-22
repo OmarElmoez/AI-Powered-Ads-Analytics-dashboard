@@ -13,7 +13,7 @@ const DialogDeleteMember = ({ openDialogDelete, setOpenDialogDelete }: { openDia
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className='mt-5'>
-                    <Button variant={"destructive"}>Delete</Button>
+                    <Button variant={"destructive"}>Delete </Button>
                     <DialogClose asChild>
                         <Button variant={"outline"} className='w-full sm:w-fit'>Cancel</Button>
                     </DialogClose>
