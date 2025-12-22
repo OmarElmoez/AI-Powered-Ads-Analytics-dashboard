@@ -3,28 +3,33 @@ import { Star } from '../assets'
 import SignWithGoogle from '../components/SignWithGoogle'
 import { Input } from '@/components/ui/input'
 import PasswordInput from '../components/PasswordInput'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
-import { type TSignUpValues, signUpSchema } from "../schemas";
+import { type TSignInValues, signInSchema } from "../schemas";
+import { signInUser } from "@/features/auth/services";
+import { isApiError } from "@/lib/api-helper.ts";
+import { toast } from "sonner";
 
 const SignIn = () => {
-  const navigate = useNavigate();
-  const form = useForm<TSignUpValues>({
-    resolver: zodResolver(signUpSchema),
+  const form = useForm<TSignInValues>({
+    resolver: zodResolver(signInSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
       email: "",
       password: "",
     },
   })
 
-  const onSubmit = (data: TSignUpValues) => {
-    console.log(data);
-    navigate("/on-boarding");
+  const onSubmit = async (data: TSignInValues) => {
+    const res = await signInUser({data})
+    if (isApiError(res)) {
+      toast.error(res.message)
+      return;
+    }
+
+    window.location.assign(res.redirectUrl)
   }
 
   return (

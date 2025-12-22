@@ -23,6 +23,12 @@ export const signUpSchema = z.object({
 })
 export type TSignUpValues = z.infer<typeof signUpSchema>
 
+// ======================= Sign-In =======================
+export const signInSchema = z.object({
+  email: z.email({ message: "Invalid email address" }),
+  password: passwordSchema,
+})
+export type TSignInValues = z.infer<typeof signInSchema>
 
 // ======================= Role =======================
 export const roleSchema = z.object({
