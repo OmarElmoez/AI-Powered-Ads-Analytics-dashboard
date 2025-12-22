@@ -16,6 +16,10 @@ import {
 } from "@/components/ui/radio-group"
 import { ORGANIZATIONS } from "@/features/auth/constants";
 import { Button } from "@/components/ui/button.tsx";
+import { updateUserProfile } from "@/features/auth/services";
+import { isApiError } from "@/lib/api-helper.ts";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 const OrganizationType = () => {
 
@@ -23,12 +27,21 @@ const OrganizationType = () => {
     resolver: zodResolver(roleSchema),
     defaultValues: {
       organization_type: "",
-      role: 'owner'
+      role: 'Owner'
     },
   })
 
-  const onSubmit = (data: TRoleValues) => {
-    console.log(data);
+  const navigate = useNavigate();
+
+  const onSubmit = async (data: TRoleValues) => {
+    // You can store user data from here
+    const res = await updateUserProfile({data})
+    if (isApiError(res)) {
+      toast.error(res.message)
+      return;
+    }
+
+    navigate("/auth/setup-brand");
   }
 
   return (
