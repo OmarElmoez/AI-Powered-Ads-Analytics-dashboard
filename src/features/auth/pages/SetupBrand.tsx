@@ -6,13 +6,17 @@ import { Button } from "@/components/ui/button.tsx";
 
 const SetupBrand = () => {
 
-  const {control} = useForm()
+  const {control, handleSubmit} = useForm()
+
+  const onSubmit = (data: any) => {
+    console.log(data);
+  }
 
   return (
     <>
       <h1 className="text-2xl font-semibold">Setup your brand workspace</h1>
       <p className="mt-2 text-muted-foreground">Enter the details of your workspace, you can change them later in workspace settings</p>
-      <form className="my-auto">
+      <form className="my-auto" onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className='flex flex-col gap-12'>
           <Controller
             name="name"

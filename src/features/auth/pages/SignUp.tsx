@@ -122,7 +122,7 @@ const SignUp = () => {
 
         <footer className='flex flex-col justify-center items-center gap-4 w-full'>
           <p className='text-sub-heading font-medium text-sm'>
-            Already have an account ? <Link to={"/sign-in"} className='underline'>Login</Link>
+            Already have an account ? <Link to="sign-in" className='underline'>Login</Link>
           </p>
           <p>By proceeding, you agree to our <span className="underline font-semibold">Terms of Service</span> and <span className="underline font-semibold">Privacy Policy</span></p>
         </footer >

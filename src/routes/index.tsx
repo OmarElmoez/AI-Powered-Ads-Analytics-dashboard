@@ -7,6 +7,7 @@ import OrganizationType from "@/features/auth/pages/OrganizationType.tsx";
 import SetupBrand from "@/features/auth/pages/SetupBrand.tsx";
 import Plans from "@/features/auth/pages/Plans.tsx";
 import EmptyLayout from "@/layouts/Empty.tsx";
+import SignIn from "@/features/auth/pages/SignIn.tsx";
 
 const routes = createBrowserRouter([
   {
@@ -26,6 +27,10 @@ const routes = createBrowserRouter([
       {
         index: true,
         element: <SignUp />
+      },
+      {
+        path: "sign-in",
+        element: <SignIn />
       },
       {
         path: 'organization-type',

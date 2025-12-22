@@ -2,7 +2,7 @@ import { useMatch } from "react-router-dom";
 import { GoogleLogo } from "../assets";
 const SignWithGoogle = () => {
 
-  const isSigninForm = useMatch('/sign-in')
+  const isSigninForm = useMatch('/auth/sign-in')
 
   return (
     <div className="dt:py-[18px] py-4 px-3 rounded-lg border border-lines-boarders flex justify-center items-center cursor-pointer">
