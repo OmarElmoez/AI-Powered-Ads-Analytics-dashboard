@@ -154,7 +154,7 @@ const ChatInput = ({
             placeholder="Write your question..."
             className="min-h-0 py-4"
           />
-          <PromptInputToolbar className="  p-0" onClick={handleStopStream}>
+          <PromptInputToolbar className="p-0" onClick={handleStopStream}>
             <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
           </PromptInputToolbar>
         </PromptInput>
