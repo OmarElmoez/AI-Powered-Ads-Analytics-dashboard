@@ -8,6 +8,7 @@ type TSignUpResponse = {
 export const signUpUser = async ({data}: {data: TSignUpValues}): Promise<TSignUpResponse | ApiError> => {
   try {
     const res = await apiClient.post<TSignUpResponse>('/auth/signup', data)
+    console.log(res,'res')
     return res.data;
   } catch (err) {
     return err as ApiError;

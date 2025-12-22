@@ -46,7 +46,7 @@ applyInterceptors(apiClient);
 export const promptClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL_PROMPT,
   headers: { "Content-Type": "application/json" },
-  withCredentials: true,
+  // withCredentials: true,
   timeout: 10000,
 });
 applyInterceptors(promptClient);
