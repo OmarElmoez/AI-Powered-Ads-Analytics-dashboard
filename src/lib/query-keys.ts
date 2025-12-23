@@ -13,3 +13,17 @@ export const chatKeys = {
     metrics: (platform: string, rangeFrom: Range[], rangeTo: Range[]) => [...chatKeys.all, 'metrics', platform, rangeFrom, rangeTo],
     metricChart: (rangeFrom: Range[], rangeTo: Range[], metric: string | null) => [...chatKeys.all, 'metricChart', rangeFrom, rangeTo, metric]
 }
+
+
+export const authKeys = {
+    all: ["auth"],
+    currentUser: () => [...authKeys.all, "current-user"],
+    currentSubscription: () => [...authKeys.all, 'subscription-user']
+}
+
+
+
+export const billingKeys = {
+    all: ["billing"],
+    informationBilling: () => [...billingKeys.all, "information-billing"]
+}

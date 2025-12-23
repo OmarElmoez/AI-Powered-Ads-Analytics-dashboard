@@ -1,32 +1,11 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Download } from "lucide-react"
+import type { TInvoice } from "../types"
 
 
-const INVOICES = [
-    {
-        id: "1",
-        date: "12/5/2025",
-        invoice: "T1234RFT-122025",
-        Amount: "$199",
-    },
 
-    {
-        id: "2",
-        date: "12/5/2025",
-        invoice: "T1234RFT-122025",
-        Amount: "$199",
-    },
+const Invoices = ({ invoices }: { invoices: TInvoice[] | undefined }) => {
 
-    {
-        id: "3",
-        date: "12/5/2025",
-        invoice: "T1234RFT-122025",
-        Amount: "$199",
-    },
-]
-
-
-const Invoices = () => {
     return (
         <section>
             <h4 className="text-xl font-medium mt-8 ">Invoices</h4>
@@ -49,23 +28,41 @@ const Invoices = () => {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {INVOICES.map((invoice) => (
+                    {invoices && invoices?.length > 0 ? invoices?.map((invoice: TInvoice) => (
                         <TableRow key={invoice.id} className="w-full ">
                             <TableCell className="font-medium text-muted-foreground flex gap-3">
-                                {invoice.date}
+                                {invoice?.paidAt?.slice(0, 10)}
                             </TableCell>
 
                             <TableCell className={"text-muted-foreground font-medium"}>
-                                {invoice.invoice}
+                                {invoice?.id}
                             </TableCell>
                             <TableCell className="text-muted-foreground font-medium">
-                                {invoice.Amount}
+                                {invoice?.amount / 100}
+
+                                {invoice?.amount > 0 &&
+                                    <>
+                                        <span> / </span>
+                                        {invoice?.currency?.charAt(0)?.toLocaleUpperCase() + invoice?.currency?.slice(1)}
+                                    </>
+
+                                }
                             </TableCell>
                             <TableCell className="">
-                                <Download className="cursor-pointer"/>
+                                <a href={invoice?.invoicePdf}>
+                                    <Download className="cursor-pointer" />
+                                </a>
+
                             </TableCell>
                         </TableRow>
-                    ))}
+                    )) :
+                        <TableRow>
+                            <TableCell colSpan={4} className='text-center  font-medium p-6 text-muted-foreground'>
+                                No Invoices found
+                            </TableCell>
+                        </TableRow>
+
+                    }
 
 
                 </TableBody>

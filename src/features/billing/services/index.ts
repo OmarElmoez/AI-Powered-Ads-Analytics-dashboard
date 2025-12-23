@@ -1,17 +1,30 @@
-import { apiClient, type ApiError } from "@/lib/axios";
+import { apiClient } from "@/lib/axios";
+import type { TSubscriptionUser } from "../types";
 
 
 export const createCheckoutApi = async (planType: string) => {
-    try {
-        const res = await apiClient.post('/stripe/create-checkout-session', {
-            "planType": planType,
-            "successUrl": `${import.meta.env.VITE_FRONT_URL}/subscription/success`,
-            "cancelUrl": `${import.meta.env.VITE_FRONT_URL}/plans`
-        })
-        console.log(res,'tr')
-        return res.data;
-    } catch (err) {
-        return err as ApiError;
-    }
+    const res = await apiClient.post('/stripe/create-checkout-session', {
+        "planType": planType,
+        "successUrl": `${import.meta.env.VITE_FRONT_URL}/success-payment`,
+        "cancelUrl": `${import.meta.env.VITE_FRONT_URL}/plans`
+    })
+    return res.data;
 }
 
+
+export const upgradeSubscriptionApi = async () => {
+    const res = await apiClient.post('/stripe/portal', {
+        "returnUrl": `${import.meta.env.VITE_FRONT_URL}/settings/billing`,
+    })
+    return res.data;
+}
+
+export const getSubscriptionUser = async (): Promise<TSubscriptionUser> => {
+    const res = await apiClient.get('/stripe/subscription');
+    return res.data
+}
+
+export const getInformationBilling = async () => {
+    const res = await apiClient.get('/stripe/billing');
+    return res.data
+}

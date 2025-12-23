@@ -1,7 +1,21 @@
 import PlansList from "@/features/billing/components/PlansList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
+import { useAuthStore } from "@/features/auth/store";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Plans = () => {
+  const { subscription, isLoggin, isPending } = useAuthStore();
+  const navigate = useNavigate()
+  useEffect(() => {
+    if (!isPending) {
+      if (!isLoggin) navigate("/auth/sign-in");
+      if (subscription && subscription.status === "Active") navigate("/");
+    }
+
+
+  }, [subscription])
+
   return (
     <>
       <header className="text-center">

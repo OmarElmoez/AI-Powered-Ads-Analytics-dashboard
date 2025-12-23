@@ -91,7 +91,7 @@ const Connections = () => {
             onValueChange={setSelectedAccountId}
             className="flex flex-col gap-3"
           >
-            {accounts?.map((account) => {
+            {accounts?.map((account:any) => {
               const id = `account-${account.id}`
 
               return (

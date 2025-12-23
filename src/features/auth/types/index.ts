@@ -5,3 +5,17 @@ export type TOrganization = {
   available: boolean
 }
 
+
+export type TUser = {
+  id: string,
+  firstName: string,
+  lastName: string,
+  email: string,
+  image: string | null,
+  createdAt: string,
+  updatedAt: string,
+  role: string | null,
+  organization_type: string | null,
+  brandId: string | null,
+  agencyId: string | null
+}

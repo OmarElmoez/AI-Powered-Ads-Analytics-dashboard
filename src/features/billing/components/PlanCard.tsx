@@ -2,18 +2,46 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckMark } from "../../auth/assets"
 import { cn } from "@/lib/utils.ts";
 import { Separator } from "@/components/ui/separator.tsx";
-import type { BillingPlan, BillingPlanMode } from "../types";
+import type { BillingPlan, BillingPlanMode, TCheckoutResponse } from "../types";
 import { Button } from "@/components/ui/button";
-import { createCheckoutApi } from "../services";
+import { createCheckoutApi, upgradeSubscriptionApi } from "../services";
+import { useMutation } from "@tanstack/react-query";
+import { useAuthStore } from "@/features/auth/store";
+
 
 const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPlanMode, upgrade?: boolean }) => {
 
+  const {subscription} = useAuthStore();
+
   const isAnnually = mode === 'annually';
+
+  const checkoutMutation = useMutation({
+    mutationFn: (planTitle: string) => createCheckoutApi(planTitle),
+    onSuccess: (data: TCheckoutResponse) => {
+      if (data?.url) {
+        window.location.href = data.url;
+      }
+    },
+  });
+
+  const checkoutUpgrateMutation = useMutation({
+    mutationFn: () => upgradeSubscriptionApi(),
+    onSuccess: (data: TCheckoutResponse) => {
+      if (data?.url) {
+        window.location.href = data.url;
+      }
+    },
+  });
+
   const handleCheckout = async () => {
     if (!upgrade) {
-      await createCheckoutApi(plan.title)
+      checkoutMutation.mutate(plan.title);
+    }else{
+      checkoutUpgrateMutation.mutate();
     }
   }
+
+  const currentPlan  = subscription && subscription.status === "Active" && subscription.planType === plan.title
   
   return (
     <Card className={cn("w-[300px] relative px-2",
@@ -41,8 +69,9 @@ const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPla
         <Button
           className="w-full h-[50px]  cursor-pointer"
           onClick={handleCheckout}
+          disabled={checkoutMutation.isPending || checkoutUpgrateMutation?.isPaused || !!currentPlan}
         >
-          {upgrade ? "Upgrade" : "Start Free Trial"}
+          {checkoutMutation?.isPending || checkoutUpgrateMutation.isPending ? "Loading ..." : currentPlan ? "Current Plan" : upgrade ? "Upgrade" : "Start Free Trial"}
         </Button>
 
         <Separator />

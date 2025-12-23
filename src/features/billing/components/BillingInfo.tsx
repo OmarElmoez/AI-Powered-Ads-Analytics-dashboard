@@ -1,6 +1,8 @@
-import Vise from "./Vise"
+import type { TPaymentMethod, TSubscriptionUser } from "../types"
+import { BILLING_PLANS } from "../constants"
 
-const BillingInfo = () => {
+const BillingInfo = ({ paymentMethod, subscriptionUser }: { paymentMethod: TPaymentMethod | undefined, subscriptionUser: TSubscriptionUser | undefined }) => {
+    const pricePlan = BILLING_PLANS.find((item) => item?.title === subscriptionUser?.planType)?.monthly.price
     return (
         <section>
 
@@ -12,7 +14,7 @@ const BillingInfo = () => {
             <article className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 border px-6 py-10 gap-6 rounded-md">
                 <div className="flex flex-col gap-3 items-center">
                     <p className="text-muted-foreground">your plan</p>
-                    <h4 className="font-medium text-xl">Essentials</h4>
+                    <h4 className="font-medium text-xl">{subscriptionUser?.planType}</h4>
                 </div>
 
                 <div className="flex flex-col gap-3 items-center">
@@ -22,13 +24,13 @@ const BillingInfo = () => {
 
 
                 <div className="flex flex-col gap-3 items-center">
-                    <p className="text-muted-foreground">next billing date</p>
-                    <h4 className="font-medium text-xl">01/5/2025</h4>
+                    <p className="text-muted-foreground">End Date</p>
+                    <h4 className="font-medium text-xl">  {new Date(subscriptionUser?.currentPeriodEnd as string).toDateString()}</h4>
                 </div>
 
                 <div className="flex flex-col gap-3 items-center">
                     <p className="text-muted-foreground">total</p>
-                    <h4 className="font-medium text-xl">$199</h4>
+                    <h4 className="font-medium text-xl">${pricePlan}</h4>
                 </div>
             </article>
 
@@ -37,8 +39,14 @@ const BillingInfo = () => {
 
             <article className="px-6 py-8 border rounded-md mt-6">
                 <div className="flex items-center gap-5">
-                    <Vise />
-                    <h6 className="font-medium text-xl text-muted-foreground">visa ...1234</h6>
+                    <h4 className="font-bold font-mono text-2xl">
+                        <span className="text-3xl">
+                            {paymentMethod?.brand?.charAt(0)?.toLocaleUpperCase()}
+                        </span>
+
+                        {paymentMethod?.brand?.slice(1)}
+                    </h4>
+                    <h6 className="font-medium text-xl text-muted-foreground">{paymentMethod?.brand} ...{paymentMethod?.last4}</h6>
                 </div>
             </article>
         </section>

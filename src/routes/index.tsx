@@ -11,13 +11,17 @@ import Billing from "@/features/billing/pages/Billing";
 import Collaboration from "@/features/collaboration/pages/Collaboration";
 import Connections from "@/features/connections/pages/Connections.tsx";
 import SignIn from "@/features/auth/pages/SignIn.tsx";
+import SuccessPayment from "@/features/billing/pages/SuccessPayment";
+import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
 
 
 const routes = createBrowserRouter([
 
   {
     path: "/",
-    element: (<DashboardLayout />),
+    element: (<ProtectedRoutedDashboard>
+      <DashboardLayout />
+    </ProtectedRoutedDashboard>),
     children: [
       {
         index: true,
@@ -70,12 +74,16 @@ const routes = createBrowserRouter([
 
 
   {
-    path: "/plans",
+    path: "/",
     element: <EmptyLayout />,
     children: [
       {
-        index: true,
+        path: "plans",
         element: <Plans />
+      },
+      {
+        path: "success-payment",
+        element: <SuccessPayment />
       },
     ]
   }
