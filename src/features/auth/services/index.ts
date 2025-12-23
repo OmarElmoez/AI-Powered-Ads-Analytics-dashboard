@@ -3,6 +3,8 @@ import { apiClient, type ApiError } from "@/lib/axios.ts";
 
 type TSignResponse = {
   redirectUrl: string,
+  accessToken: string
+  refreshToken: string
 }
 
 type TSignOutResponse = {
@@ -43,4 +45,8 @@ export const signOutUser = async (): Promise<TSignOutResponse | ApiError> => {
   } catch (err) {
     return err as ApiError;
   }
+}
+
+export const getNewToken = async ({refreshToken}: {refreshToken: string}) => {
+  return await apiClient.post('/auth/refresh', {refreshToken});
 }
