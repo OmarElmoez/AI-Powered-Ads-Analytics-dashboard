@@ -1,0 +1,1 @@
+export type TPlatform = 'meta' | 'google'

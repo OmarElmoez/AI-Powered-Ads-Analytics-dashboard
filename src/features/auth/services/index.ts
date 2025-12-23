@@ -29,9 +29,21 @@ export const signInUser = async ({data}: {data: TSignInValues}): Promise<TSignRe
   }
 }
 
-export const updateUserProfile = async ({data}: {data: TRoleValues | TSetupBrandValues}) => {
+export const updateUserProfile = async ({data}: {data: TRoleValues}) => {
   try {
     const res = await apiClient.patch('/user-profile/update', data)
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
+
+export const createBrand = async ({data}: {data: TSetupBrandValues}) => {
+  try {
+    // {
+    //       headers: { 'Content-Type': 'multipart/form-data' }
+    //     }
+    const res = await apiClient.post('/brand', data)
     return res.data;
   } catch (err) {
     return err as ApiError;
