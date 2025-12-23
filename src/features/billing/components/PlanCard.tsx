@@ -2,15 +2,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckMark } from "../../auth/assets"
 import { cn } from "@/lib/utils.ts";
 import { Separator } from "@/components/ui/separator.tsx";
-import type { BillingPlan } from "../types";
+import type { BillingPlan, BillingPlanMode } from "../types";
 import { Button } from "@/components/ui/button";
 import { createCheckoutApi } from "../services";
 
-const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: 'monthly' | 'annually' }) => {
+const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) => {
 
   const isAnnually = mode === 'annually';
-  const handleCheckout = () => {
-    createCheckoutApi()
+  const handleCheckout = async () => {
+    await createCheckoutApi(plan.title)
   }
   return (
     <Card className={cn("w-[300px] relative px-2",

@@ -2,6 +2,7 @@ import { zRequest } from "@/lib/api-helper";
 import { apiClient } from "@/lib/axios";
 import { aiModelsListSchema } from "../schema/chat";
 import { format } from "date-fns";
+import { useAuthStore } from "@/features/auth/store";
 
 
 export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
@@ -24,10 +25,13 @@ export const streamMessage = async (
 ) => {
     const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
     const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
-
+    const accessToken = useAuthStore.getState().accessToken
     const res = await fetch(`${import.meta.env.VITE_API_URL}/agent/stream`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+        },
         body: JSON.stringify({
             message,
             threadId: chatId,
@@ -35,7 +39,6 @@ export const streamMessage = async (
             startDate: startFrom,
             endDate: endFrom
         }),
-        credentials: "include",
         signal
     });
 

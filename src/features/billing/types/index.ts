@@ -18,3 +18,13 @@ export type BillingPlan = {
 };
 
 export type BillingPlanMode = 'annually' | 'monthly'
+
+export const SubscriptionPlan = {
+    Essentials: "Essentials",
+    Advanced: "Advanced",
+    Pro: "Pro",
+    Enterprise: "Enterprise",
+} as const;
+
+export type SubscriptionPlanType =
+    typeof SubscriptionPlan[keyof typeof SubscriptionPlan];

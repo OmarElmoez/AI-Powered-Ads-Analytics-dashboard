@@ -12,6 +12,7 @@ import { type TSignInValues, signInSchema } from "../schemas";
 import { signInUser } from "@/features/auth/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
+import { useAuthStore } from "@/features/auth/store";
 
 const SignIn = () => {
   const form = useForm<TSignInValues>({
@@ -28,6 +29,11 @@ const SignIn = () => {
       toast.error(res.message)
       return;
     }
+
+    useAuthStore.getState().setTokens({
+      accessToken: res.accessToken,
+      refreshToken: res.refreshToken,
+    })
 
     window.location.assign(res.redirectUrl)
   }

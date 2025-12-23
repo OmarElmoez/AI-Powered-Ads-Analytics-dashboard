@@ -36,6 +36,7 @@ const OrganizationType = () => {
   const onSubmit = async (data: TRoleValues) => {
     // You can store user data from here
     const res = await updateUserProfile({data})
+    console.log('res from organization type: ', res)
     if (isApiError(res)) {
       toast.error(res.message)
       return;

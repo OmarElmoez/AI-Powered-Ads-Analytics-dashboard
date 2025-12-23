@@ -9,11 +9,25 @@ import EmptyLayout from "@/layouts/Empty.tsx";
 import DashboardLayout from "@/layouts/Dashboard";
 import Billing from "@/features/billing/pages/Billing";
 import Collaboration from "@/features/collaboration/pages/Collaboration";
-
+import Connections from "@/features/connections/pages/Connections.tsx";
 import SignIn from "@/features/auth/pages/SignIn.tsx";
 
-const routes = createBrowserRouter([
 
+const routes = createBrowserRouter([
+  {
+    path: "/",
+    element: (<DashboardLayout />),
+    children: [
+      {
+        index: true,
+        element: <ChatPage />
+      },
+      {
+        path: 'connections',
+        element: <Connections />
+      }
+    ]
+  },
   {
     path: "/auth",
     element: (<AuthLayout />),
