@@ -124,7 +124,10 @@ const Connections = () => {
             <CardTitle>Google Ads</CardTitle>
           </CardHeader>
           <CardFooter>
-            <CardAction className="w-full" onClick={() => {
+            <CardAction className={cn(
+              "w-full",
+              connectionState.google && "cursor-not-allowed"
+            )} onClick={() => {
               if (connectionState.google || google.isPending) return
               google.mutate()
             }}>
@@ -132,7 +135,7 @@ const Connections = () => {
                 variant={connectionState.google ? "default" : "outline"}
                 className={cn(
                   "w-full",
-                  connectionState.google && "cursor-not-allowed opacity-70 bg-green-500"
+                  connectionState.google && "opacity-70 bg-green-500"
                 )}
                 disabled={connectionState.google || google.isPending}
               >
@@ -155,7 +158,10 @@ const Connections = () => {
             <CardTitle>Meta Ads</CardTitle>
           </CardHeader>
           <CardFooter>
-            <CardAction className="w-full" onClick={() => {
+            <CardAction className={cn(
+              "w-full",
+              connectionState.meta && "cursor-not-allowed"
+            )} onClick={() => {
               if (connectionState.meta || meta.isPending) return
               meta.mutate()
             }}>
@@ -232,10 +238,10 @@ const Connections = () => {
                   <LoadingSpinner/>
               </TableCell>
           </TableRow>}
-          {tableData?.length === 0 && <TableRow>
+          {tableData?.length === 0 && !loadingTable && <TableRow>
               <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
           </TableRow>}
-          {tableData?.map((account) => (
+          {!loadingTable && tableData?.map((account) => (
             <TableRow>
               <TableCell className="font-medium">
                 <div className="flex items-center gap-2">
