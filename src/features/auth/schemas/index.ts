@@ -23,10 +23,23 @@ export const signUpSchema = z.object({
 })
 export type TSignUpValues = z.infer<typeof signUpSchema>
 
+// ======================= Sign-In =======================
+export const signInSchema = z.object({
+  email: z.email({ message: "Invalid email address" }),
+  password: passwordSchema,
+})
+export type TSignInValues = z.infer<typeof signInSchema>
 
 // ======================= Role =======================
 export const roleSchema = z.object({
   organization_type: z.string().min(1, "You must define your organization type"),
-  role: z.enum(["owner", "admin"])
+  role: z.enum(["Owner", "Admin", "Member"])
 })
 export type TRoleValues = z.infer<typeof roleSchema>
+
+// ======================= Setup Brand =======================
+export const setupBrandSchema = z.object({
+  name: z.string().min(1, "Brand name is required").max(255),
+  logo: z.file(),
+})
+export type TSetupBrandValues = z.infer<typeof setupBrandSchema>

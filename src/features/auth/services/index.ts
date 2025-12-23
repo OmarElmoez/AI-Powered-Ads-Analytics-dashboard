@@ -1,0 +1,46 @@
+import type { TRoleValues, TSetupBrandValues, TSignInValues, TSignUpValues } from "@/features/auth/schemas";
+import { apiClient, type ApiError } from "@/lib/axios.ts";
+
+type TSignResponse = {
+  redirectUrl: string,
+}
+
+type TSignOutResponse = {
+  message: string
+}
+
+export const signUpUser = async ({data}: {data: TSignUpValues}): Promise<TSignResponse | ApiError> => {
+  try {
+    const res = await apiClient.post<TSignResponse>('/auth/signup', data)
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
+
+export const signInUser = async ({data}: {data: TSignInValues}): Promise<TSignResponse | ApiError> => {
+  try {
+    const res = await apiClient.post<TSignResponse>('/auth/signin', data)
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
+
+export const updateUserProfile = async ({data}: {data: TRoleValues | TSetupBrandValues}) => {
+  try {
+    const res = await apiClient.patch('/user-profile/update', data)
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
+
+export const signOutUser = async (): Promise<TSignOutResponse | ApiError> => {
+  try {
+    const res = await apiClient.post('/auth/signout')
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}

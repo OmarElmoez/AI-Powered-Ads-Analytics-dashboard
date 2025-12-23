@@ -3,16 +3,40 @@ import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input.tsx";
 import FileUpload from "@/features/auth/components/FileUpload.tsx";
 import { Button } from "@/components/ui/button.tsx";
+import { setupBrandSchema, type TSetupBrandValues } from "@/features/auth/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { updateUserProfile } from "@/features/auth/services";
+import { isApiError } from "@/lib/api-helper.ts";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 const SetupBrand = () => {
 
-  const {control} = useForm()
+  const {control, handleSubmit, formState: {isSubmitting, isValid}} = useForm<TSetupBrandValues>({
+    resolver: zodResolver(setupBrandSchema),
+    defaultValues: {
+      name: "",
+      logo: undefined
+    },
+  })
+
+  const navigate = useNavigate();
+
+  const onSubmit = async (data: TSetupBrandValues) => {
+    const res = await updateUserProfile({data})
+    if (isApiError(res)) {
+      toast.error(res.message)
+      return;
+    }
+
+    navigate("/plans");
+  }
 
   return (
     <>
       <h1 className="text-2xl font-semibold">Setup your brand workspace</h1>
       <p className="mt-2 text-muted-foreground">Enter the details of your workspace, you can change them later in workspace settings</p>
-      <form className="my-auto">
+      <form className="my-auto" onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className='flex flex-col gap-12'>
           <Controller
             name="name"
@@ -28,7 +52,7 @@ const SetupBrand = () => {
           />
 
           <Controller
-            name="image"
+            name="logo"
             control={control}
             render={({field, fieldState}) => (
               <Field data-invalid={fieldState.invalid}>
@@ -43,7 +67,7 @@ const SetupBrand = () => {
         <Button
           type="submit"
           className='mt-6 w-full'
-          // disabled={isSubmitting || !isValid}
+          disabled={isSubmitting || !isValid}
         >
           Next
         </Button>

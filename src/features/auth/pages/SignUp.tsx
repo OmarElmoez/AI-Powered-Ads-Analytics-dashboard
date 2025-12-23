@@ -3,15 +3,17 @@ import { Star } from '../assets'
 import SignWithGoogle from '../components/SignWithGoogle'
 import { Input } from '@/components/ui/input'
 import PasswordInput from '../components/PasswordInput'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { type TSignUpValues, signUpSchema } from "../schemas";
+import { signUpUser } from "@/features/auth/services";
+import { toast } from "sonner";
+import { isApiError } from "@/lib/api-helper.ts";
 
 const SignUp = () => {
-  const navigate = useNavigate();
   const form = useForm<TSignUpValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -22,9 +24,15 @@ const SignUp = () => {
     },
   })
 
-  const onSubmit = (data: TSignUpValues) => {
-    console.log(data);
-    navigate("/on-boarding");
+  const onSubmit = async (data: TSignUpValues) => {
+    const res = await signUpUser({data})
+
+    if (isApiError(res)) {
+      toast.error(res.message)
+      return;
+    }
+
+    window.location.assign(res.redirectUrl)
   }
 
   return (
@@ -122,7 +130,7 @@ const SignUp = () => {
 
         <footer className='flex flex-col justify-center items-center gap-4 w-full'>
           <p className='text-sub-heading font-medium text-sm'>
-            Already have an account ? <Link to={"/sign-in"} className='underline'>Login</Link>
+            Already have an account ? <Link to="sign-in" className='underline'>Login</Link>
           </p>
           <p>By proceeding, you agree to our <span className="underline font-semibold">Terms of Service</span> and <span className="underline font-semibold">Privacy Policy</span></p>
         </footer >
