@@ -6,12 +6,15 @@ import type { BillingPlan, BillingPlanMode } from "../types";
 import { Button } from "@/components/ui/button";
 import { createCheckoutApi } from "../services";
 
-const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) => {
+const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPlanMode, upgrade?: boolean }) => {
 
   const isAnnually = mode === 'annually';
   const handleCheckout = async () => {
-    await createCheckoutApi(plan.title)
+    if (!upgrade) {
+      await createCheckoutApi(plan.title)
+    }
   }
+  
   return (
     <Card className={cn("w-[300px] relative px-2",
       plan.isRecommended ? "bg-background-icons-selections" : "bg-background-input-sidebar",
@@ -39,7 +42,7 @@ const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) =
           className="w-full h-[50px]  cursor-pointer"
           onClick={handleCheckout}
         >
-          {plan.cta_text}
+          {upgrade ? "Upgrade" : "Start Free Trial"}
         </Button>
 
         <Separator />

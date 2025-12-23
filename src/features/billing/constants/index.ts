@@ -21,7 +21,6 @@ export const BILLING_PLANS: BillingPlan[] = [
             "Up to 5 connections",
             "Up to 10 ads accounts"
         ],
-        cta_text: "Start Free Trial",
         currency_symbol: currencySymbol
     },
     {
@@ -44,7 +43,6 @@ export const BILLING_PLANS: BillingPlan[] = [
             "Up to 50 ads accounts"
         ],
         isRecommended: true,
-        cta_text: "Start Free Trial",
         currency_symbol: currencySymbol
     },
     {
@@ -66,7 +64,6 @@ export const BILLING_PLANS: BillingPlan[] = [
             "Unlimited connections",
             "Unlimited ads accounts"
         ],
-        cta_text: "Start Free Trial",
         currency_symbol: currencySymbol
     },
     {
@@ -88,7 +85,6 @@ export const BILLING_PLANS: BillingPlan[] = [
             "Unlimited connections",
             "Unlimited ads accounts"
         ],
-        cta_text: "Start Free Trial",
         currency_symbol: currencySymbol
     },
 ];

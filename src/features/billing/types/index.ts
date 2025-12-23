@@ -13,7 +13,6 @@ export type BillingPlan = {
     },
     features: string[];
     isRecommended?: boolean;
-    cta_text: string;
     currency_symbol: string;
 };
 

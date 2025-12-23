@@ -14,42 +14,6 @@ import SignIn from "@/features/auth/pages/SignIn.tsx";
 
 
 const routes = createBrowserRouter([
-  {
-    path: "/",
-    element: (<DashboardLayout />),
-    children: [
-      {
-        index: true,
-        element: <ChatPage />
-      },
-      {
-        path: 'connections',
-        element: <Connections />
-      }
-    ]
-  },
-  {
-    path: "/auth",
-    element: (<AuthLayout />),
-    children: [
-      {
-        index: true,
-        element: <SignUp />
-      },
-      {
-        path: "sign-in",
-        element: <SignIn />
-      },
-      {
-        path: 'organization-type',
-        element: <OrganizationType />
-      },
-      {
-        path: 'setup-brand',
-        element: <SetupBrand />
-      }
-    ]
-  },
 
   {
     path: "/",
@@ -70,8 +34,36 @@ const routes = createBrowserRouter([
             path: "collaborations",
             element: <Collaboration />
           },
+          {
+            path: 'connections',
+            element: <Connections />
+          }
         ]
 
+      }
+    ]
+  },
+
+
+  {
+    path: "/auth",
+    element: (<AuthLayout />),
+    children: [
+      {
+        index: true,
+        element: <SignUp />
+      },
+      {
+        path: "sign-in",
+        element: <SignIn />
+      },
+      {
+        path: 'organization-type',
+        element: <OrganizationType />
+      },
+      {
+        path: 'setup-brand',
+        element: <SetupBrand />
       }
     ]
   },

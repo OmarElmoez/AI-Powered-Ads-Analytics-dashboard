@@ -1,5 +1,5 @@
 import type { TRoleValues, TSetupBrandValues, TSignInValues, TSignUpValues } from "@/features/auth/schemas";
-import { apiClient, type ApiError } from "@/lib/axios.ts";
+import { apiClient, refreshClient, type ApiError } from "@/lib/axios.ts";
 
 type TSignResponse = {
   redirectUrl: string,
@@ -48,5 +48,5 @@ export const signOutUser = async (): Promise<TSignOutResponse | ApiError> => {
 }
 
 export const getNewToken = async ({refreshToken}: {refreshToken: string}) => {
-  return await apiClient.post('/auth/refresh', {refreshToken});
+  return await refreshClient.post('/auth/refresh', {refreshToken});
 }
