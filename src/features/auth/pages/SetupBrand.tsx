@@ -5,7 +5,7 @@ import FileUpload from "@/features/auth/components/FileUpload.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { setupBrandSchema, type TSetupBrandValues } from "@/features/auth/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { updateUserProfile } from "@/features/auth/services";
+import { createBrand } from "@/features/auth/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
@@ -23,7 +23,9 @@ const SetupBrand = () => {
   const navigate = useNavigate();
 
   const onSubmit = async (data: TSetupBrandValues) => {
-    const res = await updateUserProfile({data})
+    console.log('data from setup brand: ', data)
+    const res = await createBrand({data})
+    console.log('res from setup brand: ', res)
     if (isApiError(res)) {
       toast.error(res.message)
       return;
