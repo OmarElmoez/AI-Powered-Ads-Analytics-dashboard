@@ -33,6 +33,16 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar()
 
+  const handleSignOut = async () => {
+    // const res = await signOutUser();
+    // if (res.message) {
+    //   toast.error(res.message);
+    //   return;
+    // }
+
+    window.location.href = "/auth";
+  }
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -93,8 +103,7 @@ export function NavUser({
             </DropdownMenuGroup>
 
             <DropdownMenuSeparator />
-
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleSignOut}>
               <LogOut />
               Log out
             </DropdownMenuItem>
