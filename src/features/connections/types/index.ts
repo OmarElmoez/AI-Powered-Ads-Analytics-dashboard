@@ -5,3 +5,10 @@ export type TAccount = {
   accountName: string,
   accountId: string
 }
+
+export type TTableData = {
+  adAccountId: string,
+  platform: string,
+  name: string,
+  email: string
+}

@@ -7,25 +7,36 @@ import { useEffect, useState } from "react";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog.tsx";
-import type { TAccount, TPlatform } from "@/features/connections/types";
+import type { TAccount, TPlatform, TTableData } from "@/features/connections/types";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useConnectPlatform, usePlatformAccounts } from "@/features/connections/hooks";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
-import { confirmAccount } from "@/features/connections/services";
+import { confirmAccount, disconnectAccount, getAllAccounts } from "@/features/connections/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils.ts";
+
+const ICONS = {
+  shopify: <ShopifyIcon/>,
+  google: <GoogleIcon className="w-4 h-4"/>,
+  meta: <MetaIcon/>,
+}
 
 
 const Connections = () => {
   const navigate = useNavigate()
 
   const [openDialog, setOpenDialog] = useState(false)
-  const [selectedAccountId, setSelectedAccountId] = useState<string>("")
-  const [tableAccounts, setTableAccounts] = useState([])
+  const [selectedAccountId, setSelectedAccountId] = useState("")
+  const [selectedAccountName, setSelectedAccountName] = useState("")
+  const [tableData, setTableData] = useState<TTableData[]>([])
+  const [loadingTable, setLoadingTable] = useState(false)
 
   const [searchParams] = useSearchParams()
-  const platform = searchParams.get('platform') as TPlatform
+  const rawPlatform = searchParams.get('platform')
+
+  const platform = rawPlatform?.split('?')[0] as TPlatform
 
   const google = useConnectPlatform('google')
   const meta = useConnectPlatform('meta')
@@ -41,16 +52,53 @@ const Connections = () => {
     }
   }, [accounts])
 
+  const getTableData = async () => {
+    setLoadingTable(true)
+    const res = await getAllAccounts()
+    if (isApiError(res)) {
+      toast.error(res.message)
+      setLoadingTable(false)
+      return
+    }
+    setTableData(res)
+    setLoadingTable(false)
+  }
+
+  useEffect(() => {
+    getTableData()
+  }, []);
+
   const handleConfirmDialog = async () => {
-    const res = await confirmAccount({adAccountId: selectedAccountId, platform})
+    const res = await confirmAccount({adAccountId: selectedAccountId, platform, name: selectedAccountName})
+
     if (isApiError(res)) {
       toast.error(res.message)
       return
     }
     setOpenDialog(false)
+    await getTableData()
     searchParams.delete('platform')
     navigate('/connections')
-    setTableAccounts(prev => [...prev, res])
+  }
+
+  const connectionState = tableData.reduce(
+    (acc, item) => {
+      acc[item.platform as TPlatform] = true
+      return acc
+    },
+    {
+      google: false,
+      meta: false,
+    } as Record<TPlatform, boolean>
+  )
+
+  const handleDisconnect = async (adAccountId: string) => {
+    const res = await disconnectAccount({adAccountId})
+    if (isApiError(res)) {
+      toast.error(res.message)
+      return
+    }
+    await getTableData()
   }
 
   return (
@@ -59,7 +107,7 @@ const Connections = () => {
         {/* ==================== SHOPIFY ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <ShopifyIcon className="mx-auto" />
+            <ShopifyIcon className="mx-auto"/>
             <CardTitle>Shopify</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -72,13 +120,29 @@ const Connections = () => {
         {/* ==================== GOOGLE ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <GoogleIcon className="mx-auto" />
+            <GoogleIcon className="mx-auto"/>
             <CardTitle>Google Ads</CardTitle>
           </CardHeader>
           <CardFooter>
-            <CardAction className="w-full" onClick={() => google.mutate()}>
-              <Button variant="outline" color="secondary" className="w-full">
-                {google.isPending ? <LoadingSpinner size={4} /> : "Connect"}
+            <CardAction className="w-full" onClick={() => {
+              if (connectionState.google || google.isPending) return
+              google.mutate()
+            }}>
+              <Button
+                variant={connectionState.google ? "default" : "outline"}
+                className={cn(
+                  "w-full",
+                  connectionState.google && "cursor-not-allowed opacity-70 bg-green-500"
+                )}
+                disabled={connectionState.google || google.isPending}
+              >
+                {google.isPending ? (
+                  <LoadingSpinner size={4}/>
+                ) : connectionState.google ? (
+                  "Connected"
+                ) : (
+                  "Connect"
+                )}
               </Button>
             </CardAction>
           </CardFooter>
@@ -87,32 +151,48 @@ const Connections = () => {
         {/* ==================== META ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <MetaIcon className="mx-auto w-6 h-6" />
+            <MetaIcon className="mx-auto w-6 h-6"/>
             <CardTitle>Meta Ads</CardTitle>
           </CardHeader>
           <CardFooter>
-            <CardAction className="w-full" onClick={() => meta.mutate()}>
-              <Button variant="outline" color="secondary" className="w-full">
-                {meta.isPending ? <LoadingSpinner size={4} /> : "Connect"}
+            <CardAction className="w-full" onClick={() => {
+              if (connectionState.meta || meta.isPending) return
+              meta.mutate()
+            }}>
+              <Button
+                variant={connectionState.meta ? "default" : "outline"}
+                className={cn(
+                  "w-full",
+                  connectionState.meta && "cursor-not-allowed opacity-70 bg-green-500"
+                )}
+                disabled={connectionState.meta || meta.isPending}
+              >
+                {meta.isPending ? (
+                  <LoadingSpinner size={4}/>
+                ) : connectionState.meta ? (
+                  "Connected"
+                ) : (
+                  "Connect"
+                )}
               </Button>
             </CardAction>
           </CardFooter>
         </Card>
       </header>
 
-      {/* ==================== GOOGLE DIALOG ==================== */}
+      {/* ==================== DIALOG ==================== */}
       <Dialog open={openDialog} onOpenChange={setOpenDialog}>
         <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto" showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>Choose your account?</DialogTitle>
           </DialogHeader>
-          {isFetchingAccounts && <LoadingSpinner size={10} />}
+          {isFetchingAccounts && <LoadingSpinner size={10}/>}
           {!isFetchingAccounts && <RadioGroup
-            value={selectedAccountId}
-            onValueChange={setSelectedAccountId}
-            className="flex flex-col gap-3"
+              value={selectedAccountId}
+              onValueChange={setSelectedAccountId}
+              className="flex flex-col gap-3"
           >
-            {accounts && accounts?.map((account: TAccount) => {
+            {Array.isArray(accounts) && accounts.length > 0 && accounts.map((account: TAccount) => {
               const id = `account-${account.id}`
 
               return (
@@ -122,6 +202,7 @@ const Connections = () => {
                   <FieldLabel
                     htmlFor={id}
                     className="font-normal"
+                    onClick={() => setSelectedAccountName(account.accountName)}
                   >
                     {account.accountName}
                   </FieldLabel>
@@ -135,19 +216,6 @@ const Connections = () => {
         </DialogContent>
       </Dialog>
 
-      {/* ==================== META DIALOG ==================== */}
-      {/*<Dialog open={openMetaDialog} onOpenChange={setOpenMetaDialog}>*/}
-      {/*  <DialogContent>*/}
-      {/*    <DialogHeader>*/}
-      {/*      <DialogTitle>Are you absolutely sure?</DialogTitle>*/}
-      {/*      <DialogDescription>*/}
-      {/*        This action cannot be undone. This will permanently delete your account*/}
-      {/*        and remove your data from our servers.*/}
-      {/*      </DialogDescription>*/}
-      {/*    </DialogHeader>*/}
-      {/*  </DialogContent>*/}
-      {/*</Dialog>*/}
-
       {/* ==================== TABLE ==================== */}
       <Table className="mt-10">
         <TableHeader>
@@ -159,19 +227,30 @@ const Connections = () => {
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow>
-            <TableCell className="font-medium">
-              <div className="flex items-center gap-2">
-                <MetaIcon />
-                <span>Meta Ads</span>
-              </div>
-            </TableCell>
-            <TableCell>SPRWMN</TableCell>
-            <TableCell>tarek@otomatika.tech</TableCell>
-            <TableCell className="text-right">
-              <Button variant="destructive" color="secondary" size="sm">Disconnect</Button>
-            </TableCell>
-          </TableRow>
+          {loadingTable && <TableRow>
+              <TableCell colSpan={4} className="text-center">
+                  <LoadingSpinner/>
+              </TableCell>
+          </TableRow>}
+          {tableData?.length === 0 && <TableRow>
+              <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
+          </TableRow>}
+          {tableData?.map((account) => (
+            <TableRow>
+              <TableCell className="font-medium">
+                <div className="flex items-center gap-2">
+                  {ICONS[account.platform as keyof typeof ICONS]}
+                  <span>{account.platform}</span>
+                </div>
+              </TableCell>
+              <TableCell>{account.name}</TableCell>
+              <TableCell>{account.email}</TableCell>
+              <TableCell className="text-right">
+                <Button variant="destructive" color="secondary" size="sm"
+                        onClick={() => handleDisconnect(account.adAccountId)}>Disconnect</Button>
+              </TableCell>
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
     </>

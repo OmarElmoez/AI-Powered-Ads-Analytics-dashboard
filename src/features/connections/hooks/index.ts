@@ -26,7 +26,15 @@ export const usePlatformAccounts = (
 ) =>
   useQuery({
     queryKey: ['platformAccounts', platform],
-    queryFn: () => getPlatformAccounts({platform}),
+    queryFn: async () => {
+      const res = await getPlatformAccounts({ platform });
+
+      if (isApiError(res)) {
+        toast.error(res.message)
+      }
+
+      return res;
+    },
     enabled: !!platform,
     retry: false,
   })
