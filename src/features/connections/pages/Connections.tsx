@@ -3,22 +3,26 @@ import ShopifyIcon from '../assests/shopify-icon.svg?react'
 import GoogleIcon from '../assests/google-ads-icon.svg?react'
 import MetaIcon from '../assests/meta-logo.svg?react'
 import { Button } from "@/components/ui/button.tsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog.tsx";
-import type { TPlatform } from "@/features/connections/types";
-import { useSearchParams } from "react-router-dom";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog.tsx";
+import type { TAccount, TPlatform } from "@/features/connections/types";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useConnectPlatform, usePlatformAccounts } from "@/features/connections/hooks";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
+import { confirmAccount } from "@/features/connections/services";
+import { isApiError } from "@/lib/api-helper.ts";
+import { toast } from "sonner";
 
 
 const Connections = () => {
-  // const [openGoogleDialog, setOpenGoogleDialog] = useState(false)
-  // const [openMetaDialog, setOpenMetaDialog] = useState(false)
+  const navigate = useNavigate()
+
   const [openDialog, setOpenDialog] = useState(false)
-  const [selectedAccountId, setSelectedAccountId] = useState<string | undefined>()
+  const [selectedAccountId, setSelectedAccountId] = useState<string>("")
+  const [tableAccounts, setTableAccounts] = useState([])
 
   const [searchParams] = useSearchParams()
   const platform = searchParams.get('platform') as TPlatform
@@ -31,6 +35,23 @@ const Connections = () => {
     isLoading: isFetchingAccounts,
   } = usePlatformAccounts(platform)
 
+  useEffect(() => {
+    if (accounts && accounts.length > 0) {
+      setOpenDialog(true)
+    }
+  }, [accounts])
+
+  const handleConfirmDialog = async () => {
+    const res = await confirmAccount({adAccountId: selectedAccountId, platform})
+    if (isApiError(res)) {
+      toast.error(res.message)
+      return
+    }
+    setOpenDialog(false)
+    searchParams.delete('platform')
+    navigate('/connections')
+    setTableAccounts(prev => [...prev, res])
+  }
 
   return (
     <>
@@ -81,7 +102,7 @@ const Connections = () => {
 
       {/* ==================== GOOGLE DIALOG ==================== */}
       <Dialog open={openDialog} onOpenChange={setOpenDialog}>
-        <DialogContent>
+        <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto" showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>Choose your account?</DialogTitle>
           </DialogHeader>
@@ -91,23 +112,26 @@ const Connections = () => {
             onValueChange={setSelectedAccountId}
             className="flex flex-col gap-3"
           >
-            {accounts?.map((account) => {
+            {accounts && accounts?.map((account: TAccount) => {
               const id = `account-${account.id}`
 
               return (
                 <Field orientation="horizontal" key={account.id}>
-                  <RadioGroupItem value={account.id} id={id}/>
+                  <RadioGroupItem value={account.accountId} id={id}/>
 
                   <FieldLabel
                     htmlFor={id}
                     className="font-normal"
                   >
-                    {account.name}
+                    {account.accountName}
                   </FieldLabel>
                 </Field>
               )
             })}
           </RadioGroup>}
+          <DialogFooter className="sticky bottom-0">
+            <Button variant="outline" onClick={handleConfirmDialog}>Confirm</Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 
