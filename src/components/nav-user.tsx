@@ -104,6 +104,7 @@ export function NavUser({
 
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>
+              
               <LogOut />
               Log out
             </DropdownMenuItem>
