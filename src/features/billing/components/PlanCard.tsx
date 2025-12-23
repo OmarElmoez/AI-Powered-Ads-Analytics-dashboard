@@ -4,30 +4,23 @@ import { cn } from "@/lib/utils.ts";
 import { Separator } from "@/components/ui/separator.tsx";
 import type { BillingPlan } from "../types";
 import { Button } from "@/components/ui/button";
+import { createCheckoutApi } from "../services";
 
-const PlanCard = ({
-  title,
-  description,
-  monthly,
-  annually,
-  isRecommended,
-  features,
-  cta_text,
-  currency_symbol,
-  mode
-}: BillingPlan & { mode: 'monthly' | 'annually' }) => {
+const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: 'monthly' | 'annually' }) => {
 
   const isAnnually = mode === 'annually';
-
+  const handleCheckout = () => {
+    createCheckoutApi()
+  }
   return (
     <Card className={cn("w-[300px] relative px-2",
-      isRecommended ? "bg-background-icons-selections" : "bg-background-input-sidebar",
-      isRecommended ? "border-2 border-background-icons-selections" : "border-lines-boarders",
-      isRecommended && "[box-shadow:0px_0px_5px_0px_#E9EFFF38]",)}>
+      plan.isRecommended ? "bg-background-icons-selections" : "bg-background-input-sidebar",
+      plan.isRecommended ? "border-2 border-background-icons-selections" : "border-lines-boarders",
+      plan.isRecommended && "[box-shadow:0px_0px_5px_0px_#E9EFFF38]",)}>
 
       <CardHeader className="px-0">
-        <CardTitle className="text-black-1 text-xl border-2 text-center py-4">{title}</CardTitle>
-        <CardDescription className="text-base text-sub-heading h-12">{description}</CardDescription>
+        <CardTitle className="text-black-1 text-xl border-2 text-center py-4">{plan.title}</CardTitle>
+        <CardDescription className="text-base text-sub-heading h-12">{plan.description}</CardDescription>
       </CardHeader>
 
 
@@ -35,22 +28,25 @@ const PlanCard = ({
       <CardContent className="px-0 flex flex-col flex-1 gap-[30px]">
         <section className="flex-1">
           <div className="flex items-end gap-2 justify-center">
-            <span className="text-black-1 text-4xl font-semibold">{`${currency_symbol}${isAnnually ? annually.current_price : monthly.price}`}</span>
+            <span className="text-black-1 text-4xl font-semibold">{`${plan.currency_symbol}${isAnnually ? plan.annually.current_price : plan.monthly.price}`}</span>
             <div className="text-sub-heading font-medium">
-              <span className="text-sm text-black"> {`${isAnnually ? annually.text : monthly.text}`}</span>
+              <span className="text-sm text-black"> {`${isAnnually ? plan.annually.text : plan.monthly.text}`}</span>
             </div>
           </div>
         </section>
 
         <Button
-          className="w-full h-[50px]  cursor-pointer">{cta_text}
+          className="w-full h-[50px]  cursor-pointer"
+          onClick={handleCheckout}
+        >
+          {plan.cta_text}
         </Button>
 
         <Separator />
 
         <ul className={cn("space-y-2.5 [&>li]:flex [&>li]:items-center [&>li]:gap-2.5 [&>li]:text-base",
-          isRecommended ? "text-main-heading font-normal" : "text-sub-heading font-medium")}>
-          {features.map((feature, index) => (
+          plan.isRecommended ? "text-main-heading font-normal" : "text-sub-heading font-medium")}>
+          {plan.features.map((feature, index) => (
             <li key={`feature-${index}`}>
               <CheckMark />
               <span>{feature}</span>

@@ -35,6 +35,7 @@ export const streamMessage = async (
             startDate: startFrom,
             endDate: endFrom
         }),
+        credentials: "include",
         signal
     });
 
