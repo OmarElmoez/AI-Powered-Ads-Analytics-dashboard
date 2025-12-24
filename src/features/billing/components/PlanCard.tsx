@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { createCheckoutApi, upgradeSubscriptionApi } from "../services";
 import { useMutation } from "@tanstack/react-query";
 import { useSubscription } from "../hooks";
+import { useNavigate } from "react-router-dom";
 
 
 const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPlanMode, upgrade?: boolean }) => {
 
   const { subscriptionUser } = useSubscription();
-
+  const navigate = useNavigate();
   const isAnnually = mode === 'annually';
 
   const checkoutMutation = useMutation({
@@ -22,6 +23,13 @@ const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPla
         window.location.href = data.url;
       }
     },
+    onError: (error) => {
+      if (error?.message === "Brand not found") {
+        navigate('/auth/setup-brand');
+      } else if (error?.message === "Insufficient role permissions") {
+        navigate('/auth/organization-type');
+      }
+    }
   });
 
   const checkoutUpgrateMutation = useMutation({
@@ -30,7 +38,7 @@ const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPla
       if (data?.url) {
         window.location.href = data.url;
       }
-    },
+    }
   });
 
   const handleCheckout = async () => {
@@ -45,8 +53,8 @@ const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPla
   const Text = checkoutMutation?.isPending || checkoutUpgrateMutation.isPending ? "Loading ..." :
     currentPlan ? subscriptionUser?.status === "Active" ? "Cancel" : "Current" : upgrade ? "Upgrade" : "Start Free Trial";
 
-  const isDisabled =   checkoutMutation.isPending || checkoutUpgrateMutation?.isPending || (subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser.status !== "Active");
-  
+  const isDisabled = checkoutMutation.isPending || checkoutUpgrateMutation?.isPending || (subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser.status !== "Active");
+
   return (
     <Card className={cn("w-[300px] relative px-2",
       plan.isRecommended ? "bg-background-icons-selections" : "bg-background-input-sidebar",

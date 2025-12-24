@@ -8,7 +8,7 @@ import { useSubscription } from "../hooks";
 const Plans = () => {
   const { isLoadingSubscription, subscriptionUser, isErrorSubscription } = useSubscription();
   const { isLoggin, isPending } = useAuthStore();
-  console.log(subscriptionUser, isPending, isLoadingSubscription, 'gfg')
+
   const navigate = useNavigate()
   useEffect(() => {
     if (isPending || isLoadingSubscription) return;
