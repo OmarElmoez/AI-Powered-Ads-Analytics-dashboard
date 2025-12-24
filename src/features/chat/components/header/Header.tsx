@@ -7,9 +7,11 @@ import DateRanges from "@/features/chat/components/header/DateRanges";
 import { Link, useMatch } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import { useAuthStore } from "@/features/auth/store";
 
 const Header = () => {
   const isMatch = useMatch("/");
+  const {user} = useAuthStore()
   
   if (isMatch)
     return (
@@ -21,7 +23,7 @@ const Header = () => {
             orientation="vertical"
             className="mr-2 data-[orientation=vertical]:h-4"
           />
-          <BrandsDropdown />
+          {user?.organization_type !== 'Brand' && <BrandsDropdown/>}
           <PlatformSelect />
         </div>
         <div className="flex items-center gap-2 ">

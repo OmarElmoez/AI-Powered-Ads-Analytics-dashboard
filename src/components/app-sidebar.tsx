@@ -10,25 +10,18 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import LogoCollabse from '@/assets/collapse-logo.svg'
-import { Link, useMatch, useNavigate } from "react-router-dom";
+import { Link, useMatch } from "react-router-dom";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import ChatHistory from "@/features/chat/components/ChatHistory";
-import { FAKE_DATA_SIDEBAR, LINK_SETTINGS_SIDEBAR } from "@/constants";
-import { Button } from "./ui/button";
+import { LINK_SETTINGS_SIDEBAR } from "@/constants";
 import { useAuthStore } from "@/features/auth/store";
-
-
 
 export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const { state, isMobileSidebar } = useSidebar();
-  const navigate = useNavigate();
-  const { clearTokens } = useAuthStore();
   const isMatch = useMatch("/");
-  const handleLogout = async () => {
-    clearTokens();
-    navigate("/auth/sign-in")
-  }
+  const { user } = useAuthStore();
+
   if (isMatch)
     return (
       <Sidebar collapsible="icon" {...props} >
@@ -39,7 +32,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
             <img src={LogoCollabse} alt="logo" />
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">AdsGuru Markting Agency</span>
-              <span className="truncate text-xs">Agency</span>
+              <span className="truncate text-xs">{user?.organization_type}</span>
             </div>
           </SidebarMenuButton>
 
@@ -57,7 +50,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         </SidebarContent>
 
         <SidebarFooter className="mt-auto">
-          <NavUser user={FAKE_DATA_SIDEBAR.user} />
+          <NavUser />
         </SidebarFooter>
 
       </Sidebar>
@@ -95,8 +88,8 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarContent>
 
-      <SidebarFooter>
-        <Button variant={"ghost"} className="w-fit" onClick={handleLogout}>Logout</Button>
+      <SidebarFooter className="mt-auto">
+        <NavUser />
       </SidebarFooter>
     </Sidebar>
   )
