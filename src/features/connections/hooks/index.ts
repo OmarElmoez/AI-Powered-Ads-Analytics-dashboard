@@ -31,7 +31,7 @@ export const usePlatformAccounts = (
       const res = await getPlatformAccounts({ platform });
 
       if (isApiError(res)) {
-        toast.error(res.message)
+        throw new Error(res.message)
       }
 
       return res;

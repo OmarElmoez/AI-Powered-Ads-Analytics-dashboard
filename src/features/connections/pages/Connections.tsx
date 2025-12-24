@@ -55,11 +55,12 @@ const Connections = () => {
   const {
     data: accounts,
     isLoading: isFetchingAccounts,
+    isError: isFetchingAccountsError,
   } = usePlatformAccounts(platform)
 
   useEffect(() => {
     
-    if (google.error || meta.error) {
+    if (isFetchingAccountsError) {
       searchParams.delete('platform')
       navigate('/settings/connections')
     }
@@ -67,7 +68,7 @@ const Connections = () => {
     if (accounts && accounts.length > 0) {
       setOpenDialog(true)
     }
-  }, [accounts, google.error, meta.error, navigate, searchParams])
+  }, [accounts, google.error, isFetchingAccountsError, meta.error, navigate, searchParams])
 
   const getTableData = async () => {
     setLoadingTable(true)
