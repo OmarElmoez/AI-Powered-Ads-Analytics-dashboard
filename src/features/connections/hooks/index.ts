@@ -8,7 +8,9 @@ import { useEffect, useState } from "react";
 export const useConnectPlatform = (platform: TPlatform) =>
   useMutation({
     mutationFn: () => connectPlatform({platform}),
-
+    meta: {
+      disableSuccessToast: true,
+    },
     onSuccess: (res) => {
       if (isApiError(res)) {
         toast.error(res.message)

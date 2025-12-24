@@ -39,6 +39,7 @@ export const client = new QueryClient({
 
   mutationCache: new MutationCache({
     onSuccess: (_data, _variables, _context, mutation) => {
+      if (mutation.meta?.disableSuccessToast) return;
       if (mutation.meta?.successMessage) {
         toast.success(mutation.meta.successMessage as string);
       } else {
