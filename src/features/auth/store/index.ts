@@ -3,9 +3,6 @@ import { persist } from 'zustand/middleware'
 import type { TUser } from '../types'
 import type { TSubscriptionUser } from '@/features/billing/types'
 
-
-
-
 type AuthState = {
   accessToken: string | null
   refreshToken: string | null

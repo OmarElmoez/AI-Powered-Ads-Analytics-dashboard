@@ -1,5 +1,4 @@
 import { Settings, SquarePen } from "lucide-react"
-
 import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
@@ -17,7 +16,6 @@ import { cn } from "@/lib/utils";
 import ChatHistory from "@/features/chat/components/ChatHistory";
 import { FAKE_DATA_SIDEBAR, LINK_SETTINGS_SIDEBAR } from "@/constants";
 import { Button } from "./ui/button";
-import { signOutUser } from "@/features/auth/services";
 import { useAuthStore } from "@/features/auth/store";
 
 
@@ -28,7 +26,6 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const { clearTokens } = useAuthStore();
   const isMatch = useMatch("/");
   const handleLogout = async () => {
-    await signOutUser();
     clearTokens();
     navigate("/auth/sign-in")
   }

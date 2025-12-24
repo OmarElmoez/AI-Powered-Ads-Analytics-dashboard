@@ -22,9 +22,7 @@ const SetupBrand = () => {
   const navigate = useNavigate();
 
   const onSubmit = async (data: TSetupBrandValues) => {
-    console.log('data from setup brand: ', data)
     const res = await createBrand({data})
-    console.log('res from setup brand: ', res)
     if (isApiError(res)) {
       toast.error(res.message)
       return;

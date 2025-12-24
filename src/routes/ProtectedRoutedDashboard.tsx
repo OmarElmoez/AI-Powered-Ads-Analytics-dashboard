@@ -19,9 +19,9 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
             navigate("/plans");
             return;
         }
-    }, [isPending, user, subscription]);
+    }, [isPending, user, subscription, navigate]);
 
-    if (isPending) return <div className=" h-screen flex justify-center items-center">
+    if (isPending) return <div className="h-screen flex justify-center items-center">
         <Spinner />
     </div>
     return children

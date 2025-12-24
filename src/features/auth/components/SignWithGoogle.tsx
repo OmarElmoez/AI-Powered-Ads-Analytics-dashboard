@@ -7,6 +7,7 @@ const SignWithGoogle = () => {
 
   const connectGoogle = async () => {
     const {data} = await apiClient.post('/auth/signin/oauth')
+
     window.location.href = data.oAuthUrl
   }
 
