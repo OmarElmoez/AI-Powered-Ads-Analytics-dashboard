@@ -31,7 +31,7 @@ const TableMembers = () => {
             return;
         }
         if (member?.status === "pending") {
-            toast.warning("member still pending");
+            toast.warning("member still pending ");
             return
         }
         setOpenDialogDelete(member?.userId);
