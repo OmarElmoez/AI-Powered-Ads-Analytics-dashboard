@@ -1,44 +1,48 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { CircleCheck, Ellipsis, Trash, User, UsersRound } from "lucide-react";
 import { useState } from "react";
 import DialogDeleteMember from "./DialogDeleteMember";
+import { useCollaborations } from "../hooks";
+import type { TCombainedMembers, TMemberPendingInvitations, TMemberSeatsInvitations } from "../types";
+import { useAuthStore } from "@/features/auth/store";
+import { toast } from "sonner";
 
 
-const TEAMS = [
-    {
-        id: "1",
-        name: "ahmed rashad",
-        email: "rashad@otomatica.tech",
-        role: "brand owner",
-        pending: false,
-    },
-    {
-        id: "2",
-        name: "john doe",
-        email: "john@otomatica.tech",
-        role: "brand staff",
-        pending: false,
-    },
-    {
-        id: "3",
-        name: "jane smith",
-        email: "jane@otomatica.tech",
-        role: "brand staff",
-        pending: true,
-    }
-]
 const TableMembers = () => {
+
     const [openDialogDelete, setOpenDialogDelete] = useState<null | string>(null);
+    const { user } = useAuthStore();
+    const { collaborations } = useCollaborations();
+
+    const collaborationsCombined: TCombainedMembers[] = [
+
+        ...(collaborations?.seats || []).map((member: TMemberSeatsInvitations) =>
+            ({ userId: member?.userId, email: member?.user?.email, firstName: member?.user?.firstName, lastName: member?.user?.lastName, role: member?.user?.role, status: "accepted" })),
+        ...(collaborations?.pendingInvitations || [])?.map((member: TMemberPendingInvitations) =>
+            ({ userId: member?.id, email: member?.email, firstName: "", lastName: "", role: member?.role, status: "pending" })),
+    ];
+
+    const handleOpenDeleteDialog = (member: TCombainedMembers) => {
+        if (member?.userId === user?.id) {
+            toast.error("cannot delete your account");
+            return;
+        }
+        if (member?.status === "pending") {
+            toast.warning("member still pending");
+            return
+        }
+        setOpenDialogDelete(member?.userId);
+    }
 
     return (
         <>
 
             <div className="border rounded-lg overflow-hidden">
 
-                <Table className="md:table-fixed">
+                <Table className="lg:table-fixed">
                     <TableHeader className=" rounded-3xl">
                         <TableRow className="divide-x divide-accent">
                             <TableHead icon={<UsersRound />} >
@@ -49,53 +53,62 @@ const TableMembers = () => {
                             >
                                 Role
                             </TableHead>
-                            <TableHead
-                                className=" w-[225px]"
-                                icon={<CircleCheck className="w-5 h-5" />}
-                            >
-                                Action
-                            </TableHead>
+                            {user?.role === "Owner" &&
+                                <TableHead
+                                    className=" w-[225px]"
+                                    icon={<CircleCheck className="w-5 h-5" />}
+                                >
+                                    Action
+                                </TableHead>
+                            }
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {TEAMS.map((member) => (
-                            <TableRow key={member.id} className="w-full divide-x divide-accent">
+
+                        {collaborationsCombined && collaborationsCombined?.length > 0 ? collaborationsCombined?.map((member: TCombainedMembers) => (
+                            <TableRow key={member.userId} className="w-full divide-x divide-accent">
                                 <TableCell className="font-medium flex gap-3">
-                                    <Avatar className="h-12 w-12 rounded-lg border-3">
-                                        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-                                        <AvatarFallback>CN</AvatarFallback>
+                                    <Avatar className="h-12 w-12 rounded-lg ">
+                                        <AvatarFallback className="h-12 w-12 rounded-lg border-3">{member?.email?.slice(0, 2)?.toUpperCase()}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <h4 className="text-lg">{member.name}</h4>
-                                        <p className="text-muted-foreground">{member.email}</p>
+                                        <h4>{member?.firstName ? member?.firstName + " " + member?.lastName : "Not Name"}</h4>
+                                        <p className="text-muted-foreground">{member?.email}</p>
                                     </div>
                                 </TableCell>
 
-                                <TableCell className={cn("text-green-500 font-medium", member.role === "brand owner" ? "text-green-500" : "text-blue-400")}>
-                                    {member.role}
-                                    {member.pending === true &&
+                                <TableCell className={cn("text-green-500 font-medium", member?.role === "Owner" ? "text-green-500" : "text-blue-400")}>
+                                    {member?.role === "Owner" ? "Staff Owner" : "Staff Member"}
+                                    {member?.status === "pending" &&
                                         <>
                                             <br />
                                             <span className="text-xs text-yellow-500">pending...</span>
                                         </>
-
                                     }
                                 </TableCell>
-                                <TableCell className="">
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <Ellipsis />
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent className="w-56" align="start">
-                                            <DropdownMenuItem>
-                                                <Trash />
-                                                Delete
-                                            </DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
+                                {user?.role === "Owner" &&
+                                    <TableCell className="">
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Ellipsis />
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent className="w-56" align="start">
+                                                <DropdownMenuItem onClick={() => handleOpenDeleteDialog(member)}>
+                                                    <Trash />
+                                                    Delete
+                                                </DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                }
+                            </TableRow>
+                        )) :
+                            <TableRow>
+                                <TableCell colSpan={user?.role === "Owner" ? 3 : 2} className='text-center font-medium p-6 text-muted-foreground'>
+                                    No Member found
                                 </TableCell>
                             </TableRow>
-                        ))}
+                        }
 
 
                     </TableBody>

@@ -18,24 +18,17 @@ export type BillingPlan = {
 
 export type BillingPlanMode = 'annually' | 'monthly'
 
-export const SubscriptionPlan = {
-    Essentials: "Essentials",
-    Advanced: "Advanced",
-    Pro: "Pro",
-    Enterprise: "Enterprise",
-} as const;
 
+export type TStatusSubscription = "Active" | "Canceled";
 
-export type SubscriptionPlanType =
-    typeof SubscriptionPlan[keyof typeof SubscriptionPlan];
-
+export type TSubscriptionPlan = "Essentials" | "Advanced" | "Pro" | "Enterprise"
 
 
 export type TSubscriptionUser = {
     id: string,
     brandId: string,
-    status: string,
-    planType: string,
+    status: TStatusSubscription,
+    planType: TSubscriptionPlan,
     seatsNumber: number,
     availableSeats: number,
     currentPeriodEnd: string,
@@ -53,7 +46,7 @@ export type TInvoice = {
     created: string,
     paidAt: string,
     invoicePd: string,
-    invoicePdf:string,
+    invoicePdf: string,
     hostedInvoiceUrl: string
 }
 export type TPaymentMethod = {

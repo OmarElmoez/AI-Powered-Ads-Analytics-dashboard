@@ -1,14 +1,11 @@
 import {
   ChevronsUpDown,
-  CreditCard,
-  Handshake,
   LogOut,
 } from "lucide-react"
 
 import {
   Avatar,
   AvatarFallback,
-  AvatarImage,
 } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -21,28 +18,20 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Link } from "react-router-dom"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "./ui/sidebar"
+import { signOutUser } from "@/features/auth/services"
+import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants"
+import { useAuthStore } from "@/features/auth/store"
 
-export function NavUser({
-  user,
-}: {
-  user: {
-    name: string
-    email: string
-    avatar: string
-  }
-}) {
-  const { isMobile } = useSidebar()
-
+export function NavUser() {
+  const { isMobile } = useSidebar();
+  const { user } = useAuthStore();
+  const { clearTokens } = useAuthStore();
   const handleSignOut = async () => {
-    // const res = await signOutUser();
-    // if (res.message) {
-    //   toast.error(res.message);
-    //   return;
-    // }
-
-    window.location.href = "/auth";
+    await signOutUser();
+    clearTokens();
+    window.location.href = "/auth/sign-in";
   }
-
+  const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : []
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -52,13 +41,12 @@ export function NavUser({
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+              <Avatar>
+                <AvatarFallback className="rounded-lg">{user?.firstName[0]}</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.email}</span>
+                <span className="truncate font-medium">{user?.firstName}</span>
+                <span className="truncate text-xs">{user?.email}</span>
               </div>
               <ChevronsUpDown className="ml-auto size-4" />
             </SidebarMenuButton>
@@ -72,12 +60,11 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
                   <AvatarFallback className="rounded-lg">CN</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                  <span className="truncate font-medium">{user?.firstName[0]}</span>
+                  <span className="truncate text-xs">{user?.email}</span>
                 </div>
               </div>
             </DropdownMenuLabel>
@@ -86,25 +73,20 @@ export function NavUser({
 
             <DropdownMenuGroup>
 
-              <Link to={"/settings/collaborations"}>
-                <DropdownMenuItem>
-                  <Handshake />
-                  Collaberations
-                </DropdownMenuItem>
-              </Link>
-
-              <Link to={"/settings/billing"}>
-                <DropdownMenuItem>
-                  <CreditCard />
-                  Billing
-                </DropdownMenuItem>
-              </Link>
+              {AVAILABLE_lINKS.map((item) => (
+                <Link to={item.to} key={item.name}>
+                  <DropdownMenuItem>
+                    {item?.icon}
+                    {item?.name}
+                  </DropdownMenuItem>
+                </Link>
+              ))}
 
             </DropdownMenuGroup>
 
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>
-              
+
               <LogOut />
               Log out
             </DropdownMenuItem>

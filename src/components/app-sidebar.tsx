@@ -1,4 +1,4 @@
-import { Settings, SquarePen } from "lucide-react"
+import { LogOut, Settings, SquarePen } from "lucide-react"
 
 import { NavUser } from "@/components/nav-user"
 import {
@@ -11,11 +11,11 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import LogoCollabse from '@/assets/collapse-logo.svg'
-import { Link, useMatch, useNavigate } from "react-router-dom";
+import { Link, useMatch } from "react-router-dom";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import ChatHistory from "@/features/chat/components/ChatHistory";
-import { FAKE_DATA_SIDEBAR, LINK_SETTINGS_SIDEBAR } from "@/constants";
+import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
 import { Button } from "./ui/button";
 import { signOutUser } from "@/features/auth/services";
 import { useAuthStore } from "@/features/auth/store";
@@ -24,14 +24,16 @@ import { useAuthStore } from "@/features/auth/store";
 
 export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const { state, isMobileSidebar } = useSidebar();
-  const navigate = useNavigate();
-  const { clearTokens } = useAuthStore();
+  const { clearTokens, user } = useAuthStore();
   const isMatch = useMatch("/");
   const handleLogout = async () => {
     await signOutUser();
     clearTokens();
-    navigate("/auth/sign-in")
+    window.location.href = "/auth/sign-in";
   }
+
+  const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : [];
+
   if (isMatch)
     return (
       <Sidebar collapsible="icon" {...props} >
@@ -60,7 +62,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         </SidebarContent>
 
         <SidebarFooter className="mt-auto">
-          <NavUser user={FAKE_DATA_SIDEBAR.user} />
+          <NavUser />
         </SidebarFooter>
 
       </Sidebar>
@@ -85,7 +87,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         <SidebarMenu className="items-center">
 
           {
-            LINK_SETTINGS_SIDEBAR.map((item) => (
+            AVAILABLE_lINKS.map((item) => (
               <SidebarMenuButton key={item.name} tooltip={item.name} asChild className="mt-5">
                 <Link to={item.to}>
                   {item.icon}
@@ -99,7 +101,10 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
       </SidebarContent>
 
       <SidebarFooter>
-        <Button variant={"ghost"} className="w-fit" onClick={handleLogout}>Logout</Button>
+        <Button variant={"ghost"} className="w-fit" onClick={handleLogout}>
+          <LogOut />
+          {state !== "collapsed" && "Logout"}
+        </Button>
       </SidebarFooter>
     </Sidebar>
   )

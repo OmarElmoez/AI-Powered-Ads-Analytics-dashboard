@@ -3,18 +3,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.t
 import { useAuthStore } from "@/features/auth/store";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSubscription } from "../hooks";
 
 const Plans = () => {
-  const { subscription, isLoggin, isPending } = useAuthStore();
+  const { isLoadingSubscription, subscriptionUser, isErrorSubscription } = useSubscription();
+  const { isLoggin, isPending } = useAuthStore();
+  console.log(subscriptionUser, isPending, isLoadingSubscription, 'gfg')
   const navigate = useNavigate()
   useEffect(() => {
-    if (!isPending) {
+    if (isPending || isLoadingSubscription) return;
+    if (!isLoadingSubscription && !isPending) {
       if (!isLoggin) navigate("/auth/sign-in");
-      if (subscription && subscription.status === "Active") navigate("/");
+      if (subscriptionUser && subscriptionUser.status !== "Canceled" && !isErrorSubscription) navigate("/");
     }
-
-
-  }, [subscription])
+  }, [isPending, isLoadingSubscription])
 
   return (
     <>

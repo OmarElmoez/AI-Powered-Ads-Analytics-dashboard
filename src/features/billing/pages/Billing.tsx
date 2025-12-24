@@ -15,7 +15,7 @@ const Billing = () => {
   });
   
   if (isLoading) return (
-    <div className=" h-[500px] flex justify-center items-center">
+    <div className=" h-[600px] flex justify-center items-center">
       <Spinner />
     </div>
   )

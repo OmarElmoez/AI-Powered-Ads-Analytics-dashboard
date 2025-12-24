@@ -7,9 +7,7 @@ import Routes from "@/routes";
 import { useAuthStore } from "./features/auth/store";
 import { getCurrentUser } from "./features/auth/services";
 import { useEffect } from "react";
-import { getSubscriptionUser } from "./features/billing/services";
 import type { TUser } from "./features/auth/types";
-import type { TSubscriptionUser } from "./features/billing/types";
 import { authKeys } from "./lib/query-keys";
 
 
@@ -66,8 +64,8 @@ export const client = new QueryClient({
 
 const App = () => {
 
-  const { setUser, isLoggin, setIsPending, refreshToken, setSubscription } = useAuthStore();
-  const { data, isError } = useQuery<TUser>({
+  const { setUser, isLoggin, setIsPending, refreshToken } = useAuthStore();
+  const { data, isError} = useQuery<TUser>({
     queryKey: authKeys.currentUser(),
     queryFn: () => getCurrentUser(),
     meta: {
@@ -81,41 +79,15 @@ const App = () => {
     retry: false,
   });
 
-
-  const { data: subscriptionUser, isError: isErrorSubscription } = useQuery<TSubscriptionUser>({
-    queryKey: authKeys.currentSubscription(),
-    queryFn: () => getSubscriptionUser(),
-    meta: {
-      errorMessage: false
-    },
-    enabled: !!isLoggin,
-    staleTime: Infinity,
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    retry: false,
-  });
-
   useEffect(() => {
     if (data && !isLoggin && data?.id) {
       setUser(data);
+      setIsPending(false);
     }
     if (isError) {
       setIsPending(false);
     }
   }, [data, isError]);
-
-  useEffect(() => {
-    if (subscriptionUser && isLoggin && !isErrorSubscription) {
-      setSubscription(subscriptionUser)
-      setIsPending(false)
-    }
-
-    if (isErrorSubscription) {
-      setIsPending(false)
-    }
-
-  }, [subscriptionUser, isErrorSubscription])
 
   return (
     <>

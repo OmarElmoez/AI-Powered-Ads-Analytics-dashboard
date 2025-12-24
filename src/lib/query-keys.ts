@@ -27,3 +27,10 @@ export const billingKeys = {
     all: ["billing"],
     informationBilling: () => [...billingKeys.all, "information-billing"]
 }
+
+
+export const collaborationKeys = {
+    all: ["collaboration"],
+    allCollaborations: () => [...collaborationKeys.all, 'all-collaboration'],
+    tokenInvitation: (token: string | undefined) => [...collaborationKeys.all, 'data-token-invitation', token]
+}

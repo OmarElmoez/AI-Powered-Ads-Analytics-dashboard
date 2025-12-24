@@ -14,7 +14,7 @@ export type TUser = {
   image: string | null,
   createdAt: string,
   updatedAt: string,
-  role: string | null,
+  role: "Owner" | "Member" | null,
   organization_type: string | null,
   brandId: string | null,
   agencyId: string | null

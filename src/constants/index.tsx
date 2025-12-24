@@ -1,17 +1,9 @@
 import { Cast, CreditCard, Handshake } from "lucide-react";
 
 
-export const FAKE_DATA_SIDEBAR = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  }
-}
 
 
-
-export const LINK_SETTINGS_SIDEBAR = [
+export const LINK_SETTINGS_SIDEBAR_OWNER = [
   {
     name: "Collaborations",
     to: "/settings/collaborations",
@@ -26,5 +18,15 @@ export const LINK_SETTINGS_SIDEBAR = [
     name: "Connections",
     to: "/settings/connections",
     icon: <Cast />
+  },
+]
+
+
+
+export const LINK_SETTINGS_SIDEBAR_MEMBER = [
+  {
+    name: "Collaborations",
+    to: "/settings/collaborations",
+    icon: <Handshake />
   },
 ]

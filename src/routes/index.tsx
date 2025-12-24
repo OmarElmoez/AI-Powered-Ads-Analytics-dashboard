@@ -13,6 +13,8 @@ import Connections from "@/features/connections/pages/Connections.tsx";
 import SignIn from "@/features/auth/pages/SignIn.tsx";
 import SuccessPayment from "@/features/billing/pages/SuccessPayment";
 import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
+import Invitations from "@/features/collaboration/pages/Invitations";
+import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 
 
 const routes = createBrowserRouter([
@@ -32,15 +34,24 @@ const routes = createBrowserRouter([
         children: [
           {
             path: "billing",
-            element: <Billing />
+            element:
+              <ProtectedRoutedByRole>
+                <Billing />
+              </ProtectedRoutedByRole>
+
           },
           {
             path: "collaborations",
-            element: <Collaboration />
+            element:
+              <Collaboration />
           },
           {
             path: 'connections',
-            element: <Connections />
+            element:
+              <ProtectedRoutedByRole>
+                <Connections />
+              </ProtectedRoutedByRole>
+
           }
         ]
 
@@ -84,6 +95,10 @@ const routes = createBrowserRouter([
       {
         path: "success-payment",
         element: <SuccessPayment />
+      },
+      {
+        path: "invitations/accept/:token",
+        element: <Invitations />
       },
     ]
   }
