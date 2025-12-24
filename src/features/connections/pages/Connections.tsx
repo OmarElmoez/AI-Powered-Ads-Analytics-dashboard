@@ -9,13 +9,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog.tsx";
 import type { TAccount, TPlatform, TTableData } from "@/features/connections/types";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useConnectPlatform, usePlatformAccounts } from "@/features/connections/hooks";
+import { useConnectPlatform, useDebounce, usePlatformAccounts } from "@/features/connections/hooks";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
 import { confirmAccount, disconnectAccount, getAllAccounts } from "@/features/connections/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils.ts";
+import { Input } from "@/components/ui/input.tsx";
 
 const ICONS = {
   shopify: <ShopifyIcon/>,
@@ -32,6 +33,8 @@ const Connections = () => {
   const [selectedAccountName, setSelectedAccountName] = useState("")
   const [tableData, setTableData] = useState<TTableData[]>([])
   const [loadingTable, setLoadingTable] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('');
+  const debouncedQuery = useDebounce(searchQuery);
 
   const [searchParams] = useSearchParams()
   const rawPlatform = searchParams.get('platform')
@@ -45,8 +48,6 @@ const Connections = () => {
     data: accounts,
     isLoading: isFetchingAccounts,
   } = usePlatformAccounts(platform)
-
-  console.log('google error: ', google.error)
 
   useEffect(() => {
     
@@ -109,6 +110,17 @@ const Connections = () => {
     await getTableData()
   }
 
+  const filteredAccounts: TAccount[] = Array.isArray(accounts)
+    ? accounts.filter((account: TAccount) =>
+      account.accountName
+      ?.toLowerCase()
+      .includes(debouncedQuery.toLowerCase()) ||
+      account.accountId
+      ?.toLowerCase()
+      .includes(debouncedQuery.toLowerCase())
+    )
+    : [];
+
   return (
     <>
       <header className="flex gap-4 [&>div]:flex-1">
@@ -148,7 +160,7 @@ const Connections = () => {
                 disabled={connectionState.google || google.isPending}
               >
                 {google.isPending ? (
-                  <LoadingSpinner size={4}/>
+                  <LoadingSpinner size={15}/>
                 ) : connectionState.google ? (
                   "Connected"
                 ) : (
@@ -182,7 +194,7 @@ const Connections = () => {
                 disabled={connectionState.meta || meta.isPending}
               >
                 {meta.isPending ? (
-                  <LoadingSpinner size={4}/>
+                  <LoadingSpinner size={15}/>
                 ) : connectionState.meta ? (
                   "Connected"
                 ) : (
@@ -196,9 +208,10 @@ const Connections = () => {
 
       {/* ==================== DIALOG ==================== */}
       <Dialog open={openDialog} onOpenChange={setOpenDialog}>
-        <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto" showCloseButton={false}>
-          <DialogHeader>
+        <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto pt-0" showCloseButton={false}>
+          <DialogHeader className="sticky top-0 bg-white pt-6 pb-1">
             <DialogTitle>Choose your account?</DialogTitle>
+            <Input type="search" placeholder="Search by account name" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="mt-2" />
           </DialogHeader>
           {isFetchingAccounts && <LoadingSpinner size={10}/>}
           {!isFetchingAccounts && <RadioGroup
@@ -206,7 +219,7 @@ const Connections = () => {
               onValueChange={setSelectedAccountId}
               className="flex flex-col gap-3"
           >
-            {Array.isArray(accounts) && accounts.length > 0 && accounts.map((account: TAccount) => {
+            {filteredAccounts.length > 0 && filteredAccounts.map((account: TAccount) => {
               const id = `account-${account.id}`
 
               return (
@@ -218,13 +231,13 @@ const Connections = () => {
                     className="font-normal"
                     onClick={() => setSelectedAccountName(account.accountName)}
                   >
-                    {account.accountName}
+                    {account.accountName || account.accountId}
                   </FieldLabel>
                 </Field>
               )
             })}
           </RadioGroup>}
-          <DialogFooter className="sticky bottom-0">
+          <DialogFooter className="sticky bottom-0 w-fit ml-auto">
             <Button variant="outline" onClick={handleConfirmDialog}>Confirm</Button>
           </DialogFooter>
         </DialogContent>

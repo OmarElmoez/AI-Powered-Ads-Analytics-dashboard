@@ -10,15 +10,15 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
     useEffect(() => {
         if (isPending) return;
 
-        if (!user) {
-            navigate("/auth/sign-in");
-            return;
-        }
-
-        if (!subscription) {
-            navigate("/plans");
-            return;
-        }
+        // if (!user) {
+        //     navigate("/auth/sign-in");
+        //     return;
+        // }
+        //
+        // if (!subscription) {
+        //     navigate("/plans");
+        //     return;
+        // }
     }, [isPending, user, subscription, navigate]);
 
     if (isPending) return <div className="h-screen flex justify-center items-center">
