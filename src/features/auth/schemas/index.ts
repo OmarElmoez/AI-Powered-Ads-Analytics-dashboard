@@ -40,6 +40,6 @@ export type TRoleValues = z.infer<typeof roleSchema>
 // ======================= Setup Brand =======================
 export const setupBrandSchema = z.object({
   name: z.string().min(1, "Brand name is required").max(255),
-  logo: z.file(),
+  logo: z.file().optional(),
 })
 export type TSetupBrandValues = z.infer<typeof setupBrandSchema>

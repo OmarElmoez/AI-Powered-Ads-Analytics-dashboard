@@ -16,7 +16,6 @@ const SetupBrand = () => {
     resolver: zodResolver(setupBrandSchema),
     defaultValues: {
       name: "",
-      logo: undefined
     },
   })
 

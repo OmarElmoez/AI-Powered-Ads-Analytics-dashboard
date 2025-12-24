@@ -22,3 +22,30 @@ export const getPlatformAccounts = async ({platform}: {platform: TPlatform}) => 
     return error as ApiError;
   }
 }
+
+export const confirmAccount = async ({adAccountId, platform, name}: {adAccountId: string, platform: TPlatform, name: string}) => {
+  try {
+    const res = await apiClient.post('/connection', {adAccountId, platform, name});
+    return res.data;
+  } catch (error) {
+    return error as ApiError;
+  }
+}
+
+export const getAllAccounts = async () => {
+  try {
+    const res = await apiClient.get('/connection');
+    return res.data;
+  } catch (error) {
+    return error as ApiError;
+  }
+}
+
+export const disconnectAccount = async ({adAccountId}: {adAccountId: string}) => {
+  try {
+    const res = await apiClient.delete(`/connection/${adAccountId}`);
+    return res.data;
+  } catch (error) {
+    return error as ApiError;
+  }
+}

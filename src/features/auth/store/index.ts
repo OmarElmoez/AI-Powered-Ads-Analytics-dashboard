@@ -42,8 +42,11 @@ export const useAuthStore = create<AuthState>()(
       setSubscription: (data: TSubscriptionUser) => {
         set({ subscription: data })
       },
-      clearTokens: () =>
-        set({ accessToken: null, refreshToken: null, user: null, isLoggin: false, subscription: null }),
+      clearTokens: () => {
+        useAuthStore.persist.clearStorage();
+        set({ accessToken: null, refreshToken: null, user: null, isLoggin: false, subscription: null });
+      }
+
     }),
     {
       name: 'auth-storage',
