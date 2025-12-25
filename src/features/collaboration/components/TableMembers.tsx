@@ -27,7 +27,7 @@ const TableMembers = () => {
 
     const handleOpenDeleteDialog = (member: TCombainedMembers) => {
         if (member?.userId === user?.id) {
-            toast.error("cannot delete your account");
+            toast.error("cannot delete your account ");
             return;
         }
         setOpenDialogDelete(member?.userId);
