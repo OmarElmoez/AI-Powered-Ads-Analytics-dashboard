@@ -28,16 +28,13 @@ const Redirect = () => {
 
       params.delete('googleAccessToken')
 
-      console.log('=========== user data: ', user);
-
       if (!user?.role || !user.organization_type) {
         navigate('/auth/organization-type', { replace: true })
         return;
       } else if (!user?.brandId) {
         navigate('/auth/setup-brand', { replace: true })
         return;
-      }
-      else {
+      } else {
         navigate('/', { replace: true })
       }
     }

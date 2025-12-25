@@ -17,6 +17,11 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
             return;
         }
 
+        if (!user?.role || !user?.organization_type) {
+            navigate("/auth/organization-type", {replace: true});
+            return
+        }
+
         if (!user?.brandId) {
             navigate('/auth/setup-brand', {replace: true})
             return
