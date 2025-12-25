@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { isApiError } from "@/lib/api-helper.ts";
-import { connectPlatform, getPlatformAccounts } from "@/features/connections/services";
+import { connectPlatform, getPlatformAccounts, getShopifyAuthUrl } from "@/features/connections/services";
 import { toast } from "sonner";
 import type { TPlatform } from "@/features/connections/types";
 import { useEffect, useState } from "react";
@@ -21,6 +21,25 @@ export const useConnectPlatform = (platform: TPlatform) =>
 
     onError: () => {
       toast.error('Failed to connect platform')
+    },
+  })
+
+export const useConnectShopify = () =>
+  useMutation({
+    mutationFn: () => getShopifyAuthUrl(),
+    meta: {
+      disableSuccessToast: true,
+    },
+    onSuccess: (res) => {
+      if (isApiError(res)) {
+        toast.error(res.message)
+        return
+      }
+      window.location.assign(res.url)
+    },
+
+    onError: () => {
+      toast.error('Failed to connect Shopify')
     },
   })
 

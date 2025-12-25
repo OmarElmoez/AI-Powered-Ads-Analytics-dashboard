@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog.tsx";
 import type { TAccount, TPlatform, TTableData } from "@/features/connections/types";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useConnectPlatform, useDebounce, usePlatformAccounts } from "@/features/connections/hooks";
+import { useConnectPlatform, useConnectShopify, useDebounce, usePlatformAccounts } from "@/features/connections/hooks";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
 import { confirmAccount, disconnectAccount, getAllAccounts } from "@/features/connections/services";
@@ -51,6 +51,7 @@ const Connections = () => {
 
   const google = useConnectPlatform('google')
   const meta = useConnectPlatform('meta')
+  const shopify = useConnectShopify()
 
   const {
     data: accounts,
@@ -99,15 +100,18 @@ const Connections = () => {
     navigate('/settings/connections')
   }
 
-  const connectionState = tableData.reduce(
+  const connectionState = tableData.reduce<Record<'google' | 'meta' | 'shopify', boolean>>(
     (acc, item) => {
-      acc[item.platform as TPlatform] = true
+      if (item.platform === 'google' || item.platform === 'meta' || item.platform === 'shopify') {
+        acc[item.platform] = true
+      }
       return acc
     },
     {
       google: false,
       meta: false,
-    } as Record<TPlatform, boolean>
+      shopify: false,
+    }
   )
 
   const handleDisconnect = async (adAccountId: string) => {
@@ -141,8 +145,32 @@ const Connections = () => {
             <CardTitle>Shopify</CardTitle>
           </CardHeader>
           <CardFooter>
-            <CardAction className="w-full">
-              <Button variant="outline" color="secondary" className="w-full">Connect</Button>
+            <CardAction
+              className={cn(
+                "w-full",
+                connectionState.shopify && "cursor-not-allowed"
+              )}
+              onClick={() => {
+                if (connectionState.shopify || shopify.isPending) return
+                shopify.mutate()
+              }}
+            >
+              <Button
+                variant={connectionState.shopify ? "default" : "outline"}
+                className={cn(
+                  "w-full",
+                  connectionState.shopify && "opacity-70 bg-green-500"
+                )}
+                disabled={connectionState.shopify || shopify.isPending}
+              >
+                {shopify.isPending ? (
+                  <LoadingSpinner size={15}/>
+                ) : connectionState.shopify ? (
+                  "Connected"
+                ) : (
+                  "Connect"
+                )}
+              </Button>
             </CardAction>
           </CardFooter>
         </Card>
