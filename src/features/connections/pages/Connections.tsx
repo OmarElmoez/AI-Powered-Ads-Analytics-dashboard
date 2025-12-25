@@ -15,7 +15,7 @@ import {
   DialogTitle
 } from "@/components/ui/dialog.tsx";
 import type { TAccount, TPlatform, TTableData } from "@/features/connections/types";
-import { replace, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useConnectPlatform, useDebounce, usePlatformAccounts } from "@/features/connections/hooks";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
@@ -310,7 +310,7 @@ const Connections = () => {
                   <span>{account.platform}</span>
                 </div>
               </TableCell>
-              <TableCell>{account.name}</TableCell>
+              <TableCell>{account.name || account.adAccountId}</TableCell>
               <TableCell>{account.email}</TableCell>
               <TableCell className="text-right">
                 <Button variant="destructive" color="secondary" size="sm"
