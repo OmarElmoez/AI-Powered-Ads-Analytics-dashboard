@@ -29,4 +29,9 @@ export const LINK_SETTINGS_SIDEBAR_MEMBER = [
     to: "/settings/collaborations",
     icon: <Handshake />
   },
+  {
+    name: "Connections",
+    to: "/settings/connections",
+    icon: <Cast />
+  },
 ]

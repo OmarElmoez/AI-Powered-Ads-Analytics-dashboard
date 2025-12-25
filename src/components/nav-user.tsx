@@ -1,5 +1,4 @@
 import {
-  Cast,
   ChevronsUpDown,
   LogOut,
 } from "lucide-react"
@@ -89,13 +88,6 @@ import { useAuthStore } from "@/features/auth/store"
                     </DropdownMenuItem>
                   </Link>
                 ))}
-
-                <Link to="/settings/connections">
-                  <DropdownMenuItem>
-                    <Cast />
-                    Connections
-                  </DropdownMenuItem>
-                </Link>
 
               </DropdownMenuGroup>
 
