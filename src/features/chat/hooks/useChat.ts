@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { getAiModels, getChatHistory, streamMessage } from "../services/chat";
+import { getAiModels, getChatHistory, getConversitions, streamMessage } from "../services/chat";
 import { useSearchParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
 
@@ -21,8 +21,8 @@ export type TMessages = {
 
 export const useChat = () => {
     const controllerRef = useRef<AbortController | null>(null);
-    const [messages, setMessages] = useState<TMessages[]>([]);
-    const { rangeFrom } = useChatStore();
+    const queryClient = useQueryClient();
+    const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition } = useChatStore();
     const [searchParams, setSearchParams] = useSearchParams();
     const scrollRef = useRef(false);
     let chatId = searchParams.get("chatId");
@@ -64,17 +64,32 @@ export const useChat = () => {
 
     const sendMessage = async (question: string) => {
         if (!question || !model) return;
+        let requireRefetch = false;
         if (!chatId) {
             chatId = `user-${crypto.randomUUID()}`;
             const params = new URLSearchParams(searchParams);
             params.set("chatId", chatId);
-            setMessages([])
+            setMessages([]);
             setSearchParams(params);
+            setisNewConversition(true);
+            requireRefetch = true;
         }
         const controller = new AbortController();
         controllerRef.current = controller;
         scrollRef.current = true;
-        setMessages((prev) => [...prev, { user: question, ai: [{ text: null, chart: null }], isLoading: true, useTool: false, isFinished: false, messageTool: "" }]);
+        setMessages([
+            ...messages,
+            {
+                user: question,
+                ai: [{ text: null, chart: null }],
+                isLoading: true,
+                useTool: false,
+                isFinished: false,
+                messageTool: "",
+            }
+        ]);
+
+
         setStatus('submitted');
 
         try {
@@ -84,50 +99,40 @@ export const useChat = () => {
                 chatId,
                 model,
                 (token) => {
-                    setMessages((prev) => {
-                        const last = prev[prev.length - 1];
-                        const updated = {
-                            ...last,
-                            ai: [
-                                ...last.ai.slice(0, -1),
-                                {
-                                    text: (last.ai[last.ai.length - 1]?.text || "") + token,
-                                    chart: last.ai[last.ai.length - 1]?.chart || null
-                                }
-                            ],
-                            isLoading: false,
-                            useTool: false
-                        };
-                        return [...prev.slice(0, -1), updated];
-                    });
+                    updateLastMessage((last) => ({
+                        ...last,
+                        ai: [
+                            ...last.ai.slice(0, -1),
+                            {
+                                text: (last.ai[last.ai.length - 1]?.text || "") + token,
+                                chart: last.ai[last.ai.length - 1]?.chart || null,
+                            }
+                        ],
+                        isLoading: false,
+                        useTool: false,
+                    }));
                 }
                 ,
                 (content) => {
-                    setMessages((prev) => {
-                        const last = prev[prev.length - 1];
-                        const updated = { ...last, useTool: true, messageTool: content };
-                        return [...prev.slice(0, -1), updated];
-                    });
+                    updateLastMessage((last) => ({
+                        ...last,
+                        useTool: true,
+                        messageTool: content,
+                    }));
                 },
 
                 (chart) => {
 
-                    setMessages((prev) => {
-                        const last = prev[prev.length - 1];
-
-                        const updated = {
-                            ...last,
-                            ai: [
-                                ...last.ai,
-                                { text: null, chart },
-                                { text: "", chart: null }
-                            ],
-                            useTool: false,
-                            isLoading: false
-                        };
-
-                        return [...prev.slice(0, -1), updated];
-                    });
+                    updateLastMessage((last) => ({
+                        ...last,
+                        ai: [
+                            ...last.ai,
+                            { text: null, chart },
+                            { text: "", chart: null }
+                        ],
+                        useTool: false,
+                        isLoading: false,
+                    }));
                 }
                 ,
                 rangeFrom,
@@ -135,28 +140,30 @@ export const useChat = () => {
             );
 
             setStatus('ready');
-            setMessages((prev) => {
-                const last = prev[prev.length - 1];
-                const updated = { ...last, isLoading: false, useTool: false, isFinished: true };
-                return [...prev.slice(0, -1), updated];
-            });
+            updateLastMessage((last) => ({
+                ...last,
+                isLoading: false,
+                useTool: false,
+                isFinished: true,
+            }));
+
+            if (requireRefetch) {
+                queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory() })
+            }
         } catch (err) {
             setStatus("ready");
-            setMessages((prev) => {
-                const last = prev[prev.length - 1];
-                const updated = { ...last, isLoading: false, useTool: false, isFinished: true };
-                return [...prev.slice(0, -1), updated];
-            })
+            updateLastMessage((last) => ({
+                ...last,
+                isLoading: false,
+                useTool: false,
+                isFinished: true,
+            }));
         }
     };
 
     return { sendMessage, status, models, model, setModel, messages, controllerRef };
 
 };
-
-
-
-
 
 
 export const useChatHistory = () => {
@@ -168,5 +175,18 @@ export const useChatHistory = () => {
 }
 
 
+export const useGetConversitions = () => {
+    const [searchParams] = useSearchParams();
+    const isNewConversition = useChatStore((s) => s.isNewConversition);
+    let chatId = searchParams.get("chatId");
+
+    const { data: conversition, isLoading: isLoadingConversition } = useQuery({
+        queryKey: chatKeys.getConversitions(chatId),
+        queryFn: ({ signal }) => getConversitions(signal, chatId),
+        enabled: !!chatId && !isNewConversition
+    });
+
+    return { conversition, isLoadingConversition }
+}
 
 

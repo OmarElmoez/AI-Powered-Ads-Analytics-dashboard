@@ -1,15 +1,21 @@
 import { create } from "zustand";
 import type { Range } from 'react-date-range';
 import { endOfMonth, startOfMonth, subMonths } from "date-fns";
+import type { TMessages } from "../hooks/useChat";
 
 type ChatStore = {
     platform: string;
     rangeFrom: Range[];
     rangeTo: Range[];
+    messages: TMessages[];
+    isNewConversition: boolean
 
     setPlatform: (platform: string) => void;
     setRangeFrom: (range: Range[]) => void;
     setRangeTo: (range: Range[]) => void;
+    setMessages: (messages: TMessages[]) => void;
+    updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
+    setisNewConversition: (val: boolean) => void
 };
 
 const now = new Date();
@@ -17,7 +23,8 @@ const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
     platform: "ecomm_health",
-
+    messages: [],
+    isNewConversition: false,
     rangeFrom: [
         {
             startDate: startOfMonth(now),
@@ -35,6 +42,15 @@ export const useChatStore = create<ChatStore>((set) => ({
     ],
 
     setPlatform: (platform) => set({ platform }),
+    setMessages: (messages) => set({ messages }),
+    updateLastMessage: (updater) =>
+        set((state) => {
+            const last = state.messages[state.messages.length - 1];
+            if (!last) return state;
+            const updated = updater(last);
+            return { messages: [...state.messages.slice(0, -1), updated] };
+        }),
     setRangeFrom: (rangeFrom) => set({ rangeFrom }),
     setRangeTo: (rangeTo) => set({ rangeTo }),
+    setisNewConversition: (val) => set({ isNewConversition: val })
 }));
