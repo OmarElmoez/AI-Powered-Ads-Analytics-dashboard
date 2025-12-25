@@ -15,6 +15,7 @@ import SuccessPayment from "@/features/billing/pages/SuccessPayment";
 import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
 import Invitations from "@/features/collaboration/pages/Invitations";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
+import Redirect from "@/features/auth/pages/Redirect.tsx";
 
 
 const routes = createBrowserRouter([
@@ -99,6 +100,10 @@ const routes = createBrowserRouter([
       {
         path: "invitations/accept/:token",
         element: <Invitations />
+      },
+      {
+        path: "redirect",
+        element: <Redirect />
       },
     ]
   }

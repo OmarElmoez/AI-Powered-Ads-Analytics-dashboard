@@ -17,12 +17,17 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
             return;
         }
 
+        if (!user?.brandId) {
+            navigate('/auth/setup-brand', {replace: true})
+            return
+        }
+
         if (!subscriptionUser || subscriptionUser.status === "Canceled") {
             navigate("/plans");
             return;
         }
 
-    }, [isPending, user, subscriptionUser, isLoadingSubscription]);
+    }, [isPending, user, subscriptionUser, isLoadingSubscription, navigate]);
 
     if (isPending || isLoadingSubscription) return <div className=" h-screen flex justify-center items-center">
         <Spinner />

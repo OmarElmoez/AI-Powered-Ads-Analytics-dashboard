@@ -1,14 +1,12 @@
 import { ThemeProvider } from "@/providers/Theme.tsx";
 import { isApiError } from "@/lib/api-helper.ts";
-import { MutationCache, QueryCache, QueryClient, useQuery } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Toaster } from "./components/ui/sonner";
 import Routes from "@/routes";
 import { useAuthStore } from "./features/auth/store";
-import { getCurrentUser } from "./features/auth/services";
 import { useEffect } from "react";
-import type { TUser } from "./features/auth/types";
-import { authKeys } from "./lib/query-keys";
+import useGetCurrentUser from "@/hooks/useGetCurrentUser.tsx";
 
 
 
@@ -66,19 +64,7 @@ export const client = new QueryClient({
 const App = () => {
 
   const { setUser, isLoggin, setIsPending, refreshToken } = useAuthStore();
-  const { data, isError} = useQuery<TUser>({
-    queryKey: authKeys.currentUser(),
-    queryFn: () => getCurrentUser(),
-    meta: {
-      errorMessage: false
-    },
-    enabled: !!refreshToken,
-    staleTime: Infinity,
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    retry: false,
-  });
+  const { data, isError} = useGetCurrentUser(refreshToken);
 
   useEffect(() => {
     if (data && !isLoggin && data?.id) {

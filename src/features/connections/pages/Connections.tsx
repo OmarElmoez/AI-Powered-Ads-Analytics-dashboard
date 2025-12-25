@@ -338,7 +338,7 @@ const Connections = () => {
                   <span>{account.platform}</span>
                 </div>
               </TableCell>
-              <TableCell>{account.name}</TableCell>
+              <TableCell>{account.name || account.adAccountId}</TableCell>
               <TableCell>{account.email}</TableCell>
               <TableCell className="text-right">
                 <Button variant="destructive" color="secondary" size="sm"
