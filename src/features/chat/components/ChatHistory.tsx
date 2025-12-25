@@ -5,9 +5,15 @@ import { MoreHorizontal, Trash2 } from "lucide-react"
 import { Link } from "react-router-dom"
 import { useChatHistory } from "../hooks/useChat"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useChatStore } from "../store/chat"
 
 const ChatHistory = () => {
     const { chatHistory, isLoadingChatHistory } = useChatHistory();
+    const { setisNewConversition } = useChatStore();
+    const handleUpdateStateChat = () => {
+        setisNewConversition(false);
+    }
+
     if (isLoadingChatHistory) return (
         <SidebarGroup className={cn("p-0 pb-2")}>
             <SidebarGroupLabel className="text-xs text-muted-foreground">Your Chats</SidebarGroupLabel>
@@ -25,7 +31,7 @@ const ChatHistory = () => {
                 {chatHistory && chatHistory?.length > 0 ? chatHistory?.map((item) => (
                     <SidebarMenuItem key={item.threadId}>
                         <SidebarMenuButton asChild >
-                            <Link to={`/?chatId=${item?.threadId}`}>
+                            <Link to={`/?chatId=${item?.threadId}`} onClick={handleUpdateStateChat}>
                                 <span className=" text-black dark:text-white text-[13px]">{item?.label}</span>
                             </Link>
                         </SidebarMenuButton>
