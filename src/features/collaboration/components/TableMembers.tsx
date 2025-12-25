@@ -30,10 +30,6 @@ const TableMembers = () => {
             toast.error("cannot delete your account");
             return;
         }
-        if (member?.status === "pending") {
-            toast.warning("member still pending ");
-            return
-        }
         setOpenDialogDelete(member?.userId);
     }
 
