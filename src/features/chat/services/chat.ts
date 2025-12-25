@@ -1,6 +1,6 @@
 import { zRequest } from "@/lib/api-helper";
 import { apiClient } from "@/lib/axios";
-import { aiModelsListSchema, chatHistoryListSchema } from "../schema/chat";
+import { aiModelsListSchema, chatHistoryListSchema, conversitonListSchema } from "../schema/chat";
 import { format } from "date-fns";
 import { useAuthStore } from "@/features/auth/store";
 
@@ -96,9 +96,17 @@ export const streamMessage = async (
 
 
 
-export const getChatHistory = async ( signal :  AbortSignal ) => {
+export const getChatHistory = async (signal: AbortSignal) => {
     return zRequest(
         chatHistoryListSchema,
         apiClient.get('/agent/chats', { signal })
+    )
+}
+
+
+export const getConversitions = async (signal: AbortSignal, chatId: string | null) => {
+    return zRequest(
+        conversitonListSchema,
+        apiClient.get(`/agent/chat/${chatId}`, { signal })
     )
 }

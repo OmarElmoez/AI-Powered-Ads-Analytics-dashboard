@@ -10,5 +10,44 @@ export const chatHistorySchema = z.object({
     threadId: z.string(),
     label: z.string()
 });
+
 export const chatHistoryListSchema = z.array(chatHistorySchema);
 
+
+const chartSchema = z.object({
+    data: z.array(
+        z.object({
+            name: z.string(),
+            value: z.number(),
+        })
+    ),
+    type: z.enum(["line", "pie", "default"]),
+    title: z.string(),
+    nameKey: z.string(),
+    valueKey: z.string(),
+});
+
+const textMessageSchema = z.object({
+    role: z.enum(["user", "assistant"]),
+    content: z.string(),
+});
+
+const chartMessageSchema = z.object({
+    role: z.literal("assistant"),
+    chart: chartSchema,
+});
+
+export const messageSchema = z.union([
+    textMessageSchema,
+    chartMessageSchema,
+]);
+
+export const conversitonListSchema = z.object({
+    id: z.string(),
+    threadId: z.string(),
+    userId: z.string(),
+    label: z.string(),
+    messages: z.array(messageSchema),
+    createdAt: z.string(),
+    updatedAt: z.string()
+});
