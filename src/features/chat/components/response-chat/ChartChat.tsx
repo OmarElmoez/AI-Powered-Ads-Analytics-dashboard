@@ -10,7 +10,7 @@ const ChartChat = ({ chart }: { chart: any }) => {
     let secondKey: string | undefined;
 
     try {
-        parsed = JSON?.parse(chart);
+        parsed = typeof chart === "string" ? JSON.parse(chart) : chart;
         if (parsed.data && parsed.data.length > 0) {
             [firstKey, secondKey] = Object.keys(parsed.data[0]);
         }

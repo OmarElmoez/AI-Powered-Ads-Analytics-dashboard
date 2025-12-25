@@ -11,6 +11,7 @@ import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth/store";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
+import { useChatStore } from "../store/chat";
 
 
 const ChatPage = () => {
@@ -18,11 +19,15 @@ const ChatPage = () => {
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const navigate = useNavigate();
-  const {sendMessage, messages, status, models, model, setModel, controllerRef} = useChat();
+  const { sendMessage, status, models, model, setModel, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
+  const { setMessages } = useChatStore();
+
   useEffect(() => {
-    if (!question) navigate("/");
-  }, []);
+    if (!chatId) {
+      setMessages([]);
+    }
+  }, [chatId])
 
   const [params] = useSearchParams()
   const googleAccessToken = params.get('googleAccessToken')
@@ -32,7 +37,7 @@ const ChatPage = () => {
   useEffect(() => {
     const authenticateUser = async () => {
       setLoadingGoogleAuthentication(true)
-      const res = await authenticateGoogleUser({googleAccessToken: googleAccessToken!})
+      const res = await authenticateGoogleUser({ googleAccessToken: googleAccessToken! })
       if (isApiError(res)) {
         toast.error(res.message)
         setLoadingGoogleAuthentication(false)
@@ -58,19 +63,17 @@ const ChatPage = () => {
   return (
     <>
       {loadingGoogleAuthentication && <section className="flex items-center justify-center h-full">
-          <LoadingSpinner size={50}/>
+        <LoadingSpinner size={50} />
       </section>}
       {!loadingGoogleAuthentication && <div className={cn("flex flex-col justify-between h-full ")}>
-        <MetricsCards/>
+        <MetricsCards />
 
         {
-          chatId && <ResponseChat
-                messages={messages}
-            />
+          chatId && <ResponseChat />
         }
 
         <div className="max-w-full">
-          {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions}/>}
+          {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
           <ChatInput
             question={question}
             setQuestion={setQuestion}
@@ -81,7 +84,7 @@ const ChatPage = () => {
             setModel={setModel}
             controllerRef={controllerRef}
             openMoreSuggestions={openMoreSuggestions}
-          setOpenMoreSuggestions={setOpenMoreSuggestions}
+            setOpenMoreSuggestions={setOpenMoreSuggestions}
           />
         </div>
 
