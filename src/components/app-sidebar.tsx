@@ -17,17 +17,13 @@ import { cn } from "@/lib/utils";
 import ChatHistory from "@/features/chat/components/ChatHistory";
 import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
 import { Button } from "./ui/button";
-import { signOutUser } from "@/features/auth/services";
 import { useAuthStore } from "@/features/auth/store";
-
-
 
 export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const { state, isMobileSidebar } = useSidebar();
   const { clearTokens, user } = useAuthStore();
   const isMatch = useMatch("/");
   const handleLogout = async () => {
-    await signOutUser();
     clearTokens();
     window.location.href = "/auth/sign-in";
   }
@@ -44,7 +40,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
             <img src={LogoCollabse} alt="logo" />
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">AdsGuru Markting Agency</span>
-              <span className="truncate text-xs">Agency</span>
+              <span className="truncate text-xs">{user?.organization_type}</span>
             </div>
           </SidebarMenuButton>
 

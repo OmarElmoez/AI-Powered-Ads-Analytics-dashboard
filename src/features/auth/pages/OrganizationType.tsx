@@ -6,14 +6,12 @@ import {
   FieldContent,
   FieldDescription,
   FieldGroup,
-  FieldLabel, FieldLegend,
+  FieldLabel,
+  FieldLegend,
   FieldSet,
   FieldTitle
 } from "@/components/ui/field.tsx";
-import {
-  RadioGroup,
-  RadioGroupItem,
-} from "@/components/ui/radio-group"
+import { RadioGroup, RadioGroupItem, } from "@/components/ui/radio-group"
 import { ORGANIZATIONS } from "@/features/auth/constants";
 import { Button } from "@/components/ui/button.tsx";
 import { updateUserProfile } from "@/features/auth/services";
@@ -36,12 +34,10 @@ const OrganizationType = () => {
   const onSubmit = async (data: TRoleValues) => {
     // You can store user data from here
     const res = await updateUserProfile({data})
-    console.log('res from organization type: ', res)
     if (isApiError(res)) {
       toast.error(res.message)
       return;
     }
-
     navigate("/auth/setup-brand");
   }
 
@@ -76,7 +72,8 @@ const OrganizationType = () => {
                         disabled={!organization.available}
                       />
                       <FieldContent>
-                        <FieldTitle className="w-full">{organization.title} {!organization.available && <span className="ml-auto">Coming Soon</span>}</FieldTitle>
+                        <FieldTitle className="w-full">{organization.title} {!organization.available &&
+                            <span className="ml-auto">Coming Soon</span>}</FieldTitle>
                         <FieldDescription>
                           {organization.description}
                         </FieldDescription>

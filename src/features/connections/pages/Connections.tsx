@@ -6,16 +6,24 @@ import { Button } from "@/components/ui/button.tsx";
 import { useEffect, useState } from "react";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog.tsx";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from "@/components/ui/dialog.tsx";
 import type { TAccount, TPlatform, TTableData } from "@/features/connections/types";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useConnectPlatform, usePlatformAccounts } from "@/features/connections/hooks";
+import { useConnectPlatform, useDebounce, usePlatformAccounts } from "@/features/connections/hooks";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
 import { confirmAccount, disconnectAccount, getAllAccounts } from "@/features/connections/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils.ts";
+import { Input } from "@/components/ui/input.tsx";
 
 const ICONS = {
   shopify: <ShopifyIcon/>,
@@ -28,10 +36,13 @@ const Connections = () => {
   const navigate = useNavigate()
 
   const [openDialog, setOpenDialog] = useState(false)
+  const [openDisconnectDialog, setOpenDisconnectDialog] = useState(false)
   const [selectedAccountId, setSelectedAccountId] = useState("")
   const [selectedAccountName, setSelectedAccountName] = useState("")
   const [tableData, setTableData] = useState<TTableData[]>([])
   const [loadingTable, setLoadingTable] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('');
+  const debouncedQuery = useDebounce(searchQuery);
 
   const [searchParams] = useSearchParams()
   const rawPlatform = searchParams.get('platform')
@@ -44,13 +55,20 @@ const Connections = () => {
   const {
     data: accounts,
     isLoading: isFetchingAccounts,
+    isError: isFetchingAccountsError,
   } = usePlatformAccounts(platform)
 
   useEffect(() => {
+    
+    if (isFetchingAccountsError) {
+      searchParams.delete('platform')
+      navigate('/settings/connections')
+    }
+    
     if (accounts && accounts.length > 0) {
       setOpenDialog(true)
     }
-  }, [accounts])
+  }, [accounts, google.error, isFetchingAccountsError, meta.error, navigate, searchParams])
 
   const getTableData = async () => {
     setLoadingTable(true)
@@ -78,7 +96,7 @@ const Connections = () => {
     setOpenDialog(false)
     await getTableData()
     searchParams.delete('platform')
-    navigate('/connections')
+    navigate('/settings/connections')
   }
 
   const connectionState = tableData.reduce(
@@ -98,8 +116,20 @@ const Connections = () => {
       toast.error(res.message)
       return
     }
+    setOpenDisconnectDialog(false)
     await getTableData()
   }
+
+  const filteredAccounts: TAccount[] = Array.isArray(accounts)
+    ? accounts.filter((account: TAccount) =>
+      account.accountName
+      ?.toLowerCase()
+      .includes(debouncedQuery.toLowerCase()) ||
+      account.accountId
+      ?.toLowerCase()
+      .includes(debouncedQuery.toLowerCase())
+    )
+    : [];
 
   return (
     <>
@@ -140,7 +170,7 @@ const Connections = () => {
                 disabled={connectionState.google || google.isPending}
               >
                 {google.isPending ? (
-                  <LoadingSpinner size={4}/>
+                  <LoadingSpinner size={15}/>
                 ) : connectionState.google ? (
                   "Connected"
                 ) : (
@@ -174,7 +204,7 @@ const Connections = () => {
                 disabled={connectionState.meta || meta.isPending}
               >
                 {meta.isPending ? (
-                  <LoadingSpinner size={4}/>
+                  <LoadingSpinner size={15}/>
                 ) : connectionState.meta ? (
                   "Connected"
                 ) : (
@@ -187,10 +217,17 @@ const Connections = () => {
       </header>
 
       {/* ==================== DIALOG ==================== */}
-      <Dialog open={openDialog} onOpenChange={setOpenDialog}>
-        <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto" showCloseButton={false}>
-          <DialogHeader>
+      <Dialog open={openDialog} onOpenChange={(open) => {
+        if (!open) {
+          searchParams.delete('platform')
+          navigate('/settings/connections')
+        }
+        setOpenDialog(open)
+      }}>
+        <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto pt-0">
+          <DialogHeader className="sticky top-0 bg-white pt-6 pb-1">
             <DialogTitle>Choose your account?</DialogTitle>
+            <Input type="search" placeholder="Search by account name" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="mt-2" />
           </DialogHeader>
           {isFetchingAccounts && <LoadingSpinner size={10}/>}
           {!isFetchingAccounts && <RadioGroup
@@ -198,7 +235,7 @@ const Connections = () => {
               onValueChange={setSelectedAccountId}
               className="flex flex-col gap-3"
           >
-            {Array.isArray(accounts) && accounts.length > 0 && accounts.map((account: TAccount) => {
+            {filteredAccounts.length > 0 && filteredAccounts.map((account: TAccount) => {
               const id = `account-${account.id}`
 
               return (
@@ -210,14 +247,31 @@ const Connections = () => {
                     className="font-normal"
                     onClick={() => setSelectedAccountName(account.accountName)}
                   >
-                    {account.accountName}
+                    {account.accountName || account.accountId}
                   </FieldLabel>
                 </Field>
               )
             })}
           </RadioGroup>}
-          <DialogFooter className="sticky bottom-0">
+          <DialogFooter className="sticky bottom-0 w-fit ml-auto">
             <Button variant="outline" onClick={handleConfirmDialog}>Confirm</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* ==================== Disconnect Dialog ==================== */}
+      <Dialog open={openDisconnectDialog} onOpenChange={setOpenDisconnectDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Are you absolutely sure?</DialogTitle>
+            <DialogDescription>
+              This action cannot be undone. This will permanently delete (<span className="font-bold text-black">{selectedAccountName || selectedAccountId}</span>)
+              and remove its data from our servers.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setOpenDisconnectDialog(false)}>Cancel</Button>
+            <Button variant="destructive" onClick={() => handleDisconnect(selectedAccountId)}>Confirm</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -253,7 +307,11 @@ const Connections = () => {
               <TableCell>{account.email}</TableCell>
               <TableCell className="text-right">
                 <Button variant="destructive" color="secondary" size="sm"
-                        onClick={() => handleDisconnect(account.adAccountId)}>Disconnect</Button>
+                        onClick={() => {
+                          setSelectedAccountId(account.adAccountId)
+                          setSelectedAccountName(account.name)
+                          setOpenDisconnectDialog(true)
+                        }}>Disconnect</Button>
               </TableCell>
             </TableRow>
           ))}

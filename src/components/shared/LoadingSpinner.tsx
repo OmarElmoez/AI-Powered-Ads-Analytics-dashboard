@@ -1,9 +1,9 @@
 import { Spinner } from "@/components/ui/spinner.tsx";
 
-const LoadingSpinner = ({size = 12}: {size?: number}) => {
+const LoadingSpinner = ({size = 15}: {size?: number}) => {
   return (
     <section className="flex justify-center items-center h-full">
-      <Spinner className={`size-${size} text-primary`} />
+      <Spinner className={`text-primary`} style={{ height: `${size}px`, width: `${size}px` }} />
     </section>
   )
 }

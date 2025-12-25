@@ -8,7 +8,7 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
     const { user, isPending } = useAuthStore();
     const { subscriptionUser, isLoadingSubscription } = useSubscription();
     const navigate = useNavigate();
-    
+
     useEffect(() => {
         if (isPending || isLoadingSubscription) return;
 
@@ -24,7 +24,7 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
 
     }, [isPending, user, subscriptionUser, isLoadingSubscription]);
 
-    if (isPending || isLoadingSubscription) return <div className=" h-[600px] flex justify-center items-center">
+    if (isPending || isLoadingSubscription) return <div className=" h-screen flex justify-center items-center">
         <Spinner />
     </div>
     return children

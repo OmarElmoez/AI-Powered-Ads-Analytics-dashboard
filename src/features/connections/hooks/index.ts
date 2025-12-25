@@ -3,11 +3,14 @@ import { isApiError } from "@/lib/api-helper.ts";
 import { connectPlatform, getPlatformAccounts } from "@/features/connections/services";
 import { toast } from "sonner";
 import type { TPlatform } from "@/features/connections/types";
+import { useEffect, useState } from "react";
 
 export const useConnectPlatform = (platform: TPlatform) =>
   useMutation({
     mutationFn: () => connectPlatform({platform}),
-
+    meta: {
+      disableSuccessToast: true,
+    },
     onSuccess: (res) => {
       if (isApiError(res)) {
         toast.error(res.message)
@@ -30,7 +33,7 @@ export const usePlatformAccounts = (
       const res = await getPlatformAccounts({ platform });
 
       if (isApiError(res)) {
-        toast.error(res.message)
+        throw new Error(res.message)
       }
 
       return res;
@@ -38,3 +41,16 @@ export const usePlatformAccounts = (
     enabled: !!platform,
     retry: false,
   })
+
+export const useDebounce = <T>(value: T, delay = 500) => {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => clearTimeout(timeout);
+  }, [value, delay]);
+  return debouncedValue;
+}

@@ -8,10 +8,6 @@ type TSignResponse = {
   refreshToken: string
 }
 
-type TSignOutResponse = {
-  message: string
-}
-
 export const signUpUser = async ({ data }: { data: TSignUpValues }): Promise<TSignResponse | ApiError> => {
   try {
     const res = await apiClient.post<TSignResponse>('/auth/signup', data)
@@ -51,22 +47,21 @@ export const createBrand = async ({ data }: { data: TSetupBrandValues }) => {
   }
 }
 
-export const signOutUser = async (): Promise<TSignOutResponse | ApiError> => {
-  try {
-    const res = await apiClient.post('/auth/signout')
-    return res.data;
-  } catch (err) {
-    return err as ApiError;
-  }
-}
-
 export const getNewToken = async ({ refreshToken }: { refreshToken: string }) => {
   return await refreshClient.post('/auth/refresh', { refreshToken });
 }
 
-
-
 export const getCurrentUser = async (): Promise<TUser> => {
   const res =  await apiClient.get('/user-profile/me');
   return res.data
+}
+
+export const authenticateGoogleUser = async ({ googleAccessToken }: { googleAccessToken: string }) => {
+  try {
+    const res = await apiClient.post('/auth/authnticate-google-user', { googleAccessToken });
+    console.log('from authenticate google user', res);
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
 }

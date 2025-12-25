@@ -27,7 +27,7 @@ type ChatInputProps = {
   model: string,
   setModel: Dispatch<SetStateAction<string>>,
   controllerRef: RefObject<AbortController | null>,
-  openٍMoreSuggestions: boolean,
+  openMoreSuggestions: boolean,
   setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
 }
 
@@ -40,7 +40,7 @@ const ChatInput = ({
   model,
   setModel,
   controllerRef,
-  openٍMoreSuggestions,
+  openMoreSuggestions,
   setOpenMoreSuggestions
 }: ChatInputProps) => {
 
@@ -109,7 +109,6 @@ const ChatInput = ({
         ref={containerRef}
         className={cn('pt-2 w-full text-center max-w-4xl lg:max-w-5xl')}
       >
-
         {showButton && chatId &&
           <Button
             variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white border border-gray-300 px-2!"
@@ -122,11 +121,11 @@ const ChatInput = ({
 
         <div className='relative'>
           {!chatId &&
-            <SuggestionsPopver sendMessage={sendMessage} openٍMoreSuggestions={openٍMoreSuggestions} setOpenMoreSuggestions={setOpenMoreSuggestions} />
+            <SuggestionsPopver sendMessage={sendMessage} openٍMoreSuggestions={openMoreSuggestions} setOpenMoreSuggestions={setOpenMoreSuggestions} />
           }
         </div>
 
-        <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openٍMoreSuggestions && "rounded-t-none")}>
+        <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openMoreSuggestions && "rounded-t-none")}>
           <PromptInputModelSelect onValueChange={setModel} value={model}>
             <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
               <PromptInputModelSelectValue />
@@ -152,7 +151,6 @@ const ChatInput = ({
             <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
           </PromptInputToolbar>
         </PromptInput>
-
       </div>
     </div>
   );
