@@ -11,6 +11,7 @@ import PasswordInput from "@/features/auth/components/PasswordInput";
 import { Input } from "@/components/ui/input";
 import { useParams } from "react-router-dom";
 import { acceptInvitation } from "../services";
+import { Label } from "@/components/ui/label";
 
 const Invitations = () => {
     const { token } = useParams();
@@ -39,7 +40,7 @@ const Invitations = () => {
     }
 
     if (isLoadingDataTokenInvitation) return (
-        <div className="flex items-center justify-center h-[600px]">
+        <div className="flex items-center justify-center h-screen">
             <Spinner />
         </div>
     )
@@ -94,7 +95,10 @@ const Invitations = () => {
 
 
                 <form onSubmit={form.handleSubmit(onSubmit)}>
+
                     <FieldGroup className="gap-5">
+                        <Label className="-mb-1">Email</Label>
+                        <Input type="email" disabled value={dataTokenInvitation?.invitation?.email} />
                         <Controller
                             name="firstName"
                             control={form.control}

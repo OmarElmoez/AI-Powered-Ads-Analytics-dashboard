@@ -3,18 +3,30 @@ import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuAction, Sideba
 import { cn } from "@/lib/utils"
 import { MoreHorizontal, Trash2 } from "lucide-react"
 import { Link } from "react-router-dom"
+import { useChatHistory } from "../hooks/useChat"
+import { Skeleton } from "@/components/ui/skeleton"
 
 const ChatHistory = () => {
-    const { state , isMobileSidebar} = useSidebar();
+    const { chatHistory, isLoadingChatHistory } = useChatHistory();
+    if (isLoadingChatHistory) return (
+        <SidebarGroup className={cn("p-0 pb-2")}>
+            <SidebarGroupLabel className="text-xs text-muted-foreground">Your Chats</SidebarGroupLabel>
+            <SidebarMenu className="pr-3 mt-6">
+                {[...Array(15)].map((item) => (
+                    <Skeleton className="w-full h-8 bg-gray-200 dark:bg-gray-800 mt-1"/>
+                ))}
+            </SidebarMenu>
+        </SidebarGroup>
+    )
     return (
-        <SidebarGroup className={cn("p-0 pb-2", !isMobileSidebar ? state === "expanded" ? "block " : "hidden" : "block")}>
+        <SidebarGroup className={cn("p-0 pb-2")}>
             <SidebarGroupLabel className="text-xs text-muted-foreground">Your Chats</SidebarGroupLabel>
             <SidebarMenu className="pr-3">
-                {["How are my ads performing?", "What's my daily spend?", "What's my click-through rate?", "What's the ACOS for Ad B?", "What's my CPA this week?", ...Array(15)].map((item, i) => (
+                {chatHistory &&chatHistory?.length > 1 ? chatHistory?.map((item, i) => (
                     <SidebarMenuItem key={i}>
                         <SidebarMenuButton asChild >
                             <Link to="/#">
-                                <span className=" text-black dark:text-white text-[13px]">{i < 5 ? item : "Lorem ipsum dolor siti"} </span>
+                                <span className=" text-black dark:text-white text-[13px]">{item?.label}</span>
                             </Link>
                         </SidebarMenuButton>
 
@@ -37,7 +49,7 @@ const ChatHistory = () => {
                         </DropdownMenu>
 
                     </SidebarMenuItem>
-                ))}
+                )): <div className="bg-red-500">h</div>}
             </SidebarMenu>
         </SidebarGroup>
     )

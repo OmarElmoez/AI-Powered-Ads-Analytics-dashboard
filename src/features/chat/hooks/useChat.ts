@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getAiModels, streamMessage } from "../services/chat";
+import { getAiModels, getChatHistory, streamMessage } from "../services/chat";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { chatKeys } from "@/lib/query-keys";
@@ -153,6 +153,19 @@ export const useChat = () => {
     return { sendMessage, status, models, model, setModel, messages, controllerRef };
 
 };
+
+
+
+
+
+
+export const useChatHistory = () => {
+    const { data: chatHistory, isLoading: isLoadingChatHistory } = useQuery({
+        queryKey: chatKeys.chatHistory(),
+        queryFn: ({ signal }) => getChatHistory(signal)
+    });
+    return { chatHistory, isLoadingChatHistory }
+}
 
 
 

@@ -53,7 +53,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
 
         </SidebarHeader>
 
-        <SidebarContent className={cn("mt-2 scrollbar_small border-b", !isMobileSidebar ? state === "expanded" ? "pl-3 " : "" : "pl-3")}>
+        <SidebarContent className={cn("mt-2 scrollbar_small border-b", !isMobileSidebar ? state === "expanded" ? "pl-3 block" : "hidden" : "pl-3 block")}>
           <ChatHistory />
         </SidebarContent>
 

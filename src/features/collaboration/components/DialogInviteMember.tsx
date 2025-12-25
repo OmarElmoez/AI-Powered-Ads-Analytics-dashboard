@@ -82,7 +82,7 @@ const DialogInviteMember = () => {
                                             <SelectValue placeholder="Select role" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="Member">Member</SelectItem>
+                                            <SelectItem value="Member">Staff Member</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </Field>
