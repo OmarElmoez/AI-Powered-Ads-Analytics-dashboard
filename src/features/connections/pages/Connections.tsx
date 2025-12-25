@@ -15,7 +15,7 @@ import {
   DialogTitle
 } from "@/components/ui/dialog.tsx";
 import type { TAccount, TPlatform, TTableData } from "@/features/connections/types";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { replace, useNavigate, useSearchParams } from "react-router-dom";
 import { useConnectPlatform, useDebounce, usePlatformAccounts } from "@/features/connections/hooks";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx";
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
@@ -41,6 +41,7 @@ const Connections = () => {
   const [selectedAccountName, setSelectedAccountName] = useState("")
   const [tableData, setTableData] = useState<TTableData[]>([])
   const [loadingTable, setLoadingTable] = useState(false)
+  const [isDisconnect, setIsDisconnect] = useState(false)
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery);
 
@@ -96,7 +97,7 @@ const Connections = () => {
     setOpenDialog(false)
     await getTableData()
     searchParams.delete('platform')
-    navigate('/settings/connections')
+    navigate('/settings/connections', {replace: true})
   }
 
   const connectionState = tableData.reduce(
@@ -111,12 +112,14 @@ const Connections = () => {
   )
 
   const handleDisconnect = async (adAccountId: string) => {
+    setIsDisconnect(true)
     const res = await disconnectAccount({adAccountId})
     if (isApiError(res)) {
-      toast.error(res.message)
-      return
+      setIsDisconnect(false)
+      throw new Error(res.message)
     }
     setOpenDisconnectDialog(false)
+    setIsDisconnect(false)
     await getTableData()
   }
 
@@ -220,7 +223,7 @@ const Connections = () => {
       <Dialog open={openDialog} onOpenChange={(open) => {
         if (!open) {
           searchParams.delete('platform')
-          navigate('/settings/connections')
+          navigate('/settings/connections', {replace: true})
         }
         setOpenDialog(open)
       }}>
@@ -254,7 +257,9 @@ const Connections = () => {
             })}
           </RadioGroup>}
           <DialogFooter className="sticky bottom-0 w-fit ml-auto">
-            <Button variant="outline" onClick={handleConfirmDialog}>Confirm</Button>
+            <Button variant="outline" onClick={handleConfirmDialog} disabled={!selectedAccountId}>
+              Confirm
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -271,7 +276,9 @@ const Connections = () => {
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpenDisconnectDialog(false)}>Cancel</Button>
-            <Button variant="destructive" onClick={() => handleDisconnect(selectedAccountId)}>Confirm</Button>
+            <Button variant="destructive" className='min-w-[84px]' onClick={() => handleDisconnect(selectedAccountId)} disabled={isDisconnect}>
+              {isDisconnect ? <LoadingSpinner size={10} /> : "Confirm"}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
