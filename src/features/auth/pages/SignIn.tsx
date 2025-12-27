@@ -13,6 +13,7 @@ import { signInUser } from "@/features/auth/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth/store";
+import { useTheme } from "@/providers/Theme.tsx";
 
 const SignIn = () => {
   const form = useForm<TSignInValues>({
@@ -22,6 +23,8 @@ const SignIn = () => {
       password: "",
     },
   })
+
+  const {theme} =  useTheme()
 
   const onSubmit = async (data: TSignInValues) => {
     const res = await signInUser({data})
@@ -40,11 +43,11 @@ const SignIn = () => {
 
   return (
     <section>
-      <Logo/>
+      <Logo color={theme === "dark" ? "white" : "text-background"} />
       <div className='flex flex-col h-full mt-12 gap-10'>
         <div className='flex items-center gap-4'>
           <Star/>
-          <h1 className='text-text-black-1 font-semibold lg:text-[28px] md:text-[23px] text-[20px]'>Sign in to get
+          <h1 className='font-semibold lg:text-[28px] md:text-[23px] text-[20px]'>Sign in to get
             started</h1>
         </div>
 
@@ -97,7 +100,7 @@ const SignIn = () => {
         <div className='w-full flex justify-center items-center relative'>
           <div className='h-px w-[90%] bg-black mt-2'></div>
           <span
-            className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-white'>or</span>
+            className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-background'>or</span>
         </div>
 
         <SignWithGoogle/>
