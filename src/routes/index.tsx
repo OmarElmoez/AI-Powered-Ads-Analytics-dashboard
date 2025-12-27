@@ -17,6 +17,7 @@ import Invitations from "@/features/collaboration/pages/Invitations";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 import Redirect from "@/features/auth/pages/Redirect.tsx";
 import PrivacyPolicy from "@/features/auth/pages/PrivacyPolicy";
+import TermsOfService from "@/features/auth/pages/TermsOfServices";
 
 
 const routes = createBrowserRouter([
@@ -109,6 +110,10 @@ const routes = createBrowserRouter([
       {
         path: 'privacy-policy',
         element: <PrivacyPolicy />
+      },
+      {
+        path: 'terms-of-services',
+        element: <TermsOfService />
       }
     ]
   }

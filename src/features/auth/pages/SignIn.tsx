@@ -109,7 +109,7 @@ const SignIn = () => {
           <p className='text-sub-heading font-medium text-sm'>
             Don't have an account ? <Link to="/auth" className='underline'>Sign up</Link>
           </p>
-          <p>By proceeding, you agree to our <Link to="#"
+          <p>By proceeding, you agree to our <Link to="/terms-of-services"
             className="underline font-semibold">Terms of Service</Link> and <Link to="/privacy-policy" className="underline font-semibold">Privacy Policy</Link>
           </p>
         </footer>
