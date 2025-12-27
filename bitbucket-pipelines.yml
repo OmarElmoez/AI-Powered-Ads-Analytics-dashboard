@@ -77,6 +77,7 @@ pipelines:
                 echo \"Starting containers...\";
                 sudo docker-compose up -d --remove-orphans;
                 echo \"Deployment completed successfully!\";
+              "
     staging:
       - step:
           name: Deploy via SSH with SSH Key
