@@ -16,6 +16,7 @@ import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
 import Invitations from "@/features/collaboration/pages/Invitations";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 import Redirect from "@/features/auth/pages/Redirect.tsx";
+import PrivacyPolicy from "@/features/auth/pages/PrivacyPolicy";
 
 
 const routes = createBrowserRouter([
@@ -105,6 +106,10 @@ const routes = createBrowserRouter([
         path: "redirect",
         element: <Redirect />
       },
+      {
+        path: 'privacy-policy',
+        element: <PrivacyPolicy />
+      }
     ]
   }
 
