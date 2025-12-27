@@ -11,7 +11,7 @@ export type TUser = {
   firstName: string,
   lastName: string,
   email: string,
-  image: string | null,
+  image: string | undefined,
   createdAt: string,
   updatedAt: string,
   role: "Owner" | "Member" | null,

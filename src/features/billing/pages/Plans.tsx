@@ -16,7 +16,7 @@ const Plans = () => {
       if (!isLoggin) navigate("/auth/sign-in");
       if (subscriptionUser && subscriptionUser.status !== "Canceled" && !isErrorSubscription) navigate("/");
     }
-  }, [isPending, isLoadingSubscription])
+  }, [isPending, isLoadingSubscription, isLoggin, navigate, subscriptionUser, isErrorSubscription])
 
   return (
     <>

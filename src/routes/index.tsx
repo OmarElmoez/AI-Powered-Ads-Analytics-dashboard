@@ -63,7 +63,7 @@ const routes = createBrowserRouter([
 
   {
     path: "/auth",
-    element: (<AuthLayout />),
+    element: (<ProtectedRoutedDashboard><AuthLayout /></ProtectedRoutedDashboard>),
     children: [
       {
         index: true,
