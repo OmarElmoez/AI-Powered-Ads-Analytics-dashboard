@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckMark } from "../../auth/assets"
 import { cn } from "@/lib/utils.ts";
 import { Separator } from "@/components/ui/separator.tsx";
-import type { BillingPlan, BillingPlanMode, TCheckoutResponse } from "../types";
+import type { BillingPlan, BillingPlanMode, TCheckoutResponse, TCheckoutVariables } from "../types";
 import { Button } from "@/components/ui/button";
 import { createCheckoutApi, upgradeSubscriptionApi } from "../services";
 import { useMutation } from "@tanstack/react-query";
@@ -11,14 +11,17 @@ import { useNavigate } from "react-router-dom";
 
 
 const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPlanMode, upgrade?: boolean }) => {
-
   const { subscriptionUser } = useSubscription();
   const navigate = useNavigate();
   const isAnnually = mode === 'annually';
 
-  const checkoutMutation = useMutation({
-    mutationFn: (planTitle: string) => createCheckoutApi(planTitle),
-    onSuccess: (data: TCheckoutResponse) => {
+  const checkoutMutation = useMutation<
+    TCheckoutResponse,
+    Error,
+    TCheckoutVariables
+  >({
+    mutationFn: ({ planTitle, interval }) => createCheckoutApi(planTitle, interval),
+    onSuccess: (data) => {
       if (data?.url) {
         window.location.href = data.url;
       }
@@ -43,7 +46,11 @@ const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPla
 
   const handleCheckout = async () => {
     if (!upgrade) {
-      checkoutMutation.mutate(plan.title);
+      const interval = mode === "monthly" ? "Monthly" : "Yearly"
+      checkoutMutation.mutate({
+        planTitle: plan.title,
+        interval
+      });
     } else {
       checkoutUpgrateMutation.mutate();
     }
