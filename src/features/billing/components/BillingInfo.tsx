@@ -25,7 +25,7 @@ const BillingInfo = ({ paymentMethod, subscriptionUser }: { paymentMethod: TPaym
 
                 <div className="flex flex-col gap-3 items-center">
                     <p className="text-muted-foreground">End Date</p>
-                    <h4 className="font-medium text-xl">  {new Date(subscriptionUser?.currentPeriodEnd as string).toDateString()}</h4>
+                    <h4 className="font-medium text-xl">  {subscriptionUser?.currentPeriodEnd?.slice(0,10)}</h4>
                 </div>
 
                 <div className="flex flex-col gap-3 items-center">

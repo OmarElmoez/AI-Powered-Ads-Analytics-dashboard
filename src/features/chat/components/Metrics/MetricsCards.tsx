@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/card"
 import { useState } from "react"
 import MetricsChart from "./MetricsChart"
-import { connected, useMetrices } from "../../hooks/useMertics"
+import { useMetrices } from "../../hooks/useMertics"
 import SkeletonCard from "@/components/shared/SkeletonCard"
 import { cn } from "@/lib/utils"
 import { useSearchParams } from "react-router-dom"
@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button"
 import { ChevronDown, ChevronUp, TrendingDown, TrendingUpIcon } from "lucide-react"
 import FaildLoadData from "@/components/shared/FaildLoadData"
 import NotConnectedMetrics from "./NotConnectedMetrics"
+import { useGetPlatformsConnection } from "@/features/connections/hooks"
 
 const MetricsCards = () => {
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
@@ -21,39 +22,42 @@ const MetricsCards = () => {
   const { metrics, isLoading, isError, refetch } = useMetrices();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
+  const { dataPlatformConnections } = useGetPlatformsConnection();
 
 
-
-
-  if (!connected)
+  if (!dataPlatformConnections || dataPlatformConnections.length === 0)
     return (
-      <section className={cn(chatId && "-mt-6 lg:-mt-12  transition-all duration-300")}>
+      <section>
         <NotConnectedMetrics />
       </section>
     )
 
   if (isLoading)
     return (
-      <section className={cn(chatId && "-mt-6 lg:-mt-15  transition-all duration-300")}>
+      <section>
         <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px]"} />
       </section>
     )
 
   if (isError)
     return (
-      <section className={cn(chatId && "-mt-6 lg:-mt-15  transition-all duration-300")}>
+      <section>
         <FaildLoadData refetch={refetch} />
       </section>
     )
-
+  if (metrics?.data?.length === 0 || metrics?.comparison === null) return (
+    <section className={cn(chatId && "transition-all duration-300", "flex justify-center items-center text-xl")}>
+      Not Found Data
+    </section>
+  )
 
   return (
-    <section className={cn(chatId && "-mt-6 lg:-mt-15  transition-all duration-300")}>
+    <section>
       <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full", chatId && "mx-auto w-fit")}>
         {metrics?.data[0] && Object.entries(metrics?.data[0]).slice(0, chatId && !expandMatrics ? 4 : undefined).map(([key, value]) => {
-          const percentageCompare = metrics?.comparison[key]?.value;
-          const isIncrease = metrics?.comparison[key]?.direction === "up" ? true : false
-          const isPositive = percentageCompare > 0;
+          const percentageCompare = metrics?.comparison && metrics?.comparison[key]?.value;
+          const isIncrease = metrics?.comparison && metrics?.comparison[key]?.direction === "up" ? true : false
+          const isPositive = percentageCompare && percentageCompare > 0;
           return (
             <Card
               key={key}
@@ -73,7 +77,7 @@ const MetricsCards = () => {
                   }
 
                   <p className="text-xs text-muted-foreground">
-                    {isPositive ? "+" : ""}{percentageCompare.toFixed(2)}%
+                    {isPositive ? "+" : ""}{percentageCompare && percentageCompare.toFixed(2)}%
                   </p>
                 </div>
 

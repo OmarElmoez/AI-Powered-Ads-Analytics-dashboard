@@ -3,13 +3,16 @@ import { getMetricChart, getMetrics } from "../services/metrices";
 import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
 
-export const connected = true;
+
 export const useMetrices = () => {
     const { platform, rangeFrom, rangeTo } = useChatStore()
     const { data: metrics, isLoading, isError, refetch } = useQuery({
         queryKey: chatKeys.metrics(platform, rangeFrom, rangeTo),
         queryFn: ({ signal }) => getMetrics(signal, platform, rangeFrom, rangeTo),
-        enabled: connected
+        enabled: !!platform,
+        meta: {
+            errorMessage: false
+        }
     });
     return { metrics, isLoading, isError, refetch }
 };

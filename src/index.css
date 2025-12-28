@@ -150,12 +150,16 @@
   background-color: var(--accent) !important;
 }
 
-.rdrYearPicker select , .rdrMonthPicker select {
+.rdrYearPicker select,
+.rdrMonthPicker select {
   color: var(--accent-foreground) !important;
 }
-.rdrYearPicker select option , .rdrMonthPicker select option{
+
+.rdrYearPicker select option,
+.rdrMonthPicker select option {
   color: black !important;
 }
+
 .rdrMonthPicker,
 .rdrYearPicker {
   position: relative;
@@ -174,10 +178,10 @@
 }
 
 
-.rdrDayNumber span{
+.rdrDayNumber span {
   color: var(--accent-foreground) !important
 }
-.rdrDayPassive span{
+
+.rdrDayPassive span {
   color: #cccccc !important;
 }
-
