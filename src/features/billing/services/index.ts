@@ -7,7 +7,7 @@ export const createCheckoutApi = async (planType: string, interval: "Monthly" | 
         "planType": planType,
         "interval": interval,
         "successUrl": `${import.meta.env.VITE_FRONT_URL}/success-payment`,
-        "cancelUrl": `${import.meta.env.VITE_FRONT_URL}/plans`
+        "cancelUrl": `${import.meta.env.VITE_FRONT_URL}/plans`,
     })
     return res.data;
 }

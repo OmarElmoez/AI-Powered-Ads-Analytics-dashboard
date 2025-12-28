@@ -9,7 +9,8 @@ import {
   SidebarMenuButton,
   useSidebar,
 } from "@/components/ui/sidebar"
-import LogoCollabse from '@/assets/collapse-logo.svg'
+import LogoCollabse from '@/assets/collapse-logo.svg?react'
+import Logo from '@/assets/logo-atmk.svg?react'
 import { Link, useMatch } from "react-router-dom";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
@@ -28,15 +29,16 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
     return (
       <Sidebar collapsible="icon" {...props} >
 
-        <SidebarHeader className="mt-2">
+        <SidebarHeader className="mt-2 items-center">
+          {state === 'collapsed' && <LogoCollabse/>}
+          {state === 'expanded' && <Logo color="black"/>}
 
-          <SidebarMenuButton size="lg" className="pl-0!">
-            <img src={LogoCollabse} alt="logo" />
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">AdsGuru Markting Agency</span>
-              <span className="truncate text-xs">{user?.organization_type}</span>
-            </div>
-          </SidebarMenuButton>
+          {/*<SidebarMenuButton size="lg" className="pl-0!">*/}
+            {/*<div className="grid flex-1 text-left text-sm leading-tight">*/}
+            {/*  <span className="truncate font-medium">AdsGuru Markting Agency</span>*/}
+            {/*  <span className="truncate text-xs">{user?.organization_type}</span>*/}
+            {/*</div>*/}
+          {/*</SidebarMenuButton>*/}
 
           <SidebarMenuButton tooltip="New Chat" asChild className="mt-5">
             <Link to="/">

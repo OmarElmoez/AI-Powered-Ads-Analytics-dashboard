@@ -3,17 +3,15 @@ import { useEffect } from "react";
 import { authenticateGoogleUser, getCurrentUser } from "@/features/auth/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { useAuthStore } from "@/features/auth/store";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Redirect = () => {
 
   const navigate = useNavigate();
-  const [params] = useSearchParams()
-  const googleAccessToken = params.get('googleAccessToken')
 
   useEffect(() => {
     const authenticateUser = async () => {
-      const res = await authenticateGoogleUser({googleAccessToken: googleAccessToken!})
+      const res = await authenticateGoogleUser()
       if (isApiError(res)) {
         throw new Error(res.message)
       }
@@ -26,7 +24,6 @@ const Redirect = () => {
       const user = await getCurrentUser()
       useAuthStore.getState().setUser(user)
 
-      params.delete('googleAccessToken')
 
       if (!user?.role || !user.organization_type) {
         navigate('/auth/organization-type', { replace: true })
@@ -39,10 +36,9 @@ const Redirect = () => {
       }
     }
 
-    if (googleAccessToken) {
       authenticateUser()
-    }
-  }, [googleAccessToken, navigate, params])
+
+  }, [navigate])
 
   return (
     <LoadingSpinner size={50} />
