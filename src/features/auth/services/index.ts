@@ -26,9 +26,19 @@ export const signInUser = async ({ data }: { data: TSignInValues }): Promise<TSi
   }
 }
 
-export const updateUserProfile = async ({ data }: { data: TRoleValues }) => {
+export const updateUserProfile = async ({ data }: { data: TRoleValues | {image: File} }) => {
   try {
-    const res = await apiClient.patch('/user-profile/update', data)
+    let payload: FormData | TRoleValues
+
+    if ('image' in data) {
+      payload = new FormData()
+      payload.append('image', data.image)
+    } else {
+      payload = data
+    }
+    const res = await apiClient.patch('/user-profile/update', payload, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
     return res.data;
   } catch (err) {
     return err as ApiError;
