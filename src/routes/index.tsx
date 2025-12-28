@@ -51,9 +51,7 @@ const routes = createBrowserRouter([
           {
             path: 'connections',
             element:
-              <ProtectedRoutedByRole>
-                <Connections />
-              </ProtectedRoutedByRole>
+              <Connections />
 
           }
         ]
