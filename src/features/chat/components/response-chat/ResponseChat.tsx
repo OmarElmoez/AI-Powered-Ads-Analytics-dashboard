@@ -4,7 +4,7 @@ import { Fragment } from "react/jsx-runtime";
 import { AnimationResponse, ThinkingAnimationResponse } from "../AnimationResponse";
 import { useGetConversitions, type TMessages } from "../../hooks/useChat";
 import { Action, Actions } from "@/components/ui/shadcn-io/ai/actions.tsx";
-import { Check, Copy, RefreshCcw, Share2, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Check, Copy, Download, Share2 } from "lucide-react";
 import LogoCollapse from '@/assets/collapse-logo.svg'
 import { useEffect, useState } from "react";
 import ChartChat from "./ChartChat";
@@ -72,11 +72,6 @@ const ResponseChat = () => {
       }
     }
 
-    // if (current) {
-    //   current.isFinished = true;
-    //   result.push(current);
-    // }
-
     setMessages(result);
 
   }, [conversition]);
@@ -119,27 +114,22 @@ const ResponseChat = () => {
 
               {item?.useTool && <ThinkingAnimationResponse text={item?.messageTool} />}
               {item?.isLoading && <AnimationResponse />}
-              {!item?.isLoading && item?.isFinished && <Actions className="mt-2">
-                <Action label="Try Again" tooltip="Try Again">
-                  <RefreshCcw className="size-4" />
-                </Action>
-                <Action label="Good Answer" tooltip="Good Answer">
-                  <ThumbsUp className="size-4" />
-                </Action>
-                <Action label="Bad Answer" tooltip="Bad Answer">
-                  <ThumbsDown className="size-4" />
-                </Action>
-                <Action label="Copy" tooltip="Copy" onClick={() => handleCopy(item?.ai, index)}>
-                  {copiedIndex === index ? (
-                    <Check className="size-4 text-green-500" />
-                  ) : (
-                    <Copy className="size-4" />
-                  )}
-                </Action>
-                <Action label="Share" tooltip="Share">
-                  <Share2 className="size-4" />
-                </Action>
-              </Actions>}
+              {!item?.isLoading && item?.isFinished &&
+                <Actions className="mt-2">
+                  <Action label="Pdf" tooltip="Export Pdf">
+                    <Download  className="size-4" />
+                  </Action>
+                  <Action label="Copy" tooltip="Copy" onClick={() => handleCopy(item?.ai, index)}>
+                    {copiedIndex === index ? (
+                      <Check className="size-4 text-green-500" />
+                    ) : (
+                      <Copy className="size-4" />
+                    )}
+                  </Action>
+                  <Action label="Share" tooltip="Share">
+                    <Share2 className="size-4" />
+                  </Action>
+                </Actions>}
             </div>
             <img src={LogoCollapse} alt="AI" />
           </Message>
