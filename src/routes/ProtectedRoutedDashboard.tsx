@@ -22,7 +22,7 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
             return
         }
 
-        if (!user?.brandId) {
+        if (!user?.brand) {
             navigate('/auth/setup-brand', {replace: true})
             return
         }

@@ -98,15 +98,6 @@ const MobileSlider = ({ slideIndex, setSlideIndex }: { slideIndex: number, setSl
 
             </div>
           </div>
-
-          <div className='w-full flex justify-center items-center md:gap-4 gap-3'>
-            <p className='text-sm lg:text-lg text-white'>Lorem Ipsum</p>
-            <div className='xl:w-5 xl:h-5 w-4 h-4 rounded-full bg-white'></div>
-            <p className='text-sm lg:text-lg text-white'>Lorem Ipsum</p>
-            <div className='xl:w-5 xl:h-5 w-4 h-4  rounded-full bg-white hidden md:block'></div>
-            <p className='text-sm lg:text-lg text-white hidden md:block'>Lorem Ipsum</p>
-          </div>
-
         </footer>
       </Carousel>
 

@@ -16,6 +16,8 @@ import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
 import Invitations from "@/features/collaboration/pages/Invitations";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 import Redirect from "@/features/auth/pages/Redirect.tsx";
+import PrivacyPolicy from "@/features/auth/pages/PrivacyPolicy";
+import TermsOfService from "@/features/auth/pages/TermsOfServices";
 
 
 const routes = createBrowserRouter([
@@ -49,9 +51,7 @@ const routes = createBrowserRouter([
           {
             path: 'connections',
             element:
-              <ProtectedRoutedByRole>
-                <Connections />
-              </ProtectedRoutedByRole>
+              <Connections />
 
           }
         ]
@@ -63,7 +63,7 @@ const routes = createBrowserRouter([
 
   {
     path: "/auth",
-    element: (<AuthLayout />),
+    element: (<ProtectedRoutedDashboard><AuthLayout /></ProtectedRoutedDashboard>),
     children: [
       {
         index: true,
@@ -105,6 +105,14 @@ const routes = createBrowserRouter([
         path: "redirect",
         element: <Redirect />
       },
+      {
+        path: 'privacy-policy',
+        element: <PrivacyPolicy />
+      },
+      {
+        path: 'terms-of-services',
+        element: <TermsOfService />
+      }
     ]
   }
 

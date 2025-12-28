@@ -31,7 +31,7 @@ const Redirect = () => {
       if (!user?.role || !user.organization_type) {
         navigate('/auth/organization-type', { replace: true })
         return;
-      } else if (!user?.brandId) {
+      } else if (!user?.brand) {
         navigate('/auth/setup-brand', { replace: true })
         return;
       } else {
