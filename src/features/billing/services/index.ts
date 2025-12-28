@@ -2,9 +2,10 @@ import { apiClient } from "@/lib/axios";
 import type { TSubscriptionUser } from "../types";
 
 
-export const createCheckoutApi = async (planType: string) => {
+export const createCheckoutApi = async (planType: string, interval: "Monthly" | "Yearly") => {
     const res = await apiClient.post('/stripe/create-checkout-session', {
         "planType": planType,
+        "interval": interval,
         "successUrl": `${import.meta.env.VITE_FRONT_URL}/success-payment`,
         "cancelUrl": `${import.meta.env.VITE_FRONT_URL}/plans`,
     })

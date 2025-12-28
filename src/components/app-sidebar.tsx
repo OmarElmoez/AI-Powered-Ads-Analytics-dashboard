@@ -1,4 +1,4 @@
-import { LogOut, Settings, SquarePen } from "lucide-react"
+import { Settings, SquarePen } from "lucide-react"
 import NavUser from "@/components/nav-user"
 import {
   Sidebar,
@@ -16,17 +16,12 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import ChatHistory from "@/features/chat/components/ChatHistory";
 import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
-import { Button } from "./ui/button";
 import { useAuthStore } from "@/features/auth/store";
 
 export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const { state, isMobileSidebar } = useSidebar();
-  const { clearTokens, user } = useAuthStore();
+  const { user } = useAuthStore();
   const isMatch = useMatch("/");
-  const handleLogout = async () => {
-    clearTokens();
-    window.location.href = "/auth/sign-in";
-  }
 
   const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : [];
 
@@ -97,11 +92,8 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarContent>
 
-      <SidebarFooter>
-        <Button variant={"ghost"} className="w-fit" onClick={handleLogout}>
-          <LogOut />
-          {state !== "collapsed" && "Logout"}
-        </Button>
+      <SidebarFooter className="mt-auto">
+        <NavUser />
       </SidebarFooter>
     </Sidebar>
   )
