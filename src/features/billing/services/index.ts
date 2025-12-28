@@ -6,7 +6,7 @@ export const createCheckoutApi = async (planType: string) => {
     const res = await apiClient.post('/stripe/create-checkout-session', {
         "planType": planType,
         "successUrl": `${import.meta.env.VITE_FRONT_URL}/success-payment`,
-        "cancelUrl": `${import.meta.env.VITE_FRONT_URL}/plans`
+        "cancelUrl": `${import.meta.env.VITE_FRONT_URL}/plans`,
     })
     return res.data;
 }

@@ -55,10 +55,9 @@ export const getCurrentUser = async (): Promise<TUser> => {
   return res.data
 }
 
-export const authenticateGoogleUser = async ({ googleAccessToken }: { googleAccessToken: string }) => {
+export const authenticateGoogleUser = async () => {
   try {
-    const res = await apiClient.post('/auth/authnticate-google-user', { googleAccessToken });
-    console.log('from authenticate google user', res);
+    const res = await apiClient.post('/auth/authnticate-google-user');
     return res.data;
   } catch (err) {
     return err as ApiError;
