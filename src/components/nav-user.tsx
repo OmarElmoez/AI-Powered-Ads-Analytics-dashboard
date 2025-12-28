@@ -1,5 +1,4 @@
-import { ChevronsUpDown, LogOut, } from "lucide-react"
-
+import { Camera, ChevronsUpDown, LogOut, } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage, } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -15,6 +14,11 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "./u
 import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants"
 import { useAuthStore } from "@/features/auth/store"
 import { Badge } from "@/components/ui/badge.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { type ChangeEvent, useRef, useState } from "react";
+import { getCurrentUser, updateUserProfile } from "@/features/auth/services";
+import { isApiError } from "@/lib/api-helper.ts";
+import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 
 const getInitials = (firstName?: string, lastName?: string) => {
   const first = firstName?.trim()?.[0] ?? '';
@@ -26,12 +30,35 @@ const NavUser = () => {
   const {isMobile} = useSidebar()
   const navigate = useNavigate()
   const {clearTokens, user} = useAuthStore();
+  const [isUploading, setIsUploading] = useState(false)
 
   const handleSignOut = async () => {
     clearTokens();
     navigate('/auth/sign-in', {replace: true});
   }
   const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : []
+
+  const imgRef = useRef<HTMLInputElement | null>(null);
+
+  const handleImageClick = () => {
+    imgRef.current?.click();
+  };
+
+  const handleImageChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files[0]) {
+      const file = event.target.files[0];
+      setIsUploading(true)
+      const res = await updateUserProfile({data: {image: file}})
+      if (isApiError(res)) {
+        setIsUploading(false)
+        throw new Error(res.message)
+      }
+      const user = await getCurrentUser()
+      useAuthStore.getState().setUser(user)
+      setIsUploading(false)
+    }
+  };
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -53,7 +80,7 @@ const NavUser = () => {
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-[245px] rounded-lg"
+            className="w-max rounded-lg "
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
@@ -90,11 +117,23 @@ const NavUser = () => {
             <div className="flex items-center justify-between gap-2">
               <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                  <Avatar className="h-8 w-8 rounded-lg">
-                    <AvatarImage src={user?.image} alt={user?.firstName}/>
-                    <AvatarFallback className="rounded-lg">{getInitials(user?.firstName,
-                      user?.lastName)}</AvatarFallback>
-                  </Avatar>
+                  <div className="relative inline-block group cursor-pointer" onClick={handleImageClick}>
+                    <Input type="file" accept="image/*" className="hidden" id="user-image" ref={imgRef}
+                           onChange={handleImageChange}/>
+                    <Avatar className="h-8 w-8 rounded-lg">
+                      {isUploading ? <div className="w-full h-full flex items-center justify-center"><LoadingSpinner size={10}/></div> : (
+                        <>
+                          <AvatarImage src={user?.image} alt={user?.firstName}/>
+                          <AvatarFallback className="rounded-lg">{getInitials(user?.firstName,
+                            user?.lastName)}</AvatarFallback>
+                        </>
+                      )}
+                    </Avatar>
+                    <div
+                      className="absolute inset-0 flex items-end justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                      <Camera className="mb-1 h-4 w-4 text-white"/>
+                    </div>
+                  </div>
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <div className="flex items-center gap-2">
                       <span className="truncate font-medium">{user?.firstName} {user?.lastName}</span>
