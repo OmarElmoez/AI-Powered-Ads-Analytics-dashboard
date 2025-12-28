@@ -1,13 +1,13 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { isApiError } from "@/lib/api-helper.ts";
-import { connectPlatform, getPlatformAccounts, getShopifyAuthUrl } from "@/features/connections/services";
+import { connectPlatform, getAllAccounts, getPlatformAccounts, getShopifyAuthUrl } from "@/features/connections/services";
 import { toast } from "sonner";
-import type { TPlatform } from "@/features/connections/types";
+import type { TPlatform, TTableData } from "@/features/connections/types";
 import { useEffect, useState } from "react";
 
 export const useConnectPlatform = (platform: TPlatform) =>
   useMutation({
-    mutationFn: () => connectPlatform({platform}),
+    mutationFn: () => connectPlatform({ platform }),
     meta: {
       disableSuccessToast: true,
     },
@@ -73,3 +73,18 @@ export const useDebounce = <T>(value: T, delay = 500) => {
   }, [value, delay]);
   return debouncedValue;
 }
+
+
+export const useGetPlatformsConnection = () => {
+  const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({
+    queryKey: ["accountsPlatformsConnection"],
+    queryFn: async () => {
+      const accounts = await getAllAccounts();
+      const platforms = accounts.map((account: TTableData) => account.platform);
+      const uniquePlatforms = Array.from(new Set(platforms));
+      return uniquePlatforms;
+    },
+  });
+
+  return { dataPlatformConnections, isLoadingPlatformConnections }
+};

@@ -4,7 +4,7 @@ import { endOfMonth, startOfMonth, subMonths } from "date-fns";
 import type { TMessages } from "../hooks/useChat";
 
 type ChatStore = {
-    platform: string;
+    platform: string | null;
     rangeFrom: Range[];
     rangeTo: Range[];
     messages: TMessages[];
@@ -22,7 +22,7 @@ const now = new Date();
 const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
-    platform: "ecomm_health",
+    platform: null,
     messages: [],
     isNewConversition: false,
     rangeFrom: [

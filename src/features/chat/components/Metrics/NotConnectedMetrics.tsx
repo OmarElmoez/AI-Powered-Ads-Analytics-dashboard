@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { TrendingDown, TrendingUpIcon } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 
 const metricsFakeData = [
@@ -39,16 +39,16 @@ const NotConnectedMetrics = () => {
     return (
         <section className="relative">
 
-            <article className={cn("grid gap-4 md:grid-cols-2 lg:grid-cols-4 w-full p-px", chatId && "mx-auto w-fit")}>
+            <article className={cn("grid gap-4 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full p-px", chatId && "mx-auto w-fit")}>
                 {metricsFakeData.slice(0, chatId ? 4 : metricsFakeData.length).map((metric, index) => (
                     <Card
-                        className={cn("cursor-pointer py-3", chatId && "pr-3")}
+                        className={cn("cursor-pointer py-3", chatId && "py-2! pr-3")}
                         key={index}
                     >
-                        <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2")}>
+                        <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2 px-4 md:px-6")}>
                             <CardTitle className="text-sm font-medium truncate">{metric.title}</CardTitle>
                         </CardHeader>
-                        <CardContent className={cn("flex items-center justify-between", chatId ? "-mt-3" : "-mt-7")}>
+                        <CardContent className={cn("flex items-center justify-between  px-4 md:px-6")}>
                             <div className={cn("text-xl font-bold", chatId && "text-lg")}>{metric.value}</div>
                             <div className="flex gap-2 items-center">
                                 {metric?.isIncrease ?
@@ -73,9 +73,11 @@ const NotConnectedMetrics = () => {
                     Please connect your account to view metrics.
                 </p>
 
-                <Button size="sm" className="mt-4">
-                    Connect account
-                </Button>
+                <Link to={"/settings/connections"} className="mt-4" >
+                    <Button>
+                        Connect account
+                    </Button>
+                </Link>
             </article>
 
         </section>

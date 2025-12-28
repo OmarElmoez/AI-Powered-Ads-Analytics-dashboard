@@ -3,11 +3,11 @@ import BillingInfo from "../components/BillingInfo"
 import Invoices from "../components/Invoices"
 import { useQuery } from "@tanstack/react-query"
 import { getInformationBilling } from "../services"
-import { Spinner } from "@/components/ui/spinner"
 import { billingKeys } from "@/lib/query-keys"
 import type { TResponseBilling } from "../types"
 import { BILLING_PLANS } from "../constants"
 import PlanCard from "../components/PlanCard"
+import LoadingSpinner from "@/components/shared/LoadingSpinner"
 
 const Billing = () => {
   const { data, isLoading } = useQuery<TResponseBilling>({
@@ -16,9 +16,7 @@ const Billing = () => {
   });
 
   if (isLoading) return (
-    <div className=" h-[600px] flex justify-center items-center">
-      <Spinner />
-    </div>
+    <LoadingSpinner/>
   )
 
 
@@ -29,9 +27,9 @@ const Billing = () => {
       </header>
       <Tabs defaultValue="your plan" >
         <TabsList className="flex gap-1 md:gap-5">
-          <TabsTrigger value="your plan" className="text-lg md:text-xl px-4">your plan</TabsTrigger>
-          <TabsTrigger value="Billing Info" className="text-lg md:text-xl px-4 ">Billing Info</TabsTrigger>
-          <TabsTrigger value="Invoices" className="text-lg md:text-xl px-4">Invoices</TabsTrigger>
+          <TabsTrigger value="your plan" className="text-lg md:text-xl px-4 cursor-pointer">your plan</TabsTrigger>
+          <TabsTrigger value="Billing Info" className="text-lg md:text-xl px-4 cursor-pointer">Billing Info</TabsTrigger>
+          <TabsTrigger value="Invoices" className="text-lg md:text-xl px-4 cursor-pointer">Invoices</TabsTrigger>
         </TabsList>
         <TabsContent value="your plan" >
           <div className="flex flex-col gap-2 mt-8 -mb-2">
