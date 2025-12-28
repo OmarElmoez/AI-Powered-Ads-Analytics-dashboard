@@ -30,7 +30,7 @@ const Slider = () => {
   }, [emblaApi])
 
   return (
-    <section className="bg-primary h-full px-8 py-10 relative overflow-hidden">
+    <section className="bg-neutral-600 h-full px-8 py-10 relative overflow-hidden">
       <UnionIcon className='absolute -right-3 -top-3 opacity-70' />
       <PatternIcon className='absolute -left-3 -top-3 opacity-30' />
       <ContainerIcon className='absolute right-0 -bottom-5 opacity-50' />
@@ -58,7 +58,7 @@ const Slider = () => {
                           {item.title}
                         </h2>
                       </div>
-                      <p className='font-medium lg:text-lg text-base text-slider'>
+                      <p className='font-medium lg:text-lg text-base text-neutral-300'>
                         {item.description}
                       </p>
                     </div>
@@ -73,22 +73,11 @@ const Slider = () => {
           <nav className='w-full flex justify-center items-center gap-2 mt-6'>
             {
               [0, 1, 2, 3].map((e) => (
-                <div key={e} className={cn(`h-2 w-8 rounded-4xl transition duration-150`, e === selectedIndex ? "bg-white" : "bg-pagination-dot")}></div>
+                <div key={e} className={cn(`h-2 w-8 rounded-4xl transition duration-150`, e === selectedIndex ? "bg-white" : "bg-neutral-500")}></div>
               ))
             }
           </nav>
         </div>
-        <footer className='flex flex-col gap-12 mt-auto'>
-          <div className='w-full flex justify-center items-center xl:gap-4 lg:gap-3'>
-            <p className='text-sm lg:text-lg text-white'>Lorem Ipsum</p>
-            <div className='xl:w-5 xl:h-5 w-4 h-4 rounded-full bg-white'></div>
-            <p className='text-sm lg:text-lg text-white'>Lorem Ipsum</p>
-            <div className='xl:w-5 xl:h-5 w-4 h-4  rounded-full bg-white'></div>
-            <p className='text-sm lg:text-lg text-white'>Lorem Ipsum</p>
-            <div className='xl:w-5 xl:h-5 w-4 h-4  rounded-full bg-white hidden 2xl:block'></div>
-            <p className='text-sm lg:text-lg text-white hidden 2xl:block'>Lorem Ipsum</p>
-          </div>
-        </footer>
       </div>
     </section >
   )

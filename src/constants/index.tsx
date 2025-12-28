@@ -1,8 +1,5 @@
 import { Cast, CreditCard, Handshake } from "lucide-react";
 
-
-
-
 export const LINK_SETTINGS_SIDEBAR_OWNER = [
   {
     name: "Collaborations",
@@ -20,8 +17,6 @@ export const LINK_SETTINGS_SIDEBAR_OWNER = [
     icon: <Cast />
   },
 ]
-
-
 
 export const LINK_SETTINGS_SIDEBAR_MEMBER = [
   {

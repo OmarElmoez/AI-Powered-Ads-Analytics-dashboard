@@ -37,10 +37,9 @@ export const updateUserProfile = async ({ data }: { data: TRoleValues }) => {
 
 export const createBrand = async ({ data }: { data: TSetupBrandValues }) => {
   try {
-    // {
-    //       headers: { 'Content-Type': 'multipart/form-data' }
-    //     }
-    const res = await apiClient.post('/brand', data)
+    const res = await apiClient.post('/brand', data, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
     return res.data;
   } catch (err) {
     return err as ApiError;

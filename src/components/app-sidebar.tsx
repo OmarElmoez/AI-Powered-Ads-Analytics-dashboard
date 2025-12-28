@@ -1,6 +1,5 @@
 import { LogOut, Settings, SquarePen } from "lucide-react"
-
-import { NavUser } from "@/components/nav-user"
+import NavUser from "@/components/nav-user"
 import {
   Sidebar,
   SidebarContent,

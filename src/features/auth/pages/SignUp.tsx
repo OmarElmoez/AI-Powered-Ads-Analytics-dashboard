@@ -13,6 +13,7 @@ import { signUpUser } from "@/features/auth/services";
 import { toast } from "sonner";
 import { isApiError } from "@/lib/api-helper.ts";
 import { useAuthStore } from "@/features/auth/store";
+import { useTheme } from "@/providers/Theme.tsx";
 
 const SignUp = () => {
   const form = useForm<TSignUpValues>({
@@ -24,7 +25,7 @@ const SignUp = () => {
       password: "",
     },
   })
-
+  const {theme} =  useTheme()
   const onSubmit = async (data: TSignUpValues) => {
     const res = await signUpUser({data})
 
@@ -43,7 +44,7 @@ const SignUp = () => {
 
   return (
     <section>
-      <Logo />
+      <Logo color={theme === "dark" ? "white" : "text-background"} />
       <div className='flex flex-col h-full mt-12 gap-10'>
         <div className='flex items-center gap-4'>
           <Star />
@@ -138,7 +139,7 @@ const SignUp = () => {
           <p className='text-sub-heading font-medium text-sm'>
             Already have an account ? <Link to="sign-in" className='underline'>Login</Link>
           </p>
-          <p>By proceeding, you agree to our <span className="underline font-semibold">Terms of Service</span> and <span className="underline font-semibold">Privacy Policy</span></p>
+          <p>By proceeding, you agree to our <Link to="/terms-of-services" className="underline font-semibold">Terms of Service</Link> and <Link to="/privacy-policy" className="underline font-semibold">Privacy Policy</Link></p>
         </footer >
       </div>
     </section>

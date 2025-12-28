@@ -11,11 +11,15 @@ export type TUser = {
   firstName: string,
   lastName: string,
   email: string,
-  image: string | null,
+  image: string | undefined,
   createdAt: string,
   updatedAt: string,
   role: "Owner" | "Member" | null,
   organization_type: string | null,
-  brandId: string | null,
-  agencyId: string | null
+  agencyId: string | null,
+  brand: {
+    id: string,
+    name: string,
+    logo: string
+  }
 }

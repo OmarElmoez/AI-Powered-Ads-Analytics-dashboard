@@ -1,7 +1,5 @@
 import { Card, CardAction, CardFooter, CardHeader, CardTitle } from "@/components/ui/card.tsx";
-import ShopifyIcon from '../assests/shopify-icon.svg?react'
-import GoogleIcon from '../assests/google-ads-icon.svg?react'
-import MetaIcon from '../assests/meta-logo.svg?react'
+import { MetaLogo, ShopifyLogo, GoogleAdsLogo } from "@/assets"
 import { Button } from "@/components/ui/button.tsx";
 import { useEffect, useState } from "react";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
@@ -24,15 +22,17 @@ import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils.ts";
 import { Input } from "@/components/ui/input.tsx";
-
-const ICONS = {
-  shopify: <ShopifyIcon/>,
-  google: <GoogleIcon className="w-4 h-4"/>,
-  meta: <MetaIcon/>,
-}
+import { useTheme } from "@/providers/Theme.tsx";
 
 
 const Connections = () => {
+  const {theme} = useTheme();
+
+  const ICONS = {
+    shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""}/>,
+    google: <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} />,
+    meta: <MetaLogo fill={theme === "dark" ? "white" : ""} />,
+  }
   const navigate = useNavigate()
 
   const [openDialog, setOpenDialog] = useState(false)
@@ -61,12 +61,12 @@ const Connections = () => {
   } = usePlatformAccounts(platform)
 
   useEffect(() => {
-    
+
     if (isFetchingAccountsError) {
       searchParams.delete('platform')
       navigate('/settings/connections')
     }
-    
+
     if (accounts && accounts.length > 0) {
       setOpenDialog(true)
     }
@@ -144,7 +144,7 @@ const Connections = () => {
         {/* ==================== SHOPIFY ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <ShopifyIcon className="mx-auto"/>
+            <ShopifyLogo className="mx-auto w-6 h-6"/>
             <CardTitle>Shopify</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -181,7 +181,7 @@ const Connections = () => {
         {/* ==================== GOOGLE ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <GoogleIcon className="mx-auto"/>
+            <GoogleAdsLogo className="mx-auto w-6 h-6"/>
             <CardTitle>Google Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -215,7 +215,7 @@ const Connections = () => {
         {/* ==================== META ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <MetaIcon className="mx-auto w-6 h-6"/>
+            <MetaLogo className="mx-auto w-6 h-6"/>
             <CardTitle>Meta Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -258,7 +258,8 @@ const Connections = () => {
         <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto pt-0">
           <DialogHeader className="sticky top-0 bg-white pt-6 pb-1">
             <DialogTitle>Choose your account?</DialogTitle>
-            <Input type="search" placeholder="Search by account name" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="mt-2" />
+            <Input type="search" placeholder="Search by account name" value={searchQuery}
+                   onChange={(e) => setSearchQuery(e.target.value)} className="mt-2"/>
           </DialogHeader>
           {isFetchingAccounts && <LoadingSpinner size={10}/>}
           {!isFetchingAccounts && <RadioGroup
@@ -298,14 +299,16 @@ const Connections = () => {
           <DialogHeader>
             <DialogTitle>Are you absolutely sure?</DialogTitle>
             <DialogDescription>
-              This action cannot be undone. This will permanently delete (<span className="font-bold text-black">{selectedAccountName || selectedAccountId}</span>)
+              This action cannot be undone. This will permanently delete (<span
+              className="font-bold text-black">{selectedAccountName || selectedAccountId}</span>)
               and remove its data from our servers.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpenDisconnectDialog(false)}>Cancel</Button>
-            <Button variant="destructive" className='min-w-[84px]' onClick={() => handleDisconnect(selectedAccountId)} disabled={isDisconnect}>
-              {isDisconnect ? <LoadingSpinner size={10} /> : "Confirm"}
+            <Button variant="destructive" className='min-w-[84px]' onClick={() => handleDisconnect(selectedAccountId)}
+                    disabled={isDisconnect}>
+              {isDisconnect ? <LoadingSpinner size={10}/> : "Confirm"}
             </Button>
           </DialogFooter>
         </DialogContent>
