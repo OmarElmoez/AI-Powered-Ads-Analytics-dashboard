@@ -15,7 +15,7 @@ const comparisonSchema = z.record(
 
 export const metricsSchema = z.object({
     data: z.array(metricSchema),
-    comparison: comparisonSchema,
+    comparison: z.union([comparisonSchema, z.null()]),
     source: z.string(),
 });
 

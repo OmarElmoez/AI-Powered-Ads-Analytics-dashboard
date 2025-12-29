@@ -3,7 +3,7 @@ import { apiClient } from "@/lib/axios"
 import { metricChartSchema, metricsSchema } from "../schema/metrics"
 import { format } from "date-fns"
 
-export const getMetrics = async (signal: AbortSignal, platform: string, rangeFrom: any, rangeTo: any) => {
+export const getMetrics = async (signal: AbortSignal, platform: string | null, rangeFrom: any, rangeTo: any) => {
 
     const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
     const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
@@ -23,7 +23,7 @@ export const getMetrics = async (signal: AbortSignal, platform: string, rangeFro
 }
 
 
-export const getMetricChart = async (signal: AbortSignal, platform: string, rangeFrom: any, rangeTo: any, metric: string | null) => {
+export const getMetricChart = async (signal: AbortSignal, platform: string | null, rangeFrom: any, rangeTo: any, metric: string | null) => {
 
     const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
     const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")

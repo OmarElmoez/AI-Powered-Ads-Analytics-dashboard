@@ -60,7 +60,7 @@ const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPla
   const Text = checkoutMutation?.isPending || checkoutUpgrateMutation.isPending ? "Loading ..." :
     currentPlan ? subscriptionUser?.status === "Active" ? "Cancel" : "Current" : upgrade ? "Upgrade" : "Start Free Trial";
 
-  const isDisabled = checkoutMutation.isPending || checkoutUpgrateMutation?.isPending || (subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser.status !== "Active");
+  const isDisabled = checkoutMutation.isPending || checkoutUpgrateMutation?.isPending || (subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser.status !== "Active" && subscriptionUser.status !== "Canceled");
 
   return (
     <Card className={cn("w-[300px] relative px-2",
