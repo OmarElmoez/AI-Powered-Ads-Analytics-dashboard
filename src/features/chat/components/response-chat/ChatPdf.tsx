@@ -1,4 +1,4 @@
-import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -15,6 +15,7 @@ const styles = StyleSheet.create({
 const parseMarkdown = (markdown: string) => {
     return unified().use(remarkParse).use(remarkGfm).parse(markdown);
 };
+
 
 const renderNode = (node: any, index: number): any => {
     switch (node.type) {
@@ -84,27 +85,34 @@ const renderNode = (node: any, index: number): any => {
 };
 
 const ChatPdf = ({ item }: { item: any }) => (
-    <Document>
-        <Page size="A4" style={styles.page}>
-            <Text style={styles.title}>User</Text>
-            <View style={[styles.bubble, styles.user]}>
-                <Text>{item.user}</Text>
-            </View>
+<Document>
+    <Page size="A4" style={styles.page}>
+        <Text style={styles.title}>User</Text>
+        <View style={[styles.bubble, styles.user]}>
+            <Text>{item.user}</Text>
+        </View>
 
-            <Text style={styles.title}>AI</Text>
-            <View>
-                {item?.ai?.map((aiItem: any) => {
-                    if (aiItem.text) {
-                        const ast = parseMarkdown(aiItem.text);
-                        return ast.children.map((node: any, i: number) =>
-                            renderNode(node, i)
-                        );
-                    }
-                    return null;
-                })}
-            </View>
-        </Page>
-    </Document>
+        <Text style={styles.title}>AI</Text>
+        <View>
+            {item?.ai?.map((aiItem: any, i: number) => {
+                const textNodes = aiItem.text
+                    ? parseMarkdown(aiItem.text).children.map((node: any, idx: number) => renderNode(node, idx))
+                    : null;
+
+                const chartNode = aiItem.chartImage ? (
+                    <Image key={`chart-${i}`} src={aiItem.chartImage} style={{ width: '100%', height: 250, marginBottom: 10 }} />
+                ) : null;
+
+                return (
+                    <View key={i}>
+                        {textNodes}
+                        {chartNode}
+                    </View>
+                );
+            })}
+        </View>
+    </Page>
+</Document>
 );
 
 export default ChatPdf;

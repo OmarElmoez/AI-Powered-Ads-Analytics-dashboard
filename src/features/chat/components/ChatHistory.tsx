@@ -2,17 +2,44 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 import { MoreHorizontal, Trash2 } from "lucide-react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { useChatHistory } from "../hooks/useChat"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useChatStore } from "../store/chat"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { deleteConversitions } from "../services/chat"
+import { chatKeys } from "@/lib/query-keys"
 
 const ChatHistory = () => {
     const { chatHistory, isLoadingChatHistory } = useChatHistory();
+    const [searchParams] = useSearchParams();
+    const chatId = searchParams.get("chatId");
+    const queryClient = useQueryClient();
+    const navigate = useNavigate();
     const { setisNewConversition } = useChatStore();
+
     const handleUpdateStateChat = () => {
         setisNewConversition(false);
     }
+
+
+
+    const deleteChatMutation = useMutation({
+        mutationFn: deleteConversitions,
+        onSuccess: (data) => {
+            if (data?.threadId === chatId) {
+                navigate("/")
+            }
+            queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory() })
+
+        },
+    });
+
+
+    const handleDeleteChat = (threadId: string) => {
+        deleteChatMutation.mutate(threadId)
+    }
+
 
     if (isLoadingChatHistory) return (
         <SidebarGroup className={cn("p-0 pb-2")}>
@@ -46,7 +73,7 @@ const ChatHistory = () => {
 
                             <DropdownMenuContent
                                 className="w-48 rounded-lg">
-                                <DropdownMenuItem className="p-2">
+                                <DropdownMenuItem className="p-2" onClick={() => handleDeleteChat(item?.threadId)}>
                                     <Trash2 className="text-muted-foreground" />
                                     <span>Delete Chat</span>
                                 </DropdownMenuItem>

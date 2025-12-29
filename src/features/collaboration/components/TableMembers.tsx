@@ -74,7 +74,7 @@ const TableMembers = () => {
                                 </TableCell>
 
                                 <TableCell className={cn("text-green-500 font-medium", member?.role === "Owner" ? "text-green-500" : "text-blue-400")}>
-                                    {member?.role === "Owner" ? "Staff Owner" : "Staff Member"}
+                                    {member?.role === "Owner" ? "Brand Owner" : "Brand Staff"}
                                     {member?.status === "pending" &&
                                         <>
                                             <br />

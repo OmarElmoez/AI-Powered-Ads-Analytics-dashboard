@@ -24,9 +24,9 @@ export const PromptsAPI = async (
     const queryParams = new URLSearchParams();
     queryParams.append("page", page.toString());
 
-    if (selectedCategory !== "all") {
+    // if (selectedCategory !== "all") {
         queryParams.append("category", selectedCategory);
-    }
+    // }
     return zRequest(promptSchema, promptClient.get(`/prompts?${queryParams.toString()}`, { signal }))
 
 }

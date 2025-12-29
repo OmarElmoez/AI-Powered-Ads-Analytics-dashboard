@@ -44,6 +44,7 @@ export const promptSchema = z.object({
 
 
 export const promptInitialSchema = z.object({
+    id: z.string(),
     title: z.string()
 })
 

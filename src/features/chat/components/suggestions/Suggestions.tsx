@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/button";
 import { useSearchParams } from "react-router-dom";
 
 
-const Suggestions = ({ sendMessage, setOpenMoreSuggestions }: { sendMessage: (question: string) => void, setOpenMoreSuggestions: (open: boolean) => void }) => {
+const Suggestions = ({
+  sendMessage,
+  setOpenMoreSuggestions
+}: {
+  sendMessage: (question: string, promptId?: string) => void,
+  setOpenMoreSuggestions: (open: boolean) => void
+}) => {
+  
   const { data } = useInitialPrompts();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
@@ -13,7 +20,7 @@ const Suggestions = ({ sendMessage, setOpenMoreSuggestions }: { sendMessage: (qu
     <section className="flex flex-col items-center relative  pb-25 ">
       <ShadcnSuggestions className="w-full justify-center flex-wrap">
         {data?.map((item, index) => (
-          <Suggestion key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title)} />
+          <Suggestion key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title, item.id)} />
         ))}
 
 

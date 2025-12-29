@@ -5,9 +5,8 @@ import { useQuery } from "@tanstack/react-query"
 import { getInformationBilling } from "../services"
 import { billingKeys } from "@/lib/query-keys"
 import type { TResponseBilling } from "../types"
-import { BILLING_PLANS } from "../constants"
-import PlanCard from "../components/PlanCard"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
+import PlansList from "../components/PlansList"
 
 const Billing = () => {
   const { data, isLoading } = useQuery<TResponseBilling>({
@@ -16,7 +15,7 @@ const Billing = () => {
   });
 
   if (isLoading) return (
-    <LoadingSpinner/>
+    <LoadingSpinner />
   )
 
 
@@ -34,13 +33,20 @@ const Billing = () => {
         <TabsContent value="your plan" >
           <div className="flex flex-col gap-2 mt-8 -mb-2">
             <h4 className="text-xl font-medium">Your plan</h4>
-            <p className="text-muted-foreground">Your workspace is currently on the Essentials Plan</p>
+            <p className="text-muted-foreground">Your workspace is currently on the {data?.subscription?.planType} Plan</p>
           </div>
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mt-[54px] ">
-            {BILLING_PLANS.map((plan) => (
-              <PlanCard plan={plan} mode={"monthly"} key={plan.title} upgrade={true} />
-            ))}
-          </section>
+          <Tabs defaultValue="monthly" className="mt-10 items-center">
+            <TabsList >
+              <TabsTrigger value="monthly">Monthly</TabsTrigger>
+              <TabsTrigger value="annually">Annually</TabsTrigger>
+            </TabsList>
+            <TabsContent value="annually">
+              <PlansList mode="annually" />
+            </TabsContent>
+            <TabsContent value="monthly">
+              <PlansList mode="monthly" />
+            </TabsContent>
+          </Tabs>
 
         </TabsContent>
         <TabsContent value="Billing Info">

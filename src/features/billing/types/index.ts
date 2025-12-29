@@ -28,6 +28,12 @@ export type TCheckoutVariables = {
     interval: "Monthly" | "Yearly";
 };
 
+export type TUpgradeVariables = {
+    planTitle?: string;
+    interval?: "Monthly" | "Yearly";
+};
+
+
 export type TSubscriptionUser = {
     id: string,
     brandId: string,
@@ -35,6 +41,7 @@ export type TSubscriptionUser = {
     planType: TSubscriptionPlan,
     seatsNumber: number,
     availableSeats: number,
+    billingInterval: string,
     currentPeriodEnd: string,
     trialEndDate: string,
     trialDaysRemaining: number,
