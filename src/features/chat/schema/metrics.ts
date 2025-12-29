@@ -1,23 +1,28 @@
 import z from "zod";
 
-const metricSchema = z.record(z.string(), z.number());
 
-const comparisonValueSchema = z.object({
+
+const comparisonSchema = z.object({
     value: z.number(),
     direction: z.enum(["up", "down"]),
 });
 
-const comparisonSchema = z.record(
-    z.string(),
-    comparisonValueSchema
-);
-
+const metricItemSchema = z.object({
+    metric: z.string(),
+    display_name: z.string(),
+    stands_for: z.string(),
+    summary: z.string(),
+    value: z.number(),
+    type: z.string(),
+    unit: z.string(),
+    comparison: comparisonSchema,
+});
 
 export const metricsSchema = z.object({
-    data: z.array(metricSchema),
-    comparison: z.union([comparisonSchema, z.null()]),
+    data: z.array(metricItemSchema),
     source: z.string(),
 });
+
 
 
 

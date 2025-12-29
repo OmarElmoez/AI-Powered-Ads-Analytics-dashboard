@@ -17,6 +17,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import SuggestionsPopver from './suggestions/SuggestionsPopver';
+import { useChatStore } from '../store/chat';
 
 type ChatInputProps = {
   question: string;
@@ -24,8 +25,6 @@ type ChatInputProps = {
   sendMessage: (question: string) => Promise<void>;
   status: "submitted" | "streaming" | "ready" | "error",
   models: TAiModels[] | undefined,
-  model: string,
-  setModel: Dispatch<SetStateAction<string>>,
   controllerRef: RefObject<AbortController | null>,
   openMoreSuggestions: boolean,
   setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
@@ -37,8 +36,6 @@ const ChatInput = ({
   sendMessage,
   status,
   models,
-  model,
-  setModel,
   controllerRef,
   openMoreSuggestions,
   setOpenMoreSuggestions
@@ -46,6 +43,7 @@ const ChatInput = ({
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { isMobileSidebar, state } = useSidebar();
+  const { model, setModel } = useChatStore();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
@@ -102,8 +100,8 @@ const ChatInput = ({
 
   return (
     <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5 bg-background',
-        !isMobileSidebar ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
-      )}>
+      !isMobileSidebar ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
+    )}>
 
       <div
         ref={containerRef}

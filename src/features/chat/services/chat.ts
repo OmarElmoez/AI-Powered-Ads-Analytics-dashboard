@@ -110,3 +110,9 @@ export const getConversitions = async (signal: AbortSignal, chatId: string | nul
         apiClient.get(`/agent/chat/${chatId}`, { signal })
     )
 }
+
+
+export const deleteConversitions = async (threadId: string) => {
+    const res = await apiClient.delete(`/agent/chat/${threadId}`);
+    return res.data
+}
