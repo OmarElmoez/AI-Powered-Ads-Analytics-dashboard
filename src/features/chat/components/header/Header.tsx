@@ -11,11 +11,12 @@ import { useAuthStore } from "@/features/auth/store";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import MetricsCards from "../Metrics/MetricsCards";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 
 const Header = () => {
   const isMatch = useMatch("/");
   const { user } = useAuthStore()
-  const { isMobileSidebar, state } = useSidebar();
+  const { isMobile, state, setOpen } = useSidebar();
   const [showNavbar, setShowNavbar] = useState(true);
   const [isFixed, setIsFixed] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -48,18 +49,30 @@ const Header = () => {
   if (isMatch)
     return (
       <header className={cn(" z-50 transition-transform duration-300",
-        !isMobileSidebar && isFixed ? state === "collapsed" ? "fixed w-[calc(100%-var(--sidebar-width-icon))]" : "fixed w-[calc(100%-var(--sidebar-width))]" : "w-full",
+        !isMobile && isFixed ? state === "collapsed" ? "fixed w-[calc(100%-var(--sidebar-width-icon))]" : "fixed w-[calc(100%-var(--sidebar-width))]" : "w-full",
         showNavbar ? "translate-y-0" : "-translate-y-[200%]",
 
       )}>
         <div
           className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+          {isMobile && <TooltipProvider delayDuration={200}>
+              <Tooltip>
+                  <TooltipTrigger asChild>
+                      <button
+                          className="rounded-md hover:bg-muted transition"
+                          aria-label="Close sidebar"
+                          onClick={() => setOpen(true)}
+                      >
+                          <SidebarTrigger className="-ml-1 hover:cursor-e-resize"/>
+                      </button>
+                  </TooltipTrigger>
+
+                  <TooltipContent side="bottom">
+                      Open sidebar
+                  </TooltipContent>
+              </Tooltip>
+          </TooltipProvider>}
           <div className="flex items-center gap-2">
-            <SidebarTrigger className="-ml-1" />
-            <Separator
-              orientation="vertical"
-              className="mr-2 data-[orientation=vertical]:h-4"
-            />
             {user?.organization_type !== 'Brand' && <BrandsDropdown />}
             <PlatformSelect />
           </div>
