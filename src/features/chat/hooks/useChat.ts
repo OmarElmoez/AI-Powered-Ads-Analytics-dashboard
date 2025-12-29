@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
+import { toast } from "sonner";
 
 
 export type TMessages = {
@@ -22,12 +23,11 @@ export type TMessages = {
 export const useChat = () => {
     const controllerRef = useRef<AbortController | null>(null);
     const queryClient = useQueryClient();
-    const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition } = useChatStore();
+    const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition, model, setModel } = useChatStore();
     const [searchParams, setSearchParams] = useSearchParams();
     const scrollRef = useRef(false);
     let chatId = searchParams.get("chatId");
     const [status, setStatus] = useState<'submitted' | 'streaming' | 'ready' | 'error'>('ready');
-    const [model, setModel] = useState<string>("");
 
 
     useEffect(() => {
@@ -63,7 +63,11 @@ export const useChat = () => {
 
 
     const sendMessage = async (question: string) => {
-        if (!question || !model) return;
+        if (!question) return;
+        if (!model) {
+            toast.error("please select model ai")
+            return
+        }
         let requireRefetch = false;
         if (!chatId) {
             chatId = `user-${crypto.randomUUID()}`;

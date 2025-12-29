@@ -15,6 +15,9 @@ import { ChevronDown, ChevronUp, TrendingDown, TrendingUpIcon } from "lucide-rea
 import FaildLoadData from "@/components/shared/FaildLoadData"
 import NotConnectedMetrics from "./NotConnectedMetrics"
 import { useGetPlatformsConnection } from "@/features/connections/hooks"
+import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
+import { TooltipTrigger } from "@radix-ui/react-tooltip"
+// import { useScrollNavbar } from "../../hooks/useScrollNavbar"
 
 const MetricsCards = () => {
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
@@ -22,82 +25,105 @@ const MetricsCards = () => {
   const { metrics, isLoading, isError, refetch } = useMetrices();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const { dataPlatformConnections } = useGetPlatformsConnection();
+  const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
+  // const {show , isFixed} = useScrollNavbar();
 
-
-  if (!dataPlatformConnections || dataPlatformConnections.length === 0)
+  if (isLoading || isLoadingPlatformConnections)
     return (
-      <section>
-        <NotConnectedMetrics />
+      <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
+        <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
 
-  if (isLoading)
+
+  if (!dataPlatformConnections || dataPlatformConnections?.length === 0)
     return (
-      <section>
-        <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px] "} />
+      <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
+        <NotConnectedMetrics />
       </section>
     )
 
   if (isError)
     return (
-      <section>
+      <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
         <FaildLoadData refetch={refetch} />
       </section>
     )
-  if (metrics?.data?.length === 0 || metrics?.comparison === null) return (
-    <section className={cn(chatId && "transition-all duration-300", "flex justify-center items-center text-xl")}>
+
+  if (metrics?.data?.length === 0) return (
+    <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14", "flex justify-center items-center text-xl")}>
       Not Found Data
     </section>
   )
 
   return (
-    <section>
-      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full", chatId && "mx-auto w-fit")}>
-        {metrics?.data[0] && Object.entries(metrics?.data[0]).slice(0, chatId && !expandMatrics ? 4 : undefined).map(([key, value]) => {
-          const percentageCompare = metrics?.comparison && metrics?.comparison[key]?.value;
-          const isIncrease = metrics?.comparison && metrics?.comparison[key]?.direction === "up" ? true : false
+    <section className={cn("z-50 ", chatId && "bg-red-500 flex justify-center")}>
+      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full", chatId && "mx-auto fixed w-fit -mt-5 md:-mt-14 transition-all")}>
+        {metrics?.data?.slice(0, chatId && !expandMatrics ? 4 : undefined).map((item) => {
+          const percentageCompare = item?.comparison && item?.comparison?.value;
+          const isIncrease = item?.comparison && item?.comparison?.direction === "up" ? true : false
           const isPositive = percentageCompare && percentageCompare > 0;
+
           return (
-            <Card
-              key={key}
-              className={cn("cursor-pointer py-3", chatId && "py-2! pr-3", metricDataOpen === key && "border border-muted-foreground")}
-              onClick={() => setMetricDataOpen(key)}
+            <Tooltip
+              key={item?.metric}
             >
-              <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2 px-4 md:px-6")}>
-                <CardTitle className="text-xs md:text-sm font-medium truncate ">{key || ""}</CardTitle>
 
-              </CardHeader>
-              <CardContent className={cn("flex items-center justify-between -mt-7 px-4 md:px-6")}>
-                <div className={cn("text-xs sm:text-md md:text-xl font-bold", chatId && "text-lg")}>{value?.toFixed(2) || ""}</div>
-                <div className="flex gap-1 sm:gap-2 items-center">
-                  {isIncrease ?
-                    <TrendingUpIcon className="w-3 h-3 sm:h-4 sm:w-4 text-green-500" /> :
-                    <TrendingDown className="w-3 h-3 sm:h-4 sm:w-4 text-red-500" />
-                  }
+              <TooltipTrigger asChild>
+                <Card
+                  className={cn("cursor-pointer py-3", chatId && "py-2! pr-3", metricDataOpen === item?.metric && "border border-muted-foreground")}
+                  onClick={() => setMetricDataOpen(item?.metric)}
+                >
+                  <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2 px-4 md:px-6")}>
+                    <CardTitle className="text-xs md:text-sm font-medium truncate ">{item?.display_name || ""}</CardTitle>
 
-                  <p className="text-xs text-muted-foreground">
-                    {isPositive ? "+" : ""}{percentageCompare && percentageCompare.toFixed(2)}%
-                  </p>
-                </div>
+                  </CardHeader>
+                  <CardContent className={cn("flex items-center justify-between -mt-7 px-4 md:px-6")}>
+                    <div className={cn("text-xs sm:text-md md:text-xl font-bold", chatId && "text-lg")}>{item?.value?.toFixed(2) || ""}</div>
+                    <div className="flex gap-1 sm:gap-2 items-center">
+                      {isIncrease ?
+                        <TrendingUpIcon className="w-3 h-3 sm:h-4 sm:w-4 text-green-500" /> :
+                        <TrendingDown className="w-3 h-3 sm:h-4 sm:w-4 text-red-500" />
+                      }
 
-              </CardContent>
-            </Card>
+                      <p className="text-xs text-muted-foreground">
+                        {isPositive ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
+                      </p>
+                    </div>
+
+                  </CardContent>
+                </Card>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>
+                  <span className="text-lg">Stands for : </span>
+                  <span>{item?.stands_for}</span>
+                </p>
+
+                <p>
+                  <span className="text-lg">Summary : </span>
+                  <span>{item?.summary}</span>
+                </p>
+              </TooltipContent>
+            </Tooltip>
           )
 
         })}
+
+
+        {chatId &&
+          <div className="mt-0.5 col-span-full text-center">
+            <Button variant={"ghost"} onClick={() => setExpandMatrics(!expandMatrics)}>
+              {
+                expandMatrics ? <ChevronUp /> : <ChevronDown />
+              }
+
+            </Button>
+          </div>
+        }
+
       </div>
 
-      {chatId &&
-        <div className="text-center mt-0.5">
-          <Button variant={"ghost"} onClick={() => setExpandMatrics(!expandMatrics)}>
-            {
-              expandMatrics ? <ChevronUp /> : <ChevronDown />
-            }
-
-          </Button>
-        </div>
-      }
 
       {metricDataOpen && <MetricsChart metricDataOpen={metricDataOpen} setMetricDataOpen={setMetricDataOpen} />}
 

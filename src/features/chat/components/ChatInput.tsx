@@ -17,6 +17,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import SuggestionsPopver from './suggestions/SuggestionsPopver';
+import { useChatStore } from '../store/chat';
 
 type ChatInputProps = {
   question: string;
@@ -24,8 +25,6 @@ type ChatInputProps = {
   sendMessage: (question: string) => Promise<void>;
   status: "submitted" | "streaming" | "ready" | "error",
   models: TAiModels[] | undefined,
-  model: string,
-  setModel: Dispatch<SetStateAction<string>>,
   controllerRef: RefObject<AbortController | null>,
   openMoreSuggestions: boolean,
   setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
@@ -37,8 +36,6 @@ const ChatInput = ({
   sendMessage,
   status,
   models,
-  model,
-  setModel,
   controllerRef,
   openMoreSuggestions,
   setOpenMoreSuggestions
@@ -48,6 +45,7 @@ const ChatInput = ({
   const { isMobile, state } = useSidebar();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
+  const {model , setModel} = useChatStore();
   const chatId = searchParams.get("chatId");
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {

@@ -13,10 +13,15 @@ export const createCheckoutApi = async (planType: string, interval: "Monthly" | 
 }
 
 
-export const upgradeSubscriptionApi = async () => {
-    const res = await apiClient.post('/stripe/portal', {
+export const upgradeSubscriptionApi = async (planType: string | undefined, interval: "Monthly" | "Yearly" | undefined) => {
+    const data = planType && interval ? {
         "returnUrl": `${import.meta.env.VITE_FRONT_URL}/settings/billing`,
-    })
+        "planType": planType,
+        "interval": interval
+    } : {
+        "returnUrl": `${import.meta.env.VITE_FRONT_URL}/settings/billing`,
+    }
+    const res = await apiClient.post('/stripe/portal', data)
     return res.data;
 }
 
