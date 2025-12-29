@@ -2,65 +2,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckMark } from "../../auth/assets"
 import { cn } from "@/lib/utils.ts";
 import { Separator } from "@/components/ui/separator.tsx";
-import type { BillingPlan, BillingPlanMode, TCheckoutResponse, TCheckoutVariables } from "../types";
-import { Button } from "@/components/ui/button";
-import { createCheckoutApi, upgradeSubscriptionApi } from "../services";
-import { useMutation } from "@tanstack/react-query";
-import { useSubscription } from "../hooks";
-import { useNavigate } from "react-router-dom";
+import type { BillingPlan, BillingPlanMode} from "../types";
+import { useMatch } from "react-router-dom";
+import ActionPlans from "./ActionPlans";
+import ActionBilling from "./ActionBilling";
 
 
-const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPlanMode, upgrade?: boolean }) => {
-  const { subscriptionUser } = useSubscription();
-  const navigate = useNavigate();
+const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) => {
+  const isMatch = useMatch("/plans");
   const isAnnually = mode === 'annually';
 
-  const checkoutMutation = useMutation<
-    TCheckoutResponse,
-    Error,
-    TCheckoutVariables
-  >({
-    mutationFn: ({ planTitle, interval }) => createCheckoutApi(planTitle, interval),
-    onSuccess: (data) => {
-      if (data?.url) {
-        window.location.href = data.url;
-      }
-    },
-    onError: (error) => {
-      if (error?.message === "Brand not found") {
-        navigate('/auth/setup-brand');
-      } else if (error?.message === "Insufficient role permissions") {
-        navigate('/auth/organization-type');
-      }
-    }
-  });
 
-  const checkoutUpgrateMutation = useMutation({
-    mutationFn: () => upgradeSubscriptionApi(),
-    onSuccess: (data: TCheckoutResponse) => {
-      if (data?.url) {
-        window.location.href = data.url;
-      }
-    }
-  });
-
-  const handleCheckout = async () => {
-    if (!upgrade) {
-      const interval = mode === "monthly" ? "Monthly" : "Yearly"
-      checkoutMutation.mutate({
-        planTitle: plan.title,
-        interval
-      });
-    } else {
-      checkoutUpgrateMutation.mutate();
-    }
-  }
-
-  const currentPlan = subscriptionUser && subscriptionUser.status !== "Canceled" && subscriptionUser.planType === plan.title;
-  const Text = checkoutMutation?.isPending || checkoutUpgrateMutation.isPending ? "Loading ..." :
-    currentPlan ? subscriptionUser?.status === "Active" ? "Cancel" : "Current" : upgrade ? "Upgrade" : "Start Free Trial";
-
-  const isDisabled = checkoutMutation.isPending || checkoutUpgrateMutation?.isPending || (subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser.status !== "Active");
 
   return (
     <Card className={cn("w-[300px] relative px-2",
@@ -85,13 +37,9 @@ const PlanCard = ({ plan, mode, upgrade }: { plan: BillingPlan, mode: BillingPla
           </div>
         </section>
 
-        <Button
-          className={cn("w-full h-[50px]  cursor-pointer", currentPlan && "bg-green-600 dark:bg-green-700 hover:bg-green-500 dark:hover:bg-green-600")}
-          onClick={handleCheckout}
-          disabled={isDisabled}
-        >
-          {Text}
-        </Button>
+
+        {isMatch ? <ActionPlans mode={mode} plan={plan} /> : <ActionBilling mode={mode} plan={plan} />}
+
 
         <Separator />
 

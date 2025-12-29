@@ -21,24 +21,33 @@ export const streamMessage = async (
     onTool: (content: string) => void,
     onChart: (chart: string) => void,
     rangeFrom: any,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    promptId?: string
 ) => {
     const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
     const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
     const accessToken = useAuthStore.getState().accessToken
+    const data = promptId ? {
+        threadId: chatId,
+        model: model,
+        startDate: startFrom,
+        endDate: endFrom,
+        expertPromptId: promptId
+
+    } : {
+        message,
+        threadId: chatId,
+        model: model,
+        startDate: startFrom,
+        endDate: endFrom,
+    }
     const res = await fetch(`${import.meta.env.VITE_API_URL}/agent/stream`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${accessToken}`,
         },
-        body: JSON.stringify({
-            message,
-            threadId: chatId,
-            model: model,
-            startDate: startFrom,
-            endDate: endFrom
-        }),
+        body: JSON.stringify(data),
         signal
     });
 
@@ -109,4 +118,10 @@ export const getConversitions = async (signal: AbortSignal, chatId: string | nul
         conversitonListSchema,
         apiClient.get(`/agent/chat/${chatId}`, { signal })
     )
+}
+
+
+export const deleteConversitions = async (threadId: string) => {
+    const res = await apiClient.delete(`/agent/chat/${threadId}`);
+    return res.data
 }

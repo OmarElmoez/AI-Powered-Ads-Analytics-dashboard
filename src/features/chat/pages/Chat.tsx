@@ -7,12 +7,13 @@ import ResponseChat from "../components/response-chat/ResponseChat";
 import { useChat } from "../hooks/useChat";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "../store/chat";
+import WelcomMessages from "../components/WelcomMessages";
 
 const ChatPage = () => {
   const [question, setQuestion] = useState("");
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const { sendMessage, status, models, model, setModel, controllerRef } = useChat();
+  const { sendMessage, status, models ,  controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const { setMessages } = useChatStore();
 
@@ -23,30 +24,28 @@ const ChatPage = () => {
   }, [chatId])
 
   return (
-      <div className={cn("flex flex-col justify-between h-full ")}>
+    <div className={cn("flex flex-col justify-between h-full ")}>
         <MetricsCards />
+      {
+        chatId && <ResponseChat />
+      }
 
-        {
-          chatId && <ResponseChat />
-        }
-
-        <div className="max-w-full">
-          {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
-          <ChatInput
-            question={question}
-            setQuestion={setQuestion}
-            sendMessage={sendMessage}
-            status={status}
-            models={models}
-            model={model}
-            setModel={setModel}
-            controllerRef={controllerRef}
-            openMoreSuggestions={openMoreSuggestions}
-            setOpenMoreSuggestions={setOpenMoreSuggestions}
-          />
-        </div>
-
+      <div className="max-w-full">
+        {!chatId && <WelcomMessages />}
+        {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
+        <ChatInput
+          question={question}
+          setQuestion={setQuestion}
+          sendMessage={sendMessage}
+          status={status}
+          models={models}
+          controllerRef={controllerRef}
+          openMoreSuggestions={openMoreSuggestions}
+          setOpenMoreSuggestions={setOpenMoreSuggestions}
+        />
       </div>
+
+    </div>
   )
 }
 

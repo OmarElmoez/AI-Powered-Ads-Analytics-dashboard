@@ -14,8 +14,8 @@ export const passwordSchema = z.string()
 
 // ======================= Sign-UP =======================
 export const signUpSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required").max(255),
-  lastName: z.string().trim().min(1, "Last name is required").max(255),
+  firstName: z.string().trim().min(1, "First name is required").max(20),
+  lastName: z.string().trim().min(1, "Last name is required").max(20),
   email: z.email({
     message: "Invalid email address",
   }),
@@ -43,3 +43,13 @@ export const setupBrandSchema = z.object({
   logo: z.file().optional(),
 })
 export type TSetupBrandValues = z.infer<typeof setupBrandSchema>
+
+// ======================= Reset Password =======================
+export const resetPasswordSchema = z
+.object({
+  email: z.email({ message: "Invalid email address" }),
+  newPassword: passwordSchema,
+  reEnteredPassword: z.string(),
+})
+.refine((data) => data.newPassword === data.reEnteredPassword, { path: ["reEnteredPassword"], message: "password and confirm password do not match" });
+export type TResetPasswordValues = z.infer<typeof resetPasswordSchema>

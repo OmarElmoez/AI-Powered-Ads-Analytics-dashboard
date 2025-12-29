@@ -3,7 +3,7 @@ import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAx
 
 
 
-const ChartChat = ({ chart }: { chart: any }) => {
+const ChartChat = ({ chart, id }: { chart: any, id: string }) => {
     let data;
     let parsed;
     let firstKey: string | undefined;
@@ -46,7 +46,7 @@ const ChartChat = ({ chart }: { chart: any }) => {
     switch (parsed?.type) {
         case "line":
             return (
-                <div className="w-full mb-20">
+                <div className="w-full mb-20" id={id}>
                     <ChartContainer config={{}} className="w-full h-[250px]">
                         <LineChart
                             accessibilityLayer
@@ -75,7 +75,7 @@ const ChartChat = ({ chart }: { chart: any }) => {
             )
         case "pie":
             return (
-                <div className="w-full  flex justify-center items-center mb-20">
+                <div className="w-full  flex justify-center items-center mb-20" id={id}>
                     <ChartContainer config={{}} className="aspect-square w-80 h-80 ">
                         <PieChart>
                             <ChartTooltip
@@ -103,8 +103,8 @@ const ChartChat = ({ chart }: { chart: any }) => {
 
         case "default":
             return (
-                <div >
-                    <ChartContainer config={{}} className="h-[400px] w-fit mb-20">
+                <div id={id}>
+                    <ChartContainer config={{}} className="h-[400px] w-fit mb-20" >
                         <BarChart
                             accessibilityLayer
                             data={data}

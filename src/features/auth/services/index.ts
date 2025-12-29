@@ -26,9 +26,19 @@ export const signInUser = async ({ data }: { data: TSignInValues }): Promise<TSi
   }
 }
 
-export const updateUserProfile = async ({ data }: { data: TRoleValues }) => {
+export const updateUserProfile = async ({ data }: { data: TRoleValues | {image: File} }) => {
   try {
-    const res = await apiClient.patch('/user-profile/update', data)
+    let payload: FormData | TRoleValues
+
+    if ('image' in data) {
+      payload = new FormData()
+      payload.append('image', data.image)
+    } else {
+      payload = data
+    }
+    const res = await apiClient.patch('/user-profile/update', payload, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
     return res.data;
   } catch (err) {
     return err as ApiError;
@@ -58,6 +68,28 @@ export const getCurrentUser = async (): Promise<TUser> => {
 export const authenticateGoogleUser = async () => {
   try {
     const res = await apiClient.post('/auth/authnticate-google-user');
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
+
+export const forgetPassword = async ({ email }: { email: string }) => {
+  try {
+    const res = await apiClient.post('/auth/forget-password', { email });
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
+
+type TResetPasswordResponse = {
+  successMessage: string
+}
+
+export const resetPassword = async ({newPassword, reEnteredPassword, resetToken}: {newPassword: string, reEnteredPassword: string, resetToken: string}): Promise<TResetPasswordResponse | ApiError> => {
+  try {
+    const res = await apiClient.post(`/auth/reset-password?reset-token=${resetToken}`, { newPassword, reEnteredPassword });
     return res.data;
   } catch (err) {
     return err as ApiError;

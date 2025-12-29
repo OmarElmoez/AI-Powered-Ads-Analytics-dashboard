@@ -4,11 +4,12 @@ import { endOfMonth, startOfMonth, subMonths } from "date-fns";
 import type { TMessages } from "../hooks/useChat";
 
 type ChatStore = {
-    platform: string;
+    platform: string | null;
     rangeFrom: Range[];
     rangeTo: Range[];
     messages: TMessages[];
     isNewConversition: boolean
+    model: string
 
     setPlatform: (platform: string) => void;
     setRangeFrom: (range: Range[]) => void;
@@ -16,15 +17,17 @@ type ChatStore = {
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void
+    setModel: (val: string) => void
 };
 
 const now = new Date();
 const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
-    platform: "ecomm_health",
+    platform: null,
     messages: [],
     isNewConversition: false,
+    model: "",
     rangeFrom: [
         {
             startDate: startOfMonth(now),
@@ -43,6 +46,7 @@ export const useChatStore = create<ChatStore>((set) => ({
 
     setPlatform: (platform) => set({ platform }),
     setMessages: (messages) => set({ messages }),
+    setModel: (model) => set({ model }),
     updateLastMessage: (updater) =>
         set((state) => {
             const last = state.messages[state.messages.length - 1];

@@ -62,8 +62,12 @@ const Slider = () => {
                         {item.description}
                       </p>
                     </div>
-                    <div className="flex justify-center items-center my-auto">
-                      <img src={item.image} alt="platform image" />
+                    <div className="flex justify-center items-center my-auto w-full h-full max-h-[400px] overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt="platform image"
+                        className="w-full h-full object-contain"
+                      />
                     </div>
                   </article >
                 </CarouselItem>
@@ -72,7 +76,7 @@ const Slider = () => {
           </Carousel>
           <nav className='w-full flex justify-center items-center gap-2 mt-6'>
             {
-              [0, 1, 2, 3].map((e) => (
+              [0, 1, 2].map((e) => (
                 <div key={e} className={cn(`h-2 w-8 rounded-4xl transition duration-150`, e === selectedIndex ? "bg-white" : "bg-neutral-500")}></div>
               ))
             }

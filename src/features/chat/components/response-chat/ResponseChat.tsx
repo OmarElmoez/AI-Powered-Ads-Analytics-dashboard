@@ -11,7 +11,9 @@ import ChartChat from "./ChartChat";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "../../store/chat";
-
+import { pdf } from "@react-pdf/renderer";
+import ChatPdf from "./ChatPdf";
+import { toPng } from 'html-to-image';
 
 const ResponseChat = () => {
 
@@ -27,6 +29,32 @@ const ResponseChat = () => {
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 1500);
   };
+
+
+  const handleDownloadPdf = async (item: any, index: number) => {
+    const aiItems = item.ai;
+    for (let i = 0; i < aiItems.length; i++) {
+      if (aiItems[i].chart) {
+        const chartNode = document.getElementById(`index-chart-${index}-${i}`);
+        if (chartNode) {
+          const dataUrl = await toPng(chartNode, {
+            pixelRatio: 2,
+            backgroundColor: '#fff',
+          });
+          aiItems[i].chartImage = dataUrl;
+        }
+      }
+    }
+
+    const blob = await pdf(<ChatPdf item={item} />).toBlob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `chat-${index + 1}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
 
 
   const { conversition, isLoadingConversition } = useGetConversitions();
@@ -76,7 +104,6 @@ const ResponseChat = () => {
 
   }, [conversition]);
 
-
   if (isLoadingConversition)
     return (
       <div className="flex flex-col gap-4 min-h-[80vh]  pt-6 w-full  overflow-y-auto pb-56">
@@ -90,14 +117,19 @@ const ResponseChat = () => {
     <div className="flex flex-col gap-4 min-h-[80vh]  pt-0 w-full  overflow-y-auto pb-56">
       {messages?.map((item, index) => (
         <Fragment key={index}>
+
           <Message from="user">
             <MessageAvatar src="https://github.com/dovazencot.png" name="User" />
             <MessageContent>
               {item?.user}
             </MessageContent>
           </Message>
+
           <Message from="assistant" className="relative items-start">
-            <div className="flex flex-col">
+            <div
+              className="flex flex-col"
+              id={`pdf-message-${index}`}
+            >
               {item?.ai?.map((item, idx) => {
                 if (item?.text !== null)
                   return (
@@ -108,7 +140,7 @@ const ResponseChat = () => {
 
                 if (item?.chart !== null)
                   return (
-                    <ChartChat key={idx} chart={item?.chart} />
+                    <ChartChat key={idx} chart={item?.chart} id={`index-chart-${index}-${idx}`} />
                   )
               })}
 
@@ -116,8 +148,11 @@ const ResponseChat = () => {
               {item?.isLoading && <AnimationResponse />}
               {!item?.isLoading && item?.isFinished &&
                 <Actions className="mt-2">
-                  <Action label="Pdf" tooltip="Export Pdf">
-                    <Download  className="size-4" />
+                  <Action
+                    tooltip="Export Pdf"
+                    onClick={() => handleDownloadPdf(item, index)}
+                  >
+                    <Download className="size-4" />
                   </Action>
                   <Action label="Copy" tooltip="Copy" onClick={() => handleCopy(item?.ai, index)}>
                     {copiedIndex === index ? (
@@ -133,6 +168,7 @@ const ResponseChat = () => {
             </div>
             <img src={LogoCollapse} alt="AI" />
           </Message>
+
         </Fragment>
       ))}
 

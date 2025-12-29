@@ -8,13 +8,14 @@ import { CARD_COLORS, CATEGORY } from "../../constants"
 import { usePrompts } from "../../hooks/usePrompts"
 
 const SuggestionsPopver = ({
-    openٍMoreSuggestions,
+    openMoreSuggestions,
     setOpenMoreSuggestions,
-    sendMessage }: {
-        openٍMoreSuggestions: boolean,
-        setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
-        sendMessage: (question: string) => void
-    }) => {
+    sendMessage
+}: {
+    openMoreSuggestions: boolean,
+    setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
+    sendMessage: (question: string, promptId?:string) => void
+}) => {
 
     const {
         setPage,
@@ -24,13 +25,13 @@ const SuggestionsPopver = ({
         isLoading,
         currentPage,
         totalPages
-    } = usePrompts(openٍMoreSuggestions);
+    } = usePrompts(openMoreSuggestions);
 
     return (
         <section className={cn("bg-popover absolute bottom-10  shadow w-full",
             "px-6 translate-y-10  rounded-t-xl transition-all border-t duration-300",
-            openٍMoreSuggestions && "max-h-[90vh] overflow-y-auto p-6 opacity-100",
-            !openٍMoreSuggestions && "h-0 py-0 overflow-hidden opacity-0"
+            openMoreSuggestions && "max-h-[90vh] overflow-y-auto p-6 opacity-100",
+            !openMoreSuggestions && "h-0 py-0 overflow-hidden opacity-0"
         )}>
 
             <h4 className="font-medium text-lg text-start mb-7">Get started with Prompt library</h4>
@@ -60,7 +61,7 @@ const SuggestionsPopver = ({
                             <Card key={item.id}
                                 onClick={() => {
                                     setOpenMoreSuggestions(false);
-                                    sendMessage(item?.title)
+                                    sendMessage(item?.title, item?.id)
                                 }}
                                 className="cursor-pointer"
                             >

@@ -11,7 +11,7 @@ export const BILLING_PLANS: BillingPlan[] = [
             text: "/month"
         },
         annually: {
-            current_price: 0,
+            current_price: 2388,
             previous_price: 0,
             text: "/year"
         },
@@ -31,7 +31,7 @@ export const BILLING_PLANS: BillingPlan[] = [
             text: "/month"
         },
         annually: {
-            current_price: 279,
+            current_price: 4188,
             previous_price: 349,
             text: "/year",
             discount_percentage: 20
@@ -53,7 +53,7 @@ export const BILLING_PLANS: BillingPlan[] = [
             text: "/month"
         },
         annually: {
-            current_price: 950,
+            current_price: 5988,
             previous_price: 1188,
             text: "/year",
             discount_percentage: 20
@@ -74,7 +74,7 @@ export const BILLING_PLANS: BillingPlan[] = [
             text: "/month"
         },
         annually: {
-            current_price: 950,
+            current_price: 10788,
             previous_price: 1188,
             text: "/year",
             discount_percentage: 20
