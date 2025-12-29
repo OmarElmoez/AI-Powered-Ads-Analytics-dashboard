@@ -62,8 +62,12 @@ const Slider = () => {
                         {item.description}
                       </p>
                     </div>
-                    <div className="flex justify-center items-center my-auto">
-                      <img src={item.image} alt="platform image" />
+                    <div className="flex justify-center items-center my-auto w-full h-full max-h-[400px] overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt="platform image"
+                        className="w-full h-full object-contain"
+                      />
                     </div>
                   </article >
                 </CarouselItem>
