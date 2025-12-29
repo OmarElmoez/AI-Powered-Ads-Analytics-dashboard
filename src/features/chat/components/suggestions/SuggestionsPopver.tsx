@@ -10,11 +10,12 @@ import { usePrompts } from "../../hooks/usePrompts"
 const SuggestionsPopver = ({
     openMoreSuggestions,
     setOpenMoreSuggestions,
-    sendMessage }: {
-        openMoreSuggestions: boolean,
-        setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
-        sendMessage: (question: string) => void
-    }) => {
+    sendMessage
+}: {
+    openMoreSuggestions: boolean,
+    setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
+    sendMessage: (question: string, promptId?:string) => void
+}) => {
 
     const {
         setPage,
@@ -60,7 +61,7 @@ const SuggestionsPopver = ({
                             <Card key={item.id}
                                 onClick={() => {
                                     setOpenMoreSuggestions(false);
-                                    sendMessage(item?.title)
+                                    sendMessage(item?.title, item?.id)
                                 }}
                                 className="cursor-pointer"
                             >

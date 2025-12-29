@@ -15,11 +15,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 const Header = () => {
   const isMatch = useMatch("/");
   const { user } = useAuthStore()
-  const {show , isFixed} = useScrollNavbar();
+  const { show, isFixed } = useScrollNavbar();
   const { isMobile, state, setOpen } = useSidebar();
-
-
- 
 
 
   if (isMatch)
@@ -32,21 +29,21 @@ const Header = () => {
         <div
           className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
           {isMobile && <TooltipProvider delayDuration={200}>
-              <Tooltip>
-                  <TooltipTrigger asChild>
-                      <button
-                          className="rounded-md hover:bg-muted transition"
-                          aria-label="Close sidebar"
-                          onClick={() => setOpen(true)}
-                      >
-                          <SidebarTrigger className="-ml-1 hover:cursor-e-resize"/>
-                      </button>
-                  </TooltipTrigger>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  className="rounded-md hover:bg-muted transition"
+                  aria-label="Close sidebar"
+                  onClick={() => setOpen(true)}
+                >
+                  <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
+                </button>
+              </TooltipTrigger>
 
-                  <TooltipContent side="bottom">
-                      Open sidebar
-                  </TooltipContent>
-              </Tooltip>
+              <TooltipContent side="bottom">
+                Open sidebar
+              </TooltipContent>
+            </Tooltip>
           </TooltipProvider>}
           <div className="flex items-center gap-2">
             {user?.organization_type !== 'Brand' && <BrandsDropdown />}
