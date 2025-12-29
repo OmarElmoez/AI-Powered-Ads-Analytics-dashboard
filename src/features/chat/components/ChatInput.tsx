@@ -45,7 +45,7 @@ const ChatInput = ({
 }: ChatInputProps) => {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const { isMobileSidebar, state } = useSidebar();
+  const { isMobile, state } = useSidebar();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
@@ -102,7 +102,7 @@ const ChatInput = ({
 
   return (
     <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5 bg-background',
-        !isMobileSidebar ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
+        !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
       )}>
 
       <div
@@ -121,7 +121,7 @@ const ChatInput = ({
 
         <div className='relative'>
           {!chatId &&
-            <SuggestionsPopver sendMessage={sendMessage} openٍMoreSuggestions={openMoreSuggestions} setOpenMoreSuggestions={setOpenMoreSuggestions} />
+            <SuggestionsPopver sendMessage={sendMessage} openMoreSuggestions={openMoreSuggestions} setOpenMoreSuggestions={setOpenMoreSuggestions} />
           }
         </div>
 
