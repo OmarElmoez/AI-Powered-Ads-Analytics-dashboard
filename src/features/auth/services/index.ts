@@ -73,3 +73,25 @@ export const authenticateGoogleUser = async () => {
     return err as ApiError;
   }
 }
+
+export const forgetPassword = async ({ email }: { email: string }) => {
+  try {
+    const res = await apiClient.post('/auth/forget-password', { email });
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
+
+type TResetPasswordResponse = {
+  successMessage: string
+}
+
+export const resetPassword = async ({newPassword, reEnteredPassword, resetToken}: {newPassword: string, reEnteredPassword: string, resetToken: string}): Promise<TResetPasswordResponse | ApiError> => {
+  try {
+    const res = await apiClient.post(`/auth/reset-password?reset-token=${resetToken}`, { newPassword, reEnteredPassword });
+    return res.data;
+  } catch (err) {
+    return err as ApiError;
+  }
+}
