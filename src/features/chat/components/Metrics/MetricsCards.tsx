@@ -35,7 +35,7 @@ const MetricsCards = () => {
   if (isLoading)
     return (
       <section>
-        <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px]"} />
+        <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
 
