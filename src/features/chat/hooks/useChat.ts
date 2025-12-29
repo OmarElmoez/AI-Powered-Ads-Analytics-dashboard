@@ -62,7 +62,7 @@ export const useChat = () => {
 
 
 
-    const sendMessage = async (question: string) => {
+    const sendMessage = async (question: string, promptId?: string) => {
         if (!question) return;
         if (!model) {
             toast.error("please select model ai")
@@ -140,7 +140,8 @@ export const useChat = () => {
                 }
                 ,
                 rangeFrom,
-                controller.signal
+                controller.signal,
+                promptId
             );
 
             setStatus('ready');

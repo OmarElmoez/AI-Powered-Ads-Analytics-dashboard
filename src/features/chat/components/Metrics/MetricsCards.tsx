@@ -17,7 +17,7 @@ import NotConnectedMetrics from "./NotConnectedMetrics"
 import { useGetPlatformsConnection } from "@/features/connections/hooks"
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 import { TooltipTrigger } from "@radix-ui/react-tooltip"
-// import { useScrollNavbar } from "../../hooks/useScrollNavbar"
+import { useScrollNavbar } from "../../hooks/useScrollNavbar"
 
 const MetricsCards = () => {
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
@@ -26,7 +26,7 @@ const MetricsCards = () => {
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
-  // const {show , isFixed} = useScrollNavbar();
+  const { show, isFixed } = useScrollNavbar();
 
   if (isLoading || isLoadingPlatformConnections)
     return (
@@ -57,8 +57,13 @@ const MetricsCards = () => {
   )
 
   return (
-    <section className={cn("z-50 ", chatId && "bg-red-500 flex justify-center")}>
-      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full", chatId && "mx-auto fixed w-fit -mt-5 md:-mt-14 transition-all")}>
+    <section className={cn("z-50 ", chatId && "flex justify-center")}>
+      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-transform",
+        chatId && "mx-auto w-fit transition-transform",
+        chatId && !isFixed && "-mt-5 md:-mt-14",
+        chatId && isFixed && "fixed",
+        chatId ? show ? "translate-y-0" : "-translate-y-[200%]":"",
+      )}>
         {metrics?.data?.slice(0, chatId && !expandMatrics ? 4 : undefined).map((item) => {
           const percentageCompare = item?.comparison && item?.comparison?.value;
           const isIncrease = item?.comparison && item?.comparison?.direction === "up" ? true : false

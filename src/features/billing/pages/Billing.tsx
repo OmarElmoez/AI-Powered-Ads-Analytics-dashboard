@@ -33,7 +33,7 @@ const Billing = () => {
         <TabsContent value="your plan" >
           <div className="flex flex-col gap-2 mt-8 -mb-2">
             <h4 className="text-xl font-medium">Your plan</h4>
-            <p className="text-muted-foreground">Your workspace is currently on the Essentials Plan</p>
+            <p className="text-muted-foreground">Your workspace is currently on the {data?.subscription?.planType} Plan</p>
           </div>
           <Tabs defaultValue="monthly" className="mt-10 items-center">
             <TabsList >
