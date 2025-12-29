@@ -18,6 +18,7 @@ import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 import Redirect from "@/features/auth/pages/Redirect.tsx";
 import PrivacyPolicy from "@/features/auth/pages/PrivacyPolicy";
 import TermsOfService from "@/features/auth/pages/TermsOfServices";
+import ResetPassword from "@/features/auth/pages/ResetPassword.tsx";
 
 
 const routes = createBrowserRouter([
@@ -80,6 +81,17 @@ const routes = createBrowserRouter([
       {
         path: 'setup-brand',
         element: <SetupBrand />
+      }
+    ]
+  },
+
+  {
+    path: "/auth",
+    element: <AuthLayout />,
+    children: [
+      {
+        path: "reset-password",
+        element: <ResetPassword />
       }
     ]
   },

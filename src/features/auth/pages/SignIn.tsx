@@ -86,6 +86,8 @@ const SignIn = () => {
               )}
             />
 
+            <Link to='/auth/reset-password' className="underline ml-auto w-fit">Forget Password</Link>
+
             <Button
               type="submit"
               className='md:mt-4 mt-6'
