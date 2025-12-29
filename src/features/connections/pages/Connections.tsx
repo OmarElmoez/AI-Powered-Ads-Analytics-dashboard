@@ -29,9 +29,9 @@ const Connections = () => {
   const {theme} = useTheme();
 
   const ICONS = {
-    shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""}/>,
-    google: <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} />,
-    meta: <MetaLogo fill={theme === "dark" ? "white" : ""} />,
+    shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
+    google: <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
+    meta: <MetaLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
   }
   const navigate = useNavigate()
 

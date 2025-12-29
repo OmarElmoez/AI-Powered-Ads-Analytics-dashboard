@@ -1,4 +1,7 @@
-import { ChatImage, ShopifyImage, ConnectionImage, TeamImage, EcommerceHome, GroupAccount, HyperLink, RobotIcon } from "../assets";
+import { GroupAccount, HyperLink, RobotIcon } from "../assets";
+import Connections from "@/assets/connections.png"
+import Collaborators from "@/assets/collaborations.png"
+import WelcomeImage from "@/assets/welcome.png"
 import type { TOrganization } from "@/features/auth/types";
 
 export const SLIDES = [
@@ -7,7 +10,7 @@ export const SLIDES = [
     description:
       "Your AI Assistant — plan, analyze, and optimize your ads with real-time AI insights, all in one workspace.",
     icon: RobotIcon,
-    image: ChatImage,
+    image: WelcomeImage,
     classParent: ""
   },
   {
@@ -15,7 +18,7 @@ export const SLIDES = [
     description:
       "Connect your ad accounts and analytics tools to get insights in one place.",
     icon: HyperLink,
-    image: ConnectionImage,
+    image: Connections,
     classParent: " flex justify-center items-center "
   },
   {
@@ -23,14 +26,7 @@ export const SLIDES = [
     description:
       "Start a new workspace as an owner or join your team to collaborate and manage projects together.",
     icon: GroupAccount,
-    image: TeamImage,
-    classParent: "flex justify-center items-center "
-  },
-  {
-    title: "Connect your shopify store",
-    description: "Connect your Shopify store to sync products, orders, and customer data seamlessly.",
-    icon: EcommerceHome,
-    image: ShopifyImage,
+    image: Collaborators,
     classParent: "flex justify-center items-center "
   }
 ]
