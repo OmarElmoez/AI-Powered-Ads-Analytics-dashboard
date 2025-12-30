@@ -1,25 +1,26 @@
+import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import ChatPage from "@/features/chat/pages/Chat.tsx";
-import AuthLayout from "@/layouts/Auth.tsx";
-import SignUp from "@/features/auth/pages/SignUp.tsx";
-import OrganizationType from "@/features/auth/pages/OrganizationType.tsx";
-import SetupBrand from "@/features/auth/pages/SetupBrand.tsx";
-import Plans from "@/features/billing/pages/Plans";
-import EmptyLayout from "@/layouts/Empty.tsx";
-import DashboardLayout from "@/layouts/Dashboard";
-import Billing from "@/features/billing/pages/Billing";
-import Collaboration from "@/features/collaboration/pages/Collaboration";
-import Connections from "@/features/connections/pages/Connections.tsx";
-import SignIn from "@/features/auth/pages/SignIn.tsx";
-import SuccessPayment from "@/features/billing/pages/SuccessPayment";
 import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
-import Invitations from "@/features/collaboration/pages/Invitations";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
-import Redirect from "@/features/auth/pages/Redirect.tsx";
-import PrivacyPolicy from "@/features/auth/pages/PrivacyPolicy";
-import TermsOfService from "@/features/auth/pages/TermsOfServices";
-import ResetPassword from "@/features/auth/pages/ResetPassword.tsx";
 
+const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
+const AuthLayout = lazy(() => import("@/layouts/Auth.tsx"));
+const SignUp = lazy(() => import("@/features/auth/pages/SignUp.tsx"));
+const OrganizationType = lazy(() => import("@/features/auth/pages/OrganizationType.tsx"));
+const SetupBrand = lazy(() => import("@/features/auth/pages/SetupBrand.tsx"));
+const Plans = lazy(() => import("@/features/billing/pages/Plans"));
+const EmptyLayout = lazy(() => import("@/layouts/Empty.tsx"));
+const DashboardLayout = lazy(() => import("@/layouts/Dashboard"));
+const Billing = lazy(() => import("@/features/billing/pages/Billing"));
+const Collaboration = lazy(() => import("@/features/collaboration/pages/Collaboration"));
+const Connections = lazy(() => import("@/features/connections/pages/Connections.tsx"));
+const SignIn = lazy(() => import("@/features/auth/pages/SignIn.tsx"));
+const SuccessPayment = lazy(() => import("@/features/billing/pages/SuccessPayment"));
+const Invitations = lazy(() => import("@/features/collaboration/pages/Invitations"));
+const Redirect = lazy(() => import("@/features/auth/pages/Redirect.tsx"));
+const PrivacyPolicy = lazy(() => import("@/features/auth/pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("@/features/auth/pages/TermsOfServices"));
+const ResetPassword = lazy(() => import("@/features/auth/pages/ResetPassword.tsx"));
 
 const routes = createBrowserRouter([
 
@@ -132,7 +133,7 @@ const routes = createBrowserRouter([
 
 const Routes = () => {
   return (
-    <RouterProvider router={routes} />
+      <RouterProvider router={routes} />
   )
 }
 
