@@ -20,7 +20,7 @@ export const client = new QueryClient({
         }
       * to the query.
       * */
-      if (query.meta?.errorMessage === false) {
+      if (query.meta?.errorMessage === false || import.meta.env.VITE_ENVIROMENT === "production") {
         return;
       }
 

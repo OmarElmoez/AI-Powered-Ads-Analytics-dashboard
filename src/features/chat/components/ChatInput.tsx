@@ -45,10 +45,14 @@ const ChatInput = ({
   const { isMobile, state } = useSidebar();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
-  const {model , setModel} = useChatStore();
+  const { model, setModel } = useChatStore();
   const chatId = searchParams.get("chatId");
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
+    if(status === "streaming"){
+          event.preventDefault();
+          return;
+    }
     event.preventDefault();
     sendMessage(question);
     setQuestion("");
@@ -100,8 +104,8 @@ const ChatInput = ({
 
   return (
     <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5 bg-background',
-        !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
-      )}>
+      !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
+    )}>
 
       <div
         ref={containerRef}

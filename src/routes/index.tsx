@@ -133,7 +133,7 @@ const routes = createBrowserRouter([
 
 const Routes = () => {
   return (
-      <RouterProvider router={routes} />
+    <RouterProvider router={routes} />
   )
 }
 

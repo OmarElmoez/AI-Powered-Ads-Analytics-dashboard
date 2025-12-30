@@ -21,7 +21,7 @@ import { isApiError } from "@/lib/api-helper.ts";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 import { toast } from "sonner";
 
-const getInitials = (firstName?: string, lastName?: string) => {
+export const getInitials = (firstName?: string, lastName?: string) => {
   const first = firstName?.trim()?.[0] ?? '';
   const last = lastName?.trim()?.[0] ?? '';
   return (first + last).toUpperCase();

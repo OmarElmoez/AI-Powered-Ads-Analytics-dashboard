@@ -1,4 +1,4 @@
-import { Message, MessageAvatar, MessageContent } from "@/components/ui/shadcn-io/ai/message"
+import { Message,MessageContent } from "@/components/ui/shadcn-io/ai/message"
 import { Response } from "@/components/ui/shadcn-io/ai/response"
 import { Fragment } from "react/jsx-runtime";
 import { AnimationResponse, ThinkingAnimationResponse } from "../AnimationResponse";
@@ -11,13 +11,17 @@ import ChartChat from "./ChartChat";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "../../store/chat";
+import { useAuthStore } from "@/features/auth/store";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getInitials } from "@/components/nav-user";
 
 const ResponseChat = () => {
 
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const messages = useChatStore((s) => s.messages);
   const setMessages = useChatStore((s) => s.setMessages);
-
+  const { user } = useAuthStore();
+  console.log(user, 'gfg')
   const handleCopy = async (ai: { text?: string | null | undefined, chart?: any }[], index: number) => {
     if (!ai) return
     let result = "";
@@ -124,7 +128,12 @@ const ResponseChat = () => {
         <Fragment key={index}>
 
           <Message from="user">
-            <MessageAvatar src="https://github.com/dovazencot.png" name="User" />
+            <Avatar className="h-8 w-8 rounded-full">
+
+              <AvatarImage src={user?.image} alt={user?.firstName} />
+              <AvatarFallback className="rounded-full">{getInitials(user?.firstName,
+                user?.lastName)}</AvatarFallback>
+            </Avatar>
             <MessageContent>
               {item?.user}
             </MessageContent>

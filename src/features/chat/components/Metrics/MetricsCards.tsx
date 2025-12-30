@@ -30,7 +30,7 @@ const MetricsCards = () => {
 
   if (isLoading || isLoadingPlatformConnections)
     return (
-      <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
+      <section className={cn(chatId && "transition-all duration-300")}>
         <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
@@ -38,14 +38,14 @@ const MetricsCards = () => {
 
   if (!dataPlatformConnections || dataPlatformConnections?.length === 0)
     return (
-      <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
+      <section className={cn(chatId && "transition-all duration-300")}>
         <NotConnectedMetrics />
       </section>
     )
 
   if (isError) {
     return (
-      <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
+      <section className={cn(chatId && "transition-all duration-300")}>
         <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
       </section>
     )
@@ -53,7 +53,7 @@ const MetricsCards = () => {
   }
 
   if (metrics?.data?.length === 0) return (
-    <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14", "flex justify-center items-center text-xl")}>
+    <section className={cn(chatId && "transition-all duration-300", "flex justify-center items-center text-xl")}>
       Not Found Data
     </section>
   )
