@@ -43,15 +43,11 @@ const MetricsChart = ({
         comparisonDate: chartDataComparison[index]?.date,
     }));
 
-
-
-
     if (isLoading) return (
         <div className=" h-[250px] flex justify-center items-center">
             <Spinner />
         </div>
     )
-
 
     return (
         <div className="my-10 w-full">
