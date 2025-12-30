@@ -11,6 +11,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import LogoCollabse from '@/assets/collapse-logo.svg?react'
+import DarkLogo from "@/assets/collapse-dark-logo.svg?react"
 import { Link, useMatch } from "react-router-dom";
 import { type ComponentProps, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -18,10 +19,12 @@ import ChatHistory from "@/features/chat/components/ChatHistory";
 import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
 import { useAuthStore } from "@/features/auth/store";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip.tsx";
+import { useTheme } from "@/providers/Theme.tsx";
 
 export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
   const {state, isMobile, toggleSidebar, open, setOpen, setOpenMobile} = useSidebar();
   const {user} = useAuthStore();
+  const {theme} = useTheme()
   const isMatch = useMatch("/");
 
   const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : [];
@@ -38,7 +41,9 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
         <SidebarHeader className="mt-2">
           <div className="flex items-center justify-between gap-2">
             {/* ========= Desktop ========= */}
-            {open && <Link to="/"><LogoCollabse className="shrink-0"/></Link>}
+            {open && <Link to="/">
+              {theme === 'dark' ? <DarkLogo className="shrink-0"/> : <LogoCollabse className="shrink-0"/>}
+            </Link>}
             {!open && <TooltipProvider delayDuration={200}>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -47,7 +52,7 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
                     aria-label="Close sidebar"
                     onClick={toggleSidebar}
                   >
-                      <LogoCollabse className="shrink-0 hover:cursor-e-resize"/>
+                    {theme === 'dark' ? <DarkLogo className="shrink-0 hover:cursor-e-resize"/> : <LogoCollabse className="shrink-0 hover:cursor-e-resize"/>}
                   </button>
                 </TooltipTrigger>
 
