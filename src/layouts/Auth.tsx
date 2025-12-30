@@ -1,10 +1,10 @@
 import { Outlet } from "react-router-dom";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { cn } from "@/lib/utils";
-import Slider from "@/features/auth/components/Slider.tsx";
-import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
+import SliderSkeleton from "@/features/auth/components/SliderSkeleton.tsx";
 // import MobileSlider from "@/features/auth/components/MobileSlider.tsx";
 
+const Slider = lazy(() => import("@/features/auth/components/Slider.tsx"));
 const AuthLayout = () => {
   // const [slideIndex, setSlideIndex] = useState(0);
   return (
@@ -15,19 +15,19 @@ const AuthLayout = () => {
           // slideIndex === 4 ? "block" : "hidden lg:flex"
         )}
       >
-        <Suspense fallback={<LoadingSpinner />}>
-          <Outlet />
-        </Suspense>
+          <Outlet/>
       </section>
       <aside className="hidden lg:block w-1/2">
-        <Slider />
-      </aside >
+        <Suspense fallback={<SliderSkeleton />}>
+          <Slider/>
+        </Suspense>
+      </aside>
       {/*{slideIndex != 4 &&*/}
       {/*    <aside className="block lg:hidden w-full">*/}
       {/*        <MobileSlider slideIndex={slideIndex} setSlideIndex={setSlideIndex} />*/}
       {/*    </aside >*/}
       {/*}*/}
-    </main >
+    </main>
   )
 }
 export default AuthLayout

@@ -5,9 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="src/assets/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AUTOMATIK</title>
+    <link rel="stylesheet" href="./src/index.css" />
+    <link rel="preload" as="image" href="./src/assets/welcome.png">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="app-loader">
+        <img src="./src/assets/logo-atmk.svg" alt="Loading..." />
+        <div class="loader"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
