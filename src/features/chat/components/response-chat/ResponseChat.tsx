@@ -11,9 +11,6 @@ import ChartChat from "./ChartChat";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "../../store/chat";
-import { pdf } from "@react-pdf/renderer";
-import ChatPdf from "./ChatPdf";
-import { toPng } from 'html-to-image';
 
 const ResponseChat = () => {
 
@@ -37,6 +34,7 @@ const ResponseChat = () => {
       if (aiItems[i].chart) {
         const chartNode = document.getElementById(`index-chart-${index}-${i}`);
         if (chartNode) {
+          const { toPng } = await import('html-to-image');
           const dataUrl = await toPng(chartNode, {
             pixelRatio: 2,
             backgroundColor: '#fff',
@@ -46,7 +44,13 @@ const ResponseChat = () => {
       }
     }
 
+    const [{ pdf }, { default: ChatPdf }] = await Promise.all([
+      import('@react-pdf/renderer'),
+      import('./ChatPdf')
+    ]);
+
     const blob = await pdf(<ChatPdf item={item} />).toBlob();
+
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -54,6 +58,7 @@ const ResponseChat = () => {
     a.click();
     URL.revokeObjectURL(url);
   };
+
 
 
 
