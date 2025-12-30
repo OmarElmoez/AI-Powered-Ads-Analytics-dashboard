@@ -21,7 +21,6 @@ const ResponseChat = () => {
   const messages = useChatStore((s) => s.messages);
   const setMessages = useChatStore((s) => s.setMessages);
   const { user } = useAuthStore();
-  console.log(user, 'gfg')
   const handleCopy = async (ai: { text?: string | null | undefined, chart?: any }[], index: number) => {
     if (!ai) return
     let result = "";
