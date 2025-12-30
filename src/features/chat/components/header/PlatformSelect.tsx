@@ -50,7 +50,7 @@ const PlatformSelect = () => {
     const selectedOption = platformOptions.find((p) => p.value === platform);
 
     useEffect(() => {
-        if (dataPlatformConnections && dataPlatformConnections.length && !platform) {
+        if (dataPlatformConnections && dataPlatformConnections.length) {
             if (dataPlatformConnections?.length === 3) {
                 setPlatform("ecomm_health")
             } else {
