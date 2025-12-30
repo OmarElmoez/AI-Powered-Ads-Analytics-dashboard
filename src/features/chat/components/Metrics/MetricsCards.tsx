@@ -22,12 +22,11 @@ import { useScrollNavbar } from "../../hooks/useScrollNavbar"
 const MetricsCards = () => {
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
   const [expandMatrics, setExpandMatrics] = useState<boolean>(false);
-  const { metrics, isLoading, isError, refetch, errorMatrics, statusCode } = useMetrices();
+  const { metrics, isLoading, isError, refetch, errorMatrics } = useMetrices();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
   const { show, isFixed } = useScrollNavbar();
-  console.log(statusCode)
 
   if (isLoading || isLoadingPlatformConnections)
     return (
@@ -45,19 +44,12 @@ const MetricsCards = () => {
     )
 
   if (isError) {
-    if (statusCode === 400) {
-      return (
-        <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
-          <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
-        </section>
-      )
-    } else {
-      return (
-        <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
-          <FaildLoadData refetch={refetch}/>
-        </section>
-      )
-    }
+    return (
+      <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
+        <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
+      </section>
+    )
+
   }
 
   if (metrics?.data?.length === 0) return (

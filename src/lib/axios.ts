@@ -64,14 +64,12 @@ const applyInterceptors = (instance: AxiosInstance) => {
 export const refreshClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   headers: {"Content-Type": "application/json"},
-  timeout: 10000,
 });
 
 
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   headers: { "Content-Type": "application/json" },
-  timeout: 10000,
   withCredentials: true,
 });
 
@@ -80,8 +78,6 @@ applyInterceptors(apiClient);
 export const promptClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL_PROMPT,
   headers: { "Content-Type": "application/json" },
-  // withCredentials: true,
-  timeout: 10000,
 });
 
 applyInterceptors(promptClient);

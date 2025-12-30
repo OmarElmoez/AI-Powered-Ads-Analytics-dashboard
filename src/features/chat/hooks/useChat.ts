@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
 import { toast } from "sonner";
+import { useAuthStore } from "@/features/auth/store";
 
 
 export type TMessages = {
@@ -21,6 +22,7 @@ export type TMessages = {
 
 
 export const useChat = () => {
+    const {isLoggin} = useAuthStore();
     const controllerRef = useRef<AbortController | null>(null);
     const queryClient = useQueryClient();
     const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition, model, setModel } = useChatStore();
@@ -50,7 +52,8 @@ export const useChat = () => {
         staleTime: Infinity,
         refetchOnWindowFocus: false,
         refetchOnMount: false,
-        gcTime: 1000 * 60 * 60
+        gcTime: 1000 * 60 * 60,
+        enabled: isLoggin
     })
 
     useEffect(() => {
@@ -172,9 +175,11 @@ export const useChat = () => {
 
 
 export const useChatHistory = () => {
+    const { isLoggin } = useAuthStore();
     const { data: chatHistory, isLoading: isLoadingChatHistory } = useQuery({
         queryKey: chatKeys.chatHistory(),
-        queryFn: ({ signal }) => getChatHistory(signal)
+        queryFn: ({ signal }) => getChatHistory(signal),
+        enabled: isLoggin
     });
     return { chatHistory, isLoadingChatHistory }
 }
