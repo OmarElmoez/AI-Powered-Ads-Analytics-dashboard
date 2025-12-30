@@ -109,7 +109,7 @@ const ChatInput = ({
       >
         {showButton && chatId &&
           <Button
-            variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white border border-gray-300 px-2!"
+            variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white dark:bg-black border border-gray-300 px-2!"
             size={"sm"}
             onClick={handleScrollBottom}>
             <ArrowDown />
