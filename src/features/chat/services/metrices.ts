@@ -32,7 +32,7 @@ export const getMetricChart = async (signal: AbortSignal, platform: string | nul
     
     return zRequest(
         metricChartSchema,
-        apiClient.post('/insights/chart', {
+        apiClient.post('/insights/chart5', {
             channel: platform,
             metric: metric,
             startDate: startFrom,
