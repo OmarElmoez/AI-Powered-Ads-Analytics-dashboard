@@ -4,11 +4,11 @@ import { Outlet } from "react-router-dom";
 
 const EmptyLayout = () => {
   return (
-    <Suspense fallback={<LoadingSpinner />}>
-      <div className="p-6 h-screen">
-        <Outlet />
-      </div>
-    </Suspense>
+    <div className="p-6 h-screen">
+      <Suspense fallback={<LoadingSpinner/>}>
+        <Outlet/>
+      </Suspense>
+    </div>
   )
 }
 
