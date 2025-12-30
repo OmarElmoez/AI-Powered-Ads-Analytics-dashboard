@@ -23,42 +23,45 @@ const Header = () => {
   if (isMatch)
     return (
 
-        <header className={cn(" transition-transform duration-300 z-50",
-          !isMobile && chatId ?  state === "collapsed" ? "w-[calc(100%-var(--sidebar-width-icon))]" : "w-[calc(100%-var(--sidebar-width))]" : "w-full",
-          show ? "translate-y-0" : "-translate-y-[200%]",
-          chatId && "fixed",
-        )}>
-          <div
-            className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-            {isMobile && <TooltipProvider delayDuration={200}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    className="rounded-md hover:bg-muted transition"
-                    aria-label="Close sidebar"
-                    onClick={() => setOpen(true)}
-                  >
-                    <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
-                  </button>
-                </TooltipTrigger>
+      <header className={cn(" transition-transform duration-300 z-50",
+        !isMobile && chatId ? state === "collapsed" ? "w-[calc(100%-var(--sidebar-width-icon))]" : "w-[calc(100%-var(--sidebar-width))]" : "w-full",
+        show ? "translate-y-0" : "-translate-y-[200%]",
+        chatId && "fixed",
+      )}>
+        <div
+          className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
 
-                <TooltipContent side="bottom">
-                  Open sidebar
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>}
-            <div className="flex items-center gap-2">
-              {user?.organization_type !== 'Brand' && <BrandsDropdown />}
-              <PlatformSelect />
-            </div>
+          <div className="flex items-center gap-2">
+            {isMobile &&
+              <TooltipProvider delayDuration={200}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      className="rounded-md hover:bg-muted transition"
+                      aria-label="Close sidebar"
+                      onClick={() => setOpen(true)}
+                    >
+                      <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
+                    </button>
+                  </TooltipTrigger>
 
-            <div className="flex items-center gap-2 ">
-              <DateRanges />
-              <ToggleTheme />
-            </div>
-
+                  <TooltipContent side="bottom">
+                    Open sidebar
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            }
+            {user?.organization_type !== 'Brand' && <BrandsDropdown />}
+            <PlatformSelect />
           </div>
-        </header>
+
+          <div className="flex items-center gap-2 ">
+            <DateRanges />
+            <ToggleTheme />
+          </div>
+
+        </div>
+      </header>
     )
 
   return (
