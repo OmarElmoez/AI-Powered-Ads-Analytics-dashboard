@@ -54,7 +54,7 @@ const MetricsChart = ({
 
 
     return (
-        <div className="my-10">
+        <div className="my-10 w-full">
             <section className="flex items-center justify-end mb-6">
                 <Button variant={"ghost"} onClick={() => setMetricDataOpen(null)}><X /></Button>
             </section>
