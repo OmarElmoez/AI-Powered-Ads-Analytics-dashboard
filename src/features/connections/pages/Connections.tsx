@@ -26,7 +26,7 @@ import { useTheme } from "@/providers/Theme.tsx";
 
 
 const Connections = () => {
-  const {theme} = useTheme();
+  const { theme } = useTheme();
 
   const ICONS = {
     shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
@@ -44,7 +44,6 @@ const Connections = () => {
   const [isDisconnect, setIsDisconnect] = useState(false)
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery);
-
   const [searchParams] = useSearchParams()
   const rawPlatform = searchParams.get('platform')
 
@@ -89,7 +88,7 @@ const Connections = () => {
   }, []);
 
   const handleConfirmDialog = async () => {
-    const res = await confirmAccount({adAccountId: selectedAccountId, platform, name: selectedAccountName})
+    const res = await confirmAccount({ adAccountId: selectedAccountId, platform, name: selectedAccountName })
 
     if (isApiError(res)) {
       toast.error(res.message)
@@ -98,7 +97,7 @@ const Connections = () => {
     setOpenDialog(false)
     await getTableData()
     searchParams.delete('platform')
-    navigate('/settings/connections', {replace: true})
+    navigate('/settings/connections', { replace: true })
   }
 
   const connectionState = tableData.reduce<Record<'google' | 'meta' | 'shopify', boolean>>(
@@ -117,7 +116,7 @@ const Connections = () => {
 
   const handleDisconnect = async (adAccountId: string) => {
     setIsDisconnect(true)
-    const res = await disconnectAccount({adAccountId})
+    const res = await disconnectAccount({ adAccountId })
     if (isApiError(res)) {
       setIsDisconnect(false)
       throw new Error(res.message)
@@ -130,11 +129,11 @@ const Connections = () => {
   const filteredAccounts: TAccount[] = Array.isArray(accounts)
     ? accounts.filter((account: TAccount) =>
       account.accountName
-      ?.toLowerCase()
-      .includes(debouncedQuery.toLowerCase()) ||
+        ?.toLowerCase()
+        .includes(debouncedQuery.toLowerCase()) ||
       account.accountId
-      ?.toLowerCase()
-      .includes(debouncedQuery.toLowerCase())
+        ?.toLowerCase()
+        .includes(debouncedQuery.toLowerCase())
     )
     : [];
 
@@ -144,7 +143,7 @@ const Connections = () => {
         {/* ==================== SHOPIFY ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <ShopifyLogo className="mx-auto w-6 h-6"/>
+            <ShopifyLogo className="mx-auto w-6 h-6" />
             <CardTitle>Shopify</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -167,7 +166,7 @@ const Connections = () => {
                 disabled={connectionState.shopify || shopify.isPending}
               >
                 {shopify.isPending ? (
-                  <LoadingSpinner size={15}/>
+                  <LoadingSpinner size={15} />
                 ) : connectionState.shopify ? (
                   "Connected"
                 ) : (
@@ -181,7 +180,7 @@ const Connections = () => {
         {/* ==================== GOOGLE ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <GoogleAdsLogo className="mx-auto w-6 h-6"/>
+            <GoogleAdsLogo className="mx-auto w-6 h-6" />
             <CardTitle>Google Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -201,7 +200,7 @@ const Connections = () => {
                 disabled={connectionState.google || google.isPending}
               >
                 {google.isPending ? (
-                  <LoadingSpinner size={15}/>
+                  <LoadingSpinner size={15} />
                 ) : connectionState.google ? (
                   "Connected"
                 ) : (
@@ -215,7 +214,7 @@ const Connections = () => {
         {/* ==================== META ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <MetaLogo className="mx-auto w-6 h-6"/>
+            <MetaLogo className="mx-auto w-6 h-6" />
             <CardTitle>Meta Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -235,7 +234,7 @@ const Connections = () => {
                 disabled={connectionState.meta || meta.isPending}
               >
                 {meta.isPending ? (
-                  <LoadingSpinner size={15}/>
+                  <LoadingSpinner size={15} />
                 ) : connectionState.meta ? (
                   "Connected"
                 ) : (
@@ -251,7 +250,7 @@ const Connections = () => {
       <Dialog open={openDialog} onOpenChange={(open) => {
         if (!open) {
           searchParams.delete('platform')
-          navigate('/settings/connections', {replace: true})
+          navigate('/settings/connections', { replace: true })
         }
         setOpenDialog(open)
       }}>
@@ -259,20 +258,20 @@ const Connections = () => {
           <DialogHeader className="sticky top-0 bg-white pt-6 pb-1">
             <DialogTitle>Choose your account?</DialogTitle>
             <Input type="search" placeholder="Search by account name" value={searchQuery}
-                   onChange={(e) => setSearchQuery(e.target.value)} className="mt-2"/>
+              onChange={(e) => setSearchQuery(e.target.value)} className="mt-2" />
           </DialogHeader>
-          {isFetchingAccounts && <LoadingSpinner size={10}/>}
+          {isFetchingAccounts && <LoadingSpinner size={10} />}
           {!isFetchingAccounts && <RadioGroup
-              value={selectedAccountId}
-              onValueChange={setSelectedAccountId}
-              className="flex flex-col gap-3"
+            value={selectedAccountId}
+            onValueChange={setSelectedAccountId}
+            className="flex flex-col gap-3"
           >
             {filteredAccounts.length > 0 && filteredAccounts.map((account: TAccount) => {
               const id = `account-${account.id}`
 
               return (
                 <Field orientation="horizontal" key={account.id}>
-                  <RadioGroupItem value={account.accountId} id={id}/>
+                  <RadioGroupItem value={account.accountId} id={id} />
 
                   <FieldLabel
                     htmlFor={id}
@@ -300,15 +299,15 @@ const Connections = () => {
             <DialogTitle>Are you absolutely sure?</DialogTitle>
             <DialogDescription>
               This action cannot be undone. This will permanently delete (<span
-              className="font-bold text-black">{selectedAccountName || selectedAccountId}</span>)
+                className="font-bold text-black">{selectedAccountName || selectedAccountId}</span>)
               and remove its data from our servers.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpenDisconnectDialog(false)}>Cancel</Button>
             <Button variant="destructive" className='min-w-[84px]' onClick={() => handleDisconnect(selectedAccountId)}
-                    disabled={isDisconnect}>
-              {isDisconnect ? <LoadingSpinner size={10}/> : "Confirm"}
+              disabled={isDisconnect}>
+              {isDisconnect ? <LoadingSpinner size={10} /> : "Confirm"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -326,12 +325,12 @@ const Connections = () => {
         </TableHeader>
         <TableBody>
           {loadingTable && <TableRow>
-              <TableCell colSpan={4} className="text-center">
-                  <LoadingSpinner/>
-              </TableCell>
+            <TableCell colSpan={4} className="text-center">
+              <LoadingSpinner />
+            </TableCell>
           </TableRow>}
           {tableData?.length === 0 && !loadingTable && <TableRow>
-              <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
+            <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
           </TableRow>}
           {!loadingTable && tableData?.map((account) => (
             <TableRow>
@@ -345,11 +344,11 @@ const Connections = () => {
               <TableCell>{account.email}</TableCell>
               <TableCell className="text-right">
                 <Button variant="destructive" color="secondary" size="sm"
-                        onClick={() => {
-                          setSelectedAccountId(account.adAccountId)
-                          setSelectedAccountName(account.name)
-                          setOpenDisconnectDialog(true)
-                        }}>Disconnect</Button>
+                  onClick={() => {
+                    setSelectedAccountId(account.adAccountId)
+                    setSelectedAccountName(account.name)
+                    setOpenDisconnectDialog(true)
+                  }}>Disconnect</Button>
               </TableCell>
             </TableRow>
           ))}

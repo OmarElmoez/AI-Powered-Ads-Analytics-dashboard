@@ -22,12 +22,13 @@ import { useScrollNavbar } from "../../hooks/useScrollNavbar"
 const MetricsCards = () => {
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
   const [expandMatrics, setExpandMatrics] = useState<boolean>(false);
-  const { metrics, isLoading, isError, refetch } = useMetrices();
+  const { metrics, isLoading, isError, refetch, errorMatrics } = useMetrices();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
   const { show, isFixed } = useScrollNavbar();
 
+  console.log(errorMatrics, 'errorMatrics')
   if (isLoading || isLoadingPlatformConnections)
     return (
       <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
@@ -46,7 +47,7 @@ const MetricsCards = () => {
   if (isError)
     return (
       <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
-        <FaildLoadData refetch={refetch} />
+        <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
       </section>
     )
 
@@ -57,12 +58,12 @@ const MetricsCards = () => {
   )
 
   return (
-    <section className={cn("z-50 ", chatId && "flex justify-center")}>
-      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-transform",
-        chatId && "mx-auto w-fit transition-transform",
+    <section className={cn("z-50 bg-background")}>
+      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all ",
+        chatId && "mx-auto w-fit",
         chatId && !isFixed && "-mt-5 md:-mt-14",
-        chatId && isFixed && "fixed",
-        chatId ? show ? "translate-y-0" : "-translate-y-[200%]":"",
+        chatId && isFixed && "fixed ",
+        chatId ? show ? "translate-y-0" : "-translate-y-[200%]" : "",
       )}>
         {metrics?.data?.slice(0, chatId && !expandMatrics ? 4 : undefined).map((item) => {
           const percentageCompare = item?.comparison && item?.comparison?.value;

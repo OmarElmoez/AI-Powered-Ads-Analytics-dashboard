@@ -24,7 +24,6 @@ const Header = () => {
       <header className={cn(" z-50 transition-transform duration-300",
         !isMobile && isFixed ? state === "collapsed" ? "fixed w-[calc(100%-var(--sidebar-width-icon))]" : "fixed w-[calc(100%-var(--sidebar-width))]" : "w-full",
         show ? "translate-y-0" : "-translate-y-[200%]",
-
       )}>
         <div
           className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
