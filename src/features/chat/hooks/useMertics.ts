@@ -6,7 +6,7 @@ import { useChatStore } from "../store/chat";
 
 export const useMetrices = () => {
     const { platform, rangeFrom, rangeTo } = useChatStore()
-    const { data: metrics, isLoading, isError, refetch } = useQuery({
+    const { data: metrics, isLoading, isError, refetch, error: errorMatrics } = useQuery({
         queryKey: chatKeys.metrics(platform, rangeFrom, rangeTo),
         queryFn: ({ signal }) => getMetrics(signal, platform, rangeFrom, rangeTo),
         enabled: !!platform,
@@ -14,7 +14,7 @@ export const useMetrices = () => {
             errorMessage: false
         }
     });
-    return { metrics, isLoading, isError, refetch }
+    return { metrics, isLoading, isError, refetch, errorMatrics }
 };
 
 

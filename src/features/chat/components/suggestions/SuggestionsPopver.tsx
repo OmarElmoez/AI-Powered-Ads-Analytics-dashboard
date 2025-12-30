@@ -28,7 +28,7 @@ const SuggestionsPopver = ({
     } = usePrompts(openMoreSuggestions);
 
     return (
-        <section className={cn("bg-popover absolute bottom-10  shadow w-full",
+        <section className={cn("bg-background absolute bottom-10  shadow w-full z-999999",
             "px-6 translate-y-10  rounded-t-xl transition-all border-t duration-300",
             openMoreSuggestions && "max-h-[90vh] overflow-y-auto p-6 opacity-100",
             !openMoreSuggestions && "h-0 py-0 overflow-hidden opacity-0"

@@ -48,18 +48,31 @@ const PlatformSelect = () => {
     });
 
     const selectedOption = platformOptions.find((p) => p.value === platform);
-
+    
     useEffect(() => {
-        if (dataPlatformConnections && dataPlatformConnections.length) {
-            if (dataPlatformConnections?.length === 3) {
-                setPlatform("ecomm_health")
-            } else {
-                const platform = dataPlatformConnections[0] as string;
-                setPlatform(platform);
-            }
-
+        if (!dataPlatformConnections || dataPlatformConnections.length === 0) {
+            if (platform) setPlatform("");
+            return;
         }
-    }, [dataPlatformConnections]);
+
+        const isEcommHealth = platform === "ecomm_health";
+
+        const isValidSelection = isEcommHealth
+            ? dataPlatformConnections.length === 3
+            : dataPlatformConnections.includes(platform);
+
+        if (platform && isValidSelection) {
+            return;
+        }
+
+        if (dataPlatformConnections.length === 3) {
+            setPlatform("ecomm_health");
+        } else {
+            const platform = dataPlatformConnections[0] as string;
+            setPlatform(platform);
+        }
+
+    }, [dataPlatformConnections, platform, setPlatform]);
 
     if (!dataPlatformConnections || dataPlatformConnections?.length === 0) return
     return (
