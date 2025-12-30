@@ -24,7 +24,7 @@ const Header = () => {
     return (
 
         <header className={cn(" transition-transform duration-300 z-50",
-          !isMobile ? state === "collapsed" ? "w-[calc(100%-var(--sidebar-width-icon))]" : "w-[calc(100%-var(--sidebar-width))]" : "w-full",
+          !isMobile && chatId ?  state === "collapsed" ? "w-[calc(100%-var(--sidebar-width-icon))]" : "w-[calc(100%-var(--sidebar-width))]" : "w-full",
           show ? "translate-y-0" : "-translate-y-[200%]",
           chatId && "fixed",
         )}>
