@@ -22,16 +22,16 @@ import { useScrollNavbar } from "../../hooks/useScrollNavbar"
 const MetricsCards = () => {
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
   const [expandMatrics, setExpandMatrics] = useState<boolean>(false);
-  const { metrics, isLoading, isError, refetch, errorMatrics } = useMetrices();
+  const { metrics, isLoading, isError, refetch, errorMatrics, statusCode } = useMetrices();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
   const { show, isFixed } = useScrollNavbar();
+  console.log(statusCode)
 
-  console.log(errorMatrics, 'errorMatrics')
   if (isLoading || isLoadingPlatformConnections)
     return (
-      <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
+      <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
         <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
@@ -39,29 +39,38 @@ const MetricsCards = () => {
 
   if (!dataPlatformConnections || dataPlatformConnections?.length === 0)
     return (
-      <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
+      <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
         <NotConnectedMetrics />
       </section>
     )
 
-  if (isError)
-    return (
-      <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14")}>
-        <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
-      </section>
-    )
+  if (isError) {
+    if (statusCode === 400) {
+      return (
+        <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
+          <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
+        </section>
+      )
+    } else {
+      return (
+        <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14")}>
+          <FaildLoadData refetch={refetch}/>
+        </section>
+      )
+    }
+  }
 
   if (metrics?.data?.length === 0) return (
-    <section className={cn(chatId && "transition-all duration-300 -mt-5 md:-mt-14", "flex justify-center items-center text-xl")}>
+    <section className={cn(chatId && "transition-all duration-300 -mt-5 xl:-mt-14", "flex justify-center items-center text-xl")}>
       Not Found Data
     </section>
   )
 
   return (
-    <section className={cn("z-50 bg-background")}>
-      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all ",
+    <section className={cn("z-50", chatId && "flex items-center flex-col")}>
+      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
         chatId && "mx-auto w-fit",
-        chatId && !isFixed && "-mt-5 md:-mt-14",
+        chatId && !isFixed && "-mt-5 xl:-mt-14",
         chatId && isFixed && "fixed ",
         chatId ? show ? "translate-y-0" : "-translate-y-[200%]" : "",
       )}>
