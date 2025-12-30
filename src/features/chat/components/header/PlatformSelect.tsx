@@ -24,10 +24,6 @@ const PlatformSelect = () => {
         let label = "";
 
         switch (p) {
-            case "ecomm_health":
-                icon = <ECommerceLogo fill={theme === "dark" ? "white" : ""} />;
-                label = "E-commerce Health";
-                break;
             case "shopify":
                 icon = <ShopifyLogo fill={theme === "dark" ? "white" : ""} />;
                 label = "Shopify";
@@ -55,8 +51,13 @@ const PlatformSelect = () => {
 
     useEffect(() => {
         if (dataPlatformConnections && dataPlatformConnections.length && !platform) {
-            const platform = dataPlatformConnections[0] as string;
-            setPlatform(platform);
+            if (dataPlatformConnections?.length === 3) {
+                setPlatform("ecomm_health")
+            } else {
+                const platform = dataPlatformConnections[0] as string;
+                setPlatform(platform);
+            }
+
         }
     }, [dataPlatformConnections]);
 
@@ -69,10 +70,22 @@ const PlatformSelect = () => {
                     className={cn("justify-between ", chatId ? "w-fit" : "lg:w-[200px]")}
                 >
 
-                    {!chatId && selectedOption ? (
+                    {!chatId ? (
                         <div className="lg:flex items-center gap-1 hidden">
-                            {selectedOption.icon}
-                            {selectedOption.label}
+                            {
+                                selectedOption ?
+                                    <>
+                                        {selectedOption.icon}
+                                        {selectedOption.label}
+                                    </> :
+
+                                    platform === "ecomm_health" ?
+                                        <>
+                                            <ECommerceLogo fill={theme === "dark" ? "white" : ""} />
+                                            E-commerce Health
+                                        </>
+                                        : ""
+                            }
                         </div>
                     ) : null}
 
@@ -88,7 +101,13 @@ const PlatformSelect = () => {
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="start">
-
+                {platformOptions.length === 3 &&
+                    <DropdownMenuItem onClick={() => setPlatform("ecomm_health")}>
+                        <ECommerceLogo fill={theme === "dark" ? "white" : ""} />
+                        E-commerce Health
+                        {platform === "ecomm_health" && <Check className="ml-auto h-4 w-4" />}
+                    </DropdownMenuItem>
+                }
                 {platformOptions.map((p) => (
                     <DropdownMenuItem key={p.value} onClick={() => setPlatform(p.value)}>
                         {p.icon}
