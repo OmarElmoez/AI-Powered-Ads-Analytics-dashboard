@@ -56,6 +56,7 @@ export const client = new QueryClient({
   defaultOptions: {
     queries: {
       retry: 0,
+      refetchOnWindowFocus: false,
     },
   },
 });
@@ -64,7 +65,7 @@ export const client = new QueryClient({
 const App = () => {
 
   const { setUser, isLoggin, setIsPending, refreshToken } = useAuthStore();
-  const { data, isError} = useGetCurrentUser(refreshToken);
+  const { data, isError } = useGetCurrentUser(refreshToken);
 
   useEffect(() => {
     if (data && !isLoggin && data?.id) {
