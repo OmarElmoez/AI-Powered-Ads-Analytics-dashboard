@@ -2,11 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { PromptsAPI, PromptsInitialAPI } from "../services/prompts";
 import { useState } from "react";
 import { chatKeys } from "@/lib/query-keys";
+import { useAuthStore } from "@/features/auth/store";
 
 export const useInitialPrompts = () => {
+    const { isLoggin } = useAuthStore();
     return useQuery({
         queryKey: chatKeys.intialPrompts(),
         queryFn: ({ signal }) => PromptsInitialAPI(signal),
+        enabled: isLoggin
     });
 };
 

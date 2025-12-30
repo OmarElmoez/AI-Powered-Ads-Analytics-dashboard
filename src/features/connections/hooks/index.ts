@@ -4,6 +4,7 @@ import { connectPlatform, getAllAccounts, getPlatformAccounts, getShopifyAuthUrl
 import { toast } from "sonner";
 import type { TPlatform, TTableData } from "@/features/connections/types";
 import { useEffect, useState } from "react";
+import { useAuthStore } from '@/features/auth/store';
 
 export const useConnectPlatform = (platform: TPlatform) =>
   useMutation({
@@ -76,14 +77,16 @@ export const useDebounce = <T>(value: T, delay = 500) => {
 
 
 export const useGetPlatformsConnection = () => {
+  const { isLoggin } = useAuthStore();
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({
     queryKey: ["accountsPlatformsConnection"],
     queryFn: async () => {
       const accounts = await getAllAccounts();
-      const platforms = accounts.map((account: TTableData) => account.platform);
-      const uniquePlatforms = Array.from(new Set(platforms));
+      const platforms = accounts?.map((account: TTableData) => account.platform);
+      const uniquePlatforms = Array?.from(new Set(platforms));
       return uniquePlatforms;
     },
+    enabled: isLoggin
   });
 
   return { dataPlatformConnections, isLoadingPlatformConnections }
