@@ -59,13 +59,14 @@ const MetricsCards = () => {
   )
 
   return (
-    <section className={cn("z-50", chatId && "flex items-center flex-col")}>
+    <section className={cn( chatId && "flex items-center flex-col")}>
       <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
-        chatId && "mx-auto w-fit",
-        chatId && !isFixed && "-mt-5 xl:-mt-14",
-        chatId && isFixed && "fixed ",
-        chatId ? show ? "translate-y-0" : "-translate-y-[200%]" : "",
+        chatId && "mx-auto w-fit z-50",
+        chatId && !isFixed && "mt-2 xl:-mt-2",
+        chatId && isFixed && "fixed",
+        chatId ? show ? "translate-y-12 xl:translate-y-0" : "-translate-y-[200%]" : "",
       )}>
+
         {metrics?.data?.slice(0, chatId && !expandMatrics ? 4 : undefined).map((item) => {
           const percentageCompare = item?.comparison && item?.comparison?.value;
           const isIncrease = item?.comparison && item?.comparison?.direction === "up" ? true : false
