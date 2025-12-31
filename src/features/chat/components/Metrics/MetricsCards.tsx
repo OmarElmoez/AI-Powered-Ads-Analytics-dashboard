@@ -31,7 +31,7 @@ const MetricsCards = () => {
   if (isLoading || isLoadingPlatformConnections)
     return (
       <section className={cn(chatId && "transition-all duration-300 mt-10 xl:mt-0")}>
-        <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px] "} />
+        <SkeletonCard count={chatId ? 4 : 8} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
 

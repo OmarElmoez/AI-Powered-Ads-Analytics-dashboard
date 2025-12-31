@@ -90,11 +90,11 @@ const NavUser = () => {
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user?.brand.logo} alt={user?.brand.name}/>
-                  <AvatarFallback className="rounded-lg">{getInitials(user?.brand.name)}</AvatarFallback>
+                  <AvatarImage src={user?.brand?.logo} alt={user?.brand?.name}/>
+                  <AvatarFallback className="rounded-lg">{getInitials(user?.brand?.name)}</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user?.brand.name}</span>
+                  <span className="truncate font-medium">{user?.brand?.name}</span>
                   <span className="truncate text-xs">{user?.organization_type}</span>
                 </div>
               </div>
@@ -105,7 +105,7 @@ const NavUser = () => {
             <DropdownMenuGroup>
 
               {AVAILABLE_lINKS.map((item) => (
-                <Link to={item.to} key={item.name}>
+                <Link to={item.to} key={item?.name}>
                   <DropdownMenuItem>
                     {item?.icon}
                     {item?.name}

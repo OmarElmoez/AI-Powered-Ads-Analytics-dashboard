@@ -42,7 +42,6 @@ export const BILLING_PLANS: BillingPlan[] = [
             "Up to 20 connections",
             "Up to 50 ads accounts"
         ],
-        isRecommended: true,
         currency_symbol: currencySymbol
     },
     {

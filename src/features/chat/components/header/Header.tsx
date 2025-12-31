@@ -1,5 +1,4 @@
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar.tsx";
-import { Separator } from "@/components/ui/separator.tsx";
 import ToggleTheme from "@/components/ToggleTheme.tsx";
 import BrandsDropdown from "@/features/chat/components/header/BrandsDropdown";
 import PlatformSelect from "@/features/chat/components/header/PlatformSelect";
@@ -69,11 +68,25 @@ const Header = () => {
 
       <div className="flex items-center gap-2">
 
-        <SidebarTrigger className="-ml-1" />
-        <Separator
-          orientation="vertical"
-          className="mr-2 data-[orientation=vertical]:h-4"
-        />
+        {isMobile &&
+          <TooltipProvider delayDuration={200}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  className="rounded-md hover:bg-muted transition"
+                  aria-label="Close sidebar"
+                  onClick={() => setOpen(true)}
+                >
+                  <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent side="bottom">
+                Open sidebar
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        }
 
         <Link to="/">
           <Button variant="link" className="text-muted-foreground px-0!">
