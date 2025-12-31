@@ -1,4 +1,4 @@
-import { Settings, SquarePen } from "lucide-react"
+import { SquarePen } from "lucide-react"
 import NavUser from "@/components/nav-user"
 import {
   Sidebar,
@@ -21,10 +21,10 @@ import { useAuthStore } from "@/features/auth/store";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import { useTheme } from "@/providers/Theme.tsx";
 
-export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
-  const {state, isMobile, toggleSidebar, open, setOpen, setOpenMobile} = useSidebar();
-  const {user} = useAuthStore();
-  const {theme} = useTheme()
+export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
+  const { state, isMobile, toggleSidebar, open, setOpen, setOpenMobile } = useSidebar();
+  const { user } = useAuthStore();
+  const { theme } = useTheme()
   const isMatch = useMatch("/");
 
   const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : [];
@@ -42,25 +42,26 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
           <div className="flex items-center justify-between gap-2">
             {/* ========= Desktop ========= */}
             {open && <Link to="/">
-              {theme === 'dark' ? <DarkLogo className="shrink-0"/> : <LogoCollabse className="shrink-0"/>}
+              {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
             </Link>}
-            {!open && <TooltipProvider delayDuration={200}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    className="rounded-md hover:bg-muted transition hover:cursor-e-resize"
-                    aria-label="Open sidebar"
-                    onClick={toggleSidebar}
-                  >
-                    {theme === 'dark' ? <DarkLogo className="shrink-0"/> : <LogoCollabse className="shrink-0"/>}
-                  </button>
-                </TooltipTrigger>
+            {!open &&
+              <TooltipProvider delayDuration={200}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      className="rounded-md hover:bg-muted transition hover:cursor-e-resize"
+                      aria-label="Open sidebar"
+                      onClick={toggleSidebar}
+                    >
+                      {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
+                    </button>
+                  </TooltipTrigger>
 
-                <TooltipContent side="bottom">
-                  Open sidebar
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>}
+                  <TooltipContent side="bottom">
+                    Open sidebar
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>}
             {open && <TooltipProvider delayDuration={200}>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -68,7 +69,7 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
                     className="rounded-md hover:bg-muted transition hover:cursor-w-resize"
                     aria-label="Close sidebar"
                   >
-                    <SidebarTrigger className="-ml-1"/>
+                    <SidebarTrigger className="-ml-1" />
                   </button>
                 </TooltipTrigger>
 
@@ -81,7 +82,7 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
 
           <SidebarMenuButton tooltip="New Chat" asChild className="mt-5">
             <Link to="/">
-              <SquarePen size={18}/>
+              <SquarePen size={18} />
               <span>New Chat</span>
             </Link>
           </SidebarMenuButton>
@@ -90,11 +91,11 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
 
         <SidebarContent className={cn("mt-2 scrollbar_small border-b",
           !isMobile ? state === "expanded" ? "pl-3 block" : "hidden" : "pl-3 block")}>
-          <ChatHistory/>
+          <ChatHistory />
         </SidebarContent>
 
         <SidebarFooter className="mt-auto">
-          <NavUser/>
+          <NavUser />
         </SidebarFooter>
 
       </Sidebar>
@@ -105,11 +106,55 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
 
       <SidebarHeader className="mt-2">
 
-        <div className="flex items-center gap-3.5 border-b border-border-input-sidebar pb-5 text">
-          <div className="bg-primary dark:bg-accent rounded-full w-9 h-9 flex items-center justify-center shrink-0">
-            <Settings size={20} className="text-main-heading" color='white'/>
-          </div>
-          {state !== "collapsed" && <span className="text-main-heading text-xl font-medium">Settings</span>}
+        <div className="flex items-center justify-between gap-2">
+          {/* ========= Desktop ========= */}
+          {
+            open &&
+            <Link to="/">
+              {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
+            </Link>
+          }
+
+          {
+            !open &&
+            <TooltipProvider delayDuration={200}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    className="rounded-md hover:bg-muted transition hover:cursor-e-resize"
+                    aria-label="Open sidebar"
+                    onClick={toggleSidebar}
+                  >
+                    {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
+                  </button>
+                </TooltipTrigger>
+
+                <TooltipContent side="bottom">
+                  Open sidebar
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          }
+
+          {
+            open &&
+            <TooltipProvider delayDuration={200}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    className="rounded-md hover:bg-muted transition hover:cursor-w-resize"
+                    aria-label="Close sidebar"
+                  >
+                    <SidebarTrigger className="-ml-1" />
+                  </button>
+                </TooltipTrigger>
+
+                <TooltipContent side="bottom">
+                  Close sidebar
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          }
         </div>
 
       </SidebarHeader>
@@ -133,7 +178,7 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
       </SidebarContent>
 
       <SidebarFooter className="mt-auto">
-        <NavUser/>
+        <NavUser />
       </SidebarFooter>
     </Sidebar>
   )

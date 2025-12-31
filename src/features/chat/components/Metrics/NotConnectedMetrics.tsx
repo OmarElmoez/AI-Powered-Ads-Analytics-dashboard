@@ -64,7 +64,7 @@ const NotConnectedMetrics = () => {
                 ))}
             </article>
 
-            <article className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-1 bg-background/60 backdrop-blur-sm pb-2">
+            <article className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/60 backdrop-blur-sm pb-2">
                 <p className="text-sm font-medium text-foreground">
                     You’re not connected
                 </p>

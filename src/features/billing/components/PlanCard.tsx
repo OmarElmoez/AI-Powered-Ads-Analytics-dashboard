@@ -15,10 +15,7 @@ const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) =
 
 
   return (
-    <Card className={cn("w-[300px] relative px-2",
-      plan.isRecommended ? "bg-background-icons-selections" : "bg-background-input-sidebar",
-      plan.isRecommended ? "border-2 border-background-icons-selections" : "border-lines-boarders",
-      plan.isRecommended && "[box-shadow:0px_0px_5px_0px_#E9EFFF38]",)}>
+    <Card className={cn("min-w-[300px] flex-1 relative px-2 bg-background-input-sidebar border-lines-boarders")}>
 
       <CardHeader className="px-0">
         <CardTitle className="text-black-1 text-xl border-2 text-center py-4">{plan.title}</CardTitle>
