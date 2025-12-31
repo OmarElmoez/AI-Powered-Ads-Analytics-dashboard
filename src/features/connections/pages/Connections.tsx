@@ -143,7 +143,7 @@ const Connections = () => {
         {/* ==================== SHOPIFY ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <ShopifyLogo className="mx-auto w-6 h-6" />
+            <ShopifyLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""}/>
             <CardTitle>Shopify</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -180,7 +180,7 @@ const Connections = () => {
         {/* ==================== GOOGLE ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <GoogleAdsLogo className="mx-auto w-6 h-6" />
+            <GoogleAdsLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""}/>
             <CardTitle>Google Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -214,7 +214,7 @@ const Connections = () => {
         {/* ==================== META ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <MetaLogo className="mx-auto w-6 h-6" />
+            <MetaLogo className={cn("mx-auto w-6 h-6")} fill={theme === "dark" ? "white" : ""}/>
             <CardTitle>Meta Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -255,7 +255,7 @@ const Connections = () => {
         setOpenDialog(open)
       }}>
         <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto pt-0">
-          <DialogHeader className="sticky top-0 bg-white pt-6 pb-1">
+          <DialogHeader className="sticky top-0 bg-background pt-6 pb-1">
             <DialogTitle>Choose your account?</DialogTitle>
             <Input type="search" placeholder="Search by account name" value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)} className="mt-2" />

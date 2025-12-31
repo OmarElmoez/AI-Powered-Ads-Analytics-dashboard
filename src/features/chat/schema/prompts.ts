@@ -7,9 +7,6 @@ export const singlePromptSchema = z.object({
     authorId: z.string(),
     categoryId: z.string(),
     subCategoryId: z.string(),
-    content: z.object({
-        content: z.string(),
-    }),
     tags: z.array(z.string()).optional(),
     suggested: z.boolean(),
     rating: z.string(),
