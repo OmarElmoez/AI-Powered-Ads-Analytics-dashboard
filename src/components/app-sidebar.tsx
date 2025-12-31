@@ -106,7 +106,7 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="mt-2">
 
         <div className="flex items-center gap-3.5 border-b border-border-input-sidebar pb-5 text">
-          <div className="bg-primary rounded-full w-9 h-9 flex items-center justify-center shrink-0">
+          <div className="bg-primary dark:bg-accent rounded-full w-9 h-9 flex items-center justify-center shrink-0">
             <Settings size={20} className="text-main-heading" color='white'/>
           </div>
           {state !== "collapsed" && <span className="text-main-heading text-xl font-medium">Settings</span>}
