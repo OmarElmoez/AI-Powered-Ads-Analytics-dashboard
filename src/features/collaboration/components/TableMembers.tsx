@@ -71,7 +71,7 @@ const TableMembers = () => {
                             <TableRow key={member.userId} className="w-full divide-x divide-accent">
                                 <TableCell className="font-medium flex gap-3">
                                     <Avatar className="h-12 w-12 rounded-lg ">
-                                        <AvatarImage src={`https://atmk-storage.s3.eu-north-1.amazonaws.com/${member?.image}`} alt={member?.email} />
+                                        <AvatarImage src={member?.image} alt={member?.email} />
                                         <AvatarFallback className="h-12 w-12 rounded-lg border-3">{member?.email?.slice(0, 2)?.toUpperCase()}</AvatarFallback>
                                     </Avatar>
                                     <div>
