@@ -48,11 +48,11 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
-                    className="rounded-md hover:bg-muted transition"
-                    aria-label="Close sidebar"
+                    className="rounded-md hover:bg-muted transition hover:cursor-e-resize"
+                    aria-label="Open sidebar"
                     onClick={toggleSidebar}
                   >
-                    {theme === 'dark' ? <DarkLogo className="shrink-0 hover:cursor-e-resize"/> : <LogoCollabse className="shrink-0 hover:cursor-e-resize"/>}
+                    {theme === 'dark' ? <DarkLogo className="shrink-0"/> : <LogoCollabse className="shrink-0"/>}
                   </button>
                 </TooltipTrigger>
 
@@ -65,10 +65,10 @@ export function AppSidebar({...props}: ComponentProps<typeof Sidebar>) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
-                    className="rounded-md hover:bg-muted transition"
+                    className="rounded-md hover:bg-muted transition hover:cursor-w-resize"
                     aria-label="Close sidebar"
                   >
-                    <SidebarTrigger className="-ml-1 hover:cursor-e-resize"/>
+                    <SidebarTrigger className="-ml-1"/>
                   </button>
                 </TooltipTrigger>
 
