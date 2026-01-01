@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
+import Share from "@/features/chat/pages/Share";
 
 const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
 const AuthLayout = lazy(() => import("@/layouts/Auth.tsx"));
@@ -125,6 +126,10 @@ const routes = createBrowserRouter([
       {
         path: 'terms-of-services',
         element: <TermsOfService />
+      },
+      {
+        path: 'share/:chatIdShare',
+        element: <Share />
       }
     ]
   }

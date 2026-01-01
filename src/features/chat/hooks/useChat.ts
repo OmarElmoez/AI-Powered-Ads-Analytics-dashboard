@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { getAiModels, getChatHistory, getConversitions, streamMessage } from "../services/chat";
-import { useSearchParams } from "react-router-dom";
+import { getAiModels, getChatHistory, getConversitions, getConversitionsShare, streamMessage } from "../services/chat";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
@@ -22,7 +22,7 @@ export type TMessages = {
 
 
 export const useChat = () => {
-    const {isLoggin} = useAuthStore();
+    const { isLoggin } = useAuthStore();
     const controllerRef = useRef<AbortController | null>(null);
     const queryClient = useQueryClient();
     const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition, model, setModel } = useChatStore();
@@ -187,16 +187,33 @@ export const useChatHistory = () => {
 
 export const useGetConversitions = () => {
     const [searchParams] = useSearchParams();
-    const isNewConversition = useChatStore((s) => s.isNewConversition);
     let chatId = searchParams.get("chatId");
+    const { chatIdShare } = useParams();
+    const isNewConversition = useChatStore((s) => s.isNewConversition);
 
-    const { data: conversition, isLoading: isLoadingConversition } = useQuery({
+    console.log(chatId, 'chatId');
+    console.log(chatIdShare, 'chatIdShare')
+
+    const { data: conversitionNormall, isLoading: isLoadingConversitionNormal, isError: isErrorConversitionNormal, error: errorConversitionNormal, refetch: refetchConversitionNormal } = useQuery({
         queryKey: chatKeys.getConversitions(chatId),
         queryFn: ({ signal }) => getConversitions(signal, chatId),
         enabled: !!chatId && !isNewConversition
     });
 
-    return { conversition, isLoadingConversition }
+
+    const { data: conversitionShare, isLoading: isLoadingConversitionShare, isError: isErrorConversitionShare, error: errorConversitionShare, refetch: refetchConversitionShare } = useQuery({
+        queryKey: chatKeys.getConversitionsShare(chatIdShare),
+        queryFn: ({ signal }) => getConversitionsShare(signal, chatIdShare),
+        enabled: !!chatIdShare
+    });
+
+    const conversition = chatIdShare ? conversitionShare : conversitionNormall
+    const isLoadingConversition = chatIdShare ? isLoadingConversitionShare : isLoadingConversitionNormal
+    const isErrorConversition = chatIdShare ? isErrorConversitionShare : isErrorConversitionNormal
+    const errorConversition = chatIdShare ? errorConversitionShare : errorConversitionNormal
+    const refetchConversition = chatIdShare ? refetchConversitionShare : refetchConversitionNormal
+
+    return { conversition, isLoadingConversition, isErrorConversition, errorConversition, refetchConversition }
 }
 
 

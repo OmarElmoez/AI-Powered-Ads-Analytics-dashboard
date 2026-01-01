@@ -1,0 +1,71 @@
+import { Action, Actions } from "@/components/ui/shadcn-io/ai/actions"
+import { Check, Copy, Download } from "lucide-react"
+import type { TMessages } from "../../hooks/useChat";
+import { useState } from "react";
+
+
+const ActionsChat = ({ item, index }: { item: TMessages, index: number }) => {
+
+    const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+    const handleCopy = async (ai: { text?: string | null | undefined, chart?: any }[], index: number) => {
+        if (!ai) return
+        let result = "";
+        ai.map((item) => item?.text ? result += item?.text : "")
+        await navigator.clipboard.writeText(result);
+        setCopiedIndex(index);
+        setTimeout(() => setCopiedIndex(null), 1500);
+    };
+
+
+    const handleDownloadPdf = async (item: any, index: number) => {
+        const aiItems = item.ai;
+        for (let i = 0; i < aiItems.length; i++) {
+            if (aiItems[i].chart) {
+                const chartNode = document.getElementById(`index-chart-${index}-${i}`);
+                if (chartNode) {
+                    const { toPng } = await import('html-to-image');
+                    const dataUrl = await toPng(chartNode, {
+                        pixelRatio: 2,
+                        backgroundColor: '#fff',
+                    });
+                    aiItems[i].chartImage = dataUrl;
+                }
+            }
+        }
+
+        const [{ pdf }, { default: ChatPdf }] = await Promise.all([
+            import('@react-pdf/renderer'),
+            import('./ChatPdf')
+        ]);
+
+        const blob = await pdf(<ChatPdf item={item} />).toBlob();
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `chat-${index + 1}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    return (
+        <Actions className="mt-2">
+            <Action
+                tooltip="Export Pdf"
+                onClick={() => handleDownloadPdf(item, index)}
+            >
+                <Download className="size-4" />
+            </Action>
+            <Action label="Copy" tooltip="Copy" onClick={() => handleCopy(item?.ai, index)}>
+                {copiedIndex === index ? (
+                    <Check className="size-4 text-green-500" />
+                ) : (
+                    <Copy className="size-4" />
+                )}
+            </Action>
+        </Actions>
+    )
+}
+
+export default ActionsChat

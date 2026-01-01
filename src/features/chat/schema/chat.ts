@@ -45,7 +45,8 @@ export const messageSchema = z.union([
 export const conversitonListSchema = z.object({
     id: z.string(),
     threadId: z.string(),
-    userId: z.string(),
+    userId: z.string().optional(),
+    shared:z.boolean().optional(),
     label: z.string(),
     messages: z.array(messageSchema),
     createdAt: z.string(),
