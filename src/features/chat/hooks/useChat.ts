@@ -191,9 +191,6 @@ export const useGetConversitions = () => {
     const { chatIdShare } = useParams();
     const isNewConversition = useChatStore((s) => s.isNewConversition);
 
-    console.log(chatId, 'chatId');
-    console.log(chatIdShare, 'chatIdShare')
-
     const { data: conversitionNormall, isLoading: isLoadingConversitionNormal, isError: isErrorConversitionNormal, error: errorConversitionNormal, refetch: refetchConversitionNormal } = useQuery({
         queryKey: chatKeys.getConversitions(chatId),
         queryFn: ({ signal }) => getConversitions(signal, chatId),

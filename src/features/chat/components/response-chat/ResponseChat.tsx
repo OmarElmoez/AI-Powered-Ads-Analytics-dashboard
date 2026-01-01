@@ -90,7 +90,7 @@ const ResponseChat = () => {
 
               <AvatarImage src={user?.image} alt={user?.firstName} />
               <AvatarFallback className="rounded-full">{getInitials(user?.firstName,
-                user?.lastName)}</AvatarFallback>
+                user?.lastName) || "BR"}</AvatarFallback>
             </Avatar>
             <MessageContent>
               {item?.user}
