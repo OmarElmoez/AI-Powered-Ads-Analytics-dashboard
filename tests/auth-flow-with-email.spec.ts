@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 
+// Define where to save the cookies
+const authFile = 'tests/user.json';
+
 test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   // 1. Setup Data
   const uniqueId = Date.now();
@@ -97,4 +100,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   // --- PART 4: FINAL ASSERTION ---
   await expect(page).toHaveURL("/");
   await expect(page.locator('textarea[name="message"]')).toBeVisible();
+
+  // Save the cookies/storage to a file to be used by other tests
+  await page.context().storageState({ path: authFile });
 });
