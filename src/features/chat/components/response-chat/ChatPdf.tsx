@@ -55,6 +55,26 @@ const renderNode = (node: any): any => {
                 </Text>
             );
 
+
+        case "list":
+            return (
+                <View key={crypto.randomUUID()} style={{ marginBottom: 8, paddingLeft: 12 }}>
+                    {node.children.map((child: any) => renderNode(child))}
+                </View>
+            );
+
+        case "listItem":
+            return (
+                <View key={crypto.randomUUID()} style={{ flexDirection: "row", marginBottom: 2 }}>
+                    <Text style={{ marginRight: 6 }}>
+                        {node.checked === true ? "☑️" : node.checked === false ? "☐" : "•"}
+                    </Text>
+                    <View style={{ flex: 1 }}>
+                        {node.children.map((child: any) => renderNode(child))}
+                    </View>
+                </View>
+            );
+
         case "table":
             return (
                 <View key={crypto.randomUUID()} style={{ marginVertical: 8 }}>
