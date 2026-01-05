@@ -121,7 +121,23 @@ export const getConversitions = async (signal: AbortSignal, chatId: string | nul
 }
 
 
+export const getConversitionsShare = async (signal: AbortSignal, chatId: string | undefined) => {
+    return zRequest(
+        conversitonListSchema,
+        apiClient.get(`/agent/chat/shared/${chatId}`, { signal })
+    )
+}
+
+
 export const deleteConversitions = async (threadId: string) => {
     const res = await apiClient.delete(`/agent/chat/${threadId}`);
     return res.data
 }
+
+
+export const shareConversition = async (chatId: string) => {
+    const res = await apiClient.put(`/agent/chat/${chatId}/share`);
+    return res.data
+}
+
+

@@ -13,7 +13,8 @@ export const chatKeys = {
     metrics: (platform: string | null, rangeFrom: Range[], rangeTo: Range[]) => [...chatKeys.all, 'metrics', platform, rangeFrom, rangeTo],
     metricChart: (rangeFrom: Range[], rangeTo: Range[], metric: string | null) => [...chatKeys.all, 'metricChart', rangeFrom, rangeTo, metric],
     chatHistory: () => [...chatKeys.all, 'chat-history'],
-    getConversitions: (chatId: string | null) => [...chatKeys.all, 'get-conversition', chatId]
+    getConversitions: (chatId: string | null) => [...chatKeys.all, 'get-conversition', chatId],
+    getConversitionsShare: (chatId: string | undefined) => [...chatKeys.all, 'get-conversition-share', chatId]
 }
 
 

@@ -8,9 +8,9 @@ export const useScrollNavbar = () => {
     const controlNavbar = () => {
         const currentScrollY = window.scrollY;
 
-        setIsFixed(currentScrollY > 50);
+        setIsFixed(currentScrollY > 30);
 
-        if (currentScrollY > lastScrollY && currentScrollY > 50) {
+        if (currentScrollY > lastScrollY && currentScrollY > 30) {
             setShow(false);
         } else {
             setShow(true);
