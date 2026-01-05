@@ -45,8 +45,8 @@ const ChatHistory = () => {
         <SidebarGroup className={cn("p-0 pb-2")}>
             <SidebarGroupLabel className="text-xs text-muted-foreground">Your Chats</SidebarGroupLabel>
             <SidebarMenu className="pr-3 mt-6">
-                {[...Array(15)].map((_, index) => (
-                    <Skeleton key={index} className="w-full h-8 bg-gray-200 dark:bg-gray-800 mt-1" />
+                {[...Array(15)].map(() => (
+                    <Skeleton  key={crypto.randomUUID()} className="w-full h-8 bg-gray-200 dark:bg-gray-800 mt-1" />
                 ))}
             </SidebarMenu>
         </SidebarGroup>

@@ -48,8 +48,8 @@ const Slider = () => {
             onMouseLeave={() => plugin.current.reset()}
           >
             <CarouselContent>
-              {SLIDES.map((item, index) => (
-                <CarouselItem key={index} className='h-full'>
+              {SLIDES.map((item) => (
+                <CarouselItem key={item.title} className='h-full'>
                   <article className='flex flex-col gap-12 h-full'>
                     <div className='flex flex-col lg:gap-4 md:gap-2 gap-3'>
                       <div className="flex items-start gap-2">

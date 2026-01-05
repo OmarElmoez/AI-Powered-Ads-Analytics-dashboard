@@ -13,7 +13,7 @@ const ChatPage = () => {
   const [question, setQuestion] = useState("");
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const { sendMessage, status, models ,  controllerRef } = useChat();
+  const { sendMessage, status, models, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const { setMessages } = useChatStore();
 
@@ -22,10 +22,9 @@ const ChatPage = () => {
       setMessages([]);
     }
   }, [chatId])
-
   return (
     <div className={cn("flex flex-col justify-between h-full ")}>
-        <MetricsCards />
+      <MetricsCards />
       {
         chatId && <ResponseChat />
       }

@@ -75,7 +75,7 @@ const ResponseChat = () => {
     return (
       <div className="flex flex-col gap-4 min-h-[80vh]  pt-6 w-full  overflow-y-auto pb-56">
         {[...Array(4)].map((_, index) => (
-          <Skeleton key={index} className={cn(index % 2 === 0 ? "w-[50%] h-12 ml-auto" : "w-[50%] h-50 mr-auto", " bg-gray-200 dark:bg-gray-800")} />
+          <Skeleton key={crypto.randomUUID()} className={cn(index % 2 === 0 ? "w-[50%] h-12 ml-auto" : "w-[50%] h-50 mr-auto", " bg-gray-200 dark:bg-gray-800")} />
         ))}
       </div>
     )
@@ -83,7 +83,7 @@ const ResponseChat = () => {
   return (
     <div className="flex flex-col gap-4 min-h-[80vh]  pt-0 w-full  pb-56">
       {messages?.map((item, index) => (
-        <Fragment key={index}>
+        <Fragment key={crypto.randomUUID()}>
 
           <Message from="user">
             <Avatar className="h-8 w-8 rounded-full">
