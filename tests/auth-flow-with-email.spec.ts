@@ -4,9 +4,6 @@ import { test, expect } from "@playwright/test";
 const authFile = 'tests/user.json';
 
 test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
-  // add more time to test the pipline
-  test.setTimeout(120_000)
-
   // 1. Setup Data
   const uniqueId = Date.now();
   const email = `testuser+${uniqueId}@gmail.com`;
@@ -18,7 +15,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
 
   // 3. Navigate to Sign Up
   await page.getByRole("link", { name: "Sign up" }).click();
-  await expect(page).toHaveURL(/.*\/auth/);
+  await expect(page).toHaveURL("/auth");
 
   // 4. Fill Sign Up Form
   await page.getByRole("textbox", { name: "First Name" }).fill("Omar");
@@ -30,7 +27,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
 
   // 5. Organization Type Step
   // Assertion: Ensure redirection happened
-  await expect(page).toHaveURL(/.*\/auth\/organization-type/);
+  await expect(page).toHaveURL("/auth/organization-type");
 
   await page
     .locator("div")
@@ -40,12 +37,12 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await page.getByRole("button", { name: "Next" }).click();
 
   // 6. Setup Brand Step
-  await expect(page).toHaveURL(/.*\/auth\/setup-brand/);
+  await expect(page).toHaveURL("/auth/setup-brand");
   await page.getByRole("textbox", { name: "Workspace Name" }).fill(brandName);
   await page.getByRole("button", { name: "Next" }).click();
 
   // 7. Plan Selection
-  await expect(page).toHaveURL(/.*\/plans/);
+  await expect(page).toHaveURL("/plans");
 
   const trialButton = page
     .getByRole("button", { name: "Start Free Trail" })
@@ -71,7 +68,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await page.getByTestId("hosted-payment-submit-button").click();
 
   // 9. Success & Dashboard
-  await page.waitForURL(/.*\/success-payment/);
+  await page.waitForURL("/success-payment");
 
   await page.getByRole("button", { name: "Go To Dashboard" }).click();
 
