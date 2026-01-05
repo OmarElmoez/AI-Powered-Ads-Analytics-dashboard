@@ -15,7 +15,7 @@ const DialogDeleteMember = ({ openDialogDelete, setOpenDialogDelete }: { openDia
             setOpenDialogDelete(null)
         },
         meta: {
-            successMessage: "Delete Memeber Successfully ! "
+            successMessage: "Delete Memeber Successfully !"
         }
     });
 
