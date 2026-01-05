@@ -62,6 +62,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await page
     .getByRole("textbox", { name: "Cardholder name" })
     .fill("Omar Test");
+  await page.getByLabel('Country or region').selectOption('Egypt');
 
   // Submit Payment
   // Stripe buttons often don't have standard roles, check the specific selector
