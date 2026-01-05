@@ -3,6 +3,8 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 import Share from "@/features/chat/pages/Share";
+import ErrorPage from "@/components/shared/ErrorPage";
+import NotFoundPage from "@/components/shared/NotFoundPage";
 
 const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
 const AuthLayout = lazy(() => import("@/layouts/Auth.tsx"));
@@ -30,6 +32,7 @@ const routes = createBrowserRouter([
     element: (<ProtectedRoutedDashboard>
       <DashboardLayout />
     </ProtectedRoutedDashboard>),
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
@@ -63,10 +66,10 @@ const routes = createBrowserRouter([
     ]
   },
 
-
   {
     path: "/auth",
     element: (<ProtectedRoutedDashboard><AuthLayout /></ProtectedRoutedDashboard>),
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
@@ -90,6 +93,7 @@ const routes = createBrowserRouter([
   {
     path: "/auth",
     element: <AuthLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: "reset-password",
@@ -98,10 +102,10 @@ const routes = createBrowserRouter([
     ]
   },
 
-
   {
     path: "/",
     element: <EmptyLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: "plans",
@@ -133,7 +137,11 @@ const routes = createBrowserRouter([
       }
     ]
   }
-
+  ,
+  {
+    path: "*",
+    element: <NotFoundPage />,
+  },
 ])
 
 const Routes = () => {

@@ -35,15 +35,15 @@ const metricsFakeData = [
 const NotConnectedMetrics = () => {
     const [searchParams] = useSearchParams();
     const chatId = searchParams.get("chatId");
-
+   
     return (
         <section className="relative">
 
             <article className={cn("grid gap-4 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full p-px", chatId && "mx-auto w-fit")}>
-                {metricsFakeData.slice(0, chatId ? 4 : metricsFakeData.length).map((metric, index) => (
+                {metricsFakeData.slice(0, chatId ? 4 : metricsFakeData.length).map((metric) => (
                     <Card
                         className={cn("cursor-pointer py-3", chatId && "py-2! pr-3")}
-                        key={index}
+                        key={metric?.title}
                     >
                         <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2 px-4 md:px-6")}>
                             <CardTitle className="text-sm font-medium truncate">{metric.title}</CardTitle>

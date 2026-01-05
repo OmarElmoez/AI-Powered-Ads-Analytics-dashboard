@@ -12,7 +12,7 @@ import { collaborationKeys } from "@/lib/query-keys"
 import { useState } from "react"
 
 
-const DialogInviteMember = () => {
+const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
     const [open, setOpen] = useState<boolean>(false)
     const queryClient = useQueryClient();
     const form = useForm<TInviteMember>({
@@ -40,9 +40,9 @@ const DialogInviteMember = () => {
     }
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={setOpen} >
             <DialogTrigger asChild>
-                <Button size={"lg"}>Invite</Button>
+                <Button size={"lg"} hidden={hidden}>Invite</Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg">
                 <DialogHeader>

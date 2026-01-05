@@ -44,8 +44,8 @@ const MobileSlider = ({ slideIndex, setSlideIndex }: { slideIndex: number, setSl
         setApi={setEmblaApi}
       >
         <CarouselContent>
-          {SLIDES.map((item, index) => (
-            <CarouselItem key={index}>
+          {SLIDES.map((item) => (
+            <CarouselItem key={item.title}>
               <article className='flex flex-col gap-12 h-full'>
                 <div className='flex flex-col gap-3.5'>
                   <div className="flex items-start gap-2">

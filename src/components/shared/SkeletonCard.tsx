@@ -13,8 +13,8 @@ const SkeletonCard = ({
     const chatId = searchParams.get("chatId");
     return (
         <div className={cn("grid grid-cols-2 lg:grid-cols-4 gap-2  md:gap-5 mb-3", chatId ? "w-full md:w-xl mx-auto" : "w-full")}>
-            {Array.from({ length: count }).map((_, index) => (
-                <Skeleton key={index} className={cn("rounded-md", height ? height : "h-[100px] lg:h-[120px]")} />
+            {Array.from({ length: count }).map(() => (
+                <Skeleton key={crypto.randomUUID()} className={cn("rounded-md", height ? height : "h-[100px] lg:h-[120px]")} />
             ))}
 
         </div>
