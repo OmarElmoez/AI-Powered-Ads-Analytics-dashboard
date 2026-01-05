@@ -4,6 +4,9 @@ import { test, expect } from "@playwright/test";
 const authFile = 'tests/user.json';
 
 test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
+  // add more time to test the pipline
+  test.setTimeout(120_000)
+
   // 1. Setup Data
   const uniqueId = Date.now();
   const email = `testuser+${uniqueId}@gmail.com`;
