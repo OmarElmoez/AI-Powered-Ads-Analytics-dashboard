@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
@@ -9,18 +9,19 @@ import { useCollaborations } from "../hooks";
 import type { TCombainedMembers, TMemberPendingInvitations, TMemberSeatsInvitations } from "../types";
 import { useAuthStore } from "@/features/auth/store";
 import { toast } from "sonner";
+import SkeletonTable from "@/components/shared/SkeletonTable";
 
 
 const TableMembers = () => {
 
     const [openDialogDelete, setOpenDialogDelete] = useState<null | string>(null);
     const { user } = useAuthStore();
-    const { collaborations } = useCollaborations();
+    const { collaborations , isLoadingCollaborations } = useCollaborations();
 
     const collaborationsCombined: TCombainedMembers[] = [
 
         ...(collaborations?.seats || []).map((member: TMemberSeatsInvitations) =>
-            ({ userId: member?.userId, email: member?.user?.email, firstName: member?.user?.firstName, lastName: member?.user?.lastName, role: member?.user?.role, status: "accepted" })),
+            ({ userId: member?.userId, email: member?.user?.email, firstName: member?.user?.firstName, lastName: member?.user?.lastName, role: member?.user?.role, image: member?.user?.image, status: "accepted" })),
         ...(collaborations?.pendingInvitations || [])?.map((member: TMemberPendingInvitations) =>
             ({ userId: member?.id, email: member?.email, firstName: "", lastName: "", role: member?.role, status: "pending" })),
     ];
@@ -32,6 +33,11 @@ const TableMembers = () => {
         }
         setOpenDialogDelete(member?.userId);
     }
+    
+ 
+
+    if(isLoadingCollaborations)return <SkeletonTable column={3} row={3}/>
+
 
     return (
         <>
@@ -65,6 +71,7 @@ const TableMembers = () => {
                             <TableRow key={member.userId} className="w-full divide-x divide-accent">
                                 <TableCell className="font-medium flex gap-3">
                                     <Avatar className="h-12 w-12 rounded-lg ">
+                                        <AvatarImage src={member?.image} alt={member?.email} />
                                         <AvatarFallback className="h-12 w-12 rounded-lg border-3">{member?.email?.slice(0, 2)?.toUpperCase()}</AvatarFallback>
                                     </Avatar>
                                     <div>
@@ -83,7 +90,7 @@ const TableMembers = () => {
                                     }
                                 </TableCell>
                                 {user?.role === "Owner" &&
-                                    <TableCell className="">
+                                    <TableCell>
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
                                                 <Ellipsis />

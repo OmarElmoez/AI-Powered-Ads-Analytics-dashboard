@@ -1,5 +1,4 @@
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar.tsx";
-import { Separator } from "@/components/ui/separator.tsx";
 import ToggleTheme from "@/components/ToggleTheme.tsx";
 import BrandsDropdown from "@/features/chat/components/header/BrandsDropdown";
 import PlatformSelect from "@/features/chat/components/header/PlatformSelect";
@@ -11,12 +10,38 @@ import { useAuthStore } from "@/features/auth/store";
 import { cn } from "@/lib/utils";
 import { useScrollNavbar } from "../../hooks/useScrollNavbar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip.tsx";
+import ShareChat from "./ShareChat";
+
+
+const ToolipOpenSidebar = () => {
+  const { setOpen } = useSidebar();
+  return (
+    <TooltipProvider delayDuration={200}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            className="rounded-md hover:bg-muted transition"
+            aria-label="Close sidebar"
+            onClick={() => setOpen(true)}
+          >
+            <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
+          </button>
+        </TooltipTrigger>
+
+        <TooltipContent side="bottom">
+          Open sidebar
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  )
+}
+
 
 const Header = () => {
   const isMatch = useMatch("/");
   const { user } = useAuthStore()
   const { show } = useScrollNavbar();
-  const { isMobile, state, setOpen } = useSidebar();
+  const { isMobile, state } = useSidebar();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
 
@@ -33,29 +58,15 @@ const Header = () => {
 
           <div className="flex items-center gap-2">
             {isMobile &&
-              <TooltipProvider delayDuration={200}>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      className="rounded-md hover:bg-muted transition"
-                      aria-label="Close sidebar"
-                      onClick={() => setOpen(true)}
-                    >
-                      <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
-                    </button>
-                  </TooltipTrigger>
-
-                  <TooltipContent side="bottom">
-                    Open sidebar
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
+              <ToolipOpenSidebar />
             }
             {user?.organization_type !== 'Brand' && <BrandsDropdown />}
             <PlatformSelect />
           </div>
 
           <div className="flex items-center gap-2 ">
+            {chatId &&
+              <ShareChat />}
             <DateRanges />
             <ToggleTheme />
           </div>
@@ -69,11 +80,9 @@ const Header = () => {
 
       <div className="flex items-center gap-2">
 
-        <SidebarTrigger className="-ml-1" />
-        <Separator
-          orientation="vertical"
-          className="mr-2 data-[orientation=vertical]:h-4"
-        />
+        {isMobile &&
+          <ToolipOpenSidebar />
+        }
 
         <Link to="/">
           <Button variant="link" className="text-muted-foreground px-0!">

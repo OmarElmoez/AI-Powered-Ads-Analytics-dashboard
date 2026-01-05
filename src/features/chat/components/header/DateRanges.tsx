@@ -172,7 +172,7 @@ const DateRanges = () => {
                 <Button
                     variant="outline"
                     data-empty={true}
-                    className="data-[empty=true]:text-muted-foreground w-fit justify-start text-left font-normal "
+                    className="w-fit justify-start text-left font-normal "
                 >
                     <CalendarIcon />
                     <div

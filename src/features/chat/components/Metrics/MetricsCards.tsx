@@ -31,7 +31,7 @@ const MetricsCards = () => {
   if (isLoading || isLoadingPlatformConnections)
     return (
       <section className={cn(chatId && "transition-all duration-300 mt-10 xl:mt-0")}>
-        <SkeletonCard count={chatId ? 4 : 8} isLarge={true} height={"h-[60px] lg:h-[80px] "} />
+        <SkeletonCard count={chatId ? 4 : 8} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
 
@@ -59,9 +59,9 @@ const MetricsCards = () => {
   )
 
   return (
-    <section className={cn( chatId && "flex items-center flex-col")}>
+    <section className={cn( chatId && "flex items-center  flex-col")}>
       <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
-        chatId && "mx-auto w-fit z-50",
+        chatId && " xl:-translate-x-7 2xl:translate-x-0 w-fit z-50",
         chatId && !isFixed && "mt-2 mb-4 xl:mb-0 xl:-mt-2",
         chatId && isFixed && show && "fixed",
         chatId ? show ? "translate-y-12 xl:translate-y-0" : "-translate-y-[200%]" : "",
