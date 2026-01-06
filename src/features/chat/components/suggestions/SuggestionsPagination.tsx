@@ -23,7 +23,7 @@ const SuggestionsPagination = ({ currentPage, totalPages, setPage }: { currentPa
                     {
                         totalPages <= 3 ?
                             Array.from({ length: totalPages }).map((_, index) => (
-                                <PaginationItem key={crypto.randomUUID()}>
+                                <PaginationItem key={index}>
                                     <PaginationLink
                                         isActive={currentPage === index + 1}
                                         onClick={() => setPage(index + 1)}
