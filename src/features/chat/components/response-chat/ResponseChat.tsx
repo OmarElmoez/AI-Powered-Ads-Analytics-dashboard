@@ -1,6 +1,5 @@
 import { Message, MessageContent } from "@/components/ui/shadcn-io/ai/message"
 import { Response } from "@/components/ui/shadcn-io/ai/response"
-import { Fragment } from "react/jsx-runtime";
 import { AnimationResponse, ThinkingAnimationResponse } from "../AnimationResponse";
 import { useGetConversitions, type TMessages } from "../../hooks/useChat";
 import LogoCollapse from '@/assets/collapse-logo.svg'
@@ -38,6 +37,7 @@ const ResponseChat = () => {
         }
 
         current = {
+          id: crypto.randomUUID(),
           user: msg.content,
           ai: [],
           isLoading: false,
@@ -51,6 +51,7 @@ const ResponseChat = () => {
 
       if (msg.role === "assistant" && current) {
         current.ai.push({
+          id: crypto.randomUUID(),
           text: "content" in msg ? msg.content : null,
           chart: "chart" in msg ? msg.chart : null,
         });
@@ -75,7 +76,7 @@ const ResponseChat = () => {
     return (
       <div className="flex flex-col gap-4 min-h-[80vh]  pt-6 w-full  overflow-y-auto pb-56">
         {[...Array(4)].map((_, index) => (
-          <Skeleton key={crypto.randomUUID()} className={cn(index % 2 === 0 ? "w-[50%] h-12 ml-auto" : "w-[50%] h-50 mr-auto", " bg-gray-200 dark:bg-gray-800")} />
+          <Skeleton key={index} className={cn(index % 2 === 0 ? "w-[50%] h-12 ml-auto" : "w-[50%] h-50 mr-auto", " bg-gray-200 dark:bg-gray-800")} />
         ))}
       </div>
     )
@@ -83,7 +84,7 @@ const ResponseChat = () => {
   return (
     <div className="flex flex-col gap-4 min-h-[80vh]  pt-0 w-full  pb-56">
       {messages?.map((item, index) => (
-        <Fragment key={crypto.randomUUID()}>
+        <div key={item.id}>
 
           <Message from="user">
             <Avatar className="h-8 w-8 rounded-full">
@@ -105,14 +106,14 @@ const ResponseChat = () => {
               {item?.ai?.map((item, idx) => {
                 if (item?.text !== null)
                   return (
-                    <Response key={idx}>
+                    <Response key={item.id}>
                       {item.text}
                     </Response>
                   );
 
                 if (item?.chart !== null)
                   return (
-                    <ChartChat key={idx} chart={item?.chart} id={`index-chart-${index}-${idx}`} />
+                    <ChartChat key={item.id} chart={item?.chart} id={`index-chart-${index}-${idx}`} />
                   )
               })}
 
@@ -125,7 +126,7 @@ const ResponseChat = () => {
             <img src={LogoCollapse} alt="AI" />
           </Message>
 
-        </Fragment>
+        </div>
       ))}
 
     </div>

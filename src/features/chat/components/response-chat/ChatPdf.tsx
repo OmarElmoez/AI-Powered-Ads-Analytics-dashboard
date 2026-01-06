@@ -17,67 +17,67 @@ const parseMarkdown = (markdown: string) => {
 };
 
 
-const renderNode = (node: any): any => {
+const renderNode = (node: any, index: number): any => {
     switch (node.type) {
         case "heading":
             return (
                 <Text
-                    key={crypto.randomUUID()}
+                    key={index}
                     style={{ fontSize: 14, fontWeight: "bold", marginBottom: 4 }}
                 >
-                    {node?.children?.map((child: any) => renderNode(child))}
+                    {node?.children?.map((child: any, index: number) => renderNode(child, index))}
                 </Text>
             );
 
         case "paragraph":
             return (
-                <Text key={crypto.randomUUID()}
+                <Text key={index}
                     style={{ marginBottom: 4 }}>
-                    {node?.children?.map((child: any) => renderNode(child))}
+                    {node?.children?.map((child: any, index: number) => renderNode(child, index))}
                 </Text>
             );
 
         case "text":
-            return <Text key={crypto.randomUUID()}>{node.value}</Text>;
+            return <Text key={index}>{node.value}</Text>;
 
         case "strong":
             return (
-                <Text key={crypto.randomUUID()}
+                <Text key={index}
                     style={{ fontWeight: "bold" }}>
-                    {node?.children?.map((child: any) => renderNode(child))}
+                    {node?.children?.map((child: any, index: number) => renderNode(child, index))}
                 </Text>
             );
 
         case "emphasis":
             return (
-                <Text key={crypto.randomUUID()} style={{ fontStyle: "italic" }}>
-                    {node?.children?.map((child: any) => renderNode(child))}
+                <Text key={index} style={{ fontStyle: "italic" }}>
+                    {node?.children?.map((child: any, index: number) => renderNode(child, index))}
                 </Text>
             );
 
 
         case "list":
             return (
-                <View key={crypto.randomUUID()} style={{ marginBottom: 8, paddingLeft: 12 }}>
-                    {node.children.map((child: any) => renderNode(child))}
+                <View key={index} style={{ marginBottom: 8, paddingLeft: 12 }}>
+                    {node.children.map((child: any, index: number) => renderNode(child, index))}
                 </View>
             );
 
         case "listItem":
             return (
-                <View key={crypto.randomUUID()} style={{ flexDirection: "row", marginBottom: 2 }}>
+                <View key={index} style={{ flexDirection: "row", marginBottom: 2 }}>
                     <Text style={{ marginRight: 6 }}>
                         {node.checked === true ? "☑️" : node.checked === false ? "☐" : "•"}
                     </Text>
                     <View style={{ flex: 1 }}>
-                        {node.children.map((child: any) => renderNode(child))}
+                        {node.children.map((child: any, index: number) => renderNode(child, index))}
                     </View>
                 </View>
             );
 
         case "table":
             return (
-                <View key={crypto.randomUUID()} style={{ marginVertical: 8 }}>
+                <View key={index} style={{ marginVertical: 8 }}>
                     {node.children.map((row: any, rowIndex: number) => (
                         <View
                             key={rowIndex}
@@ -93,7 +93,7 @@ const renderNode = (node: any): any => {
                                         padding: 4,
                                     }}
                                 >
-                                    {cell?.children?.map((c: any) => renderNode(c))}
+                                    {cell?.children?.map((c: any, index: number) => renderNode(c, index))}
                                 </View>
                             ))}
                         </View>
@@ -118,7 +118,7 @@ const ChatPdf = ({ item }: { item: any }) => (
             <View>
                 {item?.ai?.map((aiItem: any, i: number) => {
                     const textNodes = aiItem.text
-                        ? parseMarkdown(aiItem.text).children.map((node: any) => renderNode(node))
+                        ? parseMarkdown(aiItem.text).children.map((node: any, index: number) => renderNode(node, index))
                         : null;
 
                     const chartNode = aiItem.chartImage ? (
