@@ -15,8 +15,9 @@ export type TUser = {
   createdAt: string,
   updatedAt: string,
   role: "Owner" | "Member" | null,
-  organization_type: string | null,
+  organization_type: "Brand" | "Agency" | null,
   agencyId: string | null,
+  brandId: string | null,
   brand: {
     id: string,
     name: string,

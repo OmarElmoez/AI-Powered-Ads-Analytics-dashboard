@@ -2,15 +2,16 @@ import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
-import Share from "@/features/chat/pages/Share";
-import ErrorPage from "@/components/shared/ErrorPage";
-import NotFoundPage from "@/components/shared/NotFoundPage";
 
 const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
+const Share = lazy(() => import("@/features/chat/pages/Share"));
+const NotFoundPage = lazy(() => import("@/components/shared/NotFoundPage"));
+const ErrorPage = lazy(() => import("@/components/shared/ErrorPage"));
 const AuthLayout = lazy(() => import("@/layouts/Auth.tsx"));
 const SignUp = lazy(() => import("@/features/auth/pages/SignUp.tsx"));
 const OrganizationType = lazy(() => import("@/features/auth/pages/OrganizationType.tsx"));
 const SetupBrand = lazy(() => import("@/features/auth/pages/SetupBrand.tsx"));
+const SetupAgency = lazy(() => import("@/features/auth/pages/SetupAgency.tsx"));
 const Plans = lazy(() => import("@/features/billing/pages/Plans"));
 const EmptyLayout = lazy(() => import("@/layouts/Empty.tsx"));
 const DashboardLayout = lazy(() => import("@/layouts/Dashboard"));
@@ -68,7 +69,7 @@ const routes = createBrowserRouter([
 
   {
     path: "/auth",
-    element: (<ProtectedRoutedDashboard><AuthLayout /></ProtectedRoutedDashboard>),
+    element: (<AuthLayout />),
     errorElement: <ErrorPage />,
     children: [
       {
@@ -86,15 +87,11 @@ const routes = createBrowserRouter([
       {
         path: 'setup-brand',
         element: <SetupBrand />
-      }
-    ]
-  },
-
-  {
-    path: "/auth",
-    element: <AuthLayout />,
-    errorElement: <ErrorPage />,
-    children: [
+      },
+      {
+        path: 'setup-agency',
+        element: <SetupAgency />
+      },
       {
         path: "reset-password",
         element: <ResetPassword />

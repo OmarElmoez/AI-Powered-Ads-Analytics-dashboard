@@ -130,7 +130,7 @@ const SignUp = () => {
 
         <div className='w-full flex justify-center items-center relative'>
           <div className='h-px w-[90%] bg-black mt-2'></div>
-          <span className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-white'>or</span>
+          <span className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-background'>or</span>
         </div>
 
         <SignWithGoogle />

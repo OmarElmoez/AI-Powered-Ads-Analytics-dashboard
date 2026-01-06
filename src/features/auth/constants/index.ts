@@ -42,7 +42,7 @@ export const ORGANIZATIONS: TOrganization[] = [
     type: 'Agency',
     title: "I run a marketing agency",
     description: "I will use automatik to manage my client's brands.",
-    available: false
+    available: true
   }
 ]
 

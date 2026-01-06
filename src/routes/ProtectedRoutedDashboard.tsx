@@ -18,16 +18,23 @@ const ProtectedRoutedDashboard = ({ children }: { children: ReactNode }) => {
         }
 
         if (!user?.role || !user?.organization_type) {
-            navigate("/auth/organization-type", {replace: true});
+            navigate("/auth/organization-type", { replace: true });
             return
         }
 
-        if (!user?.brand) {
-            navigate('/auth/setup-brand', {replace: true})
-            return
-        }
+        // if (!user?.brand && !user?.agencyId) {
+        //     if (user?.organization_type === "Brand") {
+        //         navigate('/auth/setup-brand', { replace: true })
+        //         return
+        //     }
 
-        if (!subscriptionUser || subscriptionUser.status === "Canceled") {
+        //     if (user?.organization_type === "Agency") {
+        //         navigate('/auth/setup-agency', { replace: true })
+        //         return
+        //     }
+        // }
+
+        if (user?.brand && (!subscriptionUser || subscriptionUser.status === "Canceled")) {
             navigate("/plans");
             return;
         }
