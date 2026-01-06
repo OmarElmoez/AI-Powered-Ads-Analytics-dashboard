@@ -49,8 +49,6 @@ pipelines:
           image: mcr.microsoft.com/playwright:v1.57.0-jammy 
           caches:
             - node
-          services:
-            - postgres
           script:
             - export DATABASE_URL=postgresql://postgres:postgres@3.19.71.245:5431/Atmk?schema=public
             - npm ci
