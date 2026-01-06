@@ -46,8 +46,10 @@ const Connections = () => {
   const debouncedQuery = useDebounce(searchQuery);
   const [searchParams] = useSearchParams()
   const rawPlatform = searchParams.get('platform')
+  const connection_error = searchParams.get('error')
 
   const platform = rawPlatform?.split('?')[0] as TPlatform
+
 
   const google = useConnectPlatform('google')
   const meta = useConnectPlatform('meta')
@@ -57,7 +59,7 @@ const Connections = () => {
     data: accounts,
     isLoading: isFetchingAccounts,
     isError: isFetchingAccountsError,
-  } = usePlatformAccounts(platform)
+  } = usePlatformAccounts(platform, connection_error)
 
   useEffect(() => {
 
