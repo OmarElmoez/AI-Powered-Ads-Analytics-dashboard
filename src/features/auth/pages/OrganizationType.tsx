@@ -18,10 +18,12 @@ import { updateUserProfile } from "@/features/auth/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store";
+import type { TUser } from "../types";
 
 const OrganizationType = () => {
-
-  const {control, handleSubmit, formState: {isSubmitting, isValid}} = useForm<TRoleValues>({
+  const { setUser, user } = useAuthStore();
+  const { control, handleSubmit, formState: { isSubmitting, isValid } } = useForm<TRoleValues>({
     resolver: zodResolver(roleSchema),
     defaultValues: {
       organization_type: "",
@@ -32,13 +34,26 @@ const OrganizationType = () => {
   const navigate = useNavigate();
 
   const onSubmit = async (data: TRoleValues) => {
+    console.log(data, 'gyt')
     // You can store user data from here
-    const res = await updateUserProfile({data})
+    const res = await updateUserProfile({ data })
     if (isApiError(res)) {
       toast.error(res.message)
       return;
     }
-    navigate("/auth/setup-brand");
+    console.log(res, 'res');
+    setUser({
+      ...user,
+      role: res.role,
+      organization_type: res.organization_type
+    } as TUser);
+
+    if (data.organization_type === "Brand") {
+      navigate("/auth/setup-brand");
+      return;
+    } else if (data.organization_type === "Agency") {
+      navigate("/auth/setup-agency");
+    }
   }
 
   return (
@@ -48,7 +63,7 @@ const OrganizationType = () => {
         <Controller
           name="organization_type"
           control={control}
-          render={({field, fieldState}) => (
+          render={({ field, fieldState }) => (
             <FieldSet data-invalid={fieldState.invalid}>
               <RadioGroup
                 name={field.name}
@@ -73,7 +88,7 @@ const OrganizationType = () => {
                       />
                       <FieldContent>
                         <FieldTitle className="w-full">{organization.title} {!organization.available &&
-                            <span className="ml-auto">Coming Soon</span>}</FieldTitle>
+                          <span className="ml-auto">Coming Soon</span>}</FieldTitle>
                         <FieldDescription>
                           {organization.description}
                         </FieldDescription>

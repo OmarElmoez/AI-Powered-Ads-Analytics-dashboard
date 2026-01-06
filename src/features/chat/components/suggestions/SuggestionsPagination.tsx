@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink } from '@/components/ui/pagination';
 import { cn } from '@/lib/utils';
-import {  ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Dispatch, SetStateAction } from 'react';
 
 
@@ -13,7 +13,7 @@ const SuggestionsPagination = ({ currentPage, totalPages, setPage }: { currentPa
                 <PaginationContent className="flex gap-2.5">
                     <PaginationItem>
                         <Button
-                        variant={"ghost"}
+                            variant={"ghost"}
                             className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
                             onClick={() => setPage(currentPage - 1)}
                         >

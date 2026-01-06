@@ -2,15 +2,15 @@ import { z } from "zod"
 
 // ======================= Global Schemas =======================
 export const passwordSchema = z.string()
-.min(8, "Password must be at least 8 characters long")
+  .min(8, "Password must be at least 8 characters long")
 
-.regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+  .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
 
-.regex(/[a-z]/, "Password must contain at least one lowercase letter")
+  .regex(/[a-z]/, "Password must contain at least one lowercase letter")
 
-.regex(/[0-9]/, "Password must contain at least one number")
+  .regex(/[0-9]/, "Password must contain at least one number")
 
-.regex(/[^a-zA-Z0-9\s]/, "Password must contain at least one special character (e.g., !@#$%^&*)");
+  .regex(/[^a-zA-Z0-9\s]/, "Password must contain at least one special character (e.g., !@#$%^&*)");
 
 // ======================= Sign-UP =======================
 export const signUpSchema = z.object({
@@ -44,12 +44,21 @@ export const setupBrandSchema = z.object({
 })
 export type TSetupBrandValues = z.infer<typeof setupBrandSchema>
 
+
+// ======================= Setup Aggency =======================
+export const setupAgencySchema = z.object({
+  name: z.string().min(1, "Agency name is required").max(255),
+  logo: z.file().optional(),
+})
+export type TSetupAgencyValues = z.infer<typeof setupAgencySchema>
+
+
 // ======================= Reset Password =======================
 export const resetPasswordSchema = z
-.object({
-  email: z.email({ message: "Invalid email address" }),
-  newPassword: passwordSchema,
-  reEnteredPassword: z.string(),
-})
-.refine((data) => data.newPassword === data.reEnteredPassword, { path: ["reEnteredPassword"], message: "password and confirm password do not match" });
+  .object({
+    email: z.email({ message: "Invalid email address" }),
+    newPassword: passwordSchema,
+    reEnteredPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.reEnteredPassword, { path: ["reEnteredPassword"], message: "password and confirm password do not match" });
 export type TResetPasswordValues = z.infer<typeof resetPasswordSchema>

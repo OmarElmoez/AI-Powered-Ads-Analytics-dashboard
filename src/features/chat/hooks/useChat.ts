@@ -9,10 +9,12 @@ import { useAuthStore } from "@/features/auth/store";
 
 
 export type TMessages = {
+    id: string,
     user: string;
     ai: {
         text?: string | null,
-        chart?: any | null
+        chart?: any | null,
+        id: string
     }[]
     isLoading: boolean,
     useTool: boolean,
@@ -88,11 +90,12 @@ export const useChat = () => {
             ...messages,
             {
                 user: question,
-                ai: [{ text: null, chart: null }],
+                ai: [{ text: null, chart: null, id: crypto.randomUUID() }],
                 isLoading: true,
                 useTool: false,
                 isFinished: false,
                 messageTool: "",
+                id: crypto.randomUUID()
             }
         ]);
 
@@ -111,6 +114,7 @@ export const useChat = () => {
                         ai: [
                             ...last.ai.slice(0, -1),
                             {
+                                id: last.ai[last.ai.length - 1].id,
                                 text: (last.ai[last.ai.length - 1]?.text || "") + token,
                                 chart: last.ai[last.ai.length - 1]?.chart || null,
                             }
@@ -134,8 +138,8 @@ export const useChat = () => {
                         ...last,
                         ai: [
                             ...last.ai,
-                            { text: null, chart },
-                            { text: "", chart: null }
+                            { id: crypto.randomUUID(), text: null, chart },
+                            { id: crypto.randomUUID(), text: "", chart: null }
                         ],
                         useTool: false,
                         isLoading: false,
