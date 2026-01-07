@@ -16,8 +16,10 @@ test.describe("Collaboration Flow", () => {
     await ownerPage.goto("/settings/collaborations");
     await ownerPage.getByRole("button", { name: "Invite" }).click();
     await ownerPage.getByRole("textbox", { name: /Email/i }).fill(uniqueEmail);
-    await ownerPage.getByRole("combobox").click();
+    await ownerPage.getByRole('combobox').filter({ hasText: /Select role/i }).click();
     await ownerPage.getByRole("option", { name: "Brand Staff" }).click();
+    await ownerPage.getByRole("combobox").filter({ hasText: /Select organization type/i }).click();
+    await ownerPage.getByRole("option", { name: "Brand" }).click();
     await ownerPage.getByRole("button", { name: "Send invite" }).click();
 
     // Verify UI shows pending state (Crucial UI Check)
