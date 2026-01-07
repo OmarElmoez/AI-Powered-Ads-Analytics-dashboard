@@ -1,21 +1,30 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useGetTokenInvitation } from "../hooks"
+import { useAcceptInvite, useGetTokenInvitation } from "../hooks"
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { inviteAcceptSchema, type TInviteAccept } from "../schema";
-import { useMutation } from "@tanstack/react-query";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import PasswordInput from "@/features/auth/components/PasswordInput";
 import { Input } from "@/components/ui/input";
-import { useParams } from "react-router-dom";
-import { acceptInvitation } from "../services";
 import { Label } from "@/components/ui/label";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Invitations = () => {
-    const { token } = useParams();
+    const acceptInviteMutation = useAcceptInvite();
     const { dataTokenInvitation, isLoadingDataTokenInvitation, isErrorDataTokenInvitation } = useGetTokenInvitation();
+    const navigate = useNavigate();
+    console.log(dataTokenInvitation, 'g');
+
+    useEffect(() => {
+        if (!dataTokenInvitation) return
+        if (dataTokenInvitation?.invitation?.organization_type === "Agency" && dataTokenInvitation?.userExists === false) {
+            sessionStorage.setItem("email-invite-agency", dataTokenInvitation?.invitation?.email)
+            navigate('/auth?coming-from=invite-agency')
+        }
+    }, [dataTokenInvitation])
     const form = useForm<TInviteAccept>({
         resolver: zodResolver(inviteAcceptSchema),
         defaultValues: {
@@ -24,16 +33,6 @@ const Invitations = () => {
             password: "",
         },
     })
-
-    const acceptInviteMutation = useMutation({
-        mutationFn: (data: TInviteAccept) => acceptInvitation(token, data),
-        onSuccess: () => {
-            window.location.href = "/auth/sign-in";
-        },
-        meta: {
-            successMessage: "Accept Invitation Successfully !"
-        }
-    });
 
     const onSubmit = async (data: TInviteAccept) => {
         acceptInviteMutation.mutate(data);

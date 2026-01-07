@@ -6,14 +6,14 @@ import type { TSubscriptionUser } from '../types';
 
 
 export const useSubscription = () => {
-    const { isLoggin } = useAuthStore();
+    const { isLoggin , user } = useAuthStore();
     const { data: subscriptionUser, isError: isErrorSubscription, isLoading: isLoadingSubscription } = useQuery<TSubscriptionUser>({
         queryKey: authKeys.currentSubscription(),
         queryFn: () => getSubscriptionUser(),
         meta: {
             errorMessage: false
         },
-        enabled: !!isLoggin,
+        enabled: !!isLoggin && user?.organization_type === "Brand",
         staleTime: Infinity,
         refetchOnMount: false,
         refetchOnWindowFocus: false,

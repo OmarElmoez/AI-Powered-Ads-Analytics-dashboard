@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import ProtectedRoutedDashboard from "./ProtectedRoutedDashboard";
+import ProtectedRoutedAuthRequired from "./ProtectedRoutedAuthRequired";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 
 const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
@@ -10,8 +10,7 @@ const ErrorPage = lazy(() => import("@/components/shared/ErrorPage"));
 const AuthLayout = lazy(() => import("@/layouts/Auth.tsx"));
 const SignUp = lazy(() => import("@/features/auth/pages/SignUp.tsx"));
 const OrganizationType = lazy(() => import("@/features/auth/pages/OrganizationType.tsx"));
-const SetupBrand = lazy(() => import("@/features/auth/pages/SetupBrand.tsx"));
-const SetupAgency = lazy(() => import("@/features/auth/pages/SetupAgency.tsx"));
+const SetupWorkSpace = lazy(() => import("@/features/auth/pages/SetupWorkSpace"));
 const Plans = lazy(() => import("@/features/billing/pages/Plans"));
 const EmptyLayout = lazy(() => import("@/layouts/Empty.tsx"));
 const DashboardLayout = lazy(() => import("@/layouts/Dashboard"));
@@ -25,14 +24,17 @@ const Redirect = lazy(() => import("@/features/auth/pages/Redirect.tsx"));
 const PrivacyPolicy = lazy(() => import("@/features/auth/pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("@/features/auth/pages/TermsOfServices"));
 const ResetPassword = lazy(() => import("@/features/auth/pages/ResetPassword.tsx"));
+const Brands = lazy(() => import("@/features/brands/pages/Brands.tsx"));
+const CreateBrand = lazy(() => import("@/features/brands/pages/CreateBrand.tsx"));
 
 const routes = createBrowserRouter([
-
   {
     path: "/",
-    element: (<ProtectedRoutedDashboard>
-      <DashboardLayout />
-    </ProtectedRoutedDashboard>),
+    element: (
+      <ProtectedRoutedAuthRequired>
+        <DashboardLayout />
+      </ProtectedRoutedAuthRequired>
+    ),
     errorElement: <ErrorPage />,
     children: [
       {
@@ -59,7 +61,16 @@ const routes = createBrowserRouter([
             path: 'connections',
             element:
               <Connections />
-
+          },
+          {
+            path: 'brands',
+            element:
+              <Brands />
+          },
+          {
+            path: 'brands/create',
+            element:
+              <CreateBrand />
           }
         ]
 
@@ -69,7 +80,30 @@ const routes = createBrowserRouter([
 
   {
     path: "/auth",
-    element: (<AuthLayout />),
+    element: (
+      // <ProtectedRoutedAuthRequired>
+        <AuthLayout />
+      // </ProtectedRoutedAuthRequired>
+    ),
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        path: 'organization-type',
+        element: <OrganizationType />
+      },
+      {
+        path: 'setup-workspace/:workspace',
+        element: <SetupWorkSpace />
+      }
+    ]
+  },
+
+
+
+  {
+    path: "/auth",
+    element: (
+      <AuthLayout />),
     errorElement: <ErrorPage />,
     children: [
       {
@@ -79,18 +113,6 @@ const routes = createBrowserRouter([
       {
         path: "sign-in",
         element: <SignIn />
-      },
-      {
-        path: 'organization-type',
-        element: <OrganizationType />
-      },
-      {
-        path: 'setup-brand',
-        element: <SetupBrand />
-      },
-      {
-        path: 'setup-agency',
-        element: <SetupAgency />
       },
       {
         path: "reset-password",

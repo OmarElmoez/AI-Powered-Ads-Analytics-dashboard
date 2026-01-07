@@ -8,13 +8,9 @@ type TSignResponse = {
   refreshToken: string
 }
 
-export const signUpUser = async ({ data }: { data: TSignUpValues }): Promise<TSignResponse | ApiError> => {
-  try {
-    const res = await apiClient.post<TSignResponse>('/auth/signup', data)
-    return res.data;
-  } catch (err) {
-    return err as ApiError;
-  }
+export const signUpUser = async (data: TSignUpValues): Promise<TSignResponse> => {
+  const res = await apiClient.post<TSignResponse>('/auth/signup', data)
+  return res.data;
 }
 
 export const signInUser = async ({ data }: { data: TSignInValues }): Promise<TSignResponse | ApiError> => {
@@ -26,7 +22,7 @@ export const signInUser = async ({ data }: { data: TSignInValues }): Promise<TSi
   }
 }
 
-export const updateUserProfile = async ({ data }: { data: TRoleValues | {image: File} }) => {
+export const updateUserProfile = async ({ data }: { data: TRoleValues | { image: File } }) => {
   try {
     let payload: FormData | TRoleValues
 
@@ -45,15 +41,18 @@ export const updateUserProfile = async ({ data }: { data: TRoleValues | {image: 
   }
 }
 
-export const createBrand = async ({ data }: { data: TSetupBrandValues }) => {
-  try {
-    const res = await apiClient.post('/brand', data, {
-      headers: { 'Content-Type': 'multipart/form-data' }
-    })
-    return res.data;
-  } catch (err) {
-    return err as ApiError;
-  }
+export const createBrand = async (data: TSetupBrandValues) => {
+  const res = await apiClient.post('/brand', data, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  })
+  return res.data;
+}
+
+export const createAgency = async (data: TSetupBrandValues) => {
+  const res = await apiClient.post('/agency', data, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  })
+  return res.data;
 }
 
 export const getNewToken = async ({ refreshToken }: { refreshToken: string }) => {
@@ -61,7 +60,7 @@ export const getNewToken = async ({ refreshToken }: { refreshToken: string }) =>
 }
 
 export const getCurrentUser = async (): Promise<TUser> => {
-  const res =  await apiClient.get('/user-profile/me');
+  const res = await apiClient.get('/user-profile/me');
   return res.data
 }
 
@@ -87,7 +86,7 @@ type TResetPasswordResponse = {
   successMessage: string
 }
 
-export const resetPassword = async ({newPassword, reEnteredPassword, resetToken}: {newPassword: string, reEnteredPassword: string, resetToken: string}): Promise<TResetPasswordResponse | ApiError> => {
+export const resetPassword = async ({ newPassword, reEnteredPassword, resetToken }: { newPassword: string, reEnteredPassword: string, resetToken: string }): Promise<TResetPasswordResponse | ApiError> => {
   try {
     const res = await apiClient.post(`/auth/reset-password?reset-token=${resetToken}`, { newPassword, reEnteredPassword });
     return res.data;

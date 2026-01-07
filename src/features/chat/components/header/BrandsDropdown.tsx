@@ -15,21 +15,26 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom"
-
-const frameworks = [
-  {
-    value: "SPRWMN",
-    label: "SPRWMN",
-  },
-]
+import { useGetBrands } from "@/features/brands/hooks"
+import { useBrandStore } from "@/features/brands/store"
 
 const BrandsDropdown = () => {
   const [open, setOpen] = useState(false)
-  const [value, setValue] = useState("")
+  const { selectBrand, setSelectBrand } = useBrandStore();
+
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
+  const { brands } = useGetBrands();
+
+  useEffect(() => {
+    if (!brands || brands?.length === 0 || selectBrand) return;
+    const firstBrand = brands[0];
+    setSelectBrand(firstBrand?.brand)
+  }, [brands])
+
+  if (!brands || brands?.length === 0) return
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -43,15 +48,15 @@ const BrandsDropdown = () => {
           {!chatId ?
             <div className=" hidden lg:block">
               {
-                value
-                  ? frameworks.find((framework) => framework.value === value)?.label
+                selectBrand
+                  ? selectBrand?.name
                   : "Select Brand..."}
             </div> : ""
           }
           {!chatId ?
             <>
               <ChevronsUpDown className="opacity-50 hidden lg:block" />
-              <Dice2 className="block lg:hidden"/>
+              <Dice2 className="block lg:hidden" />
             </>
             :
             <Dice2 />
@@ -62,22 +67,22 @@ const BrandsDropdown = () => {
         <Command>
           <CommandInput placeholder="Search brands..." className="h-9" />
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandEmpty>No brands found.</CommandEmpty>
             <CommandGroup>
-              {frameworks.map((framework) => (
+              {brands?.map((brand) => (
                 <CommandItem
-                  key={framework.value}
-                  value={framework.value}
-                  onSelect={(currentValue) => {
-                    setValue(currentValue === value ? "" : currentValue)
-                    setOpen(false)
+                  key={brand.brandId}
+                  value={brand.brand.name}
+                  onSelect={() => {
+                    setSelectBrand(brand?.brand);
+                    setOpen(false);
                   }}
                 >
-                  {framework.label}
+                  {brand.brand.name}
                   <Check
                     className={cn(
                       "ml-auto",
-                      value === framework.value ? "opacity-100" : "opacity-0"
+                      selectBrand?.id === brand.brandId ? "opacity-100" : "opacity-0"
                     )}
                   />
                 </CommandItem>

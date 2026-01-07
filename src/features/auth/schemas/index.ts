@@ -15,7 +15,7 @@ export const passwordSchema = z.string()
 // ======================= Sign-UP =======================
 export const signUpSchema = z.object({
   firstName: z.string().trim().min(1, "First name is required").max(20),
-  lastName: z.string().trim().min(1, "Last name is required").max(20),
+  lastName: z.string().trim().min(4, "Last name is required").max(20),
   email: z.email({
     message: "Invalid email address",
   }),
@@ -43,14 +43,6 @@ export const setupBrandSchema = z.object({
   logo: z.file().optional(),
 })
 export type TSetupBrandValues = z.infer<typeof setupBrandSchema>
-
-
-// ======================= Setup Aggency =======================
-export const setupAgencySchema = z.object({
-  name: z.string().min(1, "Agency name is required").max(255),
-  logo: z.file().optional(),
-})
-export type TSetupAgencyValues = z.infer<typeof setupAgencySchema>
 
 
 // ======================= Reset Password =======================

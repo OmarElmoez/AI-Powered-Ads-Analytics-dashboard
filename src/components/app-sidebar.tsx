@@ -16,12 +16,10 @@ import { Link, useMatch } from "react-router-dom";
 import { type ComponentProps, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import ChatHistory from "@/features/chat/components/ChatHistory";
-import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
+import { LINK_SETTINGS_SIDEBAR_AGENCY, LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
 import { useAuthStore } from "@/features/auth/store";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import { useTheme } from "@/providers/Theme.tsx";
-
-
 
 
 
@@ -79,8 +77,8 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const { state, isMobile, open, setOpen, setOpenMobile } = useSidebar();
   const { user } = useAuthStore();
   const isMatch = useMatch("/");
+  const AVAILABLE_lINKS = user?.organization_type === "Brand" ? user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : LINK_SETTINGS_SIDEBAR_OWNER : LINK_SETTINGS_SIDEBAR_AGENCY
 
-  const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : [];
   useEffect(() => {
     if (isMobile && !open) {
       setOpen(false)

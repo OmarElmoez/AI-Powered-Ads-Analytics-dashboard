@@ -3,43 +3,36 @@ import { Star } from '../assets'
 import SignWithGoogle from '../components/SignWithGoogle'
 import { Input } from '@/components/ui/input'
 import PasswordInput from '../components/PasswordInput'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { type TSignUpValues, signUpSchema } from "../schemas";
-import { signUpUser } from "@/features/auth/services";
-import { toast } from "sonner";
-import { isApiError } from "@/lib/api-helper.ts";
-import { useAuthStore } from "@/features/auth/store";
 import { useTheme } from "@/providers/Theme.tsx";
+import { useSignUp } from '../hooks'
 
 const SignUp = () => {
+  const [searchParams] = useSearchParams();
+  const checkParams = searchParams.get("coming-from");
+  const emailInvite = sessionStorage.getItem("email-invite-agency")
+  const isComingFromInvite = checkParams && checkParams === "invite-agency" && emailInvite
+
   const form = useForm<TSignUpValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
-      email: "",
+      email: isComingFromInvite ? emailInvite : "",
       password: "",
     },
   })
-  const {theme} =  useTheme()
+  const { theme } = useTheme()
+
+  const signUpMutation = useSignUp();
+
   const onSubmit = async (data: TSignUpValues) => {
-    const res = await signUpUser({data})
-
-    if (isApiError(res)) {
-      toast.error(res.message)
-      return;
-    }
-
-    useAuthStore.getState().setTokens({
-      accessToken: res.accessToken,
-      refreshToken: res.refreshToken,
-    })
-
-    window.location.assign(res.redirectUrl)
+    signUpMutation.mutate(data)
   }
 
   return (
@@ -93,7 +86,7 @@ const SignUp = () => {
                   <FieldLabel htmlFor="email" data-required={true}>
                     Email
                   </FieldLabel>
-                  <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field} />
+                  <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field} readOnly={!!isComingFromInvite} />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}

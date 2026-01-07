@@ -37,3 +37,9 @@ export const collaborationKeys = {
     allCollaborations: () => [...collaborationKeys.all, 'all-collaboration'],
     tokenInvitation: (token: string | undefined) => [...collaborationKeys.all, 'data-token-invitation', token]
 }
+
+
+export const brandsKeys = {
+    all: ["brands"],
+    allBrands: () => [...brandsKeys.all, 'all-brands'],
+}

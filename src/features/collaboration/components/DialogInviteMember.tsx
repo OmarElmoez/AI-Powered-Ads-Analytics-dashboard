@@ -6,15 +6,12 @@ import { Controller, useForm } from "react-hook-form"
 import { inviteMemberSchema, type TInviteMember } from "../schema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { sendInviteCollaboration } from "../services"
-import { collaborationKeys } from "@/lib/query-keys"
 import { useState } from "react"
+import { useInviteMember } from "../hooks"
 
 
 const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
     const [open, setOpen] = useState<boolean>(false)
-    const queryClient = useQueryClient();
     const form = useForm<TInviteMember>({
         resolver: zodResolver(inviteMemberSchema),
         defaultValues: {
@@ -23,21 +20,17 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
         },
     })
 
-    const inviteMemberMutation = useMutation({
-        mutationFn: (data: TInviteMember) => sendInviteCollaboration(data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: collaborationKeys.allCollaborations() })
-            form.reset();
-            setOpen(false)
-        },
-        meta: {
-            successMessage: "Invite Memeber Successfully !"
-        }
-    });
+    const inviteMemberMutation = useInviteMember();
 
-    const onSubmit = async (data: TInviteMember) => {
-        inviteMemberMutation.mutate(data);
-    }
+    const onSubmit = (data: TInviteMember) => {
+        inviteMemberMutation.mutate(data, {
+            onSuccess: () => {
+                form.reset();
+                setOpen(false);
+            },
+        });
+    };
+
 
     return (
         <Dialog open={open} onOpenChange={setOpen} >
@@ -83,6 +76,27 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="Member">Brand Staff</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </Field>
+                            )}
+                        />
+
+                        <Controller
+                            name="organization_type"
+                            control={form.control}
+                            render={({ field, fieldState }) => (
+                                <Field data-invalid={fieldState.invalid}>
+                                    <FieldLabel htmlFor="organization_type" data-required={true}>
+                                        Organization type
+                                    </FieldLabel>
+                                    <Select value={field.value} onValueChange={field.onChange}>
+                                        <SelectTrigger aria-invalid={fieldState.invalid}>
+                                            <SelectValue placeholder="Select organoztion type" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="Brand">Brand</SelectItem>
+                                            <SelectItem value="Agency">Agency</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </Field>

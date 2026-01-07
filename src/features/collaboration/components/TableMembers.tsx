@@ -10,13 +10,14 @@ import type { TCombainedMembers, TMemberPendingInvitations, TMemberSeatsInvitati
 import { useAuthStore } from "@/features/auth/store";
 import { toast } from "sonner";
 import SkeletonTable from "@/components/shared/SkeletonTable";
+import FaildLoadData from "@/components/shared/FaildLoadData";
 
 
 const TableMembers = () => {
 
     const [openDialogDelete, setOpenDialogDelete] = useState<null | string>(null);
     const { user } = useAuthStore();
-    const { collaborations , isLoadingCollaborations } = useCollaborations();
+    const { collaborations, isLoadingCollaborations, isErrorFetchCollaboration, ErrorFetchCollaboration, refetchCollaboartion } = useCollaborations();
 
     const collaborationsCombined: TCombainedMembers[] = [
 
@@ -33,12 +34,12 @@ const TableMembers = () => {
         }
         setOpenDialogDelete(member?.userId);
     }
+
+
+
+    if (isLoadingCollaborations) return <SkeletonTable column={3} row={3} />
+    if (isErrorFetchCollaboration) return <FaildLoadData refetch={refetchCollaboartion} text={ErrorFetchCollaboration?.message} />
     
- 
-
-    if(isLoadingCollaborations)return <SkeletonTable column={3} row={3}/>
-
-
     return (
         <>
 

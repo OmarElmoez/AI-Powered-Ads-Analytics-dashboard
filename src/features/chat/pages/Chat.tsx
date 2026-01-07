@@ -8,6 +8,10 @@ import { useChat } from "../hooks/useChat";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "../store/chat";
 import WelcomMessages from "../components/WelcomMessages";
+import { useAuthStore } from "@/features/auth/store";
+import NotHaveBrands from "../components/NotHaveBrands";
+import { useGetBrands } from "@/features/brands/hooks";
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
 
 const ChatPage = () => {
   const [question, setQuestion] = useState("");
@@ -16,12 +20,16 @@ const ChatPage = () => {
   const { sendMessage, status, models, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const { setMessages } = useChatStore();
+  const { brands , isLoadingBrands } = useGetBrands();
+  const user = useAuthStore((s) => s.user);
 
   useEffect(() => {
     if (!chatId) {
       setMessages([]);
     }
   }, [chatId])
+  if(isLoadingBrands) return <LoadingSpinner/>
+  if (user?.organization_type === "Agency" && (!brands || brands?.length === 0)) return <NotHaveBrands />
   return (
     <div className={cn("flex flex-col justify-between h-full ")}>
       <MetricsCards />

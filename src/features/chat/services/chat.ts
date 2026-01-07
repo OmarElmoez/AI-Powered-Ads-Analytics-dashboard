@@ -3,6 +3,7 @@ import { apiClient } from "@/lib/axios";
 import { aiModelsListSchema, chatHistoryListSchema, conversitonListSchema } from "../schema/chat";
 import { format } from "date-fns";
 import { useAuthStore } from "@/features/auth/store";
+import { useBrandStore } from "@/features/brands/store";
 
 
 export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
@@ -24,6 +25,7 @@ export const streamMessage = async (
     signal?: AbortSignal,
     promptId?: string
 ) => {
+    const selectedBrand = useBrandStore.getState().selectBrand;
     const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
     const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
     const accessToken = useAuthStore.getState().accessToken
@@ -46,6 +48,7 @@ export const streamMessage = async (
         headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${accessToken}`,
+            "x-brand-id": selectedBrand?.id || ""
         },
         body: JSON.stringify(data),
         signal

@@ -60,13 +60,14 @@ const Header = () => {
             {isMobile &&
               <ToolipOpenSidebar />
             }
-            {user?.organization_type !== 'Brand' && <BrandsDropdown />}
+            {user?.organization_type === 'Agency' && <BrandsDropdown />}
             <PlatformSelect />
           </div>
 
           <div className="flex items-center gap-2 ">
             {chatId &&
-              <ShareChat />}
+              <ShareChat />
+            }
             <DateRanges />
             <ToggleTheme />
           </div>

@@ -2,6 +2,7 @@ import type { AxiosInstance } from "axios";
 import axios from "axios";
 import { getNewToken } from "@/features/auth/services";
 import { useAuthStore } from "@/features/auth/store";
+import { useBrandStore } from "@/features/brands/store";
 
 export type ApiError = {
   message: string
@@ -10,9 +11,14 @@ export type ApiError = {
 const applyInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.request.use(
     (config) => {
+      const brandId = useBrandStore.getState().selectBrand?.id;
       const accessToken = useAuthStore.getState().accessToken
       if (accessToken) {
         config.headers.Authorization = `Bearer ${accessToken}`
+      }
+      
+      if (brandId) {
+        config.headers["x-brand-id"] = brandId;
       }
       return config;
     },
@@ -63,7 +69,7 @@ const applyInterceptors = (instance: AxiosInstance) => {
 
 export const refreshClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
-  headers: {"Content-Type": "application/json"},
+  headers: { "Content-Type": "application/json" },
 });
 
 
