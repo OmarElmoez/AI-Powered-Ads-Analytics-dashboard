@@ -27,7 +27,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
 
   // 5. Organization Type Step
   // Assertion: Ensure redirection happened
-  await expect(page).toHaveURL("/auth/organization-type");
+  await page.waitForURL("/auth/organization-type");
 
   await page
     .locator("div")
@@ -37,7 +37,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await page.getByRole("button", { name: "Next" }).click();
 
   // 6. Setup Brand Step
-  await expect(page).toHaveURL("/auth/setup-brand");
+  await page.waitForURL(/.*\/auth\/setup-workspace.*/);
   await page.getByRole("textbox", { name: "Workspace Name" }).fill(brandName);
   await page.getByRole("button", { name: "Next" }).click();
 
