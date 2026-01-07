@@ -22,7 +22,7 @@ const ActionPlans = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode 
     },
     onError: (error) => {
       if (error?.message === "Brand not found") {
-        navigate('/auth/setup-brand');
+        navigate('/auth/organization-type');
       } else if (error?.message === "Insufficient role permissions") {
         navigate('/auth/organization-type');
       }

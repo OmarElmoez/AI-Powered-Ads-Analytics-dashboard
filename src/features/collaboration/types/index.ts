@@ -86,6 +86,7 @@ export type TResponseTokenInvite = {
         expiresAt: string
         id: string
         invitedBy: { firstName: string, lastName: string, email: string }
+        organization_type: "Brand" | "Agency",
         role: string
     },
     userExists: boolean

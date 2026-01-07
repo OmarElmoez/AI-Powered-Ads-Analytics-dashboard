@@ -4,15 +4,14 @@ import { useEffect, useState } from 'react';
 import { toast } from "sonner";
 
 const FileUpload = ({
-                       onFileSelect,
-                       value
-                     }: {
+  onFileSelect,
+  value
+}: {
   onFileSelect: (file: File | undefined) => void
   value: File | undefined
 }) => {
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-
   useEffect(() => {
     if (!value) return;
 
@@ -44,6 +43,7 @@ const FileUpload = ({
   const handleRemoveFile = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
     onFileSelect(undefined)
+    setPreviewUrl(null)
   }
 
   const getFileSize = (size: number) => {
@@ -55,13 +55,13 @@ const FileUpload = ({
     <div className="w-full flex flex-col gap-4">
       <label
         htmlFor="file-upload"
-        className="flex flex-col items-center justify-center gap-2 w-full p-6 border-2 border-dashed border-primary-active-buttons rounded-xl cursor-pointer hover:bg-background-icons-selections transition duration-150"
+        className="flex flex-col items-center justify-center gap-2 w-full p-6 border-2 border-dashed  rounded-xl cursor-pointer transition duration-150"
       >
-        <Upload className="mb-4 text-primary-active-buttons"/>
-        <p className="text-lg font-medium text-black-1">
+        <Upload className="mb-4 " />
+        <p className="text-lg font-medium ">
           Upload your logo
         </p>
-        <p className="text-base text-sub-heading">
+        <p className="text-base">
           (optional)
         </p>
         <input
@@ -72,19 +72,19 @@ const FileUpload = ({
         />
       </label>
       {
-        !value ? <p className="text-sm font-medium text-sub-heading">Only support .jpg, .png and .svg .</p> :
+        !previewUrl ? <p className="text-sm font-medium text-sub-heading">Only support .jpg, .png and .svg .</p> :
           <div className="p-4 flex items-center justify-between gap-4 shadow-sm rounded-xl border">
             <div className="flex items-center gap-3">
-              {previewUrl && <img src={previewUrl} alt="upload" className="w-11 h-11"/>}
+              {previewUrl && <img src={previewUrl} alt="upload" className="w-11 h-11" />}
               <div className="flex flex-col">
                 <h3
-                  className="md:text-base text-sm font-semibold text-main-heading">{value?.name?.length > 20 ? value?.name?.slice(
-                  0, 20) + '...' : value.name}</h3>
-                <p className="text-sm text-gray-400">{getFileSize(value.size)}</p>
+                  className="md:text-base text-sm font-semibold text-main-heading"> {value && value?.name?.length > 20 ? value?.name?.slice(
+                    0, 20) + '...' : value?.name}</h3>
+                <p className="text-sm text-gray-400">{getFileSize(value?.size || 0)}</p>
               </div>
             </div>
             <Button variant="ghost" className="rounded-full" onClick={handleRemoveFile}>
-              <X/>
+              <X />
             </Button>
           </div>
       }

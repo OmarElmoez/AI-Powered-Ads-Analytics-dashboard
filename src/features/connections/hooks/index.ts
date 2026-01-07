@@ -82,7 +82,9 @@ export const useGetPlatformsConnection = () => {
     queryKey: ["accountsPlatformsConnection"],
     queryFn: async () => {
       const accounts = await getAllAccounts();
-      const platforms = accounts?.length && accounts?.map((account: TTableData) => account.platform);
+      const platforms = Array.isArray(accounts)
+        ? accounts.map((account: TTableData) => account.platform)
+        : [];
       const uniquePlatforms = Array?.from(new Set(platforms));
       return uniquePlatforms;
     },
