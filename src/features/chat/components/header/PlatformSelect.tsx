@@ -59,7 +59,7 @@ const PlatformSelect = () => {
 
         const isValidSelection = isEcommHealth
             ? dataPlatformConnections.length === 3
-            : dataPlatformConnections.includes(platform);
+            : dataPlatformConnections.includes(platform as string);
 
         if (platform && isValidSelection) {
             return;
