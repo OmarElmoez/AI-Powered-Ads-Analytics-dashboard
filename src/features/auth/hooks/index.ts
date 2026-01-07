@@ -66,7 +66,6 @@ export const useSignUp = () => {
     const [searchParams] = useSearchParams();
     const checkParams = searchParams.get("coming-from");
     const isComingFromInvite = checkParams && checkParams === "invite-agency" && sessionStorage.getItem("email-invite-agency")
-
     return useMutation({
         mutationFn: (data: TSignUpValues) => signUpUser(data),
         onSuccess: (res) => {
@@ -74,9 +73,10 @@ export const useSignUp = () => {
                 accessToken: res.accessToken,
                 refreshToken: res.refreshToken,
             });
+
             if (isComingFromInvite) {
+                console.log(isComingFromInvite, '7677 enter')
                 window.location.assign('/auth/setup-workspace/agency');
-                sessionStorage.removeItem("email-invite-agency")
             } else {
                 window.location.assign('/auth/organization-type');
             }

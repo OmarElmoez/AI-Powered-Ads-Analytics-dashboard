@@ -17,7 +17,7 @@ const ProtectedRoutedAuthRequired = ({ children, setup = false }: { children: Re
             return;
         }
 
-        if (!user?.role || !user?.organization_type) {
+        if ((!user?.role || !user?.organization_type) && !setup) {
             navigate("/auth/organization-type", { replace: true });
             return
         }
