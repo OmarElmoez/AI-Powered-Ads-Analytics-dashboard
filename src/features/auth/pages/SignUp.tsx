@@ -113,7 +113,7 @@ const SignUp = () => {
             <Button
               type="submit"
               className='md:mt-4 mt-6'
-              disabled={form.formState.isSubmitting}
+              disabled={signUpMutation?.isPending}
             >
               Sign up
             </Button>
