@@ -43,10 +43,11 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
 
   // 7. Plan Selection
   await expect(page).toHaveURL("/plans");
-
-  const trialButton = page
+  const planCard = page.locator('[data-slot="card"]', {
+    hasText: "Essentials",
+  });
+  const trialButton = planCard
     .getByRole("button", { name: "Start Free Trail" })
-    .nth(2);
   await expect(trialButton).toBeVisible();
   await trialButton.click();
 
