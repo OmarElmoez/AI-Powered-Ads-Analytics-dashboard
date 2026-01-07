@@ -9,7 +9,7 @@ test("User upgrade his subscription plan", async ({ page }) => {
 
   await planCard.getByRole("button", { name: /Upgrade/i }).click();
 
-  await expect(page).toHaveURL(/.*billing.stripe.com.*/i);
+  await page.waitForURL(/.*billing.stripe.com.*/);
   await expect(page.getByText("Confirm your updates")).toBeVisible();
 
   await page.getByTestId("confirm").click();
@@ -24,6 +24,6 @@ test("User upgrade his subscription plan", async ({ page }) => {
   await expect(page.locator('[data-test="cancel-subscription"]')).toBeVisible();
 
   await page.getByTestId("return-to-business-link").click();
-  expect(page).toHaveURL("/settings/billing");
+  await page.waitForURL("/settings/billing");
   await expect(planCard.getByRole('button', {name: /Cancel/i})).toBeVisible()
 });
