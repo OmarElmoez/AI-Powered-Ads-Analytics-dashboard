@@ -39,7 +39,6 @@ export const useCreateAgency = () => {
     return useMutation({
         mutationFn: createAgency,
         onSuccess: (data) => {
-            console.log(data, 'hhhh')
             setUser({
                 ...user,
                 agencyId: data?.id,

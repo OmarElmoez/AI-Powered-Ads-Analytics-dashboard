@@ -4,22 +4,34 @@ import { useAuthStore } from "@/features/auth/store";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSubscription } from "../hooks";
+import TopBarUser from "@/features/auth/components/TopBarUser";
 
 const Plans = () => {
   const { isLoadingSubscription, subscriptionUser, isErrorSubscription } = useSubscription();
-  const { isLoggin, isPending } = useAuthStore();
+  const { isLoggin, isPending, user } = useAuthStore();
 
   const navigate = useNavigate()
   useEffect(() => {
     if (isPending || isLoadingSubscription) return;
     if (!isLoadingSubscription && !isPending) {
-      if (!isLoggin) navigate("/auth/sign-in");
-      if (subscriptionUser && subscriptionUser.status !== "Canceled" && !isErrorSubscription) navigate("/");
+      if (!isLoggin) {
+        navigate("/auth/sign-in", { replace: true });
+        return;
+      }
+      if (!user?.organization_type) {
+        navigate("/auth/organization-type", { replace: true });
+        return;
+      }
+      if (user?.organization_type === "Agency" || (subscriptionUser && subscriptionUser.status !== "Canceled" && !isErrorSubscription)) {
+        navigate("/");
+        return;
+      }
     }
   }, [isPending, isLoadingSubscription, isLoggin, navigate, subscriptionUser, isErrorSubscription])
 
   return (
     <>
+      <TopBarUser />
       <header className="text-center">
         <h1 className="text-main-heading font-semibold text-xl md:text-2xl lg:text-[32px]">plans that support
           your growth</h1>

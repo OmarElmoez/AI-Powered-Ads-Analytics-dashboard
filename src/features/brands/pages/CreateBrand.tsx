@@ -3,27 +3,28 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react"
 import { Controller, useForm } from "react-hook-form";
 import { Link } from "react-router-dom"
-import { setupBrandFromAgencySchema, type TSetupBrandFromAgencyValues } from "../schema";
+import { setupBrandByAgencySchema, type TSetupBrandByAgencyValues } from "../schema";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import FileUpload from "@/features/auth/components/FileUpload";
 import { Input } from "@/components/ui/input";
+import { useCreateBrandByAgency } from "../hooks";
 
 
 const CreateBrand = () => {
     const [currentStep, setCurrentStep] = useState(1);
-
-    const form = useForm<TSetupBrandFromAgencyValues>({
-        resolver: zodResolver(setupBrandFromAgencySchema),
+    const createBrandByAgencyMutation = useCreateBrandByAgency();
+    const form = useForm<TSetupBrandByAgencyValues>({
+        resolver: zodResolver(setupBrandByAgencySchema),
         mode: "onChange",
         defaultValues: {
             name: "",
-            email: "",
+            ownerEmail: "",
             logo: undefined,
 
         }
     });
 
-    const handleCreateBrand = async (data: TSetupBrandFromAgencyValues) => {
+    const handleCreateBrand = async (data: TSetupBrandByAgencyValues) => {
         if (currentStep === 1) {
             const isValid = await form.trigger(["name", "logo"]);
             if (!isValid) return;
@@ -33,16 +34,16 @@ const CreateBrand = () => {
         }
 
         if (currentStep === 2) {
-            const isValid = await form.trigger(["email"]);
+            const isValid = await form.trigger(["ownerEmail"]);
             if (!isValid) return;
-            console.log(data);
+            createBrandByAgencyMutation.mutate(data);
         }
     };
 
     return (
         <>
             <header className="flex justify-between items-center">
-                <h1 className="text-2xl font-semibold mb-4">Enter Details Brand</h1>
+                <h1 className="text-2xl font-semibold mb-4">Brand Details</h1>
                 <Button asChild size="lg">
                     <Link to="/settings/brands">Brands</Link>
                 </Button>
@@ -87,14 +88,14 @@ const CreateBrand = () => {
                         currentStep === 2 &&
                         <FieldGroup >
                             <Controller
-                                name="email"
+                                name="ownerEmail"
                                 control={form.control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="email" data-required={true}>
+                                        <FieldLabel htmlFor="ownerEmail" data-required={true}>
                                             Owner Email
                                         </FieldLabel>
-                                        <Input id="email" type="email" aria-invalid={fieldState.invalid} placeholder="Enter workspace name" {...field} />
+                                        <Input id="ownerEmail" type="email" aria-invalid={fieldState.invalid} placeholder="Enter workspace name" {...field} />
                                     </Field>
                                 )}
                             />
@@ -104,7 +105,7 @@ const CreateBrand = () => {
                     <Button
                         type="submit"
                         className='cursor-pointer w-full mt-6'
-                        disabled={form.formState.isSubmitting}
+                        disabled={createBrandByAgencyMutation?.isPending}
                     >
                         {currentStep === 1 ? "Next" : "Invite"}
                     </Button>

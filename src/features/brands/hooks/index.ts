@@ -1,11 +1,12 @@
 import { useAuthStore } from "@/features/auth/store";
-import { getBrandsForAgency } from "../services";
+import { createBrandByagency, getBrandsForAgency } from "../services";
 import { brandsKeys } from "@/lib/query-keys";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 
 export const useGetBrands = () => {
     const { isLoggin, user } = useAuthStore();
-    const { data: brands, isError: isErrorBrands, isLoading: isLoadingBrands } = useQuery({
+    const { data: brands, isError: isErrorBrands, isLoading: isLoadingBrands, error: errorBrands, refetch: refetchBrands } = useQuery({
         queryKey: brandsKeys.allBrands(),
         queryFn: () => getBrandsForAgency(),
         meta: {
@@ -18,6 +19,25 @@ export const useGetBrands = () => {
         retry: false,
     });
 
-    return { brands, isErrorBrands, isLoadingBrands }
+    return { brands, isErrorBrands, isLoadingBrands, errorBrands, refetchBrands }
 };
 
+
+
+
+export const useCreateBrandByAgency = () => {
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: createBrandByagency,
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: brandsKeys.allBrands(),
+            });
+            navigate("/settings/brands")
+        },
+        meta: {
+            successMessage: "Create Brand Successfully!",
+        },
+    });
+};
