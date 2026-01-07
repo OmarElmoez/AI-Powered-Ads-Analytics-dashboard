@@ -4,7 +4,7 @@ import { useSubscription } from "@/features/billing/hooks";
 import { useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ProtectedRoutedAuthRequired = ({ children }: { children: ReactNode }) => {
+const ProtectedRoutedAuthRequired = ({ children, setup = false }: { children: ReactNode, setup?: boolean }) => {
     const { user, isPending } = useAuthStore();
     const { subscriptionUser, isLoadingSubscription } = useSubscription();
     const navigate = useNavigate();
@@ -13,7 +13,7 @@ const ProtectedRoutedAuthRequired = ({ children }: { children: ReactNode }) => {
         if (isPending || isLoadingSubscription) return;
 
         if (!user) {
-            navigate("/auth/sign-in");
+            navigate("/auth/sign-in", { replace: true });
             return;
         }
 
@@ -23,12 +23,19 @@ const ProtectedRoutedAuthRequired = ({ children }: { children: ReactNode }) => {
         }
 
         if (user?.organization_type === "Brand" && (!subscriptionUser || subscriptionUser.status === "Canceled")) {
-            navigate("/plans");
+            navigate("/plans", { replace: true });
             return;
         }
 
-        if (user?.organization_type === "Agency") {
-            navigate("/");
+
+        if (user?.organization_type === "Brand" && (subscriptionUser && subscriptionUser.status !== "Canceled") && setup) {
+            navigate("/", { replace: true });
+            return;
+        }
+
+
+        if (user?.organization_type === "Agency" && setup) {
+            navigate("/", { replace: true });
             return;
         }
 

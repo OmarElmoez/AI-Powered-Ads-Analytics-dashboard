@@ -43,7 +43,7 @@ const SetupWorkSpace = () => {
   return (
     <>
       <TopBarUser />
-      <h1 className="text-2xl font-semibold mt-3">Setup your {workspace} workspace</h1>
+      <h1 className="text-2xl font-semibold mt-8">Setup your {workspace} workspace</h1>
       <p className="mt-2 text-muted-foreground mb-6">Enter the details of your workspace, you can change them later in workspace settings</p>
       <form className="my-auto" onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className='flex flex-col gap-12'>

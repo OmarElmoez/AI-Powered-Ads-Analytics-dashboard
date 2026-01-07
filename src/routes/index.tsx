@@ -81,9 +81,9 @@ const routes = createBrowserRouter([
   {
     path: "/auth",
     element: (
-      // <ProtectedRoutedAuthRequired>
+      <ProtectedRoutedAuthRequired setup={true}>
         <AuthLayout />
-      // </ProtectedRoutedAuthRequired>
+      </ProtectedRoutedAuthRequired>
     ),
     errorElement: <ErrorPage />,
     children: [
