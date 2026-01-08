@@ -25,7 +25,7 @@ const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) =
 
 
       <CardContent className="px-0 flex flex-col flex-1 gap-[30px]">
-        <section className="flex-1">
+        <section className="">
           <div className="flex items-end gap-2 justify-center">
             <span className="text-black-1 text-4xl font-semibold">{`${plan.currency_symbol}${isAnnually ? plan.annually.current_price : plan.monthly.price}`}</span>
             <div className="text-sub-heading font-medium">

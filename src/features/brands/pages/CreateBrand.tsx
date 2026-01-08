@@ -8,13 +8,10 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import FileUpload from "@/features/auth/components/FileUpload";
 import { Input } from "@/components/ui/input";
 import { useCreateBrandByAgency } from "../hooks";
-import { useQueryClient } from "@tanstack/react-query";
-import { brandsKeys } from "@/lib/query-keys";
 
 
 const CreateBrand = () => {
     const [currentStep, setCurrentStep] = useState(1);
-    const queryclient = useQueryClient();
     const createBrandByAgencyMutation = useCreateBrandByAgency();
     const form = useForm<TSetupBrandByAgencyValues>({
         resolver: zodResolver(setupBrandByAgencySchema),
@@ -39,14 +36,7 @@ const CreateBrand = () => {
         if (currentStep === 2) {
             const isValid = await form.trigger(["ownerEmail"]);
             if (!isValid) return;
-            createBrandByAgencyMutation.mutate(data, {
-                onSuccess: () => {
-                    console.log("inv")
-                    queryclient.invalidateQueries({
-                        queryKey: brandsKeys.allBrands(),
-                    });
-                }
-            });
+            createBrandByAgencyMutation.mutate(data);
         }
     };
 

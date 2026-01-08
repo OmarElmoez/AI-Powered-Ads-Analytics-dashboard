@@ -6,6 +6,7 @@ export type TResponseBrands = {
         logo: string | null
     },
     isRestricted: false,
-    createdAt: false
+    createdAt: false,
+           status: "Active" | "Inactive"
 
 }

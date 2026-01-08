@@ -12,14 +12,12 @@ export const BILLING_PLANS: BillingPlan[] = [
         },
         annually: {
             current_price: 2388,
-            previous_price: 0,
             text: "/year"
         },
         features: [
-            "1 Workspace",
-            "Up to 3 spaces",
-            "Up to 5 connections",
-            "Up to 10 ads accounts"
+            "Up to 3 users",
+            "Clarity to grow confidently",
+            "Avoid expensive mistakes"
         ],
         currency_symbol: currencySymbol
     },
@@ -32,15 +30,14 @@ export const BILLING_PLANS: BillingPlan[] = [
         },
         annually: {
             current_price: 4188,
-            previous_price: 349,
             text: "/year",
             discount_percentage: 20
         },
         features: [
-            "Up to 4 workspaces",
-            "Unlimited spaces",
-            "Up to 20 connections",
-            "Up to 50 ads accounts"
+            "Up to 4 users",
+            "Deeper visibility",
+            "Faster reporting",
+            "Cross-channel insights"
         ],
         currency_symbol: currencySymbol
     },
@@ -53,15 +50,13 @@ export const BILLING_PLANS: BillingPlan[] = [
         },
         annually: {
             current_price: 5988,
-            previous_price: 1188,
             text: "/year",
             discount_percentage: 20
         },
         features: [
-            "Unlimited Workspaces",
-            "Unlimited spaces",
-            "Unlimited connections",
-            "Unlimited ads accounts"
+            "Up to 5 users",
+            "Advanced insights",
+            "Streamlined marketing strategy"
         ],
         currency_symbol: currencySymbol
     },
@@ -74,15 +69,13 @@ export const BILLING_PLANS: BillingPlan[] = [
         },
         annually: {
             current_price: 10788,
-            previous_price: 1188,
             text: "/year",
             discount_percentage: 20
         },
         features: [
-            "Unlimited Workspaces",
-            "Unlimited spaces",
-            "Unlimited connections",
-            "Unlimited ads accounts"
+            "Unlimited users",
+            "Advanced tooling",
+            "Operate at scale reliably"
         ],
         currency_symbol: currencySymbol
     },

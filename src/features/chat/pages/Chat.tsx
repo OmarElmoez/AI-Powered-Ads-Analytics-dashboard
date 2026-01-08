@@ -20,7 +20,7 @@ const ChatPage = () => {
   const { sendMessage, status, models, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const { setMessages } = useChatStore();
-  const { brands , isLoadingBrands } = useGetBrands();
+  const { brands, isLoadingBrands } = useGetBrands();
   const user = useAuthStore((s) => s.user);
 
   useEffect(() => {
@@ -28,8 +28,8 @@ const ChatPage = () => {
       setMessages([]);
     }
   }, [chatId])
-  if(isLoadingBrands) return <LoadingSpinner/>
-  if (user?.organization_type === "Agency" && (!brands || brands?.length === 0)) return <NotHaveBrands />
+  if (isLoadingBrands) return <LoadingSpinner />
+  if (user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active").length === 0)) return <NotHaveBrands />
   return (
     <div className={cn("flex flex-col justify-between h-full ")}>
       <MetricsCards />

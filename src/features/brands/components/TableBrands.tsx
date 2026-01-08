@@ -1,10 +1,9 @@
 import FaildLoadData from "@/components/shared/FaildLoadData"
 import SkeletonTable from "@/components/shared/SkeletonTable"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useGetBrands } from "../hooks"
-import { Link } from "react-router-dom"
+import { cn } from "@/lib/utils"
 
 
 const TableBrands = () => {
@@ -25,10 +24,8 @@ const TableBrands = () => {
                             Member
                         </TableHead>
 
-                        <TableHead
-                            className=" w-[225px]"
-                        >
-                            Action
+                        <TableHead>
+                            Status
                         </TableHead>
 
                     </TableRow>
@@ -47,10 +44,8 @@ const TableBrands = () => {
                                 </div>
                             </TableCell>
 
-                            <TableCell>
-                                <Link to={"/settings/connections"}>
-                                    <Button variant={"outline"}>Manage Brand</Button>
-                                </Link>
+                            <TableCell className={cn(brand.status === "Active" ? "text-green-500" : "text-blue-400" , "font-medium")}>
+                               {brand?.status}
 
                             </TableCell>
                         </TableRow>

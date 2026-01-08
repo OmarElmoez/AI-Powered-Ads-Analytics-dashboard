@@ -15,7 +15,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom"
 import { useGetBrands } from "@/features/brands/hooks"
 import { useBrandStore } from "@/features/brands/store"
@@ -27,12 +27,6 @@ const BrandsDropdown = () => {
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { brands } = useGetBrands();
-
-  useEffect(() => {
-    if (!brands || brands?.length === 0 || selectBrand) return;
-    const firstBrand = brands[0];
-    setSelectBrand(firstBrand?.brand)
-  }, [brands])
 
   if (!brands || brands?.length === 0) return
 
@@ -69,7 +63,7 @@ const BrandsDropdown = () => {
           <CommandList>
             <CommandEmpty>No brands found.</CommandEmpty>
             <CommandGroup>
-              {brands?.map((brand) => (
+              {brands?.filter((item)=>item?.status === "Active")?.map((brand) => (
                 <CommandItem
                   key={brand.brandId}
                   value={brand.brand.name}

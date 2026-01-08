@@ -4,18 +4,30 @@ import { Outlet, useMatch } from "react-router-dom";
 import Header from "@/features/chat/components/header/Header";
 import { cn } from "@/lib/utils";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
+import { useGetBrands } from "@/features/brands/hooks";
+import { useBrandStore } from "@/features/brands/store";
 
 const DashboardLayout = () => {
   const isMatch = useMatch("/");
+
+  const { brands } = useGetBrands();
+  const { selectBrand, setSelectBrand } = useBrandStore();
+
+  useEffect(() => {
+    if (!brands || brands?.length === 0 || selectBrand) return;
+    const firstBrand = brands[0];
+    setSelectBrand(firstBrand?.brand)
+  }, [brands])
+
   return (
     <SidebarProvider>
-      <AppSidebar/>
+      <AppSidebar />
       <SidebarInset className="pt-2">
-        <Header/>
+        <Header />
         <div className={cn("flex flex-1 flex-col gap-4 p-4 w-full  mx-auto", isMatch ? "max-w-5xl" : "max-w-7xl")}>
-          <Suspense fallback={<LoadingSpinner/>}>
-            <Outlet/>
+          <Suspense fallback={<LoadingSpinner />}>
+            <Outlet />
           </Suspense>
         </div>
       </SidebarInset>

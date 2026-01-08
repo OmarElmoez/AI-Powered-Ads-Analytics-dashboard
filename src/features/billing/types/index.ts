@@ -7,7 +7,6 @@ export type BillingPlan = {
     },
     annually: {
         current_price: number;
-        previous_price: number;
         text: string,
         discount_percentage?: number
     },
