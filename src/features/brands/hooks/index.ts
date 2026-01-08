@@ -1,7 +1,7 @@
 import { useAuthStore } from "@/features/auth/store";
 import { createBrandByagency, getBrandsForAgency } from "../services";
 import { brandsKeys } from "@/lib/query-keys";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 
 export const useGetBrands = () => {
@@ -27,17 +27,13 @@ export const useGetBrands = () => {
 
 export const useCreateBrandByAgency = () => {
     const navigate = useNavigate();
-    const queryClient = useQueryClient();
     return useMutation({
         mutationFn: createBrandByagency,
         onSuccess: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: brandsKeys.allBrands(),
-            });
             navigate("/settings/brands")
         },
         meta: {
-            successMessage: "Create Brand Successfully!",
+            successMessage: "Send invite Successfully!",
         },
     });
 };

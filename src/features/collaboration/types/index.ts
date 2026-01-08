@@ -38,7 +38,8 @@ export type TMemberSeatsInvitations = {
         firstName: string,
         lastName: string,
         role: "Owner" | "Member",
-        image: string | null
+        image: string | null,
+        organization_type?: "Agency" | "Brand" | null
     },
     isRestricted: false,
     createdAt: string
@@ -52,6 +53,7 @@ export type TCombainedMembers = {
     role: string
     image: string
     status: "pending" | "accepted"
+    organization_type?: "Agency" | "Brand" | null
 }
 export type TResponseCollaboration = {
     pendingInvitations: TMemberPendingInvitations[]
