@@ -86,7 +86,7 @@ export const useGetPlatformsConnection = () => {
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({
     queryKey: ["accountsPlatformsConnection"],
     queryFn: async () => {
-      const accounts = await getAllAccounts();
+      const accounts = await getAllAccounts("zustand");
       const platforms = Array.isArray(accounts)
         ? accounts.map((account: TTableData) => account.platform)
         : [];

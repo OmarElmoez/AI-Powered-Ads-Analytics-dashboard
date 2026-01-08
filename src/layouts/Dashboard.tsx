@@ -15,8 +15,8 @@ const DashboardLayout = () => {
   const { selectBrand, setSelectBrand } = useBrandStore();
 
   useEffect(() => {
-    if (!brands || brands?.length === 0 || selectBrand) return;
-    const firstBrand = brands[0];
+    if (!brands || brands?.filter((item) => item?.status === "Active").length === 0 || selectBrand) return;
+    const firstBrand = brands?.filter((item) => item?.status === "Active")[0];
     setSelectBrand(firstBrand?.brand)
   }, [brands])
 
