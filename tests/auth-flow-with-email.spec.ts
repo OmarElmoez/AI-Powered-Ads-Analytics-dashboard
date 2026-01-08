@@ -1,9 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// Define where to save the cookies
-const authFile = 'tests/user.json';
-
-test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
+test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }, testInfo) => {
   // 1. Setup Data
   const uniqueId = Date.now();
   const email = `testuser+${uniqueId}@gmail.com`;
@@ -29,14 +26,12 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   // Assertion: Ensure redirection happened
   await page.waitForURL("/auth/organization-type");
 
-  await page
-    .locator("div")
-    .filter({ hasText: "manage my brand" })
-    .first()
-    .click();
+  await page.getByRole('radio', { name: 'I manage my brand' }).click();
+
   await page.getByRole("button", { name: "Next" }).click();
 
   // 6. Setup Brand Step
+  // We don't write it like "/auth/setup-workspace" since there will be /brand or /agency after it.
   await page.waitForURL(/.*\/auth\/setup-workspace.*/);
   await page.getByRole("textbox", { name: "Workspace Name" }).fill(brandName);
   await page.getByRole("button", { name: "Next" }).click();
@@ -44,10 +39,11 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   // 7. Plan Selection
   await expect(page).toHaveURL("/plans");
   const planCard = page.locator('[data-slot="card"]', {
-    hasText: "Essentials",
+    hasText: "Advanced",
   });
-  const trialButton = planCard
-    .getByRole("button", { name: "Start Free Trail" })
+  const trialButton = planCard.getByRole("button", {
+    name: "Start Free Trail",
+  });
   await expect(trialButton).toBeVisible();
   await trialButton.click();
 
@@ -63,7 +59,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await page
     .getByRole("textbox", { name: "Cardholder name" })
     .fill("Omar Test");
-  await page.getByLabel('Country or region').selectOption('Egypt');
+  await page.getByLabel("Country or region").selectOption("Egypt");
 
   // Submit Payment
   // Stripe buttons often don't have standard roles, check the specific selector
@@ -89,7 +85,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await expect(page.getByRole("menu")).toBeVisible();
 
   // Clicking the Logout button - To catch the logout icon
-  await page.getByRole('menuitem').filter({ hasText: /^$/ }).click();
+  await page.getByRole("menuitem").filter({ hasText: /^$/ }).click();
 
   // Verify we are back at Sign In
   await expect(page).toHaveURL(/.*\/auth\/sign-in/);
@@ -104,5 +100,24 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await expect(page.locator('textarea[name="message"]')).toBeVisible();
 
   // Save the cookies/storage to a file to be used by other tests
-  await page.context().storageState({ path: authFile });
+  // await page.context().storageState({ path: authFile });
+
+  // Determine filename based on the running project name
+  const storageMap: Record<string, string> = {
+        'setup-chromium': 'tests/user-chromium.json',
+        'setup-firefox':  'tests/user-firefox.json',
+        'setup-webkit':   'tests/user-webkit.json',
+    };
+
+    const currentProjectName = testInfo.project.name;
+    const storageFile = storageMap[currentProjectName];
+
+    // Safety check: If we run a project setup we didn't plan for, fail loudly!
+    if (!storageFile) {
+        throw new Error(
+            `Project "${currentProjectName}" does not have a defined storage file mapping.`
+        );
+    }
+
+  await page.context().storageState({ path: storageFile });
 });

@@ -1,0 +1,65 @@
+{
+  "cookies": [
+    {
+      "name": "__stripe_mid",
+      "value": "495d89bb-98c4-4650-96dc-fa9db39508edf38dee",
+      "domain": ".checkout.stripe.com",
+      "path": "/",
+      "expires": 1799409706,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "__stripe_sid",
+      "value": "453052ed-8b29-451e-87ff-6213aa1da5f3cf350b",
+      "domain": ".checkout.stripe.com",
+      "path": "/",
+      "expires": 1767875506,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "m",
+      "value": "faa8c83b-5c0e-4988-ac7b-1eda8ef552c49c741b",
+      "domain": "m.stripe.com",
+      "path": "/",
+      "expires": 1802433706.285,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "__cf_bm",
+      "value": "6iwHLpJJMZGIaLPnOGZhl2bLF438.dIXoc.4rJhcTKI-1767873704-1.0.1.1-tQ6x9wHCs2iryI9UhDRLxrGK2PaEGxsFMPnyDXWObfGUp1kzT8oe16AdQEFyJlVTDLjxus1zlqwMhcrCRE8jKQSxQbJ1_7tTygp08HwOdhM",
+      "domain": ".hcaptcha.com",
+      "path": "/",
+      "expires": 1767875504.683,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "hmt_id",
+      "value": "c36ac2b4-563f-4e30-98c3-4f732616c027",
+      "domain": "api.hcaptcha.com",
+      "path": "/",
+      "expires": 1770465706.481,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://dev.app.tryautomatik.com",
+      "localStorage": [
+        {
+          "name": "auth-storage",
+          "value": "{\"state\":{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3R1c2VyKzE3Njc4NzM2OTQ5MTdAZ21haWwuY29tIiwiZmlyc3ROYW1lIjoiT21hciIsImxhc3ROYW1lIjoiRWxtb2V6Iiwicm9sZSI6Ik93bmVyIiwiaWQiOiIwMUtFRVFRUTIzNDQ5SjVNM0ZIUEVSWU5TWSIsIm9yZ2FuaXphdGlvbl90eXBlIjoiQnJhbmQiLCJicmFuZElkIjoiMDFLRUVRUVMzWUNWMTUyS1dWMjhUQlJQRVEiLCJpYXQiOjE3Njc4NzM3MTN9._M20lfEq5A0V4aBI9jqOI8QwbNTaSHi4saSpsTh-rHU\",\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3R1c2VyKzE3Njc4NzM2OTQ5MTdAZ21haWwuY29tIiwiZmlyc3ROYW1lIjoiT21hciIsImxhc3ROYW1lIjoiRWxtb2V6Iiwicm9sZSI6Ik93bmVyIiwiaWQiOiIwMUtFRVFRUTIzNDQ5SjVNM0ZIUEVSWU5TWSIsIm9yZ2FuaXphdGlvbl90eXBlIjoiQnJhbmQiLCJicmFuZElkIjoiMDFLRUVRUVMzWUNWMTUyS1dWMjhUQlJQRVEiLCJpYXQiOjE3Njc4NzM3MTN9.BM99HGsc--Di1Zchly4OXmYTV_ML5Tr4cI6N0eb7Z94\"},\"version\":0}"
+        }
+      ]
+    }
+  ]
+}
