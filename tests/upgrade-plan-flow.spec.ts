@@ -1,35 +1,12 @@
 import { test, expect } from "@playwright/test";
 
-// test.use({ storageState: { cookies: [], origins: [] } });
-
-// test.beforeEach(async ({ page, request }) => {
-//   // 2. Create a brand new user via API for this specific worker
-//   const uniqueEmail = `test_${Date.now()}_${Math.random()}@example.com`;
-//   const uniquePassword = "Password123!"
-
-//   // API call to register new user
-//   await request.post("/auth/signup", {
-//     data: {
-//       email: uniqueEmail,
-//       password: uniquePassword,
-//       firstName: "Omar",
-//       lastName: "Elmoez",
-//     },
-//   });
-
-//   // 3. Login manually (or via API) to establish a fresh session
-//   await page.goto("/auth/sign-in");
-//   await page.getByRole("textbox", { name: "Email" }).fill(uniqueEmail);
-//   await page.getByRole("textbox", { name: "Password" }).fill(uniquePassword);
-//   await page.getByRole("button", { name: "Sign in" }).click();
-//   await expect(page).toHaveURL("/");
-// });
-
 test("User upgrade his subscription plan", async ({ page }) => {
   await page.goto("/settings/billing");
 
   const planCard = page.locator('[data-slot="card"]', {
-    hasText: "Pro",
+    has: page.locator('[data-slot="card-title"]', {
+      hasText: "Pro"
+    }),
   });
 
   await planCard.getByRole("button", { name: /Upgrade/i }).click();

@@ -37,14 +37,22 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }, testInfo) => 
   await page.getByRole("button", { name: "Next" }).click();
 
   // 7. Plan Selection
-  await expect(page).toHaveURL("/plans");
+  await page.waitForURL("/plans");
+  
+  // It matches any card that contains the word "Advanced" anywhere inside it, not just the card titled "Advanced".
+
+  // const planCard = page.locator('[data-slot="card"]', {
+  //   hasText: "Advanced",
+  // });
+
   const planCard = page.locator('[data-slot="card"]', {
-    hasText: "Advanced",
+    has: page.locator('[data-slot="card-title"]', {
+      hasText: "Advanced"
+    }),
   });
   const trialButton = planCard.getByRole("button", {
     name: "Start Free Trail",
   });
-  await expect(trialButton).toBeVisible();
   await trialButton.click();
 
   // 8. Stripe Interaction
@@ -64,6 +72,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }, testInfo) => 
   // Submit Payment
   // Stripe buttons often don't have standard roles, check the specific selector
   await page.getByTestId("hosted-payment-submit-button").click();
+  await expect(page.getByTestId("loading-spinner")).toBeHidden();
 
   // 9. Success & Dashboard
   await page.waitForURL("/success-payment");

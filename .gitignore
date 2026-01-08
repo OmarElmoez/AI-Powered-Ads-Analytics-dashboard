@@ -31,4 +31,6 @@ dist-ssr
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-/tests/user.json
+/tests/user-chromium.json
+/tests/user-firefox.json
+/tests/user-webkit.json
