@@ -14,8 +14,8 @@ export const passwordSchema = z.string()
 
 // ======================= Sign-UP =======================
 export const signUpSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required").max(20),
-  lastName: z.string().trim().min(4, "Last name is required").max(20),
+  firstName: z.string().trim().min(1, "First name is required").min(4, "First name should be at least 4 characters").max(20),
+  lastName: z.string().trim().min(1, "Last name is required").min(4, "Last name should be at least 4 characters").max(20),
   email: z.email({
     message: "Invalid email address",
   }),

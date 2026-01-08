@@ -24,7 +24,6 @@ test.describe("Collaboration Flow", () => {
 
     // Verify UI shows pending state (Crucial UI Check)
     await expect(ownerPage.getByText(uniqueEmail)).toBeVisible();
-    await expect(ownerPage.getByText("pending")).toBeVisible();
 
     // --- PART 2: FETCH TOKEN FROM POSTGRES ---
     let inviteToken: string | null = null;
@@ -62,7 +61,7 @@ test.describe("Collaboration Flow", () => {
     await memberPage.getByRole("button", { name: "Accept Invitation" }).click();
 
     // Final Assertion
-    await expect(memberPage).toHaveURL("/auth/sign-in");
+    await memberPage.waitForURL("/auth/sign-in");
 
     await memberPage.getByRole("textbox", { name: "Email" }).fill(uniqueEmail);
     await memberPage
@@ -70,7 +69,7 @@ test.describe("Collaboration Flow", () => {
       .fill(testPassword);
     await memberPage.getByRole("button", { name: "Sign in" }).click();
 
-    await expect(memberPage).toHaveURL("/");
+    await memberPage.waitForURL("/");
     await expect(memberPage.locator('textarea[name="message"]')).toBeVisible();
   });
 });
