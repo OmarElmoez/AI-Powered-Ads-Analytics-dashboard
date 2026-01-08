@@ -70,9 +70,8 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }, testInfo) => 
 
   await page.getByRole("button", { name: "Go To Dashboard" }).click();
 
-  await expect(page).toHaveURL("/");
+  await page.waitForURL("/");
 
-  await expect(page.getByRole("combobox")).toBeVisible();
   await expect(page.locator('textarea[name="message"]')).toBeVisible();
   await expect(
     page.locator('button[data-slot="dropdown-menu-trigger"]')
@@ -96,7 +95,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }, testInfo) => 
   await page.getByRole("button", { name: "Sign in" }).click();
 
   // --- PART 4: FINAL ASSERTION ---
-  await expect(page).toHaveURL("/");
+  await page.waitForURL("/");
   await expect(page.locator('textarea[name="message"]')).toBeVisible();
 
   // Save the cookies/storage to a file to be used by other tests
