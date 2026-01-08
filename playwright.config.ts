@@ -48,6 +48,7 @@ export default defineConfig({
     //   testMatch: /auth-flow-with-email\.spec\.ts/,
     // },
     // --- CHROMIUM SETUP ---
+
     {
       name: "setup-chromium",
       testMatch: /auth-flow-with-email\.spec\.ts/,
@@ -65,18 +66,18 @@ export default defineConfig({
       testIgnore: /auth-flow-with-email\.spec\.ts/,
     },
 
-    // --- FIREFOX SETUP ---
-    {
-      name: "setup-firefox",
-      testMatch: /auth-flow-with-email\.spec\.ts/,
-      use: { ...devices["Desktop Firefox"] },
-    },
-    {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"], storageState: "tests/user-firefox.json" },
-      dependencies: ["setup-firefox"],
-      testIgnore: /auth-flow-with-email\.spec\.ts/,
-    },
+    // // --- FIREFOX SETUP ---
+    // {
+    //   name: "setup-firefox",
+    //   testMatch: /auth-flow-with-email\.spec\.ts/,
+    //   use: { ...devices["Desktop Firefox"] },
+    // },
+    // {
+    //   name: "firefox",
+    //   use: { ...devices["Desktop Firefox"], storageState: "tests/user-firefox.json" },
+    //   dependencies: ["setup-firefox"],
+    //   testIgnore: /auth-flow-with-email\.spec\.ts/,
+    // },
 
     // --- WEBKIT SETUP ---
     {

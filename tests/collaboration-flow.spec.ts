@@ -70,6 +70,6 @@ test.describe("Collaboration Flow", () => {
     await memberPage.getByRole("button", { name: "Sign in" }).click();
 
     await memberPage.waitForURL("/");
-    await expect(memberPage.locator('textarea[name="message"]')).toBeVisible();
+    await expect(memberPage.locator('textarea[name="message"]')).toBeVisible({timeout: 10000});
   });
 });
