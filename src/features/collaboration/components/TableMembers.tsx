@@ -22,9 +22,26 @@ const TableMembers = () => {
     const collaborationsCombined: TCombainedMembers[] = [
 
         ...(collaborations?.seats || []).map((member: TMemberSeatsInvitations) =>
-            ({ userId: member?.userId, email: member?.user?.email, firstName: member?.user?.firstName, lastName: member?.user?.lastName, role: member?.user?.role, image: member?.user?.image, status: "accepted" })),
+        ({
+            userId: member?.userId,
+            email: member?.user?.email,
+            firstName: member?.user?.firstName,
+            lastName: member?.user?.lastName,
+            role: member?.user?.role,
+            image: member?.user?.image,
+            status: "accepted",
+            organization_type: member?.user?.organization_type || ""
+        })),
         ...(collaborations?.pendingInvitations || [])?.map((member: TMemberPendingInvitations) =>
-            ({ userId: member?.id, email: member?.email, firstName: "", lastName: "", role: member?.role, status: "pending" })),
+        ({
+            userId: member?.id,
+            email: member?.email,
+            firstName: "",
+            lastName: "",
+            role: member?.role,
+            status: "pending",
+            organization_type: ""
+        })),
     ];
 
     const handleOpenDeleteDialog = (member: TCombainedMembers) => {
@@ -39,7 +56,7 @@ const TableMembers = () => {
 
     if (isLoadingCollaborations) return <SkeletonTable column={3} row={3} />
     if (isErrorFetchCollaboration) return <FaildLoadData refetch={refetchCollaboartion} text={ErrorFetchCollaboration?.message} />
-    
+
     return (
         <>
 
@@ -81,8 +98,8 @@ const TableMembers = () => {
                                     </div>
                                 </TableCell>
 
-                                <TableCell className={cn("text-green-500 font-medium", member?.role === "Owner" ? "text-green-500" : "text-blue-400")}>
-                                    {member?.role === "Owner" ? "Brand Owner" : "Brand Staff"}
+                                <TableCell className={cn(" font-medium", member?.role === "Member" ? "text-blue-400" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "text-pink-400" : "text-green-500" : "")}>
+                                    {member?.role === "Member" ? "Brand Staff" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "Agency Owner" : "Brand Owner" : ""}
                                     {member?.status === "pending" &&
                                         <>
                                             <br />

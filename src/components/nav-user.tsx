@@ -61,6 +61,8 @@ const NavUser = () => {
     }
   };
 
+  const organization = user?.organization_type === "Brand" ? "brand" : "agency"
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -90,8 +92,8 @@ const NavUser = () => {
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user?.brand?.logo} alt={user?.brand?.name} />
-                  <AvatarFallback className="rounded-lg">{getInitials(user?.brand?.name)}</AvatarFallback>
+                  <AvatarImage src={(user && user[organization] && user[organization]?.logo) || ""} alt={(user && user[organization] && user[organization]?.name) || ""} />
+                  <AvatarFallback className="rounded-lg">{getInitials((user && user[organization]?.name) || "")}</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">{user?.brand?.name}</span>
