@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import type { TPlatform, TTableData } from "@/features/connections/types";
 import { useEffect, useState } from "react";
 import { useAuthStore } from '@/features/auth/store';
+import { useBrandStore } from '@/features/brands/store';
 
 export const useConnectPlatform = (platform: TPlatform) =>
   useMutation({
@@ -82,11 +83,13 @@ export const useDebounce = <T>(value: T, delay = 500) => {
 
 
 export const useGetPlatformsConnection = () => {
-  const { isLoggin } = useAuthStore();
+  const { isLoggin , user } = useAuthStore();
+  const selectBrand = useBrandStore.getState().selectBrand;
+  const keys = user?.organization_type === "Brand" ?  ["accountsPlatformsConnection"] :  ["accountsPlatformsConnection",selectBrand] 
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({
-    queryKey: ["accountsPlatformsConnection"],
+    queryKey: keys,
     queryFn: async () => {
-      const accounts = await getAllAccounts();
+      const accounts = await getAllAccounts("zustand");
       const platforms = Array.isArray(accounts)
         ? accounts.map((account: TTableData) => account.platform)
         : [];

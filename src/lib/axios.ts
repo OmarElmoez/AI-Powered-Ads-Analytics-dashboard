@@ -8,18 +8,30 @@ export type ApiError = {
   message: string
 }
 
+
 const applyInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.request.use(
     (config) => {
-      const brandId = useBrandStore.getState().selectBrand?.id;
-      const accessToken = useAuthStore.getState().accessToken
+      const brandIdZustand = useBrandStore.getState().selectBrand?.id;
+      const brandIdLocalStorage = localStorage.getItem("brandId");
+      const { user, accessToken } = useAuthStore.getState();
+
+      const url = config.url ?? "";
+
+      const isSpecialEndpoint = url.includes("connection")
+
       if (accessToken) {
         config.headers.Authorization = `Bearer ${accessToken}`
       }
-      
-      if (brandId) {
-        config.headers["x-brand-id"] = brandId;
+
+      if (user?.organization_type === "Agency") {
+        if (isSpecialEndpoint) {
+          config.headers["x-brand-id"] = brandIdLocalStorage;
+        } else if (brandIdZustand) {
+          config.headers["x-brand-id"] = brandIdZustand;
+        }
       }
+
       return config;
     },
     (error) => Promise.reject(error)

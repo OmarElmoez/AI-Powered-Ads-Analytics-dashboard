@@ -4,6 +4,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useGetBrands } from "../hooks"
 import { cn } from "@/lib/utils"
+import { Link } from "react-router-dom"
+import { Button } from "@/components/ui/button"
 
 
 const TableBrands = () => {
@@ -28,6 +30,9 @@ const TableBrands = () => {
                             Status
                         </TableHead>
 
+                        <TableHead>
+                            Manage Brand
+                        </TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -44,8 +49,19 @@ const TableBrands = () => {
                                 </div>
                             </TableCell>
 
-                            <TableCell className={cn(brand.status === "Active" ? "text-green-500" : "text-blue-400" , "font-medium")}>
-                               {brand?.status}
+                            <TableCell className={cn(brand.status === "Active" ? "text-green-500" : "text-blue-400", "font-medium")}>
+                                {brand?.status}
+
+                            </TableCell>
+
+                            <TableCell>
+                                {brand?.status === "Active" ?
+                                    <Link to={`/settings/connections`} onClick={() => localStorage.setItem("brandId", brand?.brandId)}>
+                                        <Button variant={"outline"}>
+                                            Manage Account
+                                        </Button>
+                                    </Link> : "-"}
+
 
                             </TableCell>
                         </TableRow>

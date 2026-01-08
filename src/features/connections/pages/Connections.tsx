@@ -23,11 +23,13 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils.ts";
 import { Input } from "@/components/ui/input.tsx";
 import { useTheme } from "@/providers/Theme.tsx";
+import { useAuthStore } from "@/features/auth/store";
+import CurrentBrand from "../components/CurrentBrand";
 
 
 const Connections = () => {
   const { theme } = useTheme();
-
+  const { user } = useAuthStore();
   const ICONS = {
     shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
     google: <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
@@ -75,7 +77,7 @@ const Connections = () => {
 
   const getTableData = async () => {
     setLoadingTable(true)
-    const res = await getAllAccounts()
+    const res = await getAllAccounts("localstorage")
     if (isApiError(res)) {
       toast.error(res.message)
       setLoadingTable(false)
@@ -86,6 +88,9 @@ const Connections = () => {
   }
 
   useEffect(() => {
+    if (user?.organization_type === "Agency" && !localStorage.getItem("brandId")) {
+      return;
+    }
     getTableData()
   }, []);
 
@@ -139,13 +144,23 @@ const Connections = () => {
     )
     : [];
 
+
+  useEffect(() => {
+    if (user?.organization_type === "Agency" && !localStorage.getItem("brandId")) {
+      navigate("/settings/brands");
+      return
+    }
+  }, [])
+
   return (
     <>
+      {user?.organization_type === "Agency" && <CurrentBrand />}
       <header className="flex gap-4 [&>div]:flex-1">
+
         {/* ==================== SHOPIFY ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <ShopifyLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""}/>
+            <ShopifyLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Shopify</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -182,7 +197,7 @@ const Connections = () => {
         {/* ==================== GOOGLE ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <GoogleAdsLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""}/>
+            <GoogleAdsLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Google Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -216,7 +231,7 @@ const Connections = () => {
         {/* ==================== META ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <MetaLogo className={cn("mx-auto w-6 h-6")} fill={theme === "dark" ? "white" : ""}/>
+            <MetaLogo className={cn("mx-auto w-6 h-6")} fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Meta Ads</CardTitle>
           </CardHeader>
           <CardFooter>

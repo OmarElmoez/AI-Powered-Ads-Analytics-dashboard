@@ -33,11 +33,6 @@ export const LINK_SETTINGS_SIDEBAR_MEMBER = [
 
 
 export const LINK_SETTINGS_SIDEBAR_AGENCY = [
-  {
-    name: "Connections",
-    to: "/settings/connections",
-    icon: <Cast />
-  },
 
   {
     name: "Brands",
