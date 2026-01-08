@@ -95,7 +95,7 @@ const CreateBrand = () => {
                                         <FieldLabel htmlFor="ownerEmail" data-required={true}>
                                             Owner Email
                                         </FieldLabel>
-                                        <Input id="ownerEmail" type="email" aria-invalid={fieldState.invalid} placeholder="Enter workspace name" {...field} />
+                                        <Input id="ownerEmail" type="email" aria-invalid={fieldState.invalid} placeholder="Enter owner email" {...field} />
                                     </Field>
                                 )}
                             />

@@ -34,11 +34,6 @@ export const LINK_SETTINGS_SIDEBAR_MEMBER = [
 
 export const LINK_SETTINGS_SIDEBAR_AGENCY = [
   {
-    name: "Collaborations",
-    to: "/settings/collaborations",
-    icon: <Handshake />
-  },
-  {
     name: "Connections",
     to: "/settings/connections",
     icon: <Cast />
