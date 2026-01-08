@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type Brand = { id: string; name: string, logo: string | null } | null;
+export type Brand = { id: string; name: string, logo: string | null } | null;
 
 type BrandState = {
     selectBrand: Brand;

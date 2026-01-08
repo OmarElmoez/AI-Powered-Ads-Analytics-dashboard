@@ -17,14 +17,18 @@ const applyInterceptors = (instance: AxiosInstance) => {
       const { user, accessToken } = useAuthStore.getState();
 
       const url = config.url ?? "";
-
+      const method = config.method?.toLowerCase();
       const isSpecialEndpoint = url.includes("connection")
 
       if (accessToken) {
         config.headers.Authorization = `Bearer ${accessToken}`
       }
 
-      if (user?.organization_type === "Agency") {
+      const skipBrandLogic =
+        method === "get" &&
+        url === '/connection';
+
+      if (user?.organization_type === "Agency" && !skipBrandLogic) {
         if (isSpecialEndpoint) {
           config.headers["x-brand-id"] = brandIdLocalStorage;
         } else if (brandIdZustand) {

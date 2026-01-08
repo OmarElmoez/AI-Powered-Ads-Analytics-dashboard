@@ -96,10 +96,12 @@ export type TResponseTokenInvite = {
 
 
 
-export type TAcceptInvitationBrand = {
+export type TAcceptInvitationBrandOrAgency = {
     firstName: string,
     lastName: string,
-    password: string
+    password: string,
+    agencyName?: string,
+    logo?: File | null
 }
 
 

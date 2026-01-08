@@ -66,7 +66,7 @@ export const getAllAccounts = async (type: "localstorage" | "zustand") => {
         "x-brand-id": brandIdZustand,
       };
     }
-
+    console.log(headers, 'hhh')
     const res = await apiClient.get('/connection', {
       ...(headers && { headers }),
     });
