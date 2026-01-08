@@ -53,8 +53,8 @@ test.describe("Collaboration Flow", () => {
     await expect(memberPage.getByText("invited you to join")).toBeVisible();
 
     // Fill out the acceptance form
-    await memberPage.getByRole("textbox", { name: /First Name/i }).fill("New");
-    await memberPage.getByRole("textbox", { name: /Last Name/i }).fill("User");
+    await memberPage.getByRole("textbox", { name: /First Name/i }).fill("ElNew");
+    await memberPage.getByRole("textbox", { name: /Last Name/i }).fill("ElUser");
     await memberPage
       .getByRole("textbox", { name: /Password/i })
       .fill(testPassword);
