@@ -88,6 +88,9 @@ const Connections = () => {
   }
 
   useEffect(() => {
+    if (user?.organization_type === "Agency" && !localStorage.getItem("brandId")) {
+      return;
+    }
     getTableData()
   }, []);
 
