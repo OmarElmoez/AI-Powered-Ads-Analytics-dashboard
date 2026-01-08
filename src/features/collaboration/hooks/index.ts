@@ -4,6 +4,8 @@ import { acceptInvitation, getCollaborations, getTokenInvitation, sendInviteColl
 import { useParams } from "react-router-dom";
 import type { TResponseTokenInvite } from "../types";
 import type { TInviteAccept, TInviteMember } from "../schema";
+import { createAgency, signUpUser } from "@/features/auth/services";
+import { useAuthStore } from "@/features/auth/store";
 
 export const useCollaborations = () => {
     const { data: collaborations, isLoading: isLoadingCollaborations, isError: isErrorFetchCollaboration, error: ErrorFetchCollaboration, refetch: refetchCollaboartion } = useQuery<any>({
@@ -50,15 +52,58 @@ export const useInviteMember = () => {
 };
 
 
-export const useAcceptInvite = () => {
+export const useAcceptInvite = (isInviteAgency: boolean) => {
     const { token } = useParams();
+    const setTokens = useAuthStore((s) => s.setTokens);
+
     return useMutation({
-        mutationFn: (data: TInviteAccept) => {
+        mutationFn: async (data: TInviteAccept) => {
             if (!token) throw new Error("Invitation token is missing");
-            return acceptInvitation(token, data);
+
+            if (!isInviteAgency) {
+                const newData = {
+                    firstName: data.firstName,
+                    lastName: data.lastName,
+                    password: data.password,
+                };
+
+                return acceptInvitation(token, newData);
+            } else {
+
+                const dataSignUp = {
+                    firstName: data.firstName,
+                    lastName: data.lastName,
+                    password: data.password,
+                    email: data.email,
+                };
+
+                const signUpResponse = await signUpUser(dataSignUp);
+
+                const { accessToken, refreshToken } = signUpResponse;
+
+                setTokens({
+                    accessToken: accessToken,
+                    refreshToken: refreshToken,
+                });
+
+                const dataCreateAgency = {
+                    name: data.workspaceName as string,
+                    logo: data.logo,
+                };
+
+                return createAgency(dataCreateAgency);
+            }
         },
+
         onSuccess: () => {
-            window.location.href = "/auth/sign-in";
+            if (!isInviteAgency) {
+                window.location.href = "/auth/sign-in";
+                return;
+            }
+
+            if (isInviteAgency) {
+                window.location.href = "/";
+            }
         },
         meta: {
             successMessage: "Accept Invitation Successfully!",

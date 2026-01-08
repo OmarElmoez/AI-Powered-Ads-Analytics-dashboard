@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { createAgency, createBrand, signUpUser } from "../services";
 import { useAuthStore } from "../store";
 import type { TUser } from "../types";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import type { TSignUpValues } from "../schemas";
 
 export const useCreateBrand = () => {
@@ -63,9 +63,6 @@ export const useCreateAgency = () => {
 
 export const useSignUp = () => {
     const setTokens = useAuthStore((s) => s.setTokens);
-    const [searchParams] = useSearchParams();
-    const checkParams = searchParams.get("coming-from");
-    const isComingFromInvite = checkParams && checkParams === "invite-agency" && sessionStorage.getItem("email-invite-agency")
     return useMutation({
         mutationFn: (data: TSignUpValues) => signUpUser(data),
         onSuccess: (res) => {
@@ -74,11 +71,7 @@ export const useSignUp = () => {
                 refreshToken: res.refreshToken,
             });
 
-            if (isComingFromInvite) {
-                window.location.assign('/auth/setup-workspace/agency');
-            } else {
-                window.location.assign('/auth/organization-type');
-            }
+            window.location.assign('/auth/organization-type');
         },
         meta: {
             successMessage: "Sign up Successfully!",

@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 
 const ProtectedRoutedNotAuthRequired = ({ children }: { children: ReactNode }) => {
     const { user, isPending } = useAuthStore();
-    const isFoundEmailInvite = sessionStorage.getItem("email-invite-agency") ? true : false
     const { subscriptionUser, isLoadingSubscription } = useSubscription();
     const navigate = useNavigate();
 
@@ -15,16 +14,10 @@ const ProtectedRoutedNotAuthRequired = ({ children }: { children: ReactNode }) =
 
         if (user) {
 
-            if (!user?.organization_type && !isFoundEmailInvite) {
+            if (!user?.organization_type) {
                 navigate("/auth/organization-type", { replace: true });
                 return
             }
-
-            if (!user?.organization_type && isFoundEmailInvite) {
-                navigate("/auth/setup-workspace/agency", { replace: true });
-                return
-            }
-
 
             if ( user?.organization_type === "Agency") {
                 navigate("/", { replace: true });

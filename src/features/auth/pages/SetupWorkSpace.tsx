@@ -14,7 +14,6 @@ import NotFoundPage from "@/components/shared/NotFoundPage";
 const SetupWorkSpace = () => {
   const { workspace } = useParams();
   const createBrandMutation = useCreateBrand();
-  const emailInvite = sessionStorage.getItem("email-invite-agency")
   const createAgencyMutation = useCreateAgency();
   const { control, handleSubmit, formState: { isValid } } = useForm<TSetupBrandValues>({
     resolver: zodResolver(setupBrandSchema),
@@ -37,7 +36,6 @@ const SetupWorkSpace = () => {
 
   }
 
-  if (emailInvite && workspace === "brand") return <NotFoundPage />
   if (workspace !== "brand" && workspace !== "agency") return <NotFoundPage />
   
   return (
@@ -85,7 +83,6 @@ const SetupWorkSpace = () => {
             variant={"outline"}
             type="button"
             className='mt-3 w-full'
-            hidden={!!emailInvite}
           >
             Back
           </Button>

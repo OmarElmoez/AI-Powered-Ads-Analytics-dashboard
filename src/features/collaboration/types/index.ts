@@ -93,3 +93,13 @@ export type TResponseTokenInvite = {
     },
     userExists: boolean
 }
+
+
+
+export type TAcceptInvitationBrand = {
+    firstName: string,
+    lastName: string,
+    password: string
+}
+
+

@@ -1,6 +1,6 @@
 import { apiClient } from "@/lib/axios";
-import type { TInviteAccept, TInviteMember } from "../schema";
-import type { TResponseCollaboration, TResponseInviteUser, TResponseTokenInvite } from "../types";
+import type { TInviteMember } from "../schema";
+import type { TAcceptInvitationBrand, TResponseCollaboration, TResponseInviteUser, TResponseTokenInvite } from "../types";
 
 export const getCollaborations = async (): Promise<TResponseCollaboration> => {
     const res = await apiClient.get('/seats/overview');
@@ -24,7 +24,7 @@ export const getTokenInvitation = async (token: string | undefined): Promise<TRe
 }
 
 
-export const acceptInvitation = async (token: string | undefined, data: TInviteAccept): Promise<TResponseTokenInvite> => {
+export const acceptInvitation = async (token: string | undefined, data: TAcceptInvitationBrand): Promise<TResponseTokenInvite> => {
     const res = await apiClient.post(`/seats/accept/${token}`, data);
     return res.data
 }

@@ -8,31 +8,33 @@ import { inviteAcceptSchema, type TInviteAccept } from "../schema";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import PasswordInput from "@/features/auth/components/PasswordInput";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import FileUpload from "@/features/auth/components/FileUpload";
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-
 const Invitations = () => {
-    const acceptInviteMutation = useAcceptInvite();
     const { dataTokenInvitation, isLoadingDataTokenInvitation, isErrorDataTokenInvitation } = useGetTokenInvitation();
-    const navigate = useNavigate();
     console.log(dataTokenInvitation, 'g');
 
-    useEffect(() => {
-        if (!dataTokenInvitation) return
-        if (dataTokenInvitation?.invitation?.organization_type === "Agency" && dataTokenInvitation?.userExists === false) {
-            sessionStorage.setItem("email-invite-agency", dataTokenInvitation?.invitation?.email)
-            navigate('/auth?coming-from=invite-agency')
-        }
-    }, [dataTokenInvitation])
+    const isInviteAgency = dataTokenInvitation?.invitation?.organization_type === "Agency" && !dataTokenInvitation?.userExists;
+    const acceptInviteMutation = useAcceptInvite(isInviteAgency);
     const form = useForm<TInviteAccept>({
         resolver: zodResolver(inviteAcceptSchema),
         defaultValues: {
             firstName: "",
             lastName: "",
             password: "",
+            email: dataTokenInvitation?.invitation?.email || "",
+            workspaceName: "",
+            logo: undefined,
+            requiresExtraInfo: isInviteAgency,
         },
     })
+
+    useEffect(() => {
+        if (dataTokenInvitation) {
+            form.setValue("requiresExtraInfo", isInviteAgency);
+            form.setValue("email", dataTokenInvitation.invitation.email);
+        }
+    }, [dataTokenInvitation]);
 
     const onSubmit = async (data: TInviteAccept) => {
         acceptInviteMutation.mutate(data);
@@ -96,8 +98,20 @@ const Invitations = () => {
                 <form onSubmit={form.handleSubmit(onSubmit)}>
 
                     <FieldGroup className="gap-5">
-                        <Label className="-mb-1">Email</Label>
-                        <Input type="email" disabled value={dataTokenInvitation?.invitation?.email} />
+
+                        <Controller
+                            name="email"
+                            control={form.control}
+                            render={({ field}) => (
+                                <Field  >
+                                    <FieldLabel htmlFor="email">
+                                        Email
+                                    </FieldLabel>
+                                    <Input type="email" disabled readOnly {...field}/>
+                                </Field>
+                            )}
+                        />
+
                         <Controller
                             name="firstName"
                             control={form.control}
@@ -146,6 +160,43 @@ const Invitations = () => {
                                 </Field>
                             )}
                         />
+
+
+                        {
+                            form.watch("requiresExtraInfo") &&
+                            <>
+
+
+                                <Controller
+                                    name="workspaceName"
+                                    control={form.control}
+                                    render={({ field, fieldState }) => (
+                                        <Field data-invalid={fieldState.invalid} >
+                                            <FieldLabel htmlFor="workspaceName" data-required={true}>
+                                                Workspace name
+                                            </FieldLabel>
+                                            <Input id="workspaceName" aria-invalid={fieldState.invalid} placeholder="Enter your name workspace" {...field} />
+                                            {fieldState.invalid && (
+                                                <FieldError errors={[fieldState.error]} />
+                                            )}
+                                        </Field>
+                                    )}
+                                />
+
+                                <Controller
+                                    name="logo"
+                                    control={form.control}
+                                    render={({ field, fieldState }) => (
+                                        <Field data-invalid={fieldState.invalid}>
+                                            <FileUpload
+                                                onFileSelect={(file) => field.onChange(file)}
+                                                value={field.value}
+                                            />
+                                        </Field>
+                                    )}
+                                />
+                            </>
+                        }
 
                         <Button
                             type="submit"

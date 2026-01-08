@@ -3,7 +3,7 @@ import { Star } from '../assets'
 import SignWithGoogle from '../components/SignWithGoogle'
 import { Input } from '@/components/ui/input'
 import PasswordInput from '../components/PasswordInput'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -13,17 +13,13 @@ import { useTheme } from "@/providers/Theme.tsx";
 import { useSignUp } from '../hooks'
 
 const SignUp = () => {
-  const [searchParams] = useSearchParams();
-  const checkParams = searchParams.get("coming-from");
-  const emailInvite = sessionStorage.getItem("email-invite-agency")
-  const isComingFromInvite = checkParams && checkParams === "invite-agency" && emailInvite
 
   const form = useForm<TSignUpValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
-      email: isComingFromInvite ? emailInvite : "",
+      email: "",
       password: "",
     },
   })
@@ -86,7 +82,7 @@ const SignUp = () => {
                   <FieldLabel htmlFor="email" data-required={true}>
                     Email
                   </FieldLabel>
-                  <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field} readOnly={!!isComingFromInvite} />
+                  <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field}/>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}

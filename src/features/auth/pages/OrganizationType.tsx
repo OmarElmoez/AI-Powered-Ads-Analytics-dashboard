@@ -16,10 +16,8 @@ import { ORGANIZATIONS } from "@/features/auth/constants";
 import { Button } from "@/components/ui/button.tsx";
 import { useNavigate } from "react-router-dom";
 import TopBarUser from "../components/TopBarUser";
-import NotFoundPage from "@/components/shared/NotFoundPage";
 
 const OrganizationType = () => {
-  const emailInvite = sessionStorage.getItem("email-invite-agency")
   const { control, handleSubmit, formState: { isSubmitting, isValid } } = useForm<TRoleValues>({
     resolver: zodResolver(roleSchema),
     defaultValues: {
@@ -38,7 +36,6 @@ const OrganizationType = () => {
     }
   }
 
-  if (emailInvite) return <NotFoundPage/>
   return (
     <>
       <TopBarUser />
