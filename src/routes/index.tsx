@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ProtectedRoutedAuthRequired from "./ProtectedRoutedAuthRequired";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
+import ProtectedRoutedNotAuthRequired from "./ProtectedRoutedNotAuthRequired";
 
 const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
 const Share = lazy(() => import("@/features/chat/pages/Share"));
@@ -103,7 +104,10 @@ const routes = createBrowserRouter([
   {
     path: "/auth",
     element: (
-      <AuthLayout />),
+      <ProtectedRoutedNotAuthRequired>
+        <AuthLayout />
+      </ProtectedRoutedNotAuthRequired>
+    ),
     errorElement: <ErrorPage />,
     children: [
       {

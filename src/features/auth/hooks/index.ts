@@ -75,7 +75,6 @@ export const useSignUp = () => {
             });
 
             if (isComingFromInvite) {
-                console.log(isComingFromInvite, '7677 enter')
                 window.location.assign('/auth/setup-workspace/agency');
             } else {
                 window.location.assign('/auth/organization-type');
