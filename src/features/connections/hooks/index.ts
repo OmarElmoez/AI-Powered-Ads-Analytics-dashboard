@@ -86,6 +86,7 @@ export const useGetPlatformsConnection = () => {
   const { isLoggin, user } = useAuthStore();
   const selectBrand = useBrandStore.getState().selectBrand;
   const keys = user?.organization_type === "Brand" ? ["accountsPlatformsConnection"] : ["accountsPlatformsConnection", selectBrand]
+  const enable = user?.organization_type === "Brand" ? isLoggin : (isLoggin && !!selectBrand)
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({
     queryKey: keys,
     queryFn: async () => {
@@ -96,7 +97,7 @@ export const useGetPlatformsConnection = () => {
       const uniquePlatforms = Array?.from(new Set(platforms));
       return uniquePlatforms;
     },
-    enabled: isLoggin && !!selectBrand
+    enabled: enable
   });
 
   return { dataPlatformConnections, isLoadingPlatformConnections }
