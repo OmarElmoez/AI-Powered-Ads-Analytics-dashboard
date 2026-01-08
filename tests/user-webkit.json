@@ -1,0 +1,45 @@
+{
+  "cookies": [
+    {
+      "name": "__stripe_mid",
+      "value": "d1411fc7-b9bf-4012-b993-f2f4d19a699f7fcb55",
+      "domain": ".checkout.stripe.com",
+      "path": "/",
+      "expires": 1799409679,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "__stripe_sid",
+      "value": "bc2b535e-f340-4029-8309-9dd0c64f3ddbccf62f",
+      "domain": ".checkout.stripe.com",
+      "path": "/",
+      "expires": 1767875479,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "m",
+      "value": "1d403f09-6899-451e-b3d9-bcc4511e51d9744543",
+      "domain": "m.stripe.com",
+      "path": "/",
+      "expires": 1830945679,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://dev.app.tryautomatik.com",
+      "localStorage": [
+        {
+          "name": "auth-storage",
+          "value": "{\"state\":{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3R1c2VyKzE3Njc4NzM2NjgwNjNAZ21haWwuY29tIiwiZmlyc3ROYW1lIjoiT21hciIsImxhc3ROYW1lIjoiRWxtb2V6Iiwicm9sZSI6Ik93bmVyIiwiaWQiOiIwMUtFRVFQV05WM1A0VEhSU1o4U0gwSkQ1SiIsIm9yZ2FuaXphdGlvbl90eXBlIjoiQnJhbmQiLCJicmFuZElkIjoiMDFLRUVRUFoyQjRDQkM2UUs0TlRUUUpaNFciLCJpYXQiOjE3Njc4NzM2OTF9.KFmzDFPYx_DIMAFH2GJUg6hhxWeZuzzfRphviFF24fY\",\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3R1c2VyKzE3Njc4NzM2NjgwNjNAZ21haWwuY29tIiwiZmlyc3ROYW1lIjoiT21hciIsImxhc3ROYW1lIjoiRWxtb2V6Iiwicm9sZSI6Ik93bmVyIiwiaWQiOiIwMUtFRVFQV05WM1A0VEhSU1o4U0gwSkQ1SiIsIm9yZ2FuaXphdGlvbl90eXBlIjoiQnJhbmQiLCJicmFuZElkIjoiMDFLRUVRUFoyQjRDQkM2UUs0TlRUUUpaNFciLCJpYXQiOjE3Njc4NzM2OTF9.s7DVj4C5CTf2ALaaeRVQwt0gkkN8XI5_q-piHSQIWG4\"},\"version\":0}"
+        }
+      ]
+    }
+  ]
+}
