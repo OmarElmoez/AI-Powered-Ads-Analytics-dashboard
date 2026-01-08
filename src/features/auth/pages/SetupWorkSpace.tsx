@@ -85,6 +85,7 @@ const SetupWorkSpace = () => {
             variant={"outline"}
             type="button"
             className='mt-3 w-full'
+            hidden={!!emailInvite}
           >
             Back
           </Button>

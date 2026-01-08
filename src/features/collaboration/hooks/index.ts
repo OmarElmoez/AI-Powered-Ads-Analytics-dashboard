@@ -44,7 +44,7 @@ export const useInviteMember = () => {
             });
         },
         meta: {
-            successMessage: "Invite Member Successfully!",
+            successMessage: "Invite Member Successfully! ",
         },
     });
 };

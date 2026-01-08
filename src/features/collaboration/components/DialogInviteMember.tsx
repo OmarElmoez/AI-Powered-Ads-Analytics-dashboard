@@ -92,7 +92,7 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                     </FieldLabel>
                                     <Select value={field.value} onValueChange={field.onChange}>
                                         <SelectTrigger aria-invalid={fieldState.invalid}>
-                                            <SelectValue placeholder="Select organoztion type" />
+                                            <SelectValue placeholder="Select organization type" />
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="Brand">Brand</SelectItem>
