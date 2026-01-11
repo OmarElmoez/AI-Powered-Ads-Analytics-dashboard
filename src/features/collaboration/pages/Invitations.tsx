@@ -106,7 +106,7 @@ const Invitations = () => {
                                     <FieldLabel htmlFor="email">
                                         Email
                                     </FieldLabel>
-                                    <Input type="email" disabled readOnly {...field}/>
+                                    <Input id="email" type="email" disabled readOnly {...field}/>
                                 </Field>
                             )}
                         />
