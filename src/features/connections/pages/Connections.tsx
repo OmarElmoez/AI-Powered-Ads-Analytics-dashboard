@@ -336,7 +336,7 @@ const Connections = () => {
             <DialogTitle>Are you absolutely sure?</DialogTitle>
             <DialogDescription>
               This action cannot be undone. This will permanently delete (<span
-                className="font-bold text-black">{selectedAccountName || selectedAccountId}</span>)
+                className="font-bold text-black dark:text-white">{selectedAccountName || selectedAccountId}</span>)
               and remove its data from our servers.
             </DialogDescription>
           </DialogHeader>
