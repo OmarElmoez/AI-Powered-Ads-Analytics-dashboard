@@ -200,7 +200,7 @@ const Connections = () => {
               <Button
                 className={cn(
                   "w-full",
-                  connectionState.shopify && "opacity-70 bg-green-500"
+                  connectionState.shopify && "opacity-70 bg-muted-foreground"
                 )}
                 disabled={connectionState.shopify || shopify.isPending}
               >
