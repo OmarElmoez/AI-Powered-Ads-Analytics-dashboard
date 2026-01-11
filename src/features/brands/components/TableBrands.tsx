@@ -12,7 +12,7 @@ import { useBrandStore } from "../store"
 const TableBrands = () => {
 
     const { brands, isErrorBrands, errorBrands, refetchBrands, isLoadingBrands } = useGetBrands();
-    const setSelectBrandForConnection = useBrandStore.getState().setSelectBrandForConnection;
+    const setSelectBrandForConnection = useBrandStore((state) => state?.setSelectBrandForConnection);
     if (isLoadingBrands) return <SkeletonTable column={3} row={3} />
     if (isErrorBrands) return <FaildLoadData refetch={refetchBrands} text={errorBrands?.message} />
 

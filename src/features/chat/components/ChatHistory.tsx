@@ -13,7 +13,7 @@ import { useBrandStore } from "@/features/brands/store"
 
 const ChatHistory = () => {
     const { chatHistory, isLoadingChatHistory } = useChatHistory();
-    const selectBrand = useBrandStore.getState().selectBrand?.id;
+    const selectBrand = useBrandStore((state)=>state?.selectBrand?.id);
     const [searchParams] = useSearchParams();
     const chatId = searchParams.get("chatId");
     const queryClient = useQueryClient();
@@ -35,6 +35,9 @@ const ChatHistory = () => {
             queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory(selectBrand) })
 
         },
+        meta:{
+            successMessage:"Delete chat successfully !"
+        }
     });
 
 

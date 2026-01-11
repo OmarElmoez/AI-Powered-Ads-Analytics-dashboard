@@ -84,7 +84,7 @@ export const useDebounce = <T>(value: T, delay = 500) => {
 
 export const useGetPlatformsConnection = () => {
   const { isLoggin, user } = useAuthStore();
-  const selectBrand = useBrandStore.getState().selectBrand;
+    const selectBrand = useBrandStore((state) => state?.selectBrand);
   const keys = user?.organization_type === "Brand" ? ["accountsPlatformsConnection"] : ["accountsPlatformsConnection", selectBrand]
   const enable = user?.organization_type === "Brand" ? isLoggin : (isLoggin && !!selectBrand)
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({

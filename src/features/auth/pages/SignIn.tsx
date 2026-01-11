@@ -1,5 +1,4 @@
 import Logo from '@/assets/logo-atmk.svg?react'
-import { Star } from '../assets'
 import SignWithGoogle from '../components/SignWithGoogle'
 import { Input } from '@/components/ui/input'
 import PasswordInput from '../components/PasswordInput'
@@ -45,11 +44,7 @@ const SignIn = () => {
     <section>
       <Logo color={theme === "dark" ? "white" : "text-background"} />
       <div className='flex flex-col h-full mt-12 gap-10'>
-        <div className='flex items-center gap-4'>
-          <Star/>
-          <h1 className='font-semibold lg:text-[28px] md:text-[23px] text-[20px]'>Sign in to get
-            started</h1>
-        </div>
+          <h1 className='font-semibold lg:text-[28px] md:text-[23px] text-[20px]'>Sign in to get started</h1>
 
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>

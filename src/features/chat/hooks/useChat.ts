@@ -26,7 +26,7 @@ export type TMessages = {
 
 export const useChat = () => {
     const { isLoggin } = useAuthStore();
-    const selectBrand = useBrandStore.getState().selectBrand?.id;
+    const selectBrand = useBrandStore((state) => state?.selectBrand?.id);
     const controllerRef = useRef<AbortController | null>(null);
     const queryClient = useQueryClient();
     const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition, model, setModel } = useChatStore();
@@ -182,7 +182,7 @@ export const useChat = () => {
 
 export const useChatHistory = () => {
     const { isLoggin } = useAuthStore();
-    const selectBrand = useBrandStore.getState().selectBrand?.id;
+    const selectBrand = useBrandStore((state) => state?.selectBrand?.id);
     const { data: chatHistory, isLoading: isLoadingChatHistory } = useQuery({
         queryKey: chatKeys.chatHistory(selectBrand),
         queryFn: ({ signal }) => getChatHistory(signal),

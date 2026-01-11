@@ -6,7 +6,7 @@ import { AvatarImage } from "@radix-ui/react-avatar";
 
 const CurrentBrand = () => {
     const { brands } = useGetBrands();
-    const brandIdForConnection = useBrandStore.getState().selectBrandForConnection;
+    const brandIdForConnection = useBrandStore((state) => state?.selectBrandForConnection);
     const brand = brands?.filter((item) => item?.brandId === brandIdForConnection)[0];
 
     return (

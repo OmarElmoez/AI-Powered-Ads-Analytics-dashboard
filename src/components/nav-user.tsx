@@ -143,7 +143,7 @@ const NavUser = () => {
                       <span className="truncate font-medium">{user?.firstName} {user?.lastName}</span>
                       <Badge
                         variant="secondary"
-                        className="bg-blue-500 text-white dark:bg-blue-600"
+                        className="text-accent bg-accent-foreground"
                       >
                         {user?.organization_type} {user?.role}
                       </Badge>

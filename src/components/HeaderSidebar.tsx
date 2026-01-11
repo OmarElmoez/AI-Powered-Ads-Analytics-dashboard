@@ -16,14 +16,10 @@ export const HeaderSidebar = () => {
             {
                 !open && <TooltipProvider delayDuration={200}>
                     <Tooltip>
-                        <TooltipTrigger asChild>
-                            <button
-                                className="rounded-md hover:bg-muted transition hover:cursor-e-resize"
-                                aria-label="Open sidebar"
-                                onClick={toggleSidebar}
-                            >
-                                {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
-                            </button>
+                        <TooltipTrigger asChild className="rounded-md hover:bg-muted transition hover:cursor-e-resize"
+                            aria-label="Open sidebar"
+                            onClick={toggleSidebar}>
+                            {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
                         </TooltipTrigger>
 
                         <TooltipContent side="bottom">
@@ -35,13 +31,11 @@ export const HeaderSidebar = () => {
             {
                 open && <TooltipProvider delayDuration={200}>
                     <Tooltip>
-                        <TooltipTrigger asChild>
-                            <button
-                                className="rounded-md hover:bg-muted transition hover:cursor-w-resize"
-                                aria-label="Close sidebar"
-                            >
-                                <SidebarTrigger className="-ml-1" />
-                            </button>
+                        <TooltipTrigger asChild
+                            className="rounded-md hover:bg-muted transition hover:cursor-w-resize"
+                            aria-label="Close sidebar"
+                        >
+                            <SidebarTrigger className="-ml-1" />
                         </TooltipTrigger>
 
                         <TooltipContent side="bottom">
