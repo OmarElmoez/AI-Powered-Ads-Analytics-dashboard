@@ -7,104 +7,64 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
-import LogoCollabse from '@/assets/collapse-logo.svg?react'
-import DarkLogo from "@/assets/collapse-dark-logo.svg?react"
+
 import { Link, useMatch } from "react-router-dom";
 import { type ComponentProps, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import ChatHistory from "@/features/chat/components/ChatHistory";
-import { LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
+import { LINK_SETTINGS_SIDEBAR_AGENCY, LINK_SETTINGS_SIDEBAR_MEMBER, LINK_SETTINGS_SIDEBAR_OWNER } from "@/constants";
 import { useAuthStore } from "@/features/auth/store";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip.tsx";
-import { useTheme } from "@/providers/Theme.tsx";
+import { useGetBrands } from "@/features/brands/hooks"
+import { HeaderSidebar } from "./HeaderSidebar";
 
-
-
-
-
-export const HeaderSidebar = () => {
-  const { open, toggleSidebar } = useSidebar();
-  const { theme } = useTheme()
-  return (
-    <div className="flex items-center justify-between gap-2 pl-0.5">
-      {open && <Link to="/">
-        {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
-      </Link>}
-      {
-        !open && <TooltipProvider delayDuration={200}>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                className="rounded-md hover:bg-muted transition hover:cursor-e-resize"
-                aria-label="Open sidebar"
-                onClick={toggleSidebar}
-              >
-                {theme === 'dark' ? <DarkLogo className="shrink-0" /> : <LogoCollabse className="shrink-0" />}
-              </button>
-            </TooltipTrigger>
-
-            <TooltipContent side="bottom">
-              Open sidebar
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      }
-      {
-        open && <TooltipProvider delayDuration={200}>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                className="rounded-md hover:bg-muted transition hover:cursor-w-resize"
-                aria-label="Close sidebar"
-              >
-                <SidebarTrigger className="-ml-1" />
-              </button>
-            </TooltipTrigger>
-
-            <TooltipContent side="bottom">
-              Close sidebar
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      }
-    </div>
-  )
-}
 
 
 export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const { state, isMobile, open, setOpen, setOpenMobile } = useSidebar();
   const { user } = useAuthStore();
   const isMatch = useMatch("/");
+  const AVAILABLE_lINKS = user?.organization_type === "Brand" ? user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : LINK_SETTINGS_SIDEBAR_OWNER : LINK_SETTINGS_SIDEBAR_AGENCY
+  const { brands } = useGetBrands();
+  const isNotBrands = user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active")?.length === 0);
+  const isShowen = user?.organization_type === "Brand" || (user?.organization_type === "Agency" && brands && brands?.filter((item) => item?.status === "Active")?.length > 0);
 
-  const AVAILABLE_lINKS = user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : user?.role === "Owner" ? LINK_SETTINGS_SIDEBAR_OWNER : [];
   useEffect(() => {
     if (isMobile && !open) {
       setOpen(false)
       setOpenMobile(false)
     }
   }, [isMobile, open, setOpen, setOpenMobile])
+
   if (isMatch)
     return (
       <Sidebar collapsible="icon" {...props} >
 
         <SidebarHeader className="mt-2">
           <HeaderSidebar />
-          <SidebarMenuButton tooltip="New Chat" asChild className="mt-5">
-            <Link to="/">
-              <SquarePen size={18} />
-              <span>New Chat</span>
-            </Link>
-          </SidebarMenuButton>
-
+          {isShowen &&
+            <SidebarMenuButton tooltip="New Chat" asChild className="mt-5">
+              <Link to="/">
+                <SquarePen size={18} />
+                <span>New Chat</span>
+              </Link>
+            </SidebarMenuButton>
+          }
         </SidebarHeader>
-
         <SidebarContent className={cn("mt-2 scrollbar_small border-b",
           !isMobile ? state === "expanded" ? "pl-3 block" : "hidden" : "pl-3 block")}>
-          <ChatHistory />
+
+          {isShowen && <ChatHistory />}
+
+          {isNotBrands &&
+            <div className="w-full min-h-[150px] flex flex-col justify-center items-center">
+              <h4>Not Found Chats Yet</h4>
+              <p className="text-center text-sm pr-2 mt-2">Start by creating your first brand to get chats.</p>
+            </div>}
+
+
+
         </SidebarContent>
 
         <SidebarFooter className="mt-auto">

@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import MetricsChart from "./MetricsChart"
 import { useMetrices } from "../../hooks/useMertics"
 import SkeletonCard from "@/components/shared/SkeletonCard"
@@ -27,6 +27,13 @@ const MetricsCards = () => {
   const chatId = searchParams.get("chatId");
   const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
   const { show, isFixed } = useScrollNavbar();
+  const firstItemMetric = metrics?.data[0];
+
+  useEffect(() => {
+    if (firstItemMetric) {
+      setMetricDataOpen(firstItemMetric?.metric)
+    }
+  }, [metrics])
 
   if (isLoading || isLoadingPlatformConnections)
     return (
@@ -59,7 +66,7 @@ const MetricsCards = () => {
   )
 
   return (
-    <section className={cn( chatId && "flex items-center  flex-col")}>
+    <section className={cn(chatId && "flex items-center  flex-col")}>
       <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
         chatId && " xl:-translate-x-7 2xl:translate-x-0 w-fit z-50",
         chatId && !isFixed && "mt-2 mb-4 xl:mb-0 xl:-mt-2",

@@ -19,13 +19,7 @@ const ToolipOpenSidebar = () => {
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <button
-            className="rounded-md hover:bg-muted transition"
-            aria-label="Close sidebar"
-            onClick={() => setOpen(true)}
-          >
-            <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
-          </button>
+            <SidebarTrigger className="-ml-1 hover:cursor-e-resize" aria-label="Close sidebar" onClick={() => setOpen(true)}/>
         </TooltipTrigger>
 
         <TooltipContent side="bottom">
@@ -60,13 +54,14 @@ const Header = () => {
             {isMobile &&
               <ToolipOpenSidebar />
             }
-            {user?.organization_type !== 'Brand' && <BrandsDropdown />}
+            {user?.organization_type === 'Agency' && <BrandsDropdown />}
             <PlatformSelect />
           </div>
 
           <div className="flex items-center gap-2 ">
             {chatId &&
-              <ShareChat />}
+              <ShareChat />
+            }
             <DateRanges />
             <ToggleTheme />
           </div>

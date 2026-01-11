@@ -23,10 +23,22 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils.ts";
 import { Input } from "@/components/ui/input.tsx";
 import { useTheme } from "@/providers/Theme.tsx";
+import { useAuthStore } from "@/features/auth/store";
+import CurrentBrand from "../components/CurrentBrand";
+import { useBrandStore } from "@/features/brands/store";
+import { useGetBrands } from "@/features/brands/hooks";
 
 
 const Connections = () => {
   const { theme } = useTheme();
+  const { user } = useAuthStore();
+  const { brands, isLoadingBrands } = useGetBrands();
+  const brandIdConnection = useBrandStore(
+    (state) => state.selectBrandForConnection
+  );
+  const resetBrandConnection = useBrandStore(
+    (state) => state.resetBrandConnection
+  );
 
   const ICONS = {
     shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
@@ -46,8 +58,10 @@ const Connections = () => {
   const debouncedQuery = useDebounce(searchQuery);
   const [searchParams] = useSearchParams()
   const rawPlatform = searchParams.get('platform')
+  const connection_error = searchParams.get('error')
 
   const platform = rawPlatform?.split('?')[0] as TPlatform
+
 
   const google = useConnectPlatform('google')
   const meta = useConnectPlatform('meta')
@@ -57,7 +71,7 @@ const Connections = () => {
     data: accounts,
     isLoading: isFetchingAccounts,
     isError: isFetchingAccountsError,
-  } = usePlatformAccounts(platform)
+  } = usePlatformAccounts(platform, connection_error)
 
   useEffect(() => {
 
@@ -73,7 +87,7 @@ const Connections = () => {
 
   const getTableData = async () => {
     setLoadingTable(true)
-    const res = await getAllAccounts()
+    const res = await getAllAccounts("connection")
     if (isApiError(res)) {
       toast.error(res.message)
       setLoadingTable(false)
@@ -84,6 +98,9 @@ const Connections = () => {
   }
 
   useEffect(() => {
+    if (user?.organization_type === "Agency" && !brandIdConnection) {
+      return;
+    }
     getTableData()
   }, []);
 
@@ -137,13 +154,36 @@ const Connections = () => {
     )
     : [];
 
+
+  useEffect(() => {
+    if (isLoadingBrands) return;
+    const activeBrands = brands?.filter((item) => item?.status === "Active");
+    if (brandIdConnection) {
+      const exists = activeBrands?.some(
+        (item) => item?.brandId === brandIdConnection
+      );
+
+      if (!exists) {
+        resetBrandConnection();
+      }
+    }
+    if (user?.organization_type === "Agency" && !brandIdConnection) {
+      navigate("/settings/brands");
+      return
+    }
+  }, [brandIdConnection, isLoadingBrands])
+
+
+
   return (
     <>
+      {user?.organization_type === "Agency" && <CurrentBrand />}
       <header className="flex gap-4 [&>div]:flex-1">
+
         {/* ==================== SHOPIFY ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <ShopifyLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""}/>
+            <ShopifyLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Shopify</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -158,10 +198,9 @@ const Connections = () => {
               }}
             >
               <Button
-                variant={connectionState.shopify ? "default" : "outline"}
                 className={cn(
                   "w-full",
-                  connectionState.shopify && "opacity-70 bg-green-500"
+                  connectionState.shopify && "opacity-70 bg-muted-foreground"
                 )}
                 disabled={connectionState.shopify || shopify.isPending}
               >
@@ -180,7 +219,7 @@ const Connections = () => {
         {/* ==================== GOOGLE ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <GoogleAdsLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""}/>
+            <GoogleAdsLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Google Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -192,10 +231,9 @@ const Connections = () => {
               google.mutate()
             }}>
               <Button
-                variant={connectionState.google ? "default" : "outline"}
                 className={cn(
                   "w-full",
-                  connectionState.google && "opacity-70 bg-green-500"
+                  connectionState.google && "opacity-70 bg-muted-foreground"
                 )}
                 disabled={connectionState.google || google.isPending}
               >
@@ -214,7 +252,7 @@ const Connections = () => {
         {/* ==================== META ==================== */}
         <Card>
           <CardHeader className="justify-center gap-4">
-            <MetaLogo className={cn("mx-auto w-6 h-6")} fill={theme === "dark" ? "white" : ""}/>
+            <MetaLogo className={cn("mx-auto w-6 h-6")} fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Meta Ads</CardTitle>
           </CardHeader>
           <CardFooter>
@@ -226,10 +264,9 @@ const Connections = () => {
               meta.mutate()
             }}>
               <Button
-                variant={connectionState.meta ? "default" : "outline"}
                 className={cn(
                   "w-full",
-                  connectionState.meta && "cursor-not-allowed opacity-70 bg-green-500"
+                  connectionState.meta && "cursor-not-allowed opacity-70 bg-muted-foreground"
                 )}
                 disabled={connectionState.meta || meta.isPending}
               >
@@ -299,7 +336,7 @@ const Connections = () => {
             <DialogTitle>Are you absolutely sure?</DialogTitle>
             <DialogDescription>
               This action cannot be undone. This will permanently delete (<span
-                className="font-bold text-black">{selectedAccountName || selectedAccountId}</span>)
+                className="font-bold text-black dark:text-white">{selectedAccountName || selectedAccountId}</span>)
               and remove its data from our servers.
             </DialogDescription>
           </DialogHeader>

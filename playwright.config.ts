@@ -36,34 +36,59 @@ export default defineConfig({
   },
 
   /* Configure projects for major browsers */
+
+  /**
+   * Here setup runs globally, so chromium, firefox, and webkit share the same user
+   * this causes a problem when try to upgrade plan for example.
+   * So, we will change to make a user for each worker.
+   */
   projects: [
+    // {
+    //   name: "setup",
+    //   testMatch: /auth-flow-with-email\.spec\.ts/,
+    // },
+    // --- CHROMIUM SETUP ---
+
     {
-      name: "setup",
+      name: "setup-chromium",
       testMatch: /auth-flow-with-email\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"], storageState: "tests/user.json" },
-      // This forces 'setup' to finish successfully before 'chromium' starts
-      dependencies: ["setup"],
-
-      // Optional: Don't run the setup file again as a normal test
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "tests/user-chromium.json",
+      },
+      // use: { ...devices["Desktop Chrome"], storageState: "tests/user.json" },
+      // dependencies: ["setup"],
+      dependencies: ["setup-chromium"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
     },
 
+    // // --- FIREFOX SETUP ---
+    // {
+    //   name: "setup-firefox",
+    //   testMatch: /auth-flow-with-email\.spec\.ts/,
+    //   use: { ...devices["Desktop Firefox"] },
+    // },
+    // {
+    //   name: "firefox",
+    //   use: { ...devices["Desktop Firefox"], storageState: "tests/user-firefox.json" },
+    //   dependencies: ["setup-firefox"],
+    //   testIgnore: /auth-flow-with-email\.spec\.ts/,
+    // },
+
+    // --- WEBKIT SETUP ---
     {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"], storageState: "tests/user.json" },
-      dependencies: ["setup"],
-
-      testIgnore: /auth-flow-with-email\.spec\.ts/,
+      name: "setup-webkit",
+      testMatch: /auth-flow-with-email\.spec\.ts/,
+      use: { ...devices["Desktop Safari"] },
     },
-
     {
       name: "webkit",
-      use: { ...devices["Desktop Safari"], storageState: "tests/user.json" },
-      dependencies: ["setup"],
-
+      use: { ...devices["Desktop Safari"], storageState: "tests/user-webkit.json" },
+      dependencies: ["setup-webkit"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
     },
 

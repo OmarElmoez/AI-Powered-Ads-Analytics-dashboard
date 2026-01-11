@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import type { TPlatform, TTableData } from "@/features/connections/types";
 import { useEffect, useState } from "react";
 import { useAuthStore } from '@/features/auth/store';
+import { useBrandStore } from '@/features/brands/store';
 
 export const useConnectPlatform = (platform: TPlatform) =>
   useMutation({
@@ -45,11 +46,16 @@ export const useConnectShopify = () =>
   })
 
 export const usePlatformAccounts = (
-  platform: TPlatform
+  platform: TPlatform,
+  connection_error: string | null
 ) =>
   useQuery({
     queryKey: ['platformAccounts', platform],
     queryFn: async () => {
+      if (connection_error) {
+        throw new Error(`You canceled ${platform} connection`)
+      }
+
       const res = await getPlatformAccounts({ platform });
 
       if (isApiError(res)) {
@@ -77,16 +83,21 @@ export const useDebounce = <T>(value: T, delay = 500) => {
 
 
 export const useGetPlatformsConnection = () => {
-  const { isLoggin } = useAuthStore();
+  const { isLoggin, user } = useAuthStore();
+    const selectBrand = useBrandStore((state) => state?.selectBrand);
+  const keys = user?.organization_type === "Brand" ? ["accountsPlatformsConnection"] : ["accountsPlatformsConnection", selectBrand]
+  const enable = user?.organization_type === "Brand" ? isLoggin : (isLoggin && !!selectBrand)
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({
-    queryKey: ["accountsPlatformsConnection"],
+    queryKey: keys,
     queryFn: async () => {
-      const accounts = await getAllAccounts();
-      const platforms = accounts?.map((account: TTableData) => account.platform);
+      const accounts = await getAllAccounts("chat");
+      const platforms = Array.isArray(accounts)
+        ? accounts.map((account: TTableData) => account.platform)
+        : [];
       const uniquePlatforms = Array?.from(new Set(platforms));
       return uniquePlatforms;
     },
-    enabled: isLoggin
+    enabled: enable
   });
 
   return { dataPlatformConnections, isLoadingPlatformConnections }

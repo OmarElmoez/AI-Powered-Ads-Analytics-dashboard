@@ -8,14 +8,15 @@ import { Suspense } from "react";
 
 const DashboardLayout = () => {
   const isMatch = useMatch("/");
+
   return (
     <SidebarProvider>
-      <AppSidebar/>
+      <AppSidebar />
       <SidebarInset className="pt-2">
-        <Header/>
+        <Header />
         <div className={cn("flex flex-1 flex-col gap-4 p-4 w-full  mx-auto", isMatch ? "max-w-5xl" : "max-w-7xl")}>
-          <Suspense fallback={<LoadingSpinner/>}>
-            <Outlet/>
+          <Suspense fallback={<LoadingSpinner />}>
+            <Outlet />
           </Suspense>
         </div>
       </SidebarInset>

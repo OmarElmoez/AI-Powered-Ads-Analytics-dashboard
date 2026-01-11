@@ -1,9 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// Define where to save the cookies
-const authFile = 'tests/user.json';
-
-test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
+test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }, testInfo) => {
   // 1. Setup Data
   const uniqueId = Date.now();
   const email = `testuser+${uniqueId}@gmail.com`;
@@ -27,27 +24,35 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
 
   // 5. Organization Type Step
   // Assertion: Ensure redirection happened
-  await expect(page).toHaveURL("/auth/organization-type");
+  await page.waitForURL("/auth/organization-type");
 
-  await page
-    .locator("div")
-    .filter({ hasText: "manage my brand" })
-    .first()
-    .click();
+  await page.getByRole('radio', { name: 'I manage my brand' }).click();
+
   await page.getByRole("button", { name: "Next" }).click();
 
   // 6. Setup Brand Step
-  await expect(page).toHaveURL("/auth/setup-brand");
+  // We don't write it like "/auth/setup-workspace" since there will be /brand or /agency after it.
+  await page.waitForURL(/.*\/auth\/setup-workspace.*/);
   await page.getByRole("textbox", { name: "Workspace Name" }).fill(brandName);
   await page.getByRole("button", { name: "Next" }).click();
 
   // 7. Plan Selection
-  await expect(page).toHaveURL("/plans");
+  await page.waitForURL("/plans");
+  
+  // It matches any card that contains the word "Advanced" anywhere inside it, not just the card titled "Advanced".
 
-  const trialButton = page
-    .getByRole("button", { name: "Start Free Trail" })
-    .nth(2);
-  await expect(trialButton).toBeVisible();
+  // const planCard = page.locator('[data-slot="card"]', {
+  //   hasText: "Advanced",
+  // });
+
+  const planCard = page.locator('[data-slot="card"]', {
+    has: page.locator('[data-slot="card-title"]', {
+      hasText: "Advanced"
+    }),
+  });
+  const trialButton = planCard.getByRole("button", {
+    name: "Start Free Trail",
+  });
   await trialButton.click();
 
   // 8. Stripe Interaction
@@ -62,20 +67,20 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await page
     .getByRole("textbox", { name: "Cardholder name" })
     .fill("Omar Test");
-  await page.getByLabel('Country or region').selectOption('Egypt');
+  await page.getByLabel("Country or region").selectOption("Egypt");
 
   // Submit Payment
   // Stripe buttons often don't have standard roles, check the specific selector
   await page.getByTestId("hosted-payment-submit-button").click();
+  await expect(page.getByTestId("loading-spinner")).toBeHidden();
 
   // 9. Success & Dashboard
   await page.waitForURL("/success-payment");
 
   await page.getByRole("button", { name: "Go To Dashboard" }).click();
 
-  await expect(page).toHaveURL("/");
+  await page.waitForURL("/");
 
-  await expect(page.getByRole("combobox")).toBeVisible();
   await expect(page.locator('textarea[name="message"]')).toBeVisible();
   await expect(
     page.locator('button[data-slot="dropdown-menu-trigger"]')
@@ -88,7 +93,7 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await expect(page.getByRole("menu")).toBeVisible();
 
   // Clicking the Logout button - To catch the logout icon
-  await page.getByRole('menuitem').filter({ hasText: /^$/ }).click();
+  await page.getByRole("menuitem").filter({ hasText: /^$/ }).click();
 
   // Verify we are back at Sign In
   await expect(page).toHaveURL(/.*\/auth\/sign-in/);
@@ -99,9 +104,28 @@ test("User Sign Up - Log Out - Sign In Flow E2E", async ({ page }) => {
   await page.getByRole("button", { name: "Sign in" }).click();
 
   // --- PART 4: FINAL ASSERTION ---
-  await expect(page).toHaveURL("/");
+  await page.waitForURL("/");
   await expect(page.locator('textarea[name="message"]')).toBeVisible();
 
   // Save the cookies/storage to a file to be used by other tests
-  await page.context().storageState({ path: authFile });
+  // await page.context().storageState({ path: authFile });
+
+  // Determine filename based on the running project name
+  const storageMap: Record<string, string> = {
+        'setup-chromium': 'tests/user-chromium.json',
+        'setup-firefox':  'tests/user-firefox.json',
+        'setup-webkit':   'tests/user-webkit.json',
+    };
+
+    const currentProjectName = testInfo.project.name;
+    const storageFile = storageMap[currentProjectName];
+
+    // Safety check: If we run a project setup we didn't plan for, fail loudly!
+    if (!storageFile) {
+        throw new Error(
+            `Project "${currentProjectName}" does not have a defined storage file mapping.`
+        );
+    }
+
+  await page.context().storageState({ path: storageFile });
 });

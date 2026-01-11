@@ -2,18 +2,40 @@ import type { AxiosInstance } from "axios";
 import axios from "axios";
 import { getNewToken } from "@/features/auth/services";
 import { useAuthStore } from "@/features/auth/store";
+import { useBrandStore } from "@/features/brands/store";
 
 export type ApiError = {
   message: string
 }
 
+
 const applyInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.request.use(
     (config) => {
-      const accessToken = useAuthStore.getState().accessToken
+      const brandIdChat = useBrandStore.getState().selectBrand?.id;
+      const brandIdConnection = useBrandStore.getState().selectBrandForConnection;
+      const { user, accessToken } = useAuthStore.getState();
+
+      const url = config.url ?? "";
+      const method = config.method?.toLowerCase();
+      const isSpecialEndpoint = url.includes("connection")
+
       if (accessToken) {
         config.headers.Authorization = `Bearer ${accessToken}`
       }
+
+      const skipBrandLogic =
+        method === "get" &&
+        url === '/connection';
+
+      if (user?.organization_type === "Agency" && !skipBrandLogic) {
+        if (isSpecialEndpoint) {
+          config.headers["x-brand-id"] = brandIdConnection;
+        } else if (brandIdChat) {
+          config.headers["x-brand-id"] = brandIdChat;
+        }
+      }
+
       return config;
     },
     (error) => Promise.reject(error)
@@ -63,7 +85,7 @@ const applyInterceptors = (instance: AxiosInstance) => {
 
 export const refreshClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
-  headers: {"Content-Type": "application/json"},
+  headers: { "Content-Type": "application/json" },
 });
 
 

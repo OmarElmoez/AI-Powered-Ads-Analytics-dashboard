@@ -1,4 +1,4 @@
-import { Cast, CreditCard, Handshake } from "lucide-react";
+import { Cast, CreditCard, Handshake, Hexagon } from "lucide-react";
 
 export const LINK_SETTINGS_SIDEBAR_OWNER = [
   {
@@ -28,5 +28,15 @@ export const LINK_SETTINGS_SIDEBAR_MEMBER = [
     name: "Connections",
     to: "/settings/connections",
     icon: <Cast />
+  },
+]
+
+
+export const LINK_SETTINGS_SIDEBAR_AGENCY = [
+
+  {
+    name: "Brands",
+    to: "/settings/brands",
+    icon: <Hexagon />
   },
 ]

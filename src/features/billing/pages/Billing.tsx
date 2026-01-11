@@ -24,9 +24,9 @@ const Billing = () => {
       <header>
         <h1 className="text-2xl font-semibold mb-4">Billing</h1>
       </header>
-      <Tabs defaultValue="your plan" >
+      <Tabs defaultValue="your plan" className="pb-12">
         <TabsList className="flex gap-1 md:gap-5">
-          <TabsTrigger value="your plan" className="text-lg md:text-xl px-4 cursor-pointer">your plan</TabsTrigger>
+          <TabsTrigger value="your plan" className="text-lg md:text-xl px-4 cursor-pointer">Your plan</TabsTrigger>
           <TabsTrigger value="Billing Info" className="text-lg md:text-xl px-4 cursor-pointer">Billing Info</TabsTrigger>
           <TabsTrigger value="Invoices" className="text-lg md:text-xl px-4 cursor-pointer">Invoices</TabsTrigger>
         </TabsList>
@@ -35,7 +35,7 @@ const Billing = () => {
             <h4 className="text-xl font-medium">Your plan</h4>
             <p className="text-muted-foreground">Your workspace is currently on the {data?.subscription?.planType} Plan</p>
           </div>
-          <Tabs defaultValue="monthly" className="mt-10 items-center">
+          <Tabs defaultValue={data?.subscription?.billingInterval === 'Yearly' ? "annually" : "monthly"} className="mt-10 items-center">
             <TabsList >
               <TabsTrigger value="monthly">Monthly</TabsTrigger>
               <TabsTrigger value="annually">Annually</TabsTrigger>

@@ -10,20 +10,40 @@ import type { TCombainedMembers, TMemberPendingInvitations, TMemberSeatsInvitati
 import { useAuthStore } from "@/features/auth/store";
 import { toast } from "sonner";
 import SkeletonTable from "@/components/shared/SkeletonTable";
+import FaildLoadData from "@/components/shared/FaildLoadData";
 
 
 const TableMembers = () => {
 
     const [openDialogDelete, setOpenDialogDelete] = useState<null | string>(null);
     const { user } = useAuthStore();
-    const { collaborations , isLoadingCollaborations } = useCollaborations();
+    const { collaborations, isLoadingCollaborations, isErrorFetchCollaboration, ErrorFetchCollaboration, refetchCollaboartion } = useCollaborations();
 
     const collaborationsCombined: TCombainedMembers[] = [
 
         ...(collaborations?.seats || []).map((member: TMemberSeatsInvitations) =>
-            ({ userId: member?.userId, email: member?.user?.email, firstName: member?.user?.firstName, lastName: member?.user?.lastName, role: member?.user?.role, image: member?.user?.image, status: "accepted" })),
+        ({
+            userId: member?.userId,
+            email: member?.user?.email,
+            firstName: member?.user?.firstName,
+            lastName: member?.user?.lastName,
+            role: member?.user?.role,
+            image: member?.user?.image,
+            status: "accepted",
+            organization_type: member?.user?.organization_type || "",
+            isRestricted: member?.isRestricted,
+        })),
         ...(collaborations?.pendingInvitations || [])?.map((member: TMemberPendingInvitations) =>
-            ({ userId: member?.id, email: member?.email, firstName: "", lastName: "", role: member?.role, status: "pending" })),
+        ({
+            userId: member?.id,
+            email: member?.email,
+            firstName: "",
+            lastName: "",
+            role: member?.role,
+            status: "pending",
+            organization_type: "",
+            isRestricted: false,
+        })),
     ];
 
     const handleOpenDeleteDialog = (member: TCombainedMembers) => {
@@ -33,11 +53,11 @@ const TableMembers = () => {
         }
         setOpenDialogDelete(member?.userId);
     }
-    
- 
 
-    if(isLoadingCollaborations)return <SkeletonTable column={3} row={3}/>
 
+
+    if (isLoadingCollaborations) return <SkeletonTable column={3} row={3} />
+    if (isErrorFetchCollaboration) return <FaildLoadData refetch={refetchCollaboartion} text={ErrorFetchCollaboration?.message} />
 
     return (
         <>
@@ -80,12 +100,18 @@ const TableMembers = () => {
                                     </div>
                                 </TableCell>
 
-                                <TableCell className={cn("text-green-500 font-medium", member?.role === "Owner" ? "text-green-500" : "text-blue-400")}>
-                                    {member?.role === "Owner" ? "Brand Owner" : "Brand Staff"}
+                                <TableCell className={cn(" font-medium")}>
+                                    {member?.role === "Member" ? "Brand Staff" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "Agency Owner" : "Brand Owner" : ""}
                                     {member?.status === "pending" &&
                                         <>
                                             <br />
-                                            <span className="text-xs text-yellow-500">pending...</span>
+                                            <span className="text-xs text-muted-foreground">pending...</span>
+                                        </>
+                                    }
+                                    {member?.isRestricted &&
+                                        <>
+                                            <br />
+                                            <span className="text-xs text-muted-foreground">Restricted</span>
                                         </>
                                     }
                                 </TableCell>

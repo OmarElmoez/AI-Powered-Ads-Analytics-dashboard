@@ -1,5 +1,4 @@
 import Logo from '@/assets/logo-atmk.svg?react'
-import { Star } from '../assets'
 import SignWithGoogle from '../components/SignWithGoogle'
 import { Input } from '@/components/ui/input'
 import PasswordInput from '../components/PasswordInput'
@@ -9,13 +8,11 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { type TSignUpValues, signUpSchema } from "../schemas";
-import { signUpUser } from "@/features/auth/services";
-import { toast } from "sonner";
-import { isApiError } from "@/lib/api-helper.ts";
-import { useAuthStore } from "@/features/auth/store";
 import { useTheme } from "@/providers/Theme.tsx";
+import { useSignUp } from '../hooks'
 
 const SignUp = () => {
+
   const form = useForm<TSignUpValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -25,31 +22,19 @@ const SignUp = () => {
       password: "",
     },
   })
-  const {theme} =  useTheme()
+  const { theme } = useTheme()
+
+  const signUpMutation = useSignUp();
+
   const onSubmit = async (data: TSignUpValues) => {
-    const res = await signUpUser({data})
-
-    if (isApiError(res)) {
-      toast.error(res.message)
-      return;
-    }
-
-    useAuthStore.getState().setTokens({
-      accessToken: res.accessToken,
-      refreshToken: res.refreshToken,
-    })
-
-    window.location.assign(res.redirectUrl)
+    signUpMutation.mutate(data)
   }
 
   return (
     <section>
       <Logo color={theme === "dark" ? "white" : "text-background"} />
       <div className='flex flex-col h-full mt-12 gap-10'>
-        <div className='flex items-center gap-4'>
-          <Star />
           <h1 className='text-text-black-1 font-semibold lg:text-[28px] md:text-[23px] text-[20px]'>Sign up to get started</h1>
-        </div>
 
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
@@ -93,7 +78,7 @@ const SignUp = () => {
                   <FieldLabel htmlFor="email" data-required={true}>
                     Email
                   </FieldLabel>
-                  <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field} />
+                  <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field}/>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -120,7 +105,7 @@ const SignUp = () => {
             <Button
               type="submit"
               className='md:mt-4 mt-6'
-              disabled={form.formState.isSubmitting}
+              disabled={signUpMutation?.isPending}
             >
               Sign up
             </Button>
@@ -130,7 +115,7 @@ const SignUp = () => {
 
         <div className='w-full flex justify-center items-center relative'>
           <div className='h-px w-[90%] bg-black mt-2'></div>
-          <span className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-white'>or</span>
+          <span className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-background'>or</span>
         </div>
 
         <SignWithGoogle />

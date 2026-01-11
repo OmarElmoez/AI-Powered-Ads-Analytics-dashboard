@@ -23,10 +23,11 @@ export const client = new QueryClient({
       if (query.meta?.errorMessage === false || import.meta.env.VITE_ENVIROMENT === "production") {
         return;
       }
-
+      console.log(error)
       if (isApiError(error)) {
         toast.error(`Error: ${error.message}`);
-      } else {
+      }
+        else {
         toast.error('Something went wrong');
       }
     },
