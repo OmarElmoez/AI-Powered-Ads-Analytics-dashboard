@@ -90,7 +90,7 @@ export const useGetPlatformsConnection = () => {
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({
     queryKey: keys,
     queryFn: async () => {
-      const accounts = await getAllAccounts("zustand");
+      const accounts = await getAllAccounts("chat");
       const platforms = Array.isArray(accounts)
         ? accounts.map((account: TTableData) => account.platform)
         : [];

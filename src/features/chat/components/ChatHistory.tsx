@@ -9,9 +9,11 @@ import { useChatStore } from "../store/chat"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { deleteConversitions } from "../services/chat"
 import { chatKeys } from "@/lib/query-keys"
+import { useBrandStore } from "@/features/brands/store"
 
 const ChatHistory = () => {
     const { chatHistory, isLoadingChatHistory } = useChatHistory();
+    const selectBrand = useBrandStore.getState().selectBrand?.id;
     const [searchParams] = useSearchParams();
     const chatId = searchParams.get("chatId");
     const queryClient = useQueryClient();
@@ -30,7 +32,7 @@ const ChatHistory = () => {
             if (data?.threadId === chatId) {
                 navigate("/")
             }
-            queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory() })
+            queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory(selectBrand) })
 
         },
     });

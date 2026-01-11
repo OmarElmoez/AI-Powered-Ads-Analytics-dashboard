@@ -25,11 +25,13 @@ import { Input } from "@/components/ui/input.tsx";
 import { useTheme } from "@/providers/Theme.tsx";
 import { useAuthStore } from "@/features/auth/store";
 import CurrentBrand from "../components/CurrentBrand";
+import { useBrandStore } from "@/features/brands/store";
 
 
 const Connections = () => {
   const { theme } = useTheme();
   const { user } = useAuthStore();
+  const brandIdConnection = useBrandStore.getState().selectBrandForConnection;
   const ICONS = {
     shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
     google: <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
@@ -77,7 +79,7 @@ const Connections = () => {
 
   const getTableData = async () => {
     setLoadingTable(true)
-    const res = await getAllAccounts("localstorage")
+    const res = await getAllAccounts("connection")
     if (isApiError(res)) {
       toast.error(res.message)
       setLoadingTable(false)
@@ -88,7 +90,7 @@ const Connections = () => {
   }
 
   useEffect(() => {
-    if (user?.organization_type === "Agency" && !localStorage.getItem("brandId")) {
+    if (user?.organization_type === "Agency" && !brandIdConnection) {
       return;
     }
     getTableData()
@@ -146,7 +148,7 @@ const Connections = () => {
 
 
   useEffect(() => {
-    if (user?.organization_type === "Agency" && !localStorage.getItem("brandId")) {
+    if (user?.organization_type === "Agency" && !brandIdConnection) {
       navigate("/settings/brands");
       return
     }

@@ -28,7 +28,7 @@ const BrandsDropdown = () => {
   const chatId = searchParams.get("chatId");
   const { brands } = useGetBrands();
 
-  if (!brands || brands?.length === 0) return
+  if (!brands || brands?.filter((item) => item?.status === "Active").length === 0) return
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -63,7 +63,7 @@ const BrandsDropdown = () => {
           <CommandList>
             <CommandEmpty>No brands found.</CommandEmpty>
             <CommandGroup>
-              {brands?.filter((item)=>item?.status === "Active")?.map((brand) => (
+              {brands?.filter((item) => item?.status === "Active")?.map((brand) => (
                 <CommandItem
                   key={brand.brandId}
                   value={brand.brand.name}

@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { TUser } from '../types'
+import { useBrandStore } from '@/features/brands/store'
 
 type AuthState = {
   accessToken: string | null
@@ -34,6 +35,7 @@ export const useAuthStore = create<AuthState>()(
       },
       clearTokens: () => {
         useAuthStore.persist.clearStorage();
+        useBrandStore.getState().resetBrandConnection();
         set({ accessToken: null, refreshToken: null, user: null, isLoggin: false });
       }
     }),
