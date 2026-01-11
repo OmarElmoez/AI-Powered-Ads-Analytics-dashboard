@@ -25,11 +25,21 @@ import { Input } from "@/components/ui/input.tsx";
 import { useTheme } from "@/providers/Theme.tsx";
 import { useAuthStore } from "@/features/auth/store";
 import CurrentBrand from "../components/CurrentBrand";
+import { useBrandStore } from "@/features/brands/store";
+import { useGetBrands } from "@/features/brands/hooks";
 
 
 const Connections = () => {
   const { theme } = useTheme();
   const { user } = useAuthStore();
+  const { brands, isLoadingBrands } = useGetBrands();
+  const brandIdConnection = useBrandStore(
+    (state) => state.selectBrandForConnection
+  );
+  const resetBrandConnection = useBrandStore(
+    (state) => state.resetBrandConnection
+  );
+
   const ICONS = {
     shopify: <ShopifyLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
     google: <GoogleAdsLogo fill={theme === "dark" ? "white" : ""} className="w-6 h-6" />,
@@ -77,7 +87,7 @@ const Connections = () => {
 
   const getTableData = async () => {
     setLoadingTable(true)
-    const res = await getAllAccounts("localstorage")
+    const res = await getAllAccounts("connection")
     if (isApiError(res)) {
       toast.error(res.message)
       setLoadingTable(false)
@@ -88,7 +98,7 @@ const Connections = () => {
   }
 
   useEffect(() => {
-    if (user?.organization_type === "Agency" && !localStorage.getItem("brandId")) {
+    if (user?.organization_type === "Agency" && !brandIdConnection) {
       return;
     }
     getTableData()
@@ -146,11 +156,24 @@ const Connections = () => {
 
 
   useEffect(() => {
-    if (user?.organization_type === "Agency" && !localStorage.getItem("brandId")) {
+    if (isLoadingBrands) return;
+    const activeBrands = brands?.filter((item) => item?.status === "Active");
+    if (brandIdConnection) {
+      const exists = activeBrands?.some(
+        (item) => item?.brandId === brandIdConnection
+      );
+
+      if (!exists) {
+        resetBrandConnection();
+      }
+    }
+    if (user?.organization_type === "Agency" && !brandIdConnection) {
       navigate("/settings/brands");
       return
     }
-  }, [])
+  }, [brandIdConnection, isLoadingBrands])
+
+
 
   return (
     <>
@@ -175,10 +198,9 @@ const Connections = () => {
               }}
             >
               <Button
-                variant={connectionState.shopify ? "default" : "outline"}
                 className={cn(
                   "w-full",
-                  connectionState.shopify && "opacity-70 bg-green-500"
+                  connectionState.shopify && "opacity-70 bg-muted-foreground"
                 )}
                 disabled={connectionState.shopify || shopify.isPending}
               >
@@ -209,10 +231,9 @@ const Connections = () => {
               google.mutate()
             }}>
               <Button
-                variant={connectionState.google ? "default" : "outline"}
                 className={cn(
                   "w-full",
-                  connectionState.google && "opacity-70 bg-green-500"
+                  connectionState.google && "opacity-70 bg-muted-foreground"
                 )}
                 disabled={connectionState.google || google.isPending}
               >
@@ -243,10 +264,9 @@ const Connections = () => {
               meta.mutate()
             }}>
               <Button
-                variant={connectionState.meta ? "default" : "outline"}
                 className={cn(
                   "w-full",
-                  connectionState.meta && "cursor-not-allowed opacity-70 bg-green-500"
+                  connectionState.meta && "cursor-not-allowed opacity-70 bg-muted-foreground"
                 )}
                 disabled={connectionState.meta || meta.isPending}
               >

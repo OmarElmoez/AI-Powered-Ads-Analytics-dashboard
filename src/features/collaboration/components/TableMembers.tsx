@@ -100,18 +100,18 @@ const TableMembers = () => {
                                     </div>
                                 </TableCell>
 
-                                <TableCell className={cn(" font-medium", member?.role === "Member" ? "text-blue-400" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "text-pink-400" : "text-green-500" : "")}>
+                                <TableCell className={cn(" font-medium")}>
                                     {member?.role === "Member" ? "Brand Staff" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "Agency Owner" : "Brand Owner" : ""}
                                     {member?.status === "pending" &&
                                         <>
                                             <br />
-                                            <span className="text-xs text-yellow-500">pending...</span>
+                                            <span className="text-xs text-muted-foreground">pending...</span>
                                         </>
                                     }
                                     {member?.isRestricted &&
                                         <>
                                             <br />
-                                            <span className="text-xs text-red-500">Restricted</span>
+                                            <span className="text-xs text-muted-foreground">Restricted</span>
                                         </>
                                     }
                                 </TableCell>

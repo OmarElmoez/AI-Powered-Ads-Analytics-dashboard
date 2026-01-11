@@ -35,7 +35,6 @@ export const useCreateBrand = () => {
 export const useCreateAgency = () => {
     const { user, setUser } = useAuthStore();
     const navigate = useNavigate();
-    console.log(user, 'ur')
     return useMutation({
         mutationFn: createAgency,
         onSuccess: (data) => {
@@ -50,7 +49,6 @@ export const useCreateAgency = () => {
                 role: "Owner",
                 organization_type: "Agency",
             } as TUser);
-            sessionStorage.removeItem("email-invite-agency")
             navigate("/")
         },
         meta: {

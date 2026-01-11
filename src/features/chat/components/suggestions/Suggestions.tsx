@@ -31,7 +31,7 @@ const Suggestions = ({
           className='py-0! h-0! translate-y-3'
           onClick={() => setOpenMoreSuggestions(true)}
         >
-          View more...
+          View Prompt Library...
         </Button>
       }
     </section>

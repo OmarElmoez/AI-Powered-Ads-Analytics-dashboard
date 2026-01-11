@@ -1,12 +1,13 @@
 import { getInitials } from "@/components/nav-user";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useGetBrands } from "@/features/brands/hooks";
+import { useBrandStore } from "@/features/brands/store";
 import { AvatarImage } from "@radix-ui/react-avatar";
 
 const CurrentBrand = () => {
     const { brands } = useGetBrands();
-    const brandId = localStorage.getItem("brandId");
-    const brand = brands?.filter((item) => item?.brandId === brandId)[0];
+    const brandIdForConnection = useBrandStore((state) => state?.selectBrandForConnection);
+    const brand = brands?.filter((item) => item?.brandId === brandIdForConnection)[0];
 
     return (
         <div className="flex items-center gap-2 rounded-lg w-fit border bg-muted/40 px-4 py-2 text-sm font-medium text-muted-foreground">

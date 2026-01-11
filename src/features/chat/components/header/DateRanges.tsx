@@ -10,12 +10,16 @@ import { useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { useTheme } from "@/providers/Theme";
+import { useGetBrands } from "@/features/brands/hooks";
+import { useAuthStore } from "@/features/auth/store";
 
 const DateRanges = () => {
     const [searchParams] = useSearchParams();
     const [currentPeriodFrom, setCurrentPeriodFrom] = useState("");
     const [currentPeriodTo, setCurrentPeriodTo] = useState("Previous period");
     const [open, setOpen] = useState(false);
+    const { brands } = useGetBrands();
+    const user = useAuthStore((state) => state?.user);
     const { theme } = useTheme();
     const DATE_PREDIFINED_FROM = [
         "Today",
@@ -163,8 +167,10 @@ const DateRanges = () => {
             }
         }
     }
-    
-    const colorRange = theme === "light" ? ["#9CA3AF"] : ["#4B5563"];
+
+    const colorRange = theme === "light" ? ["#f4f4f5"] : ["#262626"];
+
+    if (user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active").length === 0)) return
 
     return (
         <Popover open={open} onOpenChange={setOpen}>

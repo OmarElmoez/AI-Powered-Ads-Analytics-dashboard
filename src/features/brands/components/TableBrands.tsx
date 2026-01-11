@@ -6,12 +6,13 @@ import { useGetBrands } from "../hooks"
 import { cn } from "@/lib/utils"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
+import { useBrandStore } from "../store"
 
 
 const TableBrands = () => {
 
     const { brands, isErrorBrands, errorBrands, refetchBrands, isLoadingBrands } = useGetBrands();
-
+    const setSelectBrandForConnection = useBrandStore((state) => state?.setSelectBrandForConnection);
     if (isLoadingBrands) return <SkeletonTable column={3} row={3} />
     if (isErrorBrands) return <FaildLoadData refetch={refetchBrands} text={errorBrands?.message} />
 
@@ -56,7 +57,7 @@ const TableBrands = () => {
 
                             <TableCell>
                                 {brand?.status === "Active" ?
-                                    <Link to={`/settings/connections`} onClick={() => localStorage.setItem("brandId", brand?.brandId)}>
+                                    <Link to={`/settings/connections`} onClick={() => setSelectBrandForConnection(brand?.brandId)}>
                                         <Button variant={"outline"}>
                                             Manage Account
                                         </Button>

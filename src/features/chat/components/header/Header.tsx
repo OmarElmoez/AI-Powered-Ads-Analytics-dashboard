@@ -19,13 +19,7 @@ const ToolipOpenSidebar = () => {
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <button
-            className="rounded-md hover:bg-muted transition"
-            aria-label="Close sidebar"
-            onClick={() => setOpen(true)}
-          >
-            <SidebarTrigger className="-ml-1 hover:cursor-e-resize" />
-          </button>
+            <SidebarTrigger className="-ml-1 hover:cursor-e-resize" aria-label="Close sidebar" onClick={() => setOpen(true)}/>
         </TooltipTrigger>
 
         <TooltipContent side="bottom">

@@ -12,8 +12,8 @@ export type ApiError = {
 const applyInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.request.use(
     (config) => {
-      const brandIdZustand = useBrandStore.getState().selectBrand?.id;
-      const brandIdLocalStorage = localStorage.getItem("brandId");
+      const brandIdChat = useBrandStore.getState().selectBrand?.id;
+      const brandIdConnection = useBrandStore.getState().selectBrandForConnection;
       const { user, accessToken } = useAuthStore.getState();
 
       const url = config.url ?? "";
@@ -30,9 +30,9 @@ const applyInterceptors = (instance: AxiosInstance) => {
 
       if (user?.organization_type === "Agency" && !skipBrandLogic) {
         if (isSpecialEndpoint) {
-          config.headers["x-brand-id"] = brandIdLocalStorage;
-        } else if (brandIdZustand) {
-          config.headers["x-brand-id"] = brandIdZustand;
+          config.headers["x-brand-id"] = brandIdConnection;
+        } else if (brandIdChat) {
+          config.headers["x-brand-id"] = brandIdChat;
         }
       }
 
