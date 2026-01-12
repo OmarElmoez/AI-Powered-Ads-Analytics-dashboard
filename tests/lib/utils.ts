@@ -1,5 +1,5 @@
 import { expect, Page, TestInfo } from "@playwright/test";
-import { randomUUID } from 'crypto';
+import { randomUUID } from "crypto";
 
 type UserType = "brand" | "agency";
 
@@ -21,6 +21,10 @@ export async function basicSignupFlow(page: Page, userType: UserType) {
   // 3. Navigate to Sign Up
   await page.getByRole("link", { name: "Sign up" }).click();
   await expect(page).toHaveURL("/auth");
+
+  if (process.env.CI) {
+    await page.waitForTimeout(1000);
+  }
 
   // 4. Fill Sign Up Form
   await page.getByRole("textbox", { name: "First Name" }).fill("Omar");
@@ -98,7 +102,7 @@ export const subscriptionFlow = async (page: Page) => {
  * @param page - Playwright Page object
  */
 export const getIntoDashboard = async (page: Page) => {
-  await expect(page).toHaveURL("/")
+  await expect(page).toHaveURL("/");
 };
 
 /**
@@ -122,6 +126,10 @@ const logoutAndLoginFlow = async (
 
   // Verify we are back at Sign In
   await expect(page).toHaveURL(/.*\/auth\/sign-in/);
+
+  if (process.env.CI) {
+    await page.waitForTimeout(1000);
+  }
 
   // --- PART 3: SIGN IN (Re-using credentials) ---
   await page.getByRole("textbox", { name: "Email" }).fill(email);
@@ -176,15 +184,15 @@ export const brandAuthFlow = async (page: Page, testInfo: TestInfo) => {
 
   await saveStorage(page, testInfo, "brand");
 
-  return {email}
+  return { email };
 };
 
 export const agencyAuthFlow = async (page: Page, testInfo: TestInfo) => {
   const { email, password } = await basicSignupFlow(page, "agency");
-  await getIntoDashboard(page)
+  await getIntoDashboard(page);
 
   await logoutAndLoginFlow(page, email, password);
-  await getIntoDashboard(page)
+  await getIntoDashboard(page);
 
   await saveStorage(page, testInfo, "agency");
 };

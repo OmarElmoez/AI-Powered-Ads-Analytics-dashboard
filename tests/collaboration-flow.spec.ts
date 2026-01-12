@@ -95,6 +95,9 @@ async function signInAndNavigate(
   needsSubscription: boolean = false
 ) {
   await page.waitForURL("/auth/sign-in");
+  if (process.env.CI) {
+    await page.waitForTimeout(1000);
+  }
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("textbox", { name: "Password" }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
