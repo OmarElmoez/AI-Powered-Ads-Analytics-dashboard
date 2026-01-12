@@ -102,6 +102,13 @@ const TableMembers = () => {
 
                                 <TableCell className={cn(" font-medium")}>
                                     {member?.role === "Member" ? "Brand Staff" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "Agency Owner" : "Brand Owner" : ""}
+                                    {member?.role === "Owner" && member?.organization_type !== "Agency" &&
+                                        <>
+                                            <br />
+                                            <span className="text-xs text-muted-foreground">Finance (View and manage)</span>
+                                        </>
+                                    }
+
                                     {member?.status === "pending" &&
                                         <>
                                             <br />

@@ -20,7 +20,7 @@ const Suggestions = ({
     <section className="flex flex-col items-center relative  pb-25 ">
       <ShadcnSuggestions className="w-full justify-center flex-wrap">
         {data?.map((item, index) => (
-          <Suggestion key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title, item.id)} />
+          <Suggestion className="text-xs md:text-sm"  key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title, item.id)} />
         ))}
 
 

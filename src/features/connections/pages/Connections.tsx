@@ -174,14 +174,15 @@ const Connections = () => {
   }, [brandIdConnection, isLoadingBrands])
 
 
-
+  const brandName = user?.organization_type === "Brand" ? user?.brand?.name : brands?.filter((item) => item?.brandId === brandIdConnection)[0]?.brand?.name
+  
   return (
     <>
       {user?.organization_type === "Agency" && <CurrentBrand />}
-      <header className="flex gap-4 [&>div]:flex-1">
+      <header className="flex flex-wrap gap-4 [&>div]:flex-1">
 
         {/* ==================== SHOPIFY ==================== */}
-        <Card>
+        <Card className="min-w-[250px]">
           <CardHeader className="justify-center gap-4">
             <ShopifyLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Shopify</CardTitle>
@@ -217,7 +218,7 @@ const Connections = () => {
         </Card>
 
         {/* ==================== GOOGLE ==================== */}
-        <Card>
+        <Card className="min-w-[250px]">
           <CardHeader className="justify-center gap-4">
             <GoogleAdsLogo className="mx-auto w-6 h-6" fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Google Ads</CardTitle>
@@ -250,7 +251,7 @@ const Connections = () => {
         </Card>
 
         {/* ==================== META ==================== */}
-        <Card>
+        <Card className="min-w-[250px]">
           <CardHeader className="justify-center gap-4">
             <MetaLogo className={cn("mx-auto w-6 h-6")} fill={theme === "dark" ? "white" : ""} />
             <CardTitle>Meta Ads</CardTitle>
@@ -351,46 +352,46 @@ const Connections = () => {
       </Dialog>
 
       {/* ==================== TABLE ==================== */}
-      <Table className="mt-10">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Platform</TableHead>
-            <TableHead>Integration name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead></TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {loadingTable && <TableRow>
-            <TableCell colSpan={4} className="text-center">
-              <LoadingSpinner />
-            </TableCell>
-          </TableRow>}
-          {tableData?.length === 0 && !loadingTable && <TableRow>
-            <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
-          </TableRow>}
-          {!loadingTable && tableData?.map((account) => (
+        <Table className="mt-10 overflow-x-auto">
+          <TableHeader>
             <TableRow>
-              <TableCell className="font-medium">
-                <div className="flex items-center gap-2">
-                  {ICONS[account.platform as keyof typeof ICONS]}
-                  <span>{account.platform}</span>
-                </div>
-              </TableCell>
-              <TableCell>{account.name || account.adAccountId}</TableCell>
-              <TableCell>{account.email}</TableCell>
-              <TableCell className="text-right">
-                <Button variant="destructive" color="secondary" size="sm"
-                  onClick={() => {
-                    setSelectedAccountId(account.adAccountId)
-                    setSelectedAccountName(account.name)
-                    setOpenDisconnectDialog(true)
-                  }}>Disconnect</Button>
-              </TableCell>
+              <TableHead>Platform</TableHead>
+              <TableHead>Integration name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead></TableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {loadingTable && <TableRow>
+              <TableCell colSpan={4} className="text-center">
+                <LoadingSpinner />
+              </TableCell>
+            </TableRow>}
+            {tableData?.length === 0 && !loadingTable && <TableRow>
+              <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
+            </TableRow>}
+            {!loadingTable && tableData?.map((account) => (
+              <TableRow>
+                <TableCell className="font-medium">
+                  <div className="flex items-center gap-2">
+                    {ICONS[account.platform as keyof typeof ICONS]}
+                    <span>{account.platform}</span>
+                  </div>
+                </TableCell>
+                <TableCell>{`${brandName} (${account.adAccountId})`}</TableCell>
+                <TableCell>{account.email}</TableCell>
+                <TableCell className="text-right">
+                  <Button variant="destructive" color="secondary" size="sm"
+                    onClick={() => {
+                      setSelectedAccountId(account.adAccountId)
+                      setSelectedAccountName(account.name)
+                      setOpenDisconnectDialog(true)
+                    }}>Disconnect</Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
     </>
   )
 }

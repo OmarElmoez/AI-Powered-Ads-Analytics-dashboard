@@ -18,8 +18,10 @@ import { useGetPlatformsConnection } from "@/features/connections/hooks"
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 import { TooltipTrigger } from "@radix-ui/react-tooltip"
 import { useScrollNavbar } from "../../hooks/useScrollNavbar"
+import { useSidebar } from "@/components/ui/sidebar"
 
 const MetricsCards = () => {
+  const { open } = useSidebar()
   const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
   const [expandMatrics, setExpandMatrics] = useState<boolean>(false);
   const { metrics, isLoading, isError, refetch, errorMatrics } = useMetrices();
@@ -37,7 +39,7 @@ const MetricsCards = () => {
 
   if (isLoading || isLoadingPlatformConnections)
     return (
-      <section className={cn(chatId && "transition-all duration-300 mt-10 xl:mt-0")}>
+      <section className={cn(chatId && "transition-all duration-300 mt-12 xl:mt-0")}>
         <SkeletonCard count={chatId ? 4 : 8} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
@@ -45,14 +47,14 @@ const MetricsCards = () => {
 
   if (!dataPlatformConnections || dataPlatformConnections?.length === 0)
     return (
-      <section className={cn(chatId && "transition-all duration-300 mt-10 xl:mt-0")}>
+      <section className={cn(chatId && "transition-all duration-300 mt-12 xl:mt-0")}>
         <NotConnectedMetrics />
       </section>
     )
 
   if (isError) {
     return (
-      <section className={cn(chatId && "transition-all duration-300 mt-10 xl:mt-0")}>
+      <section className={cn(chatId && "transition-all duration-300 mt-12 xl:mt-0")}>
         <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
       </section>
     )
@@ -65,13 +67,21 @@ const MetricsCards = () => {
     </section>
   )
 
+  const classTranslateMetricsCards = () => {
+    if (!chatId) return;
+    if (!show) return "-translate-y-[200%]";
+    if (open) {
+      return `translate-y-12 2xl:translate-y-0`
+    }
+    return `translate-y-12 xl:translate-0`
+  }
+
   return (
     <section className={cn(chatId && "flex items-center  flex-col")}>
       <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
-        chatId && " xl:-translate-x-7 2xl:translate-x-0 w-fit z-50",
-        chatId && !isFixed && "mt-2 mb-4 xl:mb-0 xl:-mt-2",
+        chatId && "  w-fit z-50 mb-4",
         chatId && isFixed && show && "fixed",
-        chatId ? show ? "translate-y-12 xl:translate-y-0" : "-translate-y-[200%]" : "",
+        classTranslateMetricsCards(),
       )}>
 
         {metrics?.data?.slice(0, chatId && !expandMatrics ? 4 : undefined).map((item) => {

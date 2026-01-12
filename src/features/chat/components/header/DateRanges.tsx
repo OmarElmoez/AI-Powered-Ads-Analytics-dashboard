@@ -17,6 +17,7 @@ const DateRanges = () => {
     const [searchParams] = useSearchParams();
     const [currentPeriodFrom, setCurrentPeriodFrom] = useState("");
     const [currentPeriodTo, setCurrentPeriodTo] = useState("Previous period");
+    const [currentDisplayMobile, setCurrentDisplayMobile] = useState<"current" | "compare">("current");
     const [open, setOpen] = useState(false);
     const { brands } = useGetBrands();
     const user = useAuthStore((state) => state?.user);
@@ -168,6 +169,14 @@ const DateRanges = () => {
         }
     }
 
+    const handleChangeView = () => {
+        if (currentDisplayMobile === "current") {
+            setCurrentDisplayMobile("compare");
+        } else {
+            setCurrentDisplayMobile("current");
+        }
+    }
+
     const colorRange = theme === "light" ? ["#f4f4f5"] : ["#262626"];
 
     if (user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active").length === 0)) return
@@ -203,8 +212,25 @@ const DateRanges = () => {
 
             <PopoverContent className="w-auto p-0 flex flex-col ">
 
-                <section className="p-2 border-b  items-center justify-between gap-2 flex">
-                    <div className="p-3 flex flex-col bg-popover border border-accent-foreground text-sm rounded-md w-[51%]">
+
+                <section className="px-2 pt-2 flex justify-center" >
+                    <Button
+                        variant={"secondary"}
+                        className="w-full"
+                        onClick={handleChangeView}
+                    >
+                        {currentDisplayMobile === "current" ? "Go To Compare Period" : "Go To Current Period"}
+                    </Button>
+                </section>
+
+                <section className="p-2 border-b flex  items-center justify-between gap-2 ">
+
+                    <div className={cn(
+                        currentDisplayMobile === "current" ? "flex" : "hidden",
+                        "md:flex flex-col",
+                        "p-3 bg-popover border border-accent-foreground text-sm rounded-md",
+                        "w-full md:w-[51%]")}
+                    >
                         <p>
                             Current Period
                         </p>
@@ -216,11 +242,16 @@ const DateRanges = () => {
 
                     </div>
 
-                    <div className=" flex justify-center ">
+                    <div className={cn("hidden md:flex justify-center")}>
                         <p className="border rounded-sm p-2 text-[10px] font-semibold">VS</p>
                     </div>
 
-                    <div className={cn("p-3 flex flex-col bg-popover border border-accent-foreground text-sm rounded-md col-span-4 w-[49.5%]")}>
+                    <div className={cn(
+                        currentDisplayMobile === "compare" ? "flex" : "hidden",
+                        "md:flex flex-col",
+                        "p-3  bg-popover border border-accent-foreground text-sm rounded-md col-span-4",
+                        "w-full md:w-[49%]")}
+                    >
                         <p>
                             Compared Period
                         </p>
@@ -236,7 +267,7 @@ const DateRanges = () => {
                 <section className="flex gap-2 border-b">
 
 
-                    <div className="flex flex-col lg:flex-row">
+                    <div className={cn(currentDisplayMobile === "current" ? "flex" : "hidden", "md:flex flex-col lg:flex-row")}>
 
                         <section className="flex max-w-[325px] flex-row lg:flex-col  max-h-[370px] overflow-y-auto scrollbar_small">
 
@@ -272,7 +303,7 @@ const DateRanges = () => {
 
                     </div>
 
-                    <div className="flex flex-col lg:flex-row">
+                    <div className={cn(currentDisplayMobile === "compare" ? "flex" : "hidden", "md:flex flex-col lg:flex-row")}>
 
                         <section className="flex max-w-[320px] flex-row translate-x-3 lg:translate-x-0  lg:flex-col max-h-[350px] overflow-y-auto scrollbar_small">
 
@@ -305,6 +336,7 @@ const DateRanges = () => {
                     </div>
 
                 </section>
+
                 <div className="flex gap-2 justify-end p-3 ">
                     <Button variant={"outline"} onClick={() => setOpen(false)}>
                         Cancel
@@ -315,7 +347,7 @@ const DateRanges = () => {
 
                 </div>
             </PopoverContent>
-        </Popover>
+        </Popover >
     )
 }
 
