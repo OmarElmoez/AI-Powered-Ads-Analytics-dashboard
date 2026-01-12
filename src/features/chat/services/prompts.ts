@@ -11,7 +11,7 @@ export type TResponsePromptsInitial = {
 export const PromptsInitialAPI = async (
     signal: AbortSignal
 ) => {
-    return zRequest(promptsInitialSchema, promptClient.get(`/prompts/suggestions?limit=5`, { signal }));
+    return zRequest(promptsInitialSchema, promptClient.get(`/prompts/suggestions?limit=3`, { signal }));
 
 }
 
