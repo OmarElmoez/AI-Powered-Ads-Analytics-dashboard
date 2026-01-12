@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./lib/fixtures";
 
 test("User upgrade his subscription plan @brand", async ({ page }) => {
   await page.goto("/settings/billing");

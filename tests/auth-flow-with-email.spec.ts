@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { test } from "./lib/fixtures";
 import { agencyAuthFlow, brandAuthFlow } from "./lib/utils";
 
 test("Brand Sign Up @brand", async ({page}, testInfo) => {
