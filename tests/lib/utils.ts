@@ -138,12 +138,16 @@ const saveStorage = async (page: Page, testInfo: TestInfo, type: UserType) => {
   type TStorageMap = Record<string, string>;
   const brandStorageMap: TStorageMap = {
     "setup-chromium-brand": "tests/storage-files/brand-user-chromium.json",
+    // "chromium-brand": "tests/storage-files/brand-user-chromium.json",
     "setup-webkit-brand": "tests/storage-files/brand-user-webkit.json",
+    // "webkit-brand": "tests/storage-files/brand-user-webkit.json",
   };
 
   const agencyStorageMap: TStorageMap = {
     "setup-chromium-agency": "tests/storage-files/agency-user-chromium.json",
+    // "chromium-agency": "tests/storage-files/agency-user-chromium.json",
     "setup-webkit-agency": "tests/storage-files/agency-user-webkit.json",
+    // "webkit-agency": "tests/storage-files/agency-user-webkit.json",
   };
 
   const currentProjectName = testInfo.project.name;
@@ -171,6 +175,8 @@ export const brandAuthFlow = async (page: Page, testInfo: TestInfo) => {
   await getIntoDashboard(page);
 
   await saveStorage(page, testInfo, "brand");
+
+  return {email}
 };
 
 export const agencyAuthFlow = async (page: Page, testInfo: TestInfo) => {
