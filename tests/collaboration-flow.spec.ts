@@ -1,7 +1,8 @@
 // tests/collaboration.spec.ts
-import { Browser, expect, Page, test } from "@playwright/test";
+import { Browser, Page } from "@playwright/test";
 import { getInviteTokenByEmail } from "./lib/db";
 import { getIntoDashboard, subscriptionFlow } from "./lib/utils";
+import { test, expect } from "./lib/fixtures";
 
 /**
  * Helper to send invitation from /settings/collaborations page
