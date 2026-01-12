@@ -33,6 +33,11 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
+
+    actionTimeout: 15000, 
+    contextOptions: {
+      reducedMotion: "reduce", // Tells the browser to turn off animations
+    },
   },
 
   /* Configure projects for major browsers */
@@ -46,30 +51,30 @@ export default defineConfig({
     // --- CHROMIUM SETUP ---
     // --- 1. Brand Setup ---
     {
-      name: "setup-chromium-brand", 
+      name: "setup-chromium-brand",
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
-      grep: /@brand/, 
+      grep: /@brand/,
       timeout: 60000,
     },
     // --- 2. Agency Setup ---
     {
-      name: "setup-chromium-agency", 
+      name: "setup-chromium-agency",
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
       grep: /@agency/,
       timeout: 60000,
     },
     {
-      name: "chromium-brand", 
+      name: "chromium-brand",
       use: {
         ...devices["Desktop Chrome"],
-        storageState: "tests/storage-files/brand-user-chromium.json", 
+        storageState: "tests/storage-files/brand-user-chromium.json",
       },
       // Depends ONLY on Brand Setup
-      dependencies: ["setup-chromium-brand"], 
+      dependencies: ["setup-chromium-brand"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
-      grep: /@brand/, 
+      grep: /@brand/,
       timeout: 60000,
     },
 
@@ -81,7 +86,7 @@ export default defineConfig({
         storageState: "tests/storage-files/agency-user-chromium.json",
       },
       // Depends ONLY on Agency Setup
-      dependencies: ["setup-chromium-agency"], 
+      dependencies: ["setup-chromium-agency"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
       grep: /@agency/,
       timeout: 60000,
@@ -103,30 +108,30 @@ export default defineConfig({
     // --- WEBKIT SETUP ---
     // --- 1. Brand Setup ---
     {
-      name: "setup-webkit-brand", 
+      name: "setup-webkit-brand",
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Safari"] },
-      grep: /@brand/, 
+      grep: /@brand/,
       timeout: 60000,
     },
     // --- 2. Agency Setup ---
     {
-      name: "setup-webkit-agency", 
+      name: "setup-webkit-agency",
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Safari"] },
       grep: /@agency/,
       timeout: 60000,
     },
     {
-      name: "webkit-brand", 
+      name: "webkit-brand",
       use: {
         ...devices["Desktop Safari"],
-        storageState: "tests/storage-files/brand-user-webkit.json", 
+        storageState: "tests/storage-files/brand-user-webkit.json",
       },
       // Depends ONLY on Brand Setup
-      dependencies: ["setup-webkit-brand"], 
+      dependencies: ["setup-webkit-brand"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
-      grep: /@brand/, 
+      grep: /@brand/,
       timeout: 60000,
     },
 
@@ -138,7 +143,7 @@ export default defineConfig({
         storageState: "tests/storage-files/agency-user-webkit.json",
       },
       // Depends ONLY on Agency Setup
-      dependencies: ["setup-webkit-agency"], 
+      dependencies: ["setup-webkit-agency"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
       grep: /@agency/,
       timeout: 60000,

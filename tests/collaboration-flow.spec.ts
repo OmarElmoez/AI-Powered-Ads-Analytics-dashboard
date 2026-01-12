@@ -231,4 +231,17 @@ test.describe("Collaboration Flow", () => {
     await ownerContext.close();
     await memberContext.close();
   });
+
+  // test("Owner(Agency) invites a member(existing Brand) @agency", async ({
+  //   browser
+  // }, testInfo) => {
+  //   const {memberPage} = await createMemberContext(browser);
+  //   const {email} = await brandAuthFlow(memberPage, testInfo)
+
+  //   const brandName = `autoBrand-${Date.now()}`;
+
+  //   const {ownerPage} = await createOwnerContext(browser)
+  //   await sendInviteFromBrandCreation(ownerPage, brandName, email);
+
+  // });
 });
