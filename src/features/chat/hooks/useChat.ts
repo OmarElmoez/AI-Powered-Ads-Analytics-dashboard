@@ -6,6 +6,7 @@ import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
 import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth/store";
+import { useBrandStore } from "@/features/brands/store";
 
 
 export type TMessages = {
@@ -25,6 +26,7 @@ export type TMessages = {
 
 export const useChat = () => {
     const { isLoggin } = useAuthStore();
+    const selectBrand = useBrandStore((state) => state?.selectBrand?.id);
     const controllerRef = useRef<AbortController | null>(null);
     const queryClient = useQueryClient();
     const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition, model, setModel } = useChatStore();
@@ -160,7 +162,7 @@ export const useChat = () => {
             }));
 
             if (requireRefetch) {
-                queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory() })
+                queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory(selectBrand) })
             }
         } catch (err) {
             setStatus("ready");
@@ -180,8 +182,9 @@ export const useChat = () => {
 
 export const useChatHistory = () => {
     const { isLoggin } = useAuthStore();
+    const selectBrand = useBrandStore((state) => state?.selectBrand?.id);
     const { data: chatHistory, isLoading: isLoadingChatHistory } = useQuery({
-        queryKey: chatKeys.chatHistory(),
+        queryKey: chatKeys.chatHistory(selectBrand),
         queryFn: ({ signal }) => getChatHistory(signal),
         enabled: isLoggin
     });

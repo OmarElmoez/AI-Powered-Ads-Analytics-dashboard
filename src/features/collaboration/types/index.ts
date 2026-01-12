@@ -41,7 +41,7 @@ export type TMemberSeatsInvitations = {
         image: string | null,
         organization_type?: "Agency" | "Brand" | null
     },
-    isRestricted: false,
+    isRestricted: boolean,
     createdAt: string
 }
 
@@ -53,7 +53,8 @@ export type TCombainedMembers = {
     role: string
     image: string
     status: "pending" | "accepted"
-    organization_type?: "Agency" | "Brand" | null
+    organization_type?: "Agency" | "Brand" | null,
+    isRestricted: boolean,
 }
 export type TResponseCollaboration = {
     pendingInvitations: TMemberPendingInvitations[]
@@ -96,10 +97,12 @@ export type TResponseTokenInvite = {
 
 
 
-export type TAcceptInvitationBrand = {
+export type TAcceptInvitationBrandOrAgency = {
     firstName: string,
     lastName: string,
-    password: string
+    password: string,
+    agencyName?: string,
+    logo?: File | null
 }
 
 

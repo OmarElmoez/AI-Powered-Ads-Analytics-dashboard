@@ -96,7 +96,7 @@ const NavUser = () => {
                   <AvatarFallback className="rounded-lg">{getInitials((user && user[organization]?.name) || "")}</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user?.brand?.name}</span>
+                  <span className="truncate font-medium">{user && user[organization]?.name}</span>
                   <span className="truncate text-xs">{user?.organization_type}</span>
                 </div>
               </div>
@@ -143,7 +143,7 @@ const NavUser = () => {
                       <span className="truncate font-medium">{user?.firstName} {user?.lastName}</span>
                       <Badge
                         variant="secondary"
-                        className="bg-blue-500 text-white dark:bg-blue-600"
+                        className="text-accent bg-accent-foreground"
                       >
                         {user?.organization_type} {user?.role}
                       </Badge>

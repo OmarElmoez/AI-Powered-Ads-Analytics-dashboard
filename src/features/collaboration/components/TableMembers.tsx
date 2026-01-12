@@ -30,7 +30,8 @@ const TableMembers = () => {
             role: member?.user?.role,
             image: member?.user?.image,
             status: "accepted",
-            organization_type: member?.user?.organization_type || ""
+            organization_type: member?.user?.organization_type || "",
+            isRestricted: member?.isRestricted,
         })),
         ...(collaborations?.pendingInvitations || [])?.map((member: TMemberPendingInvitations) =>
         ({
@@ -40,7 +41,8 @@ const TableMembers = () => {
             lastName: "",
             role: member?.role,
             status: "pending",
-            organization_type: ""
+            organization_type: "",
+            isRestricted: false,
         })),
     ];
 
@@ -98,12 +100,18 @@ const TableMembers = () => {
                                     </div>
                                 </TableCell>
 
-                                <TableCell className={cn(" font-medium", member?.role === "Member" ? "text-blue-400" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "text-pink-400" : "text-green-500" : "")}>
+                                <TableCell className={cn(" font-medium")}>
                                     {member?.role === "Member" ? "Brand Staff" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "Agency Owner" : "Brand Owner" : ""}
                                     {member?.status === "pending" &&
                                         <>
                                             <br />
-                                            <span className="text-xs text-yellow-500">pending...</span>
+                                            <span className="text-xs text-muted-foreground">pending...</span>
+                                        </>
+                                    }
+                                    {member?.isRestricted &&
+                                        <>
+                                            <br />
+                                            <span className="text-xs text-muted-foreground">Restricted</span>
                                         </>
                                     }
                                 </TableCell>

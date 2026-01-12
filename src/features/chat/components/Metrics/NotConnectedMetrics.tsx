@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuthStore } from "@/features/auth/store";
 import { cn } from "@/lib/utils";
 import { TrendingDown, TrendingUpIcon } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -35,7 +36,7 @@ const metricsFakeData = [
 const NotConnectedMetrics = () => {
     const [searchParams] = useSearchParams();
     const chatId = searchParams.get("chatId");
-   
+    const organizationType = useAuthStore((state)=>state?.user?.organization_type)
     return (
         <section className="relative">
 
@@ -73,7 +74,7 @@ const NotConnectedMetrics = () => {
                     Please connect your account to view metrics.
                 </p>
 
-                <Link to={"/settings/connections"} className="mt-4" >
+                <Link to={organizationType === "Brand" ? "/settings/connections" : "/settings/brands"} className="mt-4" >
                     <Button>
                         Connect account
                     </Button>

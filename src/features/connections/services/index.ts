@@ -47,26 +47,25 @@ export const confirmAccount = async ({ adAccountId, platform, name }: { adAccoun
   }
 }
 
-export const getAllAccounts = async (type: "localstorage" | "zustand") => {
-  const brandIdZustand = useBrandStore.getState().selectBrand?.id;
-  const brandIdLocalStorage = localStorage.getItem("brandId");
+export const getAllAccounts = async (type: "connection" | "chat") => {
+  const brandIdChat = useBrandStore.getState().selectBrand?.id;
+  const brandIdConnection = useBrandStore.getState().selectBrandForConnection;
   const { user } = useAuthStore.getState();
 
   try {
     let headers: Record<string, string> | undefined;
 
-    if (user?.organization_type === "Agency" && type === "localstorage" && brandIdLocalStorage) {
+    if (user?.organization_type === "Agency" && type === "connection" && brandIdConnection) {
       headers = {
-        "x-brand-id": brandIdLocalStorage,
+        "x-brand-id": brandIdConnection,
       };
     }
 
-    if (user?.organization_type === "Agency" && type === "zustand" && brandIdZustand) {
+    if (user?.organization_type === "Agency" && type === "chat" && brandIdChat) {
       headers = {
-        "x-brand-id": brandIdZustand,
+        "x-brand-id": brandIdChat,
       };
     }
-
     const res = await apiClient.get('/connection', {
       ...(headers && { headers }),
     });

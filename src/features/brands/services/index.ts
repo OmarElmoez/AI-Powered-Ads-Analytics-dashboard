@@ -10,8 +10,6 @@ export const getBrandsForAgency = async (): Promise<TResponseBrands[]> => {
 
 
 export const createBrandByagency = async (data: TSetupBrandByAgencyValues) => {
-    const res = await apiClient.post('/agency/brands', data, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-    })
+    const res = await apiClient.post('/agency/brands', data)
     return res.data;
 }

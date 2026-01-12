@@ -41,7 +41,7 @@ const OrganizationType = () => {
       <TopBarUser />
       <form onSubmit={handleSubmit(onSubmit)} className="my-auto">
         <FieldGroup>
-          <FieldLegend>which best describes your business?</FieldLegend>
+          <FieldLegend>Choose your account type</FieldLegend>
           <Controller
             name="organization_type"
             control={control}

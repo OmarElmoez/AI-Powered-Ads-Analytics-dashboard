@@ -21,16 +21,16 @@ export const inviteAcceptSchema = z.object({
         return letters.length >= 4;
     }, "Last name must contain at least 4 letters"),
     password: passwordSchema,
-    workspaceName: z.string().trim().optional(),
+    agencyName: z.string().trim().optional(),
     logo: z.file().optional(),
     requiresExtraInfo: z.boolean()
 }).superRefine((data, ctx) => {
     if (data.requiresExtraInfo) {
-        if (!data.workspaceName || data.workspaceName.trim() === "") {
+        if (!data.agencyName || data.agencyName.trim() === "") {
             ctx.addIssue({
                 code: "custom",
-                path: ["workspaceName"],
-                message: "Workspace name is required",
+                path: ["agencyName"],
+                message: "agency name is required",
             });
         }
     }

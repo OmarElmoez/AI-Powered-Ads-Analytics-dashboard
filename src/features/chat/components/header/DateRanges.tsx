@@ -10,12 +10,16 @@ import { useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { useTheme } from "@/providers/Theme";
+import { useGetBrands } from "@/features/brands/hooks";
+import { useAuthStore } from "@/features/auth/store";
 
 const DateRanges = () => {
     const [searchParams] = useSearchParams();
     const [currentPeriodFrom, setCurrentPeriodFrom] = useState("");
     const [currentPeriodTo, setCurrentPeriodTo] = useState("Previous period");
     const [open, setOpen] = useState(false);
+    const { brands } = useGetBrands();
+    const user = useAuthStore((state) => state?.user);
     const { theme } = useTheme();
     const DATE_PREDIFINED_FROM = [
         "Today",
@@ -163,8 +167,10 @@ const DateRanges = () => {
             }
         }
     }
-    
-    const colorRange = theme === "light" ? ["#9CA3AF"] : ["#4B5563"];
+
+    const colorRange = theme === "light" ? ["#f4f4f5"] : ["#262626"];
+
+    if (user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active").length === 0)) return
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
@@ -195,8 +201,9 @@ const DateRanges = () => {
                 </Button>
             </PopoverTrigger>
 
-            <PopoverContent className="w-auto p-0 flex flex-col">
-                <div className="p-2 border-b  items-center justify-between gap-2 flex">
+            <PopoverContent className="w-auto p-0 flex flex-col ">
+
+                <section className="p-2 border-b  items-center justify-between gap-2 flex">
                     <div className="p-3 flex flex-col bg-popover border border-accent-foreground text-sm rounded-md w-[51%]">
                         <p>
                             Current Period
@@ -209,10 +216,11 @@ const DateRanges = () => {
 
                     </div>
 
-                    <div className=" flex justify-center">
+                    <div className=" flex justify-center ">
                         <p className="border rounded-sm p-2 text-[10px] font-semibold">VS</p>
                     </div>
-                    <div className="p-3 flex flex-col bg-popover border border-accent-foreground text-sm rounded-md col-span-4 w-[49.5%]">
+
+                    <div className={cn("p-3 flex flex-col bg-popover border border-accent-foreground text-sm rounded-md col-span-4 w-[49.5%]")}>
                         <p>
                             Compared Period
                         </p>
@@ -223,13 +231,14 @@ const DateRanges = () => {
                         </p>
 
                     </div>
-                </div>
-                <div className="flex gap-2 border-b">
+                </section>
+
+                <section className="flex gap-2 border-b">
 
 
-                    <div className="flex">
+                    <div className="flex flex-col lg:flex-row">
 
-                        <section className="flex flex-col  max-h-[370px] overflow-y-auto scrollbar_small">
+                        <section className="flex max-w-[325px] flex-row lg:flex-col  max-h-[370px] overflow-y-auto scrollbar_small">
 
                             {DATE_PREDIFINED_FROM.map((label) => (
                                 <Button
@@ -263,9 +272,9 @@ const DateRanges = () => {
 
                     </div>
 
-                    <div className="flex">
+                    <div className="flex flex-col lg:flex-row">
 
-                        <section className="flex flex-col  max-h-[350px] overflow-y-auto scrollbar_small">
+                        <section className="flex max-w-[320px] flex-row translate-x-3 lg:translate-x-0  lg:flex-col max-h-[350px] overflow-y-auto scrollbar_small">
 
                             {DATA_PREDIFINED_TO.map((label) => (
                                 <Button
@@ -295,7 +304,7 @@ const DateRanges = () => {
 
                     </div>
 
-                </div>
+                </section>
                 <div className="flex gap-2 justify-end p-3 ">
                     <Button variant={"outline"} onClick={() => setOpen(false)}>
                         Cancel

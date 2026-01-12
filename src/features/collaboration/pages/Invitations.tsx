@@ -12,7 +12,6 @@ import FileUpload from "@/features/auth/components/FileUpload";
 import { useEffect } from "react";
 const Invitations = () => {
     const { dataTokenInvitation, isLoadingDataTokenInvitation, isErrorDataTokenInvitation } = useGetTokenInvitation();
-    console.log(dataTokenInvitation, 'g');
 
     const isInviteAgency = dataTokenInvitation?.invitation?.organization_type === "Agency" && !dataTokenInvitation?.userExists;
     const acceptInviteMutation = useAcceptInvite(isInviteAgency);
@@ -23,7 +22,7 @@ const Invitations = () => {
             lastName: "",
             password: "",
             email: dataTokenInvitation?.invitation?.email || "",
-            workspaceName: "",
+            agencyName: "",
             logo: undefined,
             requiresExtraInfo: isInviteAgency,
         },
@@ -107,7 +106,7 @@ const Invitations = () => {
                                     <FieldLabel htmlFor="email">
                                         Email
                                     </FieldLabel>
-                                    <Input type="email" disabled readOnly {...field}/>
+                                    <Input id="email" type="email" disabled readOnly {...field}/>
                                 </Field>
                             )}
                         />
@@ -168,14 +167,14 @@ const Invitations = () => {
 
 
                                 <Controller
-                                    name="workspaceName"
+                                    name="agencyName"
                                     control={form.control}
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid} >
-                                            <FieldLabel htmlFor="workspaceName" data-required={true}>
-                                                Workspace name
+                                            <FieldLabel htmlFor="agencyName" data-required={true}>
+                                                Agency name
                                             </FieldLabel>
-                                            <Input id="workspaceName" aria-invalid={fieldState.invalid} placeholder="Enter your name workspace" {...field} />
+                                            <Input id="agencyName" aria-invalid={fieldState.invalid} placeholder="Enter your agency name" {...field} />
                                             {fieldState.invalid && (
                                                 <FieldError errors={[fieldState.error]} />
                                             )}

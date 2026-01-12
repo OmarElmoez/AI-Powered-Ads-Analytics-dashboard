@@ -15,20 +15,27 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom"
 import { useGetBrands } from "@/features/brands/hooks"
 import { useBrandStore } from "@/features/brands/store"
 
 const BrandsDropdown = () => {
   const [open, setOpen] = useState(false)
+
   const { selectBrand, setSelectBrand } = useBrandStore();
 
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { brands } = useGetBrands();
 
-  if (!brands || brands?.length === 0) return
+  useEffect(() => {
+    if (!brands || brands?.filter((item) => item?.status === "Active").length === 0 || selectBrand) return;
+    const firstBrand = brands?.filter((item) => item?.status === "Active")[0];
+    setSelectBrand(firstBrand?.brand)
+  }, [brands])
+
+  if (!brands || brands?.filter((item) => item?.status === "Active").length === 0) return
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -63,7 +70,7 @@ const BrandsDropdown = () => {
           <CommandList>
             <CommandEmpty>No brands found.</CommandEmpty>
             <CommandGroup>
-              {brands?.filter((item)=>item?.status === "Active")?.map((brand) => (
+              {brands?.filter((item) => item?.status === "Active")?.map((brand) => (
                 <CommandItem
                   key={brand.brandId}
                   value={brand.brand.name}
