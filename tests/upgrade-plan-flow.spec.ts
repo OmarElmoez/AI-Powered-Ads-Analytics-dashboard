@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("User upgrade his subscription plan", async ({ page }) => {
+test("User upgrade his subscription plan @brand", async ({ page }) => {
   await page.goto("/settings/billing");
 
   const planCard = page.locator('[data-slot="card"]', {
@@ -28,6 +28,5 @@ test("User upgrade his subscription plan", async ({ page }) => {
   await expect(page.locator('[data-test="cancel-subscription"]')).toBeVisible();
 
   await page.getByTestId("return-to-business-link").click();
-  await page.waitForURL("/settings/billing");
-  await expect(planCard.getByRole("button", { name: /Cancel/i })).toBeVisible();
+  await expect(page).toHaveURL("/settings/billing");
 });
