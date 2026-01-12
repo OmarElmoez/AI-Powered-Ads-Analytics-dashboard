@@ -219,7 +219,7 @@ const DateRanges = () => {
                         className="w-full"
                         onClick={handleChangeView}
                     >
-                        {currentDisplayMobile === "current" ? "Go To Compare Period" : "Go To Current Period"}
+                        {currentDisplayMobile === "current" ? "Go To Compare Period " : "Go To Current Period"}
                     </Button>
                 </section>
 
