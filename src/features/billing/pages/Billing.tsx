@@ -22,13 +22,13 @@ const Billing = () => {
   return (
     <>
       <header>
-        <h1 className="text-2xl font-semibold mb-4">Billing</h1>
+        <h1 className="text-xl lg:text-2xl font-semibold mb-4">Billing</h1>
       </header>
       <Tabs defaultValue="your plan" className="pb-12">
         <TabsList className="flex gap-1 md:gap-5">
-          <TabsTrigger value="your plan" className="text-lg md:text-xl px-4 cursor-pointer">Your plan</TabsTrigger>
-          <TabsTrigger value="Billing Info" className="text-lg md:text-xl px-4 cursor-pointer">Billing Info</TabsTrigger>
-          <TabsTrigger value="Invoices" className="text-lg md:text-xl px-4 cursor-pointer">Invoices</TabsTrigger>
+          <TabsTrigger value="your plan" className="text-md md:text-lg lg:text-xl px-4 cursor-pointer">Your plan</TabsTrigger>
+          <TabsTrigger value="Billing Info" className="text-md md:text-lg lg:text-xl px-4 cursor-pointer">Billing Info</TabsTrigger>
+          <TabsTrigger value="Invoices" className="text-md md:text-lg lg:text-xl px-4 cursor-pointer">Invoices</TabsTrigger>
         </TabsList>
         <TabsContent value="your plan" >
           <div className="flex flex-col gap-2 mt-8 -mb-2">

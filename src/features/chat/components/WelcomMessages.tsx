@@ -21,7 +21,7 @@ const WelcomMessages = () => {
     }, [chatId]);
 
     return (
-        <div className="mb-8 flex justify-center items-center text-xl font-medium">{message}</div>
+        <div className="mb-8 flex justify-center items-center text-lg lg:text-xl font-medium">{message}</div>
     )
 }
 

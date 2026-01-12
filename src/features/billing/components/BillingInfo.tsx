@@ -11,26 +11,26 @@ const BillingInfo = ({ paymentMethod, subscriptionUser }: { paymentMethod: TPaym
                 <p className="text-muted-foreground">Renewal information</p>
             </article>
 
-            <article className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 border px-6 py-10 gap-6 rounded-md">
+            <article className="grid grid-cols-2 lg:grid-cols-4 mt-8 border px-6 py-10 gap-6 rounded-md">
                 <div className="flex flex-col gap-3 items-center">
                     <p className="text-muted-foreground">your plan</p>
-                    <h4 className="font-medium text-xl">{subscriptionUser?.planType}</h4>
+                    <h4 className="font-medium text-lg md:text-xl">{subscriptionUser?.planType}</h4>
                 </div>
 
                 <div className="flex flex-col gap-3 items-center">
                     <p className="text-muted-foreground">Billing cycle</p>
-                    <h4 className="font-medium text-xl">{subscriptionUser?.billingInterval}</h4>
+                    <h4 className="font-medium text-lg md:text-xl">{subscriptionUser?.billingInterval}</h4>
                 </div>
 
 
                 <div className="flex flex-col gap-3 items-center">
                     <p className="text-muted-foreground">End Date</p>
-                    <h4 className="font-medium text-xl">{subscriptionUser?.currentPeriodEnd?.slice(0,10)}</h4>
+                    <h4 className="font-medium text-lg md:text-xl">{subscriptionUser?.currentPeriodEnd?.slice(0,10)}</h4>
                 </div>
 
                 <div className="flex flex-col gap-3 items-center">
                     <p className="text-muted-foreground">total</p>
-                    <h4 className="font-medium text-xl">${pricePlan}</h4>
+                    <h4 className="font-medium text-lg md:text-xl">${pricePlan}</h4>
                 </div>
             </article>
 

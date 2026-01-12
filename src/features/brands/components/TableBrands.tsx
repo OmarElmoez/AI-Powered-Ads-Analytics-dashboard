@@ -77,6 +77,7 @@ const TableBrands = () => {
 
                 </TableBody>
             </Table>
+            
         </div>
     )
 }

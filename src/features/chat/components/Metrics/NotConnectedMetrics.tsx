@@ -17,20 +17,8 @@ const metricsFakeData = [
         title: "ROAS", value: "4.5", percentage: 12.3, isIncrease: true,
     },
     {
-        title: "Conversion Rate", value: "2.3%", percentage: 5.4, isIncrease: false,
-    },
-    {
-        title: "AOV", value: "$78.90", percentage: 8.9, isIncrease: true,
-    },
-    {
-        title: "CTR", value: "1.2%", percentage: 3.2, isIncrease: false,
-    },
-    {
-        title: "Impressions", value: "1,234,567", percentage: 4.5, isIncrease: true,
-    },
-    {
-        title: "Clicks", value: "12,345", percentage: 2.1, isIncrease: false,
-    },
+        title: "Conversion ", value: "2.3%", percentage: 5.4, isIncrease: false,
+    }
 ];
 
 const NotConnectedMetrics = () => {
