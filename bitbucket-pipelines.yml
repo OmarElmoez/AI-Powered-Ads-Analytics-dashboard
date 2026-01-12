@@ -23,38 +23,26 @@ pipelines:
             # If connection works, proceed with deployment
             - export REPO_URL="https://x-bitbucket-api-token-auth:$BITBUCKET_APP_PASSWORD@bitbucket.org/otomatika-ai/new-frontend-shadcn.git"
             - ssh -i ~/.ssh/aws_key.pem -o StrictHostKeyChecking=no $U@$IP "
-                set -e;
-                if [ ! -d new-frontend-shadcn ]; then
-                  echo \"Cloning repository...\";
-                  git clone \"$REPO_URL\";
-                  cd new-frontend-shadcn;
-                else
-                  echo \"Repository exists, pulling latest changes...\";
-                  cd new-frontend-shadcn && git pull \"$REPO_URL\" main;
-                fi;
-                
-                echo \"Checking out main branch...\";
-                git checkout main;
-                echo \"Stopping existing containers...\";
-                sudo docker-compose down || true;
-                sudo docker-compose build;
-                echo \"Starting containers...\";
-                sudo docker-compose up -d --remove-orphans;
-                echo \"Deployment completed successfully!\";
+              set -e;
+              if [ ! -d new-frontend-shadcn ]; then
+              echo \"Cloning repository...\";
+              git clone \"$REPO_URL\";
+              cd new-frontend-shadcn;
+              else
+              echo \"Repository exists, pulling latest changes...\";
+              cd new-frontend-shadcn && git pull \"$REPO_URL\" main;
+              fi;
+
+              echo \"Checking out main branch...\";
+              git checkout main;
+              echo \"Stopping existing containers...\";
+              sudo docker-compose down || true;
+              sudo docker-compose build;
+              echo \"Starting containers...\";
+              sudo docker-compose up -d --remove-orphans;
+              echo \"Deployment completed successfully!\";
               "
     dev:
-      # - step:
-      #     name: Run Playwright E2E Tests
-      #     # Use the official image so browsers are pre-installed
-      #     image: mcr.microsoft.com/playwright:v1.57.0-jammy 
-      #     caches:
-      #       - node
-      #     script:
-      #       - export DATABASE_URL=postgresql://postgres:postgres@3.19.71.245:5431/Atmk?schema=public
-      #       - npm ci
-      #       - npx playwright test
-      #     artifacts:
-      #       - playwright-report/**
       - step:
           name: Deploy via SSH with SSH Key
           script:
@@ -71,25 +59,37 @@ pipelines:
             # If connection works, proceed with deployment
             - export REPO_URL="https://x-bitbucket-api-token-auth:$BITBUCKET_APP_PASSWORD@bitbucket.org/otomatika-ai/new-frontend-shadcn.git"
             - ssh -i ~/.ssh/aws_key.pem -o StrictHostKeyChecking=no $U_DEV@$IP_DEV "
-                set -e;
-                if [ ! -d new-frontend-shadcn ]; then
-                  echo \"Cloning repository...\";
-                  git clone \"$REPO_URL\";
-                  cd new-frontend-shadcn;
-                else
-                  echo \"Repository exists, pulling latest changes...\";
-                  cd new-frontend-shadcn && git pull \"$REPO_URL\" dev;
-                fi;
-                
-                echo \"Checking out dev branch...\";
-                git checkout dev;
-                echo \"Stopping existing containers...\";
-                sudo docker-compose down || true;
-                sudo docker-compose build;
-                echo \"Starting containers...\";
-                sudo docker-compose up -d --remove-orphans;
-                echo \"Deployment completed successfully!\";
+              set -e;
+              if [ ! -d new-frontend-shadcn ]; then
+              echo \"Cloning repository...\";
+              git clone \"$REPO_URL\";
+              cd new-frontend-shadcn;
+              else
+              echo \"Repository exists, pulling latest changes...\";
+              cd new-frontend-shadcn && git pull \"$REPO_URL\" dev;
+              fi;
+
+              echo \"Checking out dev branch...\";
+              git checkout dev;
+              echo \"Stopping existing containers...\";
+              sudo docker-compose down || true;
+              sudo docker-compose build;
+              echo \"Starting containers...\";
+              sudo docker-compose up -d --remove-orphans;
+              echo \"Deployment completed successfully!\";
               "
+      - step:
+          name: Run Playwright E2E Tests
+          # Use the official image so browsers are pre-installed
+          image: mcr.microsoft.com/playwright:v1.57.0-jammy
+          caches:
+            - node
+          script:
+            - export DATABASE_URL=postgresql://postgres:postgres@3.14.87.54:5431/Atmk?schema=public
+            - npm ci
+            - npx playwright test
+          artifacts:
+            - playwright-report/**
     staging:
       - step:
           name: Deploy via SSH with SSH Key
@@ -107,22 +107,22 @@ pipelines:
             # If connection works, proceed with deployment
             - export REPO_URL="https://x-bitbucket-api-token-auth:$BITBUCKET_APP_PASSWORD@bitbucket.org/otomatika-ai/new-frontend-shadcn.git"
             - ssh -i ~/.ssh/aws_key.pem -o StrictHostKeyChecking=no $U_STAGING@$IP_STAGING "
-                set -e;
-                if [ ! -d new-frontend-shadcn ]; then
-                  echo \"Cloning repository...\";
-                  git clone \"$REPO_URL\";
-                  cd new-frontend-shadcn;
-                else
-                  echo \"Repository exists, pulling latest changes...\";
-                  cd new-frontend-shadcn && git pull \"$REPO_URL\" staging;
-                fi;
-                
-                echo \"Checking out staging branch...\";
-                git checkout staging;
-                echo \"Stopping existing containers...\";
-                sudo docker-compose down || true;
-                sudo docker-compose build;
-                echo \"Starting containers...\";
-                sudo docker-compose up -d --remove-orphans;
-                echo \"Deployment completed successfully!\";
+              set -e;
+              if [ ! -d new-frontend-shadcn ]; then
+              echo \"Cloning repository...\";
+              git clone \"$REPO_URL\";
+              cd new-frontend-shadcn;
+              else
+              echo \"Repository exists, pulling latest changes...\";
+              cd new-frontend-shadcn && git pull \"$REPO_URL\" staging;
+              fi;
+
+              echo \"Checking out staging branch...\";
+              git checkout staging;
+              echo \"Stopping existing containers...\";
+              sudo docker-compose down || true;
+              sudo docker-compose build;
+              echo \"Starting containers...\";
+              sudo docker-compose up -d --remove-orphans;
+              echo \"Deployment completed successfully!\";
               "

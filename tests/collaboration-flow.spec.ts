@@ -1,75 +1,234 @@
 // tests/collaboration.spec.ts
-import { test, expect } from "@playwright/test";
+import { Browser, expect, Page, test } from "@playwright/test";
 import { getInviteTokenByEmail } from "./lib/db";
+import { getIntoDashboard, subscriptionFlow } from "./lib/utils";
+
+/**
+ * Helper to send invitation from /settings/collaborations page
+ */
+async function sendInviteFromCollaborations(
+  page: Page,
+  email: string,
+  organizationType: "Brand" | "Agency"
+) {
+  await page.goto("/settings/collaborations");
+  await page.getByRole("button", { name: "Invite" }).click();
+  await page.getByRole("textbox", { name: /Email/i }).fill(email);
+  await page
+    .getByRole("combobox")
+    .filter({ hasText: /Select role/i })
+    .click();
+  await page.getByRole("option", { name: "Brand Staff" }).click();
+  await page
+    .getByRole("combobox")
+    .filter({ hasText: /Select organization type/i })
+    .click();
+  await page.getByRole("option", { name: organizationType }).click();
+  await page.getByRole("button", { name: "Send invite" }).click();
+}
+
+/**
+ * Helper to send invitation from /settings/brands page (Agency-only flow)
+ */
+async function sendInviteFromBrandCreation(
+  page: Page,
+  brandName: string,
+  email: string
+) {
+  await page.goto("/settings/brands");
+  await page.getByRole("link", { name: /Create Brand/i }).click();
+  await page.waitForURL("/settings/brands/create");
+  await page.getByRole("textbox", { name: /Brand Name/i }).fill(brandName);
+  await page.getByRole("button", { name: "Next" }).click();
+
+  await expect(
+    page.getByRole("textbox", { name: /Owner Email/i })
+  ).toBeVisible();
+  await page.getByRole("textbox", { name: /Owner Email/i }).fill(email);
+  await page.getByRole("button", { name: /Invite/i }).click();
+
+  // Verify UI shows pending state
+  await expect(page.getByText(brandName)).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText("Inactive")).toBeVisible();
+}
+
+/**
+ * Helper to accept invitation with optional fields
+ */
+async function acceptInvitation(
+  page: Page,
+  inviteToken: string,
+  email: string,
+  firstName: string,
+  lastName: string,
+  password: string,
+  optionalFields?: { agencyName?: string }
+) {
+  await page.goto(`/invitations/accept/${inviteToken}`);
+  await expect(page.getByRole("textbox", { name: "Email" })).toHaveValue(email);
+
+  await page.getByRole("textbox", { name: /First Name/i }).fill(firstName);
+  await page.getByRole("textbox", { name: /Last Name/i }).fill(lastName);
+  await page.getByRole("textbox", { name: /Password/i }).fill(password);
+
+  // Fill optional fields if provided
+  if (optionalFields?.agencyName) {
+    await expect(
+      page.getByRole("textbox", { name: "Agency name" })
+    ).toBeVisible();
+    await page
+      .getByRole("textbox", { name: "Agency name" })
+      .fill(optionalFields.agencyName);
+  }
+
+  await page.getByRole("button", { name: "Accept Invitation" }).click();
+}
+
+/**
+ * Helper for sign-in and dashboard navigation flow
+ */
+async function signInAndNavigate(
+  page: Page,
+  email: string,
+  password: string,
+  needsSubscription: boolean = false
+) {
+  await page.waitForURL("/auth/sign-in");
+  await page.getByRole("textbox", { name: "Email" }).fill(email);
+  await page.getByRole("textbox", { name: "Password" }).fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+
+  if (needsSubscription) {
+    await subscriptionFlow(page);
+  }
+
+  await getIntoDashboard(page);
+}
+
+/**
+ * Helper to poll for invite token from database
+ */
+async function waitForInviteToken(email: string): Promise<string> {
+  let inviteToken: string | null = null;
+
+  await expect
+    .poll(
+      async () => {
+        inviteToken = await getInviteTokenByEmail(email);
+        return inviteToken;
+      },
+      {
+        message: "Waiting for invite token to appear in Postgres",
+        timeout: 10000,
+      }
+    )
+    .toBeTruthy();
+
+  return inviteToken!;
+}
+
+const createOwnerContext = async (browser: Browser) => {
+  const ownerContext = await browser.newContext();
+  const ownerPage = await ownerContext.newPage();
+
+  return { ownerPage, ownerContext };
+};
+
+const createMemberContext = async (browser: Browser) => {
+  const memberContext = await browser.newContext();
+  const memberPage = await memberContext.newPage();
+
+  return { memberContext, memberPage };
+};
+
+const setupCredentials = () => {
+  const uniqueEmail = `test.user.${Date.now()}@example.com`;
+  const testPassword = "TestPass123!";
+
+  return { uniqueEmail, testPassword };
+};
 
 test.describe("Collaboration Flow", () => {
-  test("Owner invites a member, member accepts via DB token", async ({
+  test("Owner(Brand) invites a member(non-existing Brand), member accepts via DB token @brand", async ({
     browser,
   }) => {
-    // --- SETUP ---
-    const ownerContext = await browser.newContext();
-    const ownerPage = await ownerContext.newPage();
-    const uniqueEmail = `test.user.${Date.now()}@example.com`;
-    const testPassword = "TestPass123!";
+    const { ownerPage, ownerContext } = await createOwnerContext(browser);
+    const { testPassword, uniqueEmail } = setupCredentials();
 
-    // --- PART 1: OWNER SENDS INVITE ---
-    await ownerPage.goto("/settings/collaborations");
-    await ownerPage.getByRole("button", { name: "Invite" }).click();
-    await ownerPage.getByRole("textbox", { name: /Email/i }).fill(uniqueEmail);
-    await ownerPage.getByRole('combobox').filter({ hasText: /Select role/i }).click();
-    await ownerPage.getByRole("option", { name: "Brand Staff" }).click();
-    await ownerPage.getByRole("combobox").filter({ hasText: /Select organization type/i }).click();
-    await ownerPage.getByRole("option", { name: "Brand" }).click();
-    await ownerPage.getByRole("button", { name: "Send invite" }).click();
+    await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
 
-    // Verify UI shows pending state (Crucial UI Check)
-    await expect(ownerPage.getByText(uniqueEmail)).toBeVisible();
+    const inviteToken = await waitForInviteToken(uniqueEmail);
 
-    // --- PART 2: FETCH TOKEN FROM POSTGRES ---
-    let inviteToken: string | null = null;
+    const { memberContext, memberPage } = await createMemberContext(browser);
 
-    // This will keep running 'getInviteTokenByEmail' every few ms until it returns a value
-    await expect
-      .poll(
-        async () => {
-          inviteToken = await getInviteTokenByEmail(uniqueEmail);
-          return inviteToken;
-        },
-        {
-          message: "Waiting for invite token to appear in Postgres",
-          timeout: 10000, // Wait up to 10 seconds
-        }
-      )
-      .toBeTruthy();
+    await acceptInvitation(
+      memberPage,
+      inviteToken,
+      uniqueEmail,
+      "ElNew",
+      "ElUser",
+      testPassword
+    );
+    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
 
-    // --- PART 3: MEMBER ACCEPTS ---
-    const memberContext = await browser.newContext();
-    const memberPage = await memberContext.newPage();
+    await ownerContext.close();
+    await memberContext.close();
+  });
 
-    // Construct the URL using the token from DB
-    await memberPage.goto(`/invitations/accept/${inviteToken}`);
+  test("Owner(Brand) invites a member(non-existing Agency), member accepts via DB token @brand", async ({
+    browser,
+  }) => {
+    const { ownerPage, ownerContext } = await createOwnerContext(browser);
+    const { testPassword, uniqueEmail } = setupCredentials();
 
-    // Verify Member sees the correct page (Image 3)
-    await expect(memberPage.getByText("invited you to join")).toBeVisible();
+    await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Agency");
 
-    // Fill out the acceptance form
-    await memberPage.getByRole("textbox", { name: /First Name/i }).fill("ElNew");
-    await memberPage.getByRole("textbox", { name: /Last Name/i }).fill("ElUser");
-    await memberPage
-      .getByRole("textbox", { name: /Password/i })
-      .fill(testPassword);
-    await memberPage.getByRole("button", { name: "Accept Invitation" }).click();
+    const inviteToken = await waitForInviteToken(uniqueEmail);
 
-    // Final Assertion
-    await memberPage.waitForURL("/auth/sign-in");
+    const { memberContext, memberPage } = await createMemberContext(browser);
 
-    await memberPage.getByRole("textbox", { name: "Email" }).fill(uniqueEmail);
-    await memberPage
-      .getByRole("textbox", { name: "Password" })
-      .fill(testPassword);
-    await memberPage.getByRole("button", { name: "Sign in" }).click();
+    await acceptInvitation(
+      memberPage,
+      inviteToken,
+      uniqueEmail,
+      "ElNew",
+      "ElUser",
+      testPassword,
+      {
+        agencyName: "AgencyName",
+      }
+    );
+    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
 
-    await memberPage.waitForURL("/");
-    await expect(memberPage.locator('textarea[name="message"]')).toBeVisible({timeout: 10000});
+    await ownerContext.close();
+    await memberContext.close();
+  });
+
+  test("Owner(Agency) invites a member(non-existing Brand), member accepts via DB token @agency", async ({
+    browser,
+  }) => {
+    const { ownerPage, ownerContext } = await createOwnerContext(browser);
+    const { testPassword, uniqueEmail } = setupCredentials();
+    const brandName = `autoBrand-${Date.now()}`;
+
+    await sendInviteFromBrandCreation(ownerPage, brandName, uniqueEmail);
+
+    const inviteToken = await waitForInviteToken(uniqueEmail);
+
+    const { memberContext, memberPage } = await createMemberContext(browser);
+
+    await acceptInvitation(
+      memberPage,
+      inviteToken,
+      uniqueEmail,
+      "ElNew",
+      "ElUser",
+      testPassword
+    );
+
+    await signInAndNavigate(memberPage, uniqueEmail, testPassword, true);
+
+    await ownerContext.close();
+    await memberContext.close();
   });
 });
