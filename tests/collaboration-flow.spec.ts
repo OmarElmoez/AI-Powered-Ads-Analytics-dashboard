@@ -95,6 +95,7 @@ async function signInAndNavigate(
   needsSubscription: boolean = false
 ) {
   await page.goto("/auth/sign-in");
+  await expect(page.getByRole("textbox", { name: "Email" })).toBeVisible();
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("textbox", { name: "Password" }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
