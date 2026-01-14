@@ -94,7 +94,7 @@ async function signInAndNavigate(
   password: string,
   needsSubscription: boolean = false
 ) {
-  await page.waitForURL("/auth/sign-in");
+  await page.goto("/auth/sign-in");
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("textbox", { name: "Password" }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
@@ -128,19 +128,12 @@ async function waitForInviteToken(email: string): Promise<string> {
   return inviteToken!;
 }
 
-const createOwnerContext = async (browser: Browser) => {
-  const ownerContext = await browser.newContext();
-  const ownerPage = await ownerContext.newPage();
+const createContext = async (browser: Browser) => {
+  const context = await browser.newContext();
+  const contextPage = await context.newPage();
 
-  return { ownerPage, ownerContext };
-};
-
-const createMemberContext = async (browser: Browser) => {
-  const memberContext = await browser.newContext();
-  const memberPage = await memberContext.newPage();
-
-  return { memberContext, memberPage };
-};
+  return {context, contextPage};
+}
 
 const setupCredentials = () => {
   const uniqueEmail = `test.user.${Date.now()}@example.com`;
@@ -153,14 +146,14 @@ test.describe("Collaboration Flow", () => {
   test("Owner(Brand) invites a member(non-existing Brand), member accepts via DB token @brand", async ({
     browser,
   }) => {
-    const { ownerPage, ownerContext } = await createOwnerContext(browser);
+    const {contextPage: ownerPage, context: ownerContext} = await createContext(browser);
     const { testPassword, uniqueEmail } = setupCredentials();
 
     await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
 
     const inviteToken = await waitForInviteToken(uniqueEmail);
 
-    const { memberContext, memberPage } = await createMemberContext(browser);
+    const {contextPage: memberPage, context: memberContext} = await createContext(browser);
 
     await acceptInvitation(
       memberPage,
@@ -170,23 +163,26 @@ test.describe("Collaboration Flow", () => {
       "ElUser",
       testPassword
     );
-    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
+
+    const {contextPage: newPage, context: newContext} = await createContext(browser);
+    await signInAndNavigate(newPage, uniqueEmail, testPassword);
 
     await ownerContext.close();
     await memberContext.close();
+    await newContext.close();
   });
 
   test("Owner(Brand) invites a member(non-existing Agency), member accepts via DB token @brand", async ({
     browser,
   }) => {
-    const { ownerPage, ownerContext } = await createOwnerContext(browser);
+    const {contextPage: ownerPage, context: ownerContext} = await createContext(browser);
     const { testPassword, uniqueEmail } = setupCredentials();
 
     await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Agency");
 
     const inviteToken = await waitForInviteToken(uniqueEmail);
 
-    const { memberContext, memberPage } = await createMemberContext(browser);
+    const {contextPage: memberPage, context: memberContext} = await createContext(browser);
 
     await acceptInvitation(
       memberPage,
@@ -199,16 +195,19 @@ test.describe("Collaboration Flow", () => {
         agencyName: "AgencyName",
       }
     );
-    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
+
+    const {contextPage: newPage, context: newContext} = await createContext(browser);
+    await signInAndNavigate(newPage, uniqueEmail, testPassword);
 
     await ownerContext.close();
     await memberContext.close();
+    await newContext.close();
   });
 
   test("Owner(Agency) invites a member(non-existing Brand), member accepts via DB token @agency", async ({
     browser,
   }) => {
-    const { ownerPage, ownerContext } = await createOwnerContext(browser);
+    const {contextPage: ownerPage, context: ownerContext} = await createContext(browser);
     const { testPassword, uniqueEmail } = setupCredentials();
     const brandName = `autoBrand-${Date.now()}`;
 
@@ -216,7 +215,7 @@ test.describe("Collaboration Flow", () => {
 
     const inviteToken = await waitForInviteToken(uniqueEmail);
 
-    const { memberContext, memberPage } = await createMemberContext(browser);
+    const {contextPage: memberPage, context: memberContext} = await createContext(browser);
 
     await acceptInvitation(
       memberPage,
@@ -227,10 +226,13 @@ test.describe("Collaboration Flow", () => {
       testPassword
     );
 
-    await signInAndNavigate(memberPage, uniqueEmail, testPassword, true);
+    const {contextPage: newPage, context: newContext} = await createContext(browser);
+
+    await signInAndNavigate(newPage, uniqueEmail, testPassword, true);
 
     await ownerContext.close();
     await memberContext.close();
+    await newContext.close();
   });
 
   // test("Owner(Agency) invites a member(existing Brand) @agency", async ({
