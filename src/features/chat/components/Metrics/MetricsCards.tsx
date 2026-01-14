@@ -143,7 +143,7 @@ const MetricsCards = () => {
                 </p>
 
                 <p>
-                  <span className="text-lg">Summary : </span>
+                  <span className="text-lg">Summary :  </span>
                   <span>{item?.summary}</span>
                 </p>
 
