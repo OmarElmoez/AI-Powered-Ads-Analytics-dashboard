@@ -10,13 +10,13 @@ export const test = base.extend<MyFixtures>({
   optimizeAssets: [
     async ({ page }, use) => {
       // OPTIONAL: Only block assets on CI (so you still see images locally)
-      if (process.env.CI) {
+      // if (process.env.CI) {
         // Abort requests for images, fonts, and media using regex pattern
         await page.route(
           /\.(png|jpg|jpeg|svg|webp|gif|woff|woff2|mp4)$/i,
           (route) => route.abort()
         );
-      }
+      // }
 
       // Pass control back to the actual test
       await use();

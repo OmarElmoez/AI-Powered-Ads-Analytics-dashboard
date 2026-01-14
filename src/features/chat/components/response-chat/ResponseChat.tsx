@@ -21,7 +21,7 @@ const ResponseChat = () => {
   const { user } = useAuthStore();
 
   const { conversition, isLoadingConversition, isErrorConversition, errorConversition, refetchConversition } = useGetConversitions();
-
+  
   useEffect(() => {
     if (!conversition?.messages || isLoadingConversition) return;
     const result: TMessages[] = [];
@@ -71,7 +71,6 @@ const ResponseChat = () => {
 
 
 
-
   if (isLoadingConversition)
     return (
       <div className="flex flex-col gap-4 min-h-[80vh]  pt-6 w-full  overflow-y-auto pb-56">
@@ -87,7 +86,7 @@ const ResponseChat = () => {
         <div key={item.id}>
 
           <Message from="user">
-            <Avatar className="h-8 w-8 rounded-full">
+            <Avatar className="h-10 w-10 rounded-full">
 
               <AvatarImage src={user?.image} alt={user?.firstName} />
               <AvatarFallback className="rounded-full">{getInitials(user?.firstName,
