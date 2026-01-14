@@ -79,7 +79,7 @@ const MetricsCards = () => {
   return (
     <section className={cn(chatId && "flex items-center  flex-col")}>
       <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
-        chatId && "  w-fit z-50 mb-4",
+        chatId && "  w-fit xl:max-w-4xl z-50 mb-4",
         chatId && isFixed && show && "fixed",
         classTranslateMetricsCards(),
       )}>
@@ -96,15 +96,31 @@ const MetricsCards = () => {
 
               <TooltipTrigger asChild>
                 <Card
-                  className={cn("cursor-pointer py-3", chatId && "py-2! pr-3", metricDataOpen === item?.metric && "border border-muted-foreground")}
+                  className={cn(
+                    "cursor-pointer py-3",
+                    chatId && "py-2!",
+                    metricDataOpen === item?.metric && "border border-muted-foreground"
+                  )}
                   onClick={() => setMetricDataOpen(item?.metric)}
                 >
-                  <CardHeader className={cn("flex flex-row items-center justify-between space-y-0 pb-2 px-4 md:px-6")}>
+                  <CardHeader className={cn(
+                    "flex flex-row items-center justify-between space-y-0 pb-2",
+                    chatId ? "px-4" : "px-4 md:px-6")}>
                     <CardTitle className="text-xs md:text-sm font-medium truncate ">{item?.display_name || ""}</CardTitle>
 
                   </CardHeader>
-                  <CardContent className={cn("flex items-center justify-between -mt-7 px-4 md:px-6")}>
-                    <div className={cn("text-xs sm:text-md md:text-xl font-bold", chatId && "text-lg")}>{item?.value?.toFixed(2) || ""}</div>
+                  <CardContent className={cn(
+                    "flex items-center justify-between gap-2 -mt-7",
+                    chatId ? "px-4 " : "px-4 md:px-6"
+                  )}>
+                    <div className={cn(
+                      "text-xs sm:text-md font-bold truncate",
+                      chatId ? "md:text-[16px]" : "md:text-xl"
+                    )}>
+                      {item?.value?.toFixed(2) || ""}
+                      <span className="text-xs text-muted-foreground ml-px">{item?.unit}</span>
+                    </div>
+
                     <div className="flex gap-1 sm:gap-2 items-center">
                       {isIncrease ?
                         <TrendingUpIcon className="w-3 h-3 sm:h-4 sm:w-4 text-green-500" /> :
@@ -120,6 +136,7 @@ const MetricsCards = () => {
                 </Card>
               </TooltipTrigger>
               <TooltipContent>
+
                 <p>
                   <span className="text-lg">Stands for : </span>
                   <span>{item?.stands_for}</span>
@@ -129,6 +146,13 @@ const MetricsCards = () => {
                   <span className="text-lg">Summary : </span>
                   <span>{item?.summary}</span>
                 </p>
+
+                <p>
+                  <span className="text-lg">Value : </span>
+                  <span>{item?.value?.toFixed(2)}</span>
+                  <span className="text-xs">{item?.unit}</span>
+                </p>
+                
               </TooltipContent>
             </Tooltip>
           )
@@ -137,8 +161,8 @@ const MetricsCards = () => {
 
 
         {chatId &&
-          <div className="mt-0.5 col-span-full text-center">
-            <Button variant={"ghost"} onClick={() => setExpandMatrics(!expandMatrics)}>
+          <div className="mt-0.5 mb-4 sm:mb-0 col-span-full text-center">
+            <Button className="hover:bg-transparent dark:hover:bg-transparent" variant={"ghost"} onClick={() => setExpandMatrics(!expandMatrics)}>
               {
                 expandMatrics ? <ChevronUp /> : <ChevronDown />
               }

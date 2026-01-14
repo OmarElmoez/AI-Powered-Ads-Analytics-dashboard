@@ -8,7 +8,7 @@ export const aiModelsListSchema = z.array(aiModelSchema);
 
 export const chatHistorySchema = z.object({
     threadId: z.string(),
-    label: z.string()
+    label: z.string().nullable()
 });
 
 export const chatHistoryListSchema = z.array(chatHistorySchema);
