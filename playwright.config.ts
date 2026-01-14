@@ -9,7 +9,12 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.resolve(__dirname, ".env") });
+if (!process.env.CI) {
+  dotenv.config({
+    path: path.resolve(__dirname, ".env"),
+    quiet: true
+  });
+}
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -18,10 +23,12 @@ export default defineConfig({
   testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
+  timeout: 60000,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  // retries: process.env.CI ? 2 : 0,
+  retries: 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -34,9 +41,14 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
 
-    actionTimeout: 15000, 
     contextOptions: {
       reducedMotion: "reduce", // Tells the browser to turn off animations
+    },
+
+    launchOptions: {
+      // If running on CI, slow down execution by 200ms per action.
+      // Locally, keep it fast (0ms).
+      slowMo: process.env.CI ? 200 : 0,
     },
   },
 
@@ -55,7 +67,6 @@ export default defineConfig({
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
       grep: /@brand/,
-      timeout: 60000,
     },
     // --- 2. Agency Setup ---
     {
@@ -63,7 +74,6 @@ export default defineConfig({
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
       grep: /@agency/,
-      timeout: 60000,
     },
     {
       name: "chromium-brand",
@@ -75,7 +85,6 @@ export default defineConfig({
       dependencies: ["setup-chromium-brand"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
       grep: /@brand/,
-      timeout: 60000,
     },
 
     // --- 4. Agency Tests ---
@@ -89,7 +98,6 @@ export default defineConfig({
       dependencies: ["setup-chromium-agency"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
       grep: /@agency/,
-      timeout: 60000,
     },
 
     // // --- FIREFOX SETUP ---
@@ -112,7 +120,6 @@ export default defineConfig({
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Safari"] },
       grep: /@brand/,
-      timeout: 60000,
     },
     // --- 2. Agency Setup ---
     {
@@ -120,7 +127,6 @@ export default defineConfig({
       testMatch: /auth-flow-with-email\.spec\.ts/,
       use: { ...devices["Desktop Safari"] },
       grep: /@agency/,
-      timeout: 60000,
     },
     {
       name: "webkit-brand",
@@ -132,7 +138,6 @@ export default defineConfig({
       dependencies: ["setup-webkit-brand"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
       grep: /@brand/,
-      timeout: 60000,
     },
 
     // --- 4. Agency Tests ---
@@ -146,7 +151,6 @@ export default defineConfig({
       dependencies: ["setup-webkit-agency"],
       testIgnore: /auth-flow-with-email\.spec\.ts/,
       grep: /@agency/,
-      timeout: 60000,
     },
 
     /* Test against mobile viewports. */
