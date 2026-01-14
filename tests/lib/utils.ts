@@ -22,10 +22,6 @@ export async function basicSignupFlow(page: Page, userType: UserType) {
   await page.getByRole("link", { name: "Sign up" }).click();
   await expect(page).toHaveURL("/auth");
 
-  if (process.env.CI) {
-    await page.waitForTimeout(1000);
-  }
-
   // 4. Fill Sign Up Form
   await page.getByRole("textbox", { name: "First Name" }).fill("Omar");
   await page.getByRole("textbox", { name: "Last Name" }).fill("Elmoez");
@@ -126,10 +122,6 @@ const logoutAndLoginFlow = async (
 
   // Verify we are back at Sign In
   await expect(page).toHaveURL(/.*\/auth\/sign-in/);
-
-  if (process.env.CI) {
-    await page.waitForTimeout(1000);
-  }
 
   // --- PART 3: SIGN IN (Re-using credentials) ---
   await page.getByRole("textbox", { name: "Email" }).fill(email);
