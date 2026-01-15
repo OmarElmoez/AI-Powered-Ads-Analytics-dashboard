@@ -1,20 +1,15 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import BillingInfo from "../components/BillingInfo"
 import Invoices from "../components/Invoices"
-import { useQuery } from "@tanstack/react-query"
-import { getInformationBilling } from "../services"
-import { billingKeys } from "@/lib/query-keys"
-import type { TResponseBilling } from "../types"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import PlansList from "../components/PlansList"
+import { useGetInformationBilling } from "../hooks"
 
 const Billing = () => {
-  const { data, isLoading } = useQuery<TResponseBilling>({
-    queryKey: billingKeys.informationBilling(),
-    queryFn: () => getInformationBilling(),
-  });
+  const { isLoadingInformationBilling, dataInformationBilling } = useGetInformationBilling()
 
-  if (isLoading) return (
+
+  if (isLoadingInformationBilling) return (
     <LoadingSpinner />
   )
 
@@ -24,6 +19,14 @@ const Billing = () => {
       <header>
         <h1 className="text-xl lg:text-2xl font-semibold mb-4">Billing</h1>
       </header>
+      {dataInformationBilling?.subscription?.cancelAtPeriodEnd && (
+        <div className="w-full p-4 mb-3 text-sm rounded-md border text-yellow-800 bg-yellow-100 border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/30 dark:border-yellow-700">
+          Your subscription is cancelled and will expire at{" "}
+          <span className="font-semibold text-yellow-900 dark:text-yellow-200">
+            {dataInformationBilling?.subscription?.currentPeriodEnd?.slice(0, 10)}
+          </span>.
+        </div>
+      )}
       <Tabs defaultValue="your plan" className="pb-12">
         <TabsList className="flex gap-1 md:gap-5">
           <TabsTrigger value="your plan" className="text-md md:text-lg lg:text-xl px-4 cursor-pointer">Your plan</TabsTrigger>
@@ -31,11 +34,13 @@ const Billing = () => {
           <TabsTrigger value="Invoices" className="text-md md:text-lg lg:text-xl px-4 cursor-pointer">Invoices</TabsTrigger>
         </TabsList>
         <TabsContent value="your plan" >
+
           <div className="flex flex-col gap-2 mt-8 -mb-2">
             <h4 className="text-xl font-medium">Your plan</h4>
-            <p className="text-muted-foreground">Your workspace is currently on the {data?.subscription?.planType} Plan</p>
+            <p className="text-muted-foreground">Your workspace is currently on the {dataInformationBilling?.subscription?.planType} Plan</p>
           </div>
-          <Tabs defaultValue={data?.subscription?.billingInterval === 'Yearly' ? "annually" : "monthly"} className="mt-10 items-center">
+
+          <Tabs defaultValue={dataInformationBilling?.subscription?.billingInterval === 'Yearly' ? "annually" : "monthly"} className="mt-10 items-center">
             <TabsList >
               <TabsTrigger value="monthly">Monthly</TabsTrigger>
               <TabsTrigger value="annually">Annually</TabsTrigger>
@@ -50,11 +55,11 @@ const Billing = () => {
 
         </TabsContent>
         <TabsContent value="Billing Info">
-          <BillingInfo paymentMethod={data?.paymentMethod} subscriptionUser={data?.subscription} />
+          <BillingInfo paymentMethod={dataInformationBilling?.paymentMethod} subscriptionUser={dataInformationBilling?.subscription} />
         </TabsContent>
 
         <TabsContent value="Invoices">
-          <Invoices invoices={data?.invoices} />
+          <Invoices invoices={dataInformationBilling?.invoices} />
         </TabsContent>
 
       </Tabs>

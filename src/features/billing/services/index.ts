@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/axios";
-import type { TSubscriptionUser } from "../types";
+import type { TResponseBilling, TSubscriptionUser } from "../types";
 
 
 export const createCheckoutApi = async (planType: string, interval: "Monthly" | "Yearly") => {
@@ -30,7 +30,7 @@ export const getSubscriptionUser = async (): Promise<TSubscriptionUser> => {
     return res.data
 }
 
-export const getInformationBilling = async () => {
+export const getInformationBilling = async (): Promise<TResponseBilling> => {
     const res = await apiClient.get('/stripe/billing');
     return res.data
 }
