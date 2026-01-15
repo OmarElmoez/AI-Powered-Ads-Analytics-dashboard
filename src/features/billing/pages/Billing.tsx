@@ -4,21 +4,12 @@ import Invoices from "../components/Invoices"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import PlansList from "../components/PlansList"
 import { useGetInformationBilling } from "../hooks"
-import { useEffect } from "react"
-import { useQueryClient } from "@tanstack/react-query"
-import { billingKeys } from "@/lib/query-keys"
 
 const Billing = () => {
-  const queryClient = useQueryClient();
   const { isLoadingInformationBilling, dataInformationBilling } = useGetInformationBilling()
   const isCancel = dataInformationBilling && dataInformationBilling?.subscription?.cancelAtPeriodEnd ? true : false
 
 
-  useEffect(() => {
-    queryClient.invalidateQueries({
-      queryKey: billingKeys.informationBilling(),
-    })
-  }, [])
   if (isLoadingInformationBilling) return (
     <LoadingSpinner />
   )
