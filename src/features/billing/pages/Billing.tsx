@@ -7,7 +7,6 @@ import { useGetInformationBilling } from "../hooks"
 
 const Billing = () => {
   const { isLoadingInformationBilling, dataInformationBilling } = useGetInformationBilling()
-  const isCancel = dataInformationBilling && dataInformationBilling?.subscription?.cancelAtPeriodEnd ? true : false
 
 
   if (isLoadingInformationBilling) return (
@@ -20,8 +19,8 @@ const Billing = () => {
       <header>
         <h1 className="text-xl lg:text-2xl font-semibold mb-4">Billing</h1>
       </header>
-      {isCancel && (
-        <div className="w-full p-4 text-sm rounded-md border text-yellow-800 bg-yellow-100 border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/30 dark:border-yellow-700">
+      {dataInformationBilling?.subscription?.cancelAtPeriodEnd && (
+        <div className="w-full p-4 mb-3 text-sm rounded-md border text-yellow-800 bg-yellow-100 border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/30 dark:border-yellow-700">
           Your subscription is cancelled and will expire at{" "}
           <span className="font-semibold text-yellow-900 dark:text-yellow-200">
             {dataInformationBilling?.subscription?.currentPeriodEnd?.slice(0, 10)}
