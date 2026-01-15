@@ -30,10 +30,6 @@ export const useGetInformationBilling = () => {
     const { data: dataInformationBilling, isLoading: isLoadingInformationBilling } = useQuery<TResponseBilling>({
         queryKey: billingKeys.informationBilling(),
         queryFn: () => getInformationBilling(),
-        staleTime: 0,
-        refetchOnWindowFocus: true,
-        refetchOnMount: true,
-
     });
 
     return { dataInformationBilling, isLoadingInformationBilling }

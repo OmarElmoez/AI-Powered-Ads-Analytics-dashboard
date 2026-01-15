@@ -4,11 +4,21 @@ import Invoices from "../components/Invoices"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import PlansList from "../components/PlansList"
 import { useGetInformationBilling } from "../hooks"
+import { useEffect } from "react"
+import { useQueryClient } from "@tanstack/react-query"
+import { billingKeys } from "@/lib/query-keys"
 
 const Billing = () => {
+  const queryClient = useQueryClient();
   const { isLoadingInformationBilling, dataInformationBilling } = useGetInformationBilling()
-  console.log(dataInformationBilling, 'datainform')
-  console.log(isLoadingInformationBilling, 'isLoadingInformationBilling')
+  const isCancel = dataInformationBilling && dataInformationBilling?.subscription?.cancelAtPeriodEnd ? true : false
+
+
+  useEffect(() => {
+    queryClient.invalidateQueries({
+      queryKey: billingKeys.informationBilling(),
+    })
+  }, [])
   if (isLoadingInformationBilling) return (
     <LoadingSpinner />
   )
@@ -19,7 +29,7 @@ const Billing = () => {
       <header>
         <h1 className="text-xl lg:text-2xl font-semibold mb-4">Billing</h1>
       </header>
-      {dataInformationBilling && dataInformationBilling?.subscription?.cancelAtPeriodEnd && (
+      {isCancel && (
         <div className="w-full p-4 text-sm rounded-md border text-yellow-800 bg-yellow-100 border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/30 dark:border-yellow-700">
           Your subscription is cancelled and will expire at{" "}
           <span className="font-semibold text-yellow-900 dark:text-yellow-200">
