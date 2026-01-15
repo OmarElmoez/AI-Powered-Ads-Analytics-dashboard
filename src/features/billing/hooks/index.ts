@@ -1,12 +1,12 @@
 import { useAuthStore } from '@/features/auth/store';
-import { authKeys } from '@/lib/query-keys';
+import { authKeys, billingKeys } from '@/lib/query-keys';
 import { useQuery } from '@tanstack/react-query';
-import { getSubscriptionUser } from '../services';
-import type { TSubscriptionUser } from '../types';
+import { getInformationBilling, getSubscriptionUser } from '../services';
+import type { TResponseBilling, TSubscriptionUser } from '../types';
 
 
 export const useSubscription = () => {
-    const { isLoggin , user } = useAuthStore();
+    const { isLoggin, user } = useAuthStore();
     const { data: subscriptionUser, isError: isErrorSubscription, isLoading: isLoadingSubscription } = useQuery<TSubscriptionUser>({
         queryKey: authKeys.currentSubscription(),
         queryFn: () => getSubscriptionUser(),
@@ -24,3 +24,13 @@ export const useSubscription = () => {
     return { subscriptionUser, isErrorSubscription, isLoadingSubscription }
 };
 
+
+
+export const useGetInformationBilling = () => {
+    const { data: dataInformationBilling, isLoading: isLoadingInformationBilling } = useQuery<TResponseBilling>({
+        queryKey: billingKeys.informationBilling(),
+        queryFn: () => getInformationBilling(),
+    });
+
+    return { dataInformationBilling, isLoadingInformationBilling }
+};

@@ -44,7 +44,8 @@ export type TSubscriptionUser = {
     currentPeriodEnd: string,
     trialEndDate: string,
     trialDaysRemaining: number,
-    createdAt: string
+    createdAt: string,
+    cancelAtPeriodEnd: boolean
 }
 
 export type TInvoice = {

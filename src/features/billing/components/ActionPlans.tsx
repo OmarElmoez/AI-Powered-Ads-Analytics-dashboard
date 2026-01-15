@@ -38,14 +38,20 @@ const ActionPlans = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode 
     });
   }
 
-  const Text = checkoutMutation?.isPending ? "Loading ..." : !subscriptionUser ? "Start Free Trial" : subscriptionUser && subscriptionUser?.status === "Canceled" ? "Subscribe" : null
+  const Text = () => {
+    if (checkoutMutation?.isPending) return "Loading...";
+    if (!subscriptionUser) return "Start Free Trial";
+    if (subscriptionUser && subscriptionUser?.status === "Canceled") return "Subscribe";
+    return null;
+  }
+
   return (
     <Button
       className={cn("w-full h-[50px]  cursor-pointer")}
       onClick={handleCheckout}
-      disabled={checkoutMutation?.isPending || !Text}
+      disabled={checkoutMutation?.isPending || !Text()}
     >
-      {Text}
+      {Text()}
     </Button>
   )
 }
