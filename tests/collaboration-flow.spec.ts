@@ -107,6 +107,7 @@ async function acceptInvitation(
   }
 
   await page.getByRole("button", { name: "Accept Invitation" }).click();
+  await page.waitForURL("/auth/sign-in")
 }
 
 /**
@@ -118,7 +119,6 @@ async function signInAndNavigate(
   password: string,
   needsSubscription: boolean = false,
 ) {
-  await page.goto("/auth/sign-in");
   const emailInput = page.getByRole("textbox", { name: "Email" });
   await expect(emailInput).toBeVisible({ timeout: 10000 });
   await expect(emailInput).toBeEnabled();
@@ -196,13 +196,10 @@ test.describe("Collaboration Flow", () => {
       testPassword,
     );
 
-    const { contextPage: newPage, context: newContext } =
-      await createContext(browser);
-    await signInAndNavigate(newPage, uniqueEmail, testPassword);
+    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
 
     await ownerContext.close();
     await memberContext.close();
-    await newContext.close();
   });
 
   test("Owner(Brand) invites a member(non-existing Agency), member accepts via DB token @brand", async ({
@@ -231,13 +228,10 @@ test.describe("Collaboration Flow", () => {
       },
     );
 
-    const { contextPage: newPage, context: newContext } =
-      await createContext(browser);
-    await signInAndNavigate(newPage, uniqueEmail, testPassword);
+    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
 
     await ownerContext.close();
     await memberContext.close();
-    await newContext.close();
   });
 
   test("Owner(Agency) invites a member(non-existing Brand), member accepts via DB token @agency", async ({
@@ -264,14 +258,10 @@ test.describe("Collaboration Flow", () => {
       testPassword,
     );
 
-    const { contextPage: newPage, context: newContext } =
-      await createContext(browser);
-
-    await signInAndNavigate(newPage, uniqueEmail, testPassword, true);
+    await signInAndNavigate(memberPage, uniqueEmail, testPassword, true);
 
     await ownerContext.close();
     await memberContext.close();
-    await newContext.close();
   });
 
   test.describe("Invite existing Brand", async () => {
