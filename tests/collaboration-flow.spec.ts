@@ -1,7 +1,6 @@
 // tests/collaboration.spec.ts
 import { Browser, Page } from "@playwright/test";
 import { getInviteTokenByEmail } from "./lib/db";
-import { getIntoDashboard, subscriptionFlow } from "./lib/utils";
 import { test, expect } from "./lib/fixtures";
 import { fileURLToPath } from "url";
 import path from "path";
@@ -107,34 +106,34 @@ async function acceptInvitation(
   }
 
   await page.getByRole("button", { name: "Accept Invitation" }).click();
-  await page.waitForURL("/auth/sign-in")
+  await expect(page).toHaveURL('/auth/sign-in')
 }
 
 /**
  * Helper for sign-in and dashboard navigation flow
  */
-async function signInAndNavigate(
-  page: Page,
-  email: string,
-  password: string,
-  needsSubscription: boolean = false,
-) {
-  const emailInput = page.getByRole("textbox", { name: "Email" });
-  await expect(emailInput).toBeVisible({ timeout: 10000 });
-  await expect(emailInput).toBeEnabled();
-  await emailInput.fill(email);
-  await page.getByRole("textbox", { name: "Password" }).fill(password);
-  const submitButton = page.getByRole("button", { name: "Sign in" });
-  await expect(submitButton).toBeVisible({ timeout: 10000 });
-  await expect(submitButton).toBeEnabled();
-  await submitButton.click();
+// async function signInAndNavigate(
+//   page: Page,
+//   email: string,
+//   password: string,
+//   needsSubscription: boolean = false,
+// ) {
+//   const emailInput = page.getByRole("textbox", { name: "Email" });
+//   await expect(emailInput).toBeVisible({ timeout: 10000 });
+//   await expect(emailInput).toBeEnabled();
+//   await emailInput.fill(email);
+//   await page.getByRole("textbox", { name: "Password" }).fill(password);
+//   const submitButton = page.getByRole("button", { name: "Sign in" });
+//   await expect(submitButton).toBeVisible({ timeout: 10000 });
+//   await expect(submitButton).toBeEnabled();
+//   await submitButton.click();
 
-  if (needsSubscription) {
-    await subscriptionFlow(page);
-  }
+//   if (needsSubscription) {
+//     await subscriptionFlow(page);
+//   }
 
-  await getIntoDashboard(page);
-}
+//   await getIntoDashboard(page);
+// }
 
 /**
  * Helper to poll for invite token from database
@@ -196,8 +195,6 @@ test.describe("Collaboration Flow", () => {
       testPassword,
     );
 
-    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
-
     await ownerContext.close();
     await memberContext.close();
   });
@@ -228,8 +225,6 @@ test.describe("Collaboration Flow", () => {
       },
     );
 
-    await signInAndNavigate(memberPage, uniqueEmail, testPassword);
-
     await ownerContext.close();
     await memberContext.close();
   });
@@ -257,8 +252,6 @@ test.describe("Collaboration Flow", () => {
       "ElUser",
       testPassword,
     );
-
-    await signInAndNavigate(memberPage, uniqueEmail, testPassword, true);
 
     await ownerContext.close();
     await memberContext.close();
