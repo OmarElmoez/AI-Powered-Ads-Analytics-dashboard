@@ -146,12 +146,12 @@ async function waitForInviteToken(email: string): Promise<string> {
     .poll(
       async () => {
         inviteToken = await getInviteTokenByEmail(email);
+        console.log(`[CI DEBUG] Polling DB for ${email}. Found: ${inviteToken}`);
         return inviteToken;
       },
       {
         message: "Waiting for invite token to appear in Postgres",
-        timeout: 60000, 
-        intervals: [1000, 2000, 5000],
+        timeout: 30000, 
       },
     )
     .toBeTruthy();
