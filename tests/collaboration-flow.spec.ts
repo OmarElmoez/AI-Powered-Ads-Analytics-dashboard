@@ -146,7 +146,6 @@ async function waitForInviteToken(email: string): Promise<string> {
     .poll(
       async () => {
         inviteToken = await getInviteTokenByEmail(email);
-        console.log(`[CI DEBUG] Polling DB for ${email}. Found: ${inviteToken}`);
         return inviteToken;
       },
       {
