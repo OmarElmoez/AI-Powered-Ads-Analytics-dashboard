@@ -43,20 +43,14 @@ const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMod
             : !currentPlan
                 ? "Upgrade"
                 : subscriptionUser?.cancelAtPeriodEnd
-                    ? "Current Plan"
-                    : "Cancel";
-
-
-    const isDisabled =
-        checkoutUpgrateMutation.isPending ||
-        (currentPlan && subscriptionUser?.cancelAtPeriodEnd);
-
+                    ? "Manage Subscription"
+                    : "Cancel Subscription";
 
     return (
         <Button
-            className={cn("w-full h-[50px]  cursor-pointer", currentPlan && "bg-green-600 dark:bg-green-600 hover:bg-green-500 dark:hover:bg-green-600 font-bold")}
+            className={cn("w-full h-[50px]  cursor-pointer", currentPlan && "bg-green-500 dark:bg-green-600 hover:bg-green-600 dark:hover:bg-green-700 font-bold")}
             onClick={handleCheckout}
-            disabled={isDisabled}
+            disabled={checkoutUpgrateMutation.isPending}
         >
             {buttonText}
         </Button>
