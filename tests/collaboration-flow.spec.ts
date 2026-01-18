@@ -34,6 +34,7 @@ async function sendInviteFromCollaborations(
     .click();
   await page.getByRole("option", { name: organizationType }).click();
   await page.getByRole("button", { name: "Send invite" }).click();
+  await expect(page.getByText('Invite Member Successfully!')).toBeVisible();
 
   if (expectError) {
     await expect(
