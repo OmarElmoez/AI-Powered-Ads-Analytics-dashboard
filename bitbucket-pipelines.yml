@@ -85,7 +85,7 @@ pipelines:
           caches:
             - node
           script:
-            - export DATABASE_URL=postgresql://postgres:postgres@3.19.71.245:5431/Atmk?schema=public
+            - export DATABASE_URL=postgresql://postgres:postgres@3.14.87.54:5431/Atmk?schema=public
             - npm ci
             - npx playwright test
           artifacts:
