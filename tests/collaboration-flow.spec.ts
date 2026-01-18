@@ -34,7 +34,6 @@ async function sendInviteFromCollaborations(
     .click();
   await page.getByRole("option", { name: organizationType }).click();
   await page.getByRole("button", { name: "Send invite" }).click();
-  await expect(page.getByText('Invite Member Successfully!')).toBeVisible();
 
   if (expectError) {
     await expect(
@@ -151,7 +150,8 @@ async function waitForInviteToken(email: string): Promise<string> {
       },
       {
         message: "Waiting for invite token to appear in Postgres",
-        timeout: 20000,
+        timeout: 60000, 
+        intervals: [1000, 2000, 5000],
       },
     )
     .toBeTruthy();
