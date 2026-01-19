@@ -27,6 +27,8 @@ const TermsOfService = lazy(() => import("@/features/auth/pages/TermsOfServices"
 const ResetPassword = lazy(() => import("@/features/auth/pages/ResetPassword.tsx"));
 const Brands = lazy(() => import("@/features/brands/pages/Brands.tsx"));
 const CreateBrand = lazy(() => import("@/features/brands/pages/CreateBrand.tsx"));
+const AgencyTeam = lazy(() => import("@/features/agency-team/pages/AgencyTeam.tsx"));
+const InvitationAgencyTeam = lazy(() => import("@/features/agency-team/pages/InvitationAgencyTeam.tsx"));
 
 const routes = createBrowserRouter([
   {
@@ -48,15 +50,18 @@ const routes = createBrowserRouter([
           {
             path: "billing",
             element:
-              <ProtectedRoutedByRole>
+              <ProtectedRoutedByRole organizationType={["Brand"]} roles={["Owner"]}>
                 <Billing />
-              </ProtectedRoutedByRole>
+              </ProtectedRoutedByRole >
 
           },
           {
             path: "collaborations",
             element:
-              <Collaboration />
+              <ProtectedRoutedByRole organizationType={["Brand"]} roles={["Owner", "Member"]}>
+                <Collaboration />
+              </ProtectedRoutedByRole>
+
           },
           {
             path: 'connections',
@@ -66,12 +71,25 @@ const routes = createBrowserRouter([
           {
             path: 'brands',
             element:
-              <Brands />
+              <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner", "Member"]}>
+                <Brands />
+              </ProtectedRoutedByRole>
+
           },
           {
             path: 'brands/create',
             element:
-              <CreateBrand />
+              <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner", "Member"]}>
+                <CreateBrand />
+              </ProtectedRoutedByRole>
+          },
+          {
+            path: 'agency-team',
+            element:
+              <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner", "Member"]}>
+                <AgencyTeam />
+              </ProtectedRoutedByRole>
+
           }
         ]
 
@@ -141,6 +159,10 @@ const routes = createBrowserRouter([
       {
         path: "invitations/accept/:token",
         element: <Invitations />
+      },
+      {
+        path: "agency/team/accept/:token",
+        element: <InvitationAgencyTeam />
       },
       {
         path: "redirect",
