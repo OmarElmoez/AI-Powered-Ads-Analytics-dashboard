@@ -36,7 +36,7 @@ async function sendInviteFromCollaborations(
 
   if (expectError) {
     await expect(
-      page.getByText(/User is already a existing member/i),
+      page.getByText(/User already belongs to a brand/i),
     ).toBeVisible();
     return;
   }
