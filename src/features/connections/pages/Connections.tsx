@@ -174,8 +174,6 @@ const Connections = () => {
   }, [brandIdConnection, isLoadingBrands])
 
 
-  const brandName = user?.organization_type === "Brand" ? user?.brand?.name : brands?.filter((item) => item?.brandId === brandIdConnection)[0]?.brand?.name
-  
   return (
     <>
       {user?.organization_type === "Agency" && <CurrentBrand />}
@@ -352,46 +350,50 @@ const Connections = () => {
       </Dialog>
 
       {/* ==================== TABLE ==================== */}
-        <Table className="mt-10 overflow-x-auto">
-          <TableHeader>
+      <Table className="mt-10 overflow-x-auto">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Platform</TableHead>
+            <TableHead>Integration name</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead></TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {loadingTable && <TableRow>
+            <TableCell colSpan={4} className="text-center">
+              <LoadingSpinner />
+            </TableCell>
+          </TableRow>}
+          {tableData?.length === 0 && !loadingTable && <TableRow>
+            <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
+          </TableRow>}
+          {!loadingTable && tableData?.map((account) => (
             <TableRow>
-              <TableHead>Platform</TableHead>
-              <TableHead>Integration name</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {loadingTable && <TableRow>
-              <TableCell colSpan={4} className="text-center">
-                <LoadingSpinner />
+              <TableCell className="font-medium">
+                <div className="flex items-center gap-2">
+                  {ICONS[account.platform as keyof typeof ICONS]}
+                  <span>{account.platform}</span>
+                </div>
               </TableCell>
-            </TableRow>}
-            {tableData?.length === 0 && !loadingTable && <TableRow>
-              <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
-            </TableRow>}
-            {!loadingTable && tableData?.map((account) => (
-              <TableRow>
-                <TableCell className="font-medium">
-                  <div className="flex items-center gap-2">
-                    {ICONS[account.platform as keyof typeof ICONS]}
-                    <span>{account.platform}</span>
-                  </div>
-                </TableCell>
-                <TableCell>{`${brandName} (${account.adAccountId})`}</TableCell>
-                <TableCell>{account.email}</TableCell>
-                <TableCell className="text-right">
-                  <Button variant="destructive" color="secondary" size="sm"
-                    onClick={() => {
-                      setSelectedAccountId(account.adAccountId)
-                      setSelectedAccountName(account.name)
-                      setOpenDisconnectDialog(true)
-                    }}>Disconnect</Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+              <TableCell>
+                {account?.name?.trim()
+                  ? `${account.name} (${account?.adAccountId?.replace(/^act_/, "")})`
+                  : account?.adAccountId?.replace(/^act_/, "")}
+              </TableCell>
+              <TableCell>{account.email}</TableCell>
+              <TableCell className="text-right">
+                <Button variant="destructive" color="secondary" size="sm"
+                  onClick={() => {
+                    setSelectedAccountId(account.adAccountId)
+                    setSelectedAccountName(account.name)
+                    setOpenDisconnectDialog(true)
+                  }}>Disconnect</Button>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </>
   )
 }

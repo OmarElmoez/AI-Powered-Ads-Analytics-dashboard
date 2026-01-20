@@ -8,7 +8,6 @@ import PasswordInput from "@/features/auth/components/PasswordInput";
 import { Input } from "@/components/ui/input";
 import { useAcceptInviteAgencyTeam, useGetTokenInvitationAgencyTeam } from "../hooks";
 import { inviteAcceptAgencyTeamSchema, type TInviteAcceptAgencyTeam } from "../schema";
-import { useEffect } from "react";
 const InvitationAgencyTeam = () => {
   const {
     dataTokenInvitationAgencyTeam,
@@ -23,16 +22,8 @@ const InvitationAgencyTeam = () => {
       firstName: "",
       lastName: "",
       password: "",
-      email: dataTokenInvitationAgencyTeam?.invitation?.email || "",
     },
   })
-
-
-  useEffect(() => {
-    if (dataTokenInvitationAgencyTeam) {
-      form.setValue("email", dataTokenInvitationAgencyTeam.invitation.email);
-    }
-  }, [dataTokenInvitationAgencyTeam]);
 
   const onSubmit = async (data: TInviteAcceptAgencyTeam) => {
     acceptInviteMutation.mutate(data);
@@ -98,13 +89,13 @@ const InvitationAgencyTeam = () => {
 
           <FieldGroup className="gap-5">
 
-                <Field  >
-                  <FieldLabel htmlFor="email">
-                    Email
-                  </FieldLabel>
-                  <Input id="email" type="email" disabled readOnly />
-                </Field>
- 
+            <Field  >
+              <FieldLabel htmlFor="email">
+                Email
+              </FieldLabel>
+              <Input id="email" type="email" disabled readOnly value={dataTokenInvitationAgencyTeam?.invitation?.email} />
+            </Field>
+
 
             <Controller
               name="firstName"
