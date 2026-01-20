@@ -2,18 +2,10 @@ import { useAuthStore } from "@/features/auth/store"
 import DialogInviteMember from "../components/DialogInviteMember"
 import TableMembers from "../components/TableMembers"
 import { useSubscription } from "@/features/billing/hooks";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 const Collaboration = () => {
     const { user } = useAuthStore();
     const { subscriptionUser } = useSubscription();
-    const navigate = useNavigate();
-    useEffect(() => {
-        if (user?.organization_type === "Agency") {
-            navigate("/");
-        }
-    }, [])
 
     return (
         <>
