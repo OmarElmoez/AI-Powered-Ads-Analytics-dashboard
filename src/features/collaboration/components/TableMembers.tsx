@@ -64,7 +64,7 @@ const TableMembers = () => {
 
             <div className="border rounded-lg overflow-hidden">
 
-                <Table className="lg:table-fixed">
+                <Table >
                     <TableHeader className=" rounded-3xl">
                         <TableRow className="divide-x divide-accent">
                             <TableHead icon={<UsersRound />} >

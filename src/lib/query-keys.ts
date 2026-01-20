@@ -44,3 +44,9 @@ export const brandsKeys = {
     all: ["brands"],
     allBrands: () => [...brandsKeys.all, 'all-brands'],
 }
+
+export const agencyTeamKeys = {
+    all: ["agency-team"],
+    allAgencies: () => [...agencyTeamKeys.all, 'all-agency-team'],
+    tokenInvitationAgencyTeam: (token: string | undefined) => [...agencyTeamKeys.all, 'data-token-invitation-agency-team', token]
+}
