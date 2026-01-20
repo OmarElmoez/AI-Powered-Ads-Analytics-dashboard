@@ -87,6 +87,7 @@ async function acceptInvitation(
   lastName: string,
   password: string,
   optionalFields?: { agencyName?: string },
+  expectError: boolean = false,
 ) {
   await page.goto(`/invitations/accept/${inviteToken}`);
   await expect(page.getByRole("textbox", { name: "Email" })).toHaveValue(email);
@@ -106,7 +107,13 @@ async function acceptInvitation(
   }
 
   await page.getByRole("button", { name: "Accept Invitation" }).click();
-  await expect(page).toHaveURL('/auth/sign-in')
+
+  if (expectError) {
+    await expect(page.getByText(/seats are full/i)).toBeVisible();
+    return;
+  }
+
+  await expect(page).toHaveURL("/auth/sign-in");
 }
 
 /**
@@ -149,7 +156,7 @@ async function waitForInviteToken(email: string): Promise<string> {
       },
       {
         message: "Waiting for invite token to appear in Postgres",
-        timeout: 30000, 
+        timeout: 30000,
       },
     )
     .toBeTruthy();
@@ -288,5 +295,88 @@ test.describe("Collaboration Flow", () => {
 
       await sendInviteFromCollaborations(ownerPage, savedEmail, "Brand", true);
     });
+  });
+
+  /**
+   * when run this test by itself, make additionalSeatsToFill = 3 and seat ${i + 2} of 4
+   * when run with all other tests, make additionalSeatsToFill = 2 and seat ${i + 2} of 3, since
+   * there will be one added with previous test
+   */
+
+  test("Verify Seat Limits: Fill seats, Verify Error, Remove Member, and Refill @brand", async ({
+    browser,
+  }) => {
+    const { contextPage: ownerPage, context: ownerContext } =
+      await createContext(browser);
+
+    const additionalSeatsToFill = 2;
+
+    for (let i = 0; i < additionalSeatsToFill; i++) {
+      await test.step(`Phase 1: Filling seat ${i + 2} of 3`, async () => {
+        const { testPassword, uniqueEmail } = setupCredentials();
+
+        await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
+        const inviteToken = await waitForInviteToken(uniqueEmail);
+
+        const { contextPage: memberPage, context: memberContext } =
+          await createContext(browser);
+
+        await acceptInvitation(
+          memberPage,
+          inviteToken,
+          uniqueEmail,
+          "ElNew",
+          "ElUser",
+          testPassword,
+        );
+
+        await memberContext.close();
+      });
+    }
+
+    await test.step("Phase 2: Attempt to add 5th user and verify error", async () => {
+      const { uniqueEmail, testPassword } = setupCredentials();
+
+      await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
+      const inviteToken = await waitForInviteToken(uniqueEmail);
+
+      const { contextPage: memberPage, context: memberContext } =
+        await createContext(browser);
+
+      await acceptInvitation(
+        memberPage,
+        inviteToken,
+        uniqueEmail,
+        "ElNew",
+        "ElUser",
+        testPassword,
+        undefined,
+        true,
+      );
+
+      await test.step("Phase 3: Remove a member", async () => {
+        await ownerPage.reload();
+
+        await ownerPage
+          .locator('[data-slot="dropdown-menu-trigger"]')
+          .nth(3)
+          .click();
+        await ownerPage.getByRole("menuitem", { name: "Delete" }).click();
+        await ownerPage.getByRole("button", { name: "Delete" }).click();
+      });
+
+      await acceptInvitation(
+        memberPage,
+        inviteToken,
+        uniqueEmail,
+        "ElNew",
+        "ElUser",
+        testPassword,
+      );
+
+      await memberContext.close();
+    });
+
+    await ownerContext.close();
   });
 });
