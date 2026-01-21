@@ -87,7 +87,6 @@ const MetricsCards = () => {
         {metrics?.data?.slice(0, chatId && !expandMatrics ? 4 : undefined).map((item) => {
           const percentageCompare = item?.comparison && item?.comparison?.value;
           const isIncrease = item?.comparison && item?.comparison?.direction === "up" ? true : false
-          const isPositive = percentageCompare && percentageCompare > 0;
 
           return (
             <Tooltip
@@ -122,13 +121,14 @@ const MetricsCards = () => {
                     </div>
 
                     <div className="flex gap-1 sm:gap-2 items-center">
-                      {isIncrease ?
-                        <TrendingUpIcon className="w-3 h-3 sm:h-4 sm:w-4 text-green-500" /> :
-                        <TrendingDown className="w-3 h-3 sm:h-4 sm:w-4 text-red-500" />
+                      {
+                        percentageCompare >= 0 ?
+                          <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
+                          <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} />
                       }
 
                       <p className="text-xs text-muted-foreground">
-                        {isPositive ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
+                        {percentageCompare > 0 ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
                       </p>
                     </div>
 
@@ -152,7 +152,7 @@ const MetricsCards = () => {
                   <span>{item?.value?.toFixed(2)}</span>
                   <span className="text-xs">{item?.unit}</span>
                 </p>
-                
+
               </TooltipContent>
             </Tooltip>
           )
