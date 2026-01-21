@@ -24,11 +24,6 @@ async function sendInviteFromCollaborations(
   await page.getByRole("textbox", { name: /Email/i }).fill(email);
   await page
     .getByRole("combobox")
-    .filter({ hasText: /Select role/i })
-    .click();
-  await page.getByRole("option", { name: "Brand Staff" }).click();
-  await page
-    .getByRole("combobox")
     .filter({ hasText: /Select organization type/i })
     .click();
   await page.getByRole("option", { name: organizationType }).click();
