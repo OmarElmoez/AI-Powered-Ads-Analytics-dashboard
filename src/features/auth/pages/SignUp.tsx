@@ -54,7 +54,7 @@ const SignUp = () => {
               )}
             />
 
-            {/* <Controller
+            <Controller
               name="lastName"
               control={form.control}
               render={({ field, fieldState }) => (
@@ -68,7 +68,7 @@ const SignUp = () => {
                   )}
                 </Field>
               )}
-            /> */}
+            />
 
             <Controller
               name="email"
