@@ -27,6 +27,7 @@ export type TMemberPendingInvitations = {
         lastName: string
     }
     role: "Owner" | "Member"
+    organizationType?: "Agency" | "Brand" | null
 }
 
 export type TMemberSeatsInvitations = {

@@ -30,7 +30,7 @@ const TableMembers = () => {
             role: member?.user?.role,
             image: member?.user?.image,
             status: "accepted",
-            organization_type: member?.user?.organization_type || "",
+            organization_type: member?.user?.organization_type || "Brand",
             isRestricted: member?.isRestricted,
         })),
         ...(collaborations?.pendingInvitations || [])?.map((member: TMemberPendingInvitations) =>
@@ -41,7 +41,7 @@ const TableMembers = () => {
             lastName: "",
             role: member?.role,
             status: "pending",
-            organization_type: "",
+            organization_type: member?.organizationType,
             isRestricted: false,
         })),
     ];
@@ -64,7 +64,7 @@ const TableMembers = () => {
 
             <div className="border rounded-lg overflow-hidden">
 
-                <Table className="lg:table-fixed">
+                <Table >
                     <TableHeader className=" rounded-3xl">
                         <TableRow className="divide-x divide-accent">
                             <TableHead icon={<UsersRound />} >
@@ -101,8 +101,16 @@ const TableMembers = () => {
                                 </TableCell>
 
                                 <TableCell className={cn(" font-medium")}>
-                                    {member?.role === "Member" ? "Brand Staff" : member?.role === "Owner" ? member?.organization_type === "Agency" ? "Agency Owner" : "Brand Owner" : ""}
-                                    {member?.role === "Owner" && member?.organization_type !== "Agency" &&
+                                    {member?.organization_type === "Agency" ?
+                                        member?.role === "Owner" ?
+                                            "Agency Owner" :
+                                            "Agency Staff" :
+                                        member?.organization_type === "Brand" ?
+                                            member?.role === "Owner" ?
+                                                "Brand Owner" :
+                                                "Brand Staff"
+                                            : ""}
+                                    {member?.role === "Owner" && member?.organization_type === "Brand" &&
                                         <>
                                             <br />
                                             <span className="text-xs text-muted-foreground">Finance (View and manage)</span>

@@ -94,7 +94,6 @@ export type TPendingTeamMemberSchema = z.infer<typeof pendingTeamMemberSchema>;
 
 
 export const inviteAcceptAgencyTeamSchema = z.object({
-    email: z.email(),
     firstName: z.string().trim().min(1, "First name is required").max(255).refine((val) => {
         const letters = val.replace(/[^\p{L}]/gu, "");
         return letters.length >= 4;

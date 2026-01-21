@@ -79,7 +79,7 @@ const routes = createBrowserRouter([
           {
             path: 'brands/create',
             element:
-              <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner", "Member"]}>
+              <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner"]}>
                 <CreateBrand />
               </ProtectedRoutedByRole>
           },
