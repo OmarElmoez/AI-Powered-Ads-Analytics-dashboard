@@ -1,8 +1,9 @@
 import { useAuthStore } from "@/features/auth/store";
-import { createBrandByagency, getBrandsForAgency } from "../services";
-import { brandsKeys } from "@/lib/query-keys";
+import { createBrandByagency, getBrandsForAgency, inviteMemberAgencyToBrands } from "../services";
+import { agencyTeamKeys, brandsKeys } from "@/lib/query-keys";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import type { TInviteMemberAgencyToBrand } from "../schema";
 
 export const useGetBrands = () => {
     const { isLoggin, user } = useAuthStore();
@@ -35,6 +36,30 @@ export const useCreateBrandByAgency = () => {
                 queryclient.invalidateQueries({
                     queryKey: brandsKeys.allBrands(),
                 });
+        },
+        meta: {
+            successMessage: "Send invite Successfully!",
+        },
+    });
+};
+
+
+
+
+
+export const useInviteMemberAgencyToBrand = () => {
+    const navigate = useNavigate();
+    const { brandId } = useParams();
+    const queryclient = useQueryClient();
+    if (!brandId) throw new Error("brandId is required");
+    return useMutation({
+        mutationFn: (data: TInviteMemberAgencyToBrand) => inviteMemberAgencyToBrands(data, brandId),
+        onSuccess: async () => {
+            await queryclient.invalidateQueries({
+                queryKey: agencyTeamKeys.allAgencies(),
+            });
+
+            navigate("/settings/brands");
         },
         meta: {
             successMessage: "Send invite Successfully!",
