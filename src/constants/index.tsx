@@ -1,4 +1,5 @@
-import { Cast, CreditCard, Handshake, Hexagon } from "lucide-react";
+import { Cast, CreditCard, Handshake } from "lucide-react";
+// import { Hexagon, UsersRound} from "lucide-react"
 
 export const LINK_SETTINGS_SIDEBAR_OWNER = [
   {
@@ -34,9 +35,14 @@ export const LINK_SETTINGS_SIDEBAR_MEMBER = [
 
 export const LINK_SETTINGS_SIDEBAR_AGENCY = [
 
-  {
-    name: "Brands",
-    to: "/settings/brands",
-    icon: <Hexagon />
-  },
+  // {
+  //   name: "Brands",
+  //   to: "/settings/brands",
+  //   icon: <Hexagon />
+  // },
+  // {
+  //   name: "Agency Team",
+  //   to: "/settings/agency-team",
+  //   icon: <UsersRound />
+  // },
 ]

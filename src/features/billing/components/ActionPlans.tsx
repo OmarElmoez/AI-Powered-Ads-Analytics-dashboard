@@ -38,14 +38,16 @@ const ActionPlans = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode 
     });
   }
 
-  const Text = checkoutMutation?.isPending ? "Loading ..." : !subscriptionUser ? "Start Free Trial" : subscriptionUser && subscriptionUser?.status === "Canceled" ? "Subscribe" : null
+
+  const buttonText = checkoutMutation?.isPending ? "Loading..." : subscriptionUser ? "Subscribe" : "Start Free Trial"
+
   return (
     <Button
       className={cn("w-full h-[50px]  cursor-pointer")}
       onClick={handleCheckout}
-      disabled={checkoutMutation?.isPending || !Text}
+      disabled={checkoutMutation?.isPending}
     >
-      {Text}
+      {buttonText}
     </Button>
   )
 }

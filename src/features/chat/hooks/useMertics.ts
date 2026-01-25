@@ -26,7 +26,7 @@ export const useMetriceChart = (metric: string | null) => {
     const { data: metricChart, isLoading } = useQuery({
         queryKey: chatKeys.metricChart(rangeFrom, rangeTo, metric),
         queryFn: ({ signal }) => getMetricChart(signal, platform, rangeFrom, rangeTo, metric),
-        enabled: !!metric
+        enabled: !!metric && !!platform
     });
     return { metricChart, isLoading }
 };

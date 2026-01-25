@@ -41,7 +41,7 @@ const ProtectedRoutedAuthRequired = ({ children, setup = false }: { children: Re
 
     }, [isPending, user, subscriptionUser, isLoadingSubscription, navigate]);
 
-    if (isPending) return <div className=" h-screen flex justify-center items-center">
+    if (isPending || isLoadingSubscription) return <div className=" h-screen flex justify-center items-center">
         <Spinner />
     </div>
 

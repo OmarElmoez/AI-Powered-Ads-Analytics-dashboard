@@ -8,3 +8,12 @@ export const setupBrandByAgencySchema = z.object({
     }),
 })
 export type TSetupBrandByAgencyValues = z.infer<typeof setupBrandByAgencySchema>
+
+
+export const InviteMemberAgencyToBrandSchema = z.object({
+    email: z.string().email({
+        message: "Invalid email address",
+    }),
+    role: z.string(),
+})
+export type TInviteMemberAgencyToBrand = z.infer<typeof InviteMemberAgencyToBrandSchema>

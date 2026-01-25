@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ProtectedRoutedAuthRequired from "./ProtectedRoutedAuthRequired";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 import ProtectedRoutedNotAuthRequired from "./ProtectedRoutedNotAuthRequired";
+// import InviteMemberToBrand from "@/features/brands/pages/InviteMemberToBrand";
 
 const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
 const Share = lazy(() => import("@/features/chat/pages/Share"));
@@ -25,8 +26,10 @@ const Redirect = lazy(() => import("@/features/auth/pages/Redirect.tsx"));
 const PrivacyPolicy = lazy(() => import("@/features/auth/pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("@/features/auth/pages/TermsOfServices"));
 const ResetPassword = lazy(() => import("@/features/auth/pages/ResetPassword.tsx"));
-const Brands = lazy(() => import("@/features/brands/pages/Brands.tsx"));
-const CreateBrand = lazy(() => import("@/features/brands/pages/CreateBrand.tsx"));
+// const Brands = lazy(() => import("@/features/brands/pages/Brands.tsx"));
+// const CreateBrand = lazy(() => import("@/features/brands/pages/CreateBrand.tsx"));
+// const AgencyTeam = lazy(() => import("@/features/agency-team/pages/AgencyTeam.tsx"));
+// const InvitationAgencyTeam = lazy(() => import("@/features/agency-team/pages/InvitationAgencyTeam.tsx"));
 
 const routes = createBrowserRouter([
   {
@@ -48,31 +51,54 @@ const routes = createBrowserRouter([
           {
             path: "billing",
             element:
-              <ProtectedRoutedByRole>
+              <ProtectedRoutedByRole organizationType={["Brand"]} roles={["Owner"]}>
                 <Billing />
-              </ProtectedRoutedByRole>
+              </ProtectedRoutedByRole >
 
           },
           {
             path: "collaborations",
             element:
-              <Collaboration />
+              <ProtectedRoutedByRole organizationType={["Brand"]} roles={["Owner", "Member"]}>
+                <Collaboration />
+              </ProtectedRoutedByRole>
+
           },
           {
             path: 'connections',
             element:
               <Connections />
           },
-          {
-            path: 'brands',
-            element:
-              <Brands />
-          },
-          {
-            path: 'brands/create',
-            element:
-              <CreateBrand />
-          }
+          // {
+          //   path: 'brands',
+          //   element:
+          //     <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner", "Member"]}>
+          //       <Brands />
+          //     </ProtectedRoutedByRole>
+
+          // },
+          // {
+          //   path: 'brands/create',
+          //   element:
+          //     <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner"]}>
+          //       <CreateBrand />
+          //     </ProtectedRoutedByRole>
+          // },
+          // {
+          //   path: 'brands/invite/:brandId',
+          //   element:
+          //     <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner"]}>
+          //       <InviteMemberToBrand />
+          //     </ProtectedRoutedByRole>
+          // },
+          // {
+          //   path: 'agency-team',
+          //   element:
+          //     <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner", "Member"]}>
+          //       <AgencyTeam />
+          //     </ProtectedRoutedByRole>
+
+          // }
         ]
 
       }
@@ -142,6 +168,10 @@ const routes = createBrowserRouter([
         path: "invitations/accept/:token",
         element: <Invitations />
       },
+      // {
+      //   path: "agency/team/accept/:token",
+      //   element: <InvitationAgencyTeam />
+      // },
       {
         path: "redirect",
         element: <Redirect />

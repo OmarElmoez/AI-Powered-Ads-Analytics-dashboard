@@ -16,7 +16,8 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
         resolver: zodResolver(inviteMemberSchema),
         defaultValues: {
             email: "",
-            role: "",
+            role: "Member",
+            organization_type: "",
         },
     })
 
@@ -62,7 +63,7 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                             )}
                         />
 
-                        <Controller
+                        {/* <Controller
                             name="role"
                             control={form.control}
                             render={({ field, fieldState }) => (
@@ -80,7 +81,7 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                     </Select>
                                 </Field>
                             )}
-                        />
+                        /> */}
 
                         <Controller
                             name="organization_type"
@@ -95,8 +96,8 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                             <SelectValue placeholder="Select organization type" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="Brand">Brand</SelectItem>
-                                            <SelectItem value="Agency">Agency</SelectItem>
+                                            <SelectItem value="Brand">Brand Staff</SelectItem>
+                                            {/* <SelectItem value="Agency">Agency Staff</SelectItem> */}
                                         </SelectContent>
                                     </Select>
                                 </Field>

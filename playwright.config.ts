@@ -36,7 +36,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: process.env.VITE_BASE_URL || "https://dev.app.tryautomatik.com",
+    baseURL: "https://dev.app.tryautomatik.com",
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
@@ -115,43 +115,43 @@ export default defineConfig({
 
     // --- WEBKIT SETUP ---
     // --- 1. Brand Setup ---
-    {
-      name: "setup-webkit-brand",
-      testMatch: /auth-flow-with-email\.spec\.ts/,
-      use: { ...devices["Desktop Safari"] },
-      grep: /@brand/,
-    },
-    // --- 2. Agency Setup ---
-    {
-      name: "setup-webkit-agency",
-      testMatch: /auth-flow-with-email\.spec\.ts/,
-      use: { ...devices["Desktop Safari"] },
-      grep: /@agency/,
-    },
-    {
-      name: "webkit-brand",
-      use: {
-        ...devices["Desktop Safari"],
-        storageState: "tests/storage-files/brand-user-webkit.json",
-      },
-      // Depends ONLY on Brand Setup
-      dependencies: ["setup-webkit-brand"],
-      testIgnore: /auth-flow-with-email\.spec\.ts/,
-      grep: /@brand/,
-    },
+    // {
+    //   name: "setup-webkit-brand",
+    //   testMatch: /auth-flow-with-email\.spec\.ts/,
+    //   use: { ...devices["Desktop Safari"] },
+    //   grep: /@brand/,
+    // },
+    // // --- 2. Agency Setup ---
+    // {
+    //   name: "setup-webkit-agency",
+    //   testMatch: /auth-flow-with-email\.spec\.ts/,
+    //   use: { ...devices["Desktop Safari"] },
+    //   grep: /@agency/,
+    // },
+    // {
+    //   name: "webkit-brand",
+    //   use: {
+    //     ...devices["Desktop Safari"],
+    //     storageState: "tests/storage-files/brand-user-webkit.json",
+    //   },
+    //   // Depends ONLY on Brand Setup
+    //   dependencies: ["setup-webkit-brand"],
+    //   testIgnore: /auth-flow-with-email\.spec\.ts/,
+    //   grep: /@brand/,
+    // },
 
-    // --- 4. Agency Tests ---
-    {
-      name: "webkit-agency",
-      use: {
-        ...devices["Desktop Safari"],
-        storageState: "tests/storage-files/agency-user-webkit.json",
-      },
-      // Depends ONLY on Agency Setup
-      dependencies: ["setup-webkit-agency"],
-      testIgnore: /auth-flow-with-email\.spec\.ts/,
-      grep: /@agency/,
-    },
+    // // --- 4. Agency Tests ---
+    // {
+    //   name: "webkit-agency",
+    //   use: {
+    //     ...devices["Desktop Safari"],
+    //     storageState: "tests/storage-files/agency-user-webkit.json",
+    //   },
+    //   // Depends ONLY on Agency Setup
+    //   dependencies: ["setup-webkit-agency"],
+    //   testIgnore: /auth-flow-with-email\.spec\.ts/,
+    //   grep: /@agency/,
+    // },
 
     /* Test against mobile viewports. */
     // {

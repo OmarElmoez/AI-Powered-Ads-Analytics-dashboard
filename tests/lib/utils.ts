@@ -1,7 +1,14 @@
 import { expect, Page, TestInfo } from "@playwright/test";
 import { randomUUID } from "crypto";
+import path from "path";
+import fs from 'fs';
+import { fileURLToPath } from "url";
 
 type UserType = "brand" | "agency";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DATA_PATH = path.join(__dirname, '..', 'storage-files', 'brandData.json');
 
 /**
  * Helper function to complete sign-up flow
@@ -175,8 +182,7 @@ export const brandAuthFlow = async (page: Page, testInfo: TestInfo) => {
   await getIntoDashboard(page);
 
   await saveStorage(page, testInfo, "brand");
-
-  return { email };
+  fs.writeFileSync(DATA_PATH, JSON.stringify({ email, password }, null, 2));
 };
 
 export const agencyAuthFlow = async (page: Page, testInfo: TestInfo) => {
