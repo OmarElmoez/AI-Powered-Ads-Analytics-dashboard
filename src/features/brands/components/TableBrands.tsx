@@ -7,11 +7,13 @@ import { cn } from "@/lib/utils"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { useBrandStore } from "../store"
+import { useAuthStore } from "@/features/auth/store"
 
 
 const TableBrands = () => {
 
     const { brands, isErrorBrands, errorBrands, refetchBrands, isLoadingBrands } = useGetBrands();
+    const { user } = useAuthStore()
     const setSelectBrandForConnection = useBrandStore((state) => state?.setSelectBrandForConnection);
     if (isLoadingBrands) return <SkeletonTable column={3} row={3} />
     if (isErrorBrands) return <FaildLoadData refetch={refetchBrands} text={errorBrands?.message} />
@@ -55,13 +57,27 @@ const TableBrands = () => {
 
                             </TableCell>
 
-                            <TableCell>
+                            <TableCell className="flex gap-3">
                                 {brand?.status === "Active" ?
                                     <Link to={`/settings/connections`} onClick={() => setSelectBrandForConnection(brand?.brandId)}>
                                         <Button variant={"outline"}>
                                             Manage Account
                                         </Button>
                                     </Link> : "-"}
+
+                                {brand?.status === "Active" && user?.role === "Owner" ?
+                                    <Link
+                                        to={`/settings/brands/invite/${brand?.brandId}`}
+                                        onClick={() => setSelectBrandForConnection(brand?.brandId)}
+                                    >
+                                        <Button
+                                            variant={"secondary"}
+                                            className="border"
+                                        >
+                                            Invite Members
+                                        </Button>
+                                    </Link>
+                                    : ""}
 
 
                             </TableCell>
@@ -77,7 +93,7 @@ const TableBrands = () => {
 
                 </TableBody>
             </Table>
-            
+
         </div>
     )
 }

@@ -56,8 +56,9 @@ export const useGetAgencyTeam = () => {
         refetchOnMount: false,
         refetchOnReconnect: false,
     });
+    const emailsAgencyTeam = agencyTeam?.teamMembers?.map((member) => member?.email) || [];
 
-    return { agencyTeam, isErrorAgencyTeam, isLoadingAgencyTeam, errorAgencyTeam, refetchAgencyTeam }
+    return { agencyTeam, isErrorAgencyTeam, isLoadingAgencyTeam, errorAgencyTeam, refetchAgencyTeam, emailsAgencyTeam }
 };
 
 

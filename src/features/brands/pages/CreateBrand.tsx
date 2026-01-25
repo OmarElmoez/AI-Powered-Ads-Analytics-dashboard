@@ -43,7 +43,7 @@ const CreateBrand = () => {
     return (
         <>
             <header className="flex justify-between items-center">
-                <h1 className="text-2xl font-semibold mb-4">Brand Details</h1>
+                <h1 className="text-2xl font-semibold">Brand Details</h1>
                 <Button asChild size="lg">
                     <Link to="/settings/brands">Brands</Link>
                 </Button>

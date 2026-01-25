@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ProtectedRoutedAuthRequired from "./ProtectedRoutedAuthRequired";
 import ProtectedRoutedByRole from "./ProtectedRoutedByRole";
 import ProtectedRoutedNotAuthRequired from "./ProtectedRoutedNotAuthRequired";
+import InviteMemberToBrand from "@/features/brands/pages/InviteMemberToBrand";
 
 const ChatPage = lazy(() => import("@/features/chat/pages/Chat.tsx"));
 const Share = lazy(() => import("@/features/chat/pages/Share"));
@@ -81,6 +82,13 @@ const routes = createBrowserRouter([
             element:
               <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner"]}>
                 <CreateBrand />
+              </ProtectedRoutedByRole>
+          },
+          {
+            path: 'brands/invite/:brandId',
+            element:
+              <ProtectedRoutedByRole organizationType={["Agency"]} roles={["Owner"]}>
+                <InviteMemberToBrand />
               </ProtectedRoutedByRole>
           },
           {
