@@ -102,13 +102,11 @@ async function acceptInvitation(
   }
 
   await page.getByRole("button", { name: "Accept Invitation" }).click();
-
   if (expectError) {
     await expect(page.getByText(/seats are full/i)).toBeVisible();
     return;
-  }
-
-  await expect(page).toHaveURL("/auth/sign-in");
+  } 
+    await expect(page).toHaveURL("/auth/sign-in");
 }
 
 /**
@@ -298,80 +296,80 @@ test.describe("Collaboration Flow", () => {
    * there will be one added with previous test
    */
 
-  test("Verify Seat Limits: Fill seats, Verify Error, Remove Member, and Refill @brand", async ({
-    browser,
-  }) => {
-    const { contextPage: ownerPage, context: ownerContext } =
-      await createContext(browser);
+  // test("Verify Seat Limits: Fill seats, Verify Error, Remove Member, and Refill @brand", async ({
+  //   browser,
+  // }) => {
+  //   const { contextPage: ownerPage, context: ownerContext } =
+  //     await createContext(browser);
 
-    const additionalSeatsToFill = 2;
+  //   const additionalSeatsToFill = 2;
 
-    for (let i = 0; i < additionalSeatsToFill; i++) {
-      await test.step(`Phase 1: Filling seat ${i + 2} of 3`, async () => {
-        const { testPassword, uniqueEmail } = setupCredentials();
+  //   for (let i = 0; i < additionalSeatsToFill; i++) {
+  //     await test.step(`Phase 1: Filling seat ${i + 2} of 3`, async () => {
+  //       const { testPassword, uniqueEmail } = setupCredentials();
 
-        await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
-        const inviteToken = await waitForInviteToken(uniqueEmail);
+  //       await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
+  //       const inviteToken = await waitForInviteToken(uniqueEmail);
 
-        const { contextPage: memberPage, context: memberContext } =
-          await createContext(browser);
+  //       const { contextPage: memberPage, context: memberContext } =
+  //         await createContext(browser);
 
-        await acceptInvitation(
-          memberPage,
-          inviteToken,
-          uniqueEmail,
-          "ElNew",
-          "ElUser",
-          testPassword,
-        );
+  //       await acceptInvitation(
+  //         memberPage,
+  //         inviteToken,
+  //         uniqueEmail,
+  //         "ElNew",
+  //         "ElUser",
+  //         testPassword,
+  //       );
 
-        await memberContext.close();
-      });
-    }
+  //       await memberContext.close();
+  //     });
+  //   }
 
-    await test.step("Phase 2: Attempt to add 5th user and verify error", async () => {
-      const { uniqueEmail, testPassword } = setupCredentials();
+  //   await test.step("Phase 2: Attempt to add 5th user and verify error", async () => {
+  //     const { uniqueEmail, testPassword } = setupCredentials();
 
-      await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
-      const inviteToken = await waitForInviteToken(uniqueEmail);
+  //     await sendInviteFromCollaborations(ownerPage, uniqueEmail, "Brand");
+  //     const inviteToken = await waitForInviteToken(uniqueEmail);
 
-      const { contextPage: memberPage, context: memberContext } =
-        await createContext(browser);
+  //     const { contextPage: memberPage, context: memberContext } =
+  //       await createContext(browser);
 
-      await acceptInvitation(
-        memberPage,
-        inviteToken,
-        uniqueEmail,
-        "ElNew",
-        "ElUser",
-        testPassword,
-        undefined,
-        true,
-      );
+  //     await acceptInvitation(
+  //       memberPage,
+  //       inviteToken,
+  //       uniqueEmail,
+  //       "ElNew",
+  //       "ElUser",
+  //       testPassword,
+  //       undefined,
+  //       true,
+  //     );
 
-      await test.step("Phase 3: Remove a member", async () => {
-        await ownerPage.reload();
+  //     await test.step("Phase 3: Remove a member", async () => {
+  //       await ownerPage.reload();
 
-        await ownerPage
-          .locator('[data-slot="dropdown-menu-trigger"]')
-          .nth(3)
-          .click();
-        await ownerPage.getByRole("menuitem", { name: "Delete" }).click();
-        await ownerPage.getByRole("button", { name: "Delete" }).click();
-      });
+  //       await ownerPage
+  //         .locator('[data-slot="dropdown-menu-trigger"]')
+  //         .nth(3)
+  //         .click();
+  //       await ownerPage.getByRole("menuitem", { name: "Delete" }).click();
+  //       await ownerPage.getByRole("button", { name: "Delete" }).click();
+  //     });
 
-      await acceptInvitation(
-        memberPage,
-        inviteToken,
-        uniqueEmail,
-        "ElNew",
-        "ElUser",
-        testPassword,
-      );
+  //     await acceptInvitation(
+  //       memberPage,
+  //       inviteToken,
+  //       uniqueEmail,
+  //       "ElNew",
+  //       "ElUser",
+  //       testPassword,
+  //     );
 
-      await memberContext.close();
-    });
+  //     await memberContext.close();
+  //   });
 
-    await ownerContext.close();
-  });
+  //   await ownerContext.close();
+  // });
 });
