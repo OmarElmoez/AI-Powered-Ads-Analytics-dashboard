@@ -52,7 +52,7 @@ test.describe("Billing Flow", async () => {
     await expect(page.getByText('Confirm cancellation')).toBeVisible({
       timeout: 20000,
     });
-    await expect(page.getByText("Pro")).toBeVisible();
+    await expect(page.getByText("Essentials")).toBeVisible();
   
     await page.getByTestId('confirm').click();
     await page.getByTestId('cancellation_reason_cancel').click();

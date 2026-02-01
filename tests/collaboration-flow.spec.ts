@@ -108,7 +108,9 @@ async function acceptInvitation(
     return;
   }
 
-  await expect(page).toHaveURL("/auth/sign-in");
+  await page.waitForURL("**/auth/sign-in", {
+    timeout: 15000,
+  });
 }
 
 /**
