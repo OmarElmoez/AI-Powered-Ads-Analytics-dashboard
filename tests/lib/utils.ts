@@ -68,7 +68,7 @@ export const subscriptionFlow = async (page: Page) => {
 
   const planCard = page.locator('[data-slot="card"]', {
     has: page.locator('[data-slot="card-title"]', {
-      hasText: "Advanced",
+      hasText: "Essentials",
     }),
   });
   const trialButton = planCard.getByRole("button", {
