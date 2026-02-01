@@ -37,7 +37,7 @@ test.describe("Billing Flow", async () => {
   
     const planCard = page.locator('[data-slot="card"]', {
       has: page.locator('[data-slot="card-title"]', {
-        hasText: "Pro"
+        hasText: "Essentials"
       }),
     });
   
