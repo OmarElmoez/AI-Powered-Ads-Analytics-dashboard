@@ -68,7 +68,7 @@ export const subscriptionFlow = async (page: Page) => {
 
   const planCard = page.locator('[data-slot="card"]', {
     has: page.locator('[data-slot="card-title"]', {
-      hasText: "Advanced",
+      hasText: "Essentials",
     }),
   });
   const trialButton = planCard.getByRole("button", {
@@ -83,7 +83,7 @@ export const subscriptionFlow = async (page: Page) => {
   await page
     .getByRole("textbox", { name: "Card number" })
     .fill("4242 4242 4242 4242");
-  await page.getByRole("textbox", { name: "Expiration" }).fill("01/26");
+  await page.getByRole("textbox", { name: "Expiration" }).fill("02/26");
   await page.getByRole("textbox", { name: "CVC" }).fill("123");
   await page
     .getByRole("textbox", { name: "Cardholder name" })
