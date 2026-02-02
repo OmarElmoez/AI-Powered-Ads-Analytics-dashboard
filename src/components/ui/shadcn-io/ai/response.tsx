@@ -173,6 +173,13 @@ export type ResponseProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 const components: Options['components'] = {
+  img: ({ node, ...props }) => (
+    <img
+      {...props}
+      className='lg:max-w-[500px] rounded-md'
+    />
+  ),
+
   ol: ({ node, children, className, ...props }) => (
     <ol className={cn('ml-4 list-outside list-decimal', className)} {...(props as any)}>
       {children}
