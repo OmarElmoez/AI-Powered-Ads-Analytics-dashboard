@@ -190,11 +190,11 @@ const components: Options['components'] = {
 
           <DialogContent className="max-w-lg">
             <DialogHeader>
-              <DialogTitle className='font-semibold'>{props.alt}</DialogTitle>
+              <DialogTitle className='font-semibold'>{props?.alt}</DialogTitle>
             </DialogHeader>
             <img
-              src={props.src}
-              alt={props.alt}
+              src={props?.src}
+              alt={props?.alt}
               className="w-full h-auto object-contain"
             />
           </DialogContent>
