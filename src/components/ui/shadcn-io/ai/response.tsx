@@ -188,7 +188,7 @@ const components: Options['components'] = {
 
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
 
-          <DialogContent className="max-w-lg">
+          <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className='font-semibold'>{props?.alt}</DialogTitle>
             </DialogHeader>
