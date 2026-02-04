@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import type { ComponentProps, HTMLAttributes } from 'react';
-import { isValidElement, memo } from 'react';
+import { isValidElement, memo, useState } from 'react';
 import ReactMarkdown, { type Options } from 'react-markdown';
 import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
@@ -8,6 +8,8 @@ import remarkMath from 'remark-math';
 import { CodeBlock, CodeBlockCopyButton } from './code-block';
 import 'katex/dist/katex.min.css';
 import hardenReactMarkdown from 'harden-react-markdown';
+import { Dialog, DialogContent, DialogHeader } from '../../dialog';
+import { DialogTitle } from '@radix-ui/react-dialog';
 
 
 /**
@@ -173,6 +175,34 @@ export type ResponseProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 const components: Options['components'] = {
+
+  img: ({ node, ...props }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+      <>
+        <img
+          {...props}
+          className='max-w-[150px] rounded-md cursor-pointer hover:scale-105 transition-all my-2 hover:shadow'
+          onClick={() => setIsOpen(true)}
+        />
+
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
+
+          <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className='font-semibold'>{props?.alt}</DialogTitle>
+            </DialogHeader>
+            <img
+              src={props?.src}
+              alt={props?.alt}
+              className="w-full h-auto object-contain"
+            />
+          </DialogContent>
+        </Dialog>
+      </>
+    );
+  },
+
   ol: ({ node, children, className, ...props }) => (
     <ol className={cn('ml-4 list-outside list-decimal', className)} {...(props as any)}>
       {children}
