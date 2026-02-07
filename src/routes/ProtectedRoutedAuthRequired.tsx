@@ -22,7 +22,7 @@ const ProtectedRoutedAuthRequired = ({ children, setup = false }: { children: Re
             return
         }
 
-        if (user?.organization_type === "Brand" && (!subscriptionUser || subscriptionUser.status === "Canceled")) {
+        if (user?.brand && (!subscriptionUser || subscriptionUser.status === "Canceled")) {
             navigate("/plans", { replace: true });
             return;
         }
