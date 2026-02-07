@@ -13,6 +13,7 @@ import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import SuggestionsPopver from './suggestions/SuggestionsPopver';
 import { useChatStore } from '../store/chat';
+import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 
 type ChatInputProps = {
   question: string;
@@ -20,6 +21,7 @@ type ChatInputProps = {
   sendMessage: (question: string) => Promise<void>;
   status: "submitted" | "streaming" | "ready" | "error",
   models: TAiModels[] | undefined,
+  isModelsLoading: boolean,
   controllerRef: RefObject<AbortController | null>,
   openMoreSuggestions: boolean,
   setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
@@ -30,7 +32,8 @@ const ChatInput = ({
   setQuestion,
   sendMessage,
   status,
-  // models,
+  models,
+  isModelsLoading,
   controllerRef,
   openMoreSuggestions,
   setOpenMoreSuggestions
@@ -122,7 +125,7 @@ const ChatInput = ({
         </div>
 
         <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openMoreSuggestions && "rounded-t-none")}>
-          {/*<PromptInputModelSelect onValueChange={setModel} value={model}>*/}
+          {/*<PromptInputModelSelect value={model} disabled>*/}
           {/*  <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>*/}
           {/*    <PromptInputModelSelectValue />*/}
           {/*  </PromptInputModelSelectTrigger>*/}
@@ -137,6 +140,11 @@ const ChatInput = ({
           {/*    ))}*/}
           {/*  </PromptInputModelSelectContent>*/}
           {/*</PromptInputModelSelect>*/}
+          <div className="flex items-center px-3 py-2 text-sm border rounded-3xl bg-secondary/50">
+            {isModelsLoading ? (<LoadingSpinner size={10} />) : (<span className="truncate md:overflow-visible">
+                {models && models[0]?.models[0]}
+              </span>)}
+          </div>
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
             value={question}

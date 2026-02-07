@@ -17,7 +17,7 @@ const ChatPage = () => {
   const [question, setQuestion] = useState("");
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const { sendMessage, status, models, controllerRef } = useChat();
+  const { sendMessage, status, models, controllerRef, isModelsLoading } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const { setMessages } = useChatStore();
   const { brands, isLoadingBrands } = useGetBrands();
@@ -46,6 +46,7 @@ const ChatPage = () => {
           sendMessage={sendMessage}
           status={status}
           models={models}
+          isModelsLoading={isModelsLoading}
           controllerRef={controllerRef}
           openMoreSuggestions={openMoreSuggestions}
           setOpenMoreSuggestions={setOpenMoreSuggestions}

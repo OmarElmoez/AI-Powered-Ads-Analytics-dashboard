@@ -50,7 +50,7 @@ export const useChat = () => {
 
 
 
-    const { data: models } = useQuery({
+    const { data: models, isLoading: isModelsLoading } = useQuery({
         queryKey: chatKeys.aiModels(),
         queryFn: ({ signal }) => getAiModels({ signal }),
         staleTime: Infinity,
@@ -175,7 +175,7 @@ export const useChat = () => {
         }
     };
 
-    return { sendMessage, status, models, model, setModel, messages, controllerRef };
+    return { sendMessage, status, models, model, setModel, messages, controllerRef, isModelsLoading };
 
 };
 
