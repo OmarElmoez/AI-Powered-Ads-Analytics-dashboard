@@ -77,7 +77,7 @@ export const streamMessage = async (
             if (!json) continue;
             try {
                 const parsed = JSON.parse(json);
-                if (parsed.type === "token" && parsed.node === "model_request") {
+                if (parsed.type === "token" && (parsed.node === "model_request" || parsed.node === "image")) {
                     onToken(parsed.content);
                 }
                 if (parsed.node === "tool") {

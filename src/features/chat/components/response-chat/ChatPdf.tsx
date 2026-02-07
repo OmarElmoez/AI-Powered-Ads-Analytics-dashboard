@@ -1,15 +1,18 @@
-import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Document, Image, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
+import { useChatStore } from "../../store/chat";
 
 const styles = StyleSheet.create({
-    page: { padding: 24, fontSize: 12 },
-    title: { fontSize: 14, fontWeight: "bold", marginBottom: 6 },
+    page: { padding: 24, fontSize: 12, fontFamily: "Helvetica" },
+    title: { fontSize: 14, fontWeight: "bold", marginBottom: 10, color: "#003366" },
     bubble: { padding: 10, borderRadius: 6, marginBottom: 10 },
     user: { backgroundColor: "#f0f0f0" },
-    ai: { backgroundColor: "#fafafa", borderWidth: 1, borderColor: "#ddd" },
+    ai: { backgroundColor: "#e6f7ff", borderWidth: 1, borderColor: "#ddd" },
     aiText: { marginBottom: 4 },
+    header: { fontSize: 18, fontWeight: "bold", color: "#003366" },
+    centerText: { marginBottom: 20, alignItems: "center" }
 });
 
 const parseMarkdown = (markdown: string) => {
@@ -18,7 +21,17 @@ const parseMarkdown = (markdown: string) => {
 
 
 const renderNode = (node: any, index: number): any => {
+    console.log(node)
     switch (node.type) {
+        case "image":
+            return (
+                <Image
+                    key={index}
+                    src={node.url}
+                    style={{ width: 512, height: 250, borderRadius: 25 }}
+                />
+            );
+
         case "heading":
             return (
                 <Text
@@ -38,7 +51,7 @@ const renderNode = (node: any, index: number): any => {
             );
 
         case "text":
-            return <Text key={index}>{node.value}</Text>;
+            return <Text key={index} style={{ marginHorizontal: 100 }}>{node.value}</Text>;
 
         case "strong":
             return (
@@ -54,7 +67,6 @@ const renderNode = (node: any, index: number): any => {
                     {node?.children?.map((child: any, index: number) => renderNode(child, index))}
                 </Text>
             );
-
 
         case "list":
             return (
@@ -101,40 +113,60 @@ const renderNode = (node: any, index: number): any => {
                 </View>
             );
 
+        case "link":
+            return (
+                <Link
+                    key={index}
+                    src={node.url}
+                    style={{ color: "#0645AD", textDecoration: "underline" }}
+                >
+                    {node.children?.map((child: any, i: number) => renderNode(child, i))}
+                </Link>
+            );
         default:
             return null;
     }
 };
 
-const ChatPdf = ({ item }: { item: any }) => (
-    <Document>
-        <Page size="A4" style={styles.page}>
-            <Text style={styles.title}>User</Text>
-            <View style={[styles.bubble, styles.user]}>
-                <Text>{item.user}</Text>
-            </View>
+const ChatPdf = ({ item }: { item: any }) => {
+    const labelCurrentConversation = useChatStore((s) => s?.currentConversation?.label)
+    return (
+        <Document>
+            <Page size="A4" style={styles.page}>
 
-            <Text style={styles.title}>AI</Text>
-            <View>
-                {item?.ai?.map((aiItem: any, i: number) => {
-                    const textNodes = aiItem.text
-                        ? parseMarkdown(aiItem.text).children.map((node: any, index: number) => renderNode(node, index))
-                        : null;
+                <View style={styles.centerText}>
+                    <Text style={styles.header}>
+                        ATMK AI Agent Answer - {labelCurrentConversation}
+                    </Text>
+                </View>
 
-                    const chartNode = aiItem.chartImage ? (
-                        <Image key={`chart-${i}`} src={aiItem.chartImage} style={{ width: '100%', height: 250, marginBottom: 10 }} />
-                    ) : null;
+                <Text style={styles.title}>User</Text>
+                <View style={[styles.bubble, styles.user]}>
+                    <Text>{item.user}</Text>
+                </View>
 
-                    return (
-                        <View key={i}>
-                            {textNodes}
-                            {chartNode}
-                        </View>
-                    );
-                })}
-            </View>
-        </Page>
-    </Document>
-);
+                <Text style={styles.title}>AI</Text>
+                <View>
+                    {item?.ai?.map((aiItem: any, i: number) => {
+                        const textNodes = aiItem.text
+                            ? parseMarkdown(aiItem.text).children.map((node: any, index: number) => renderNode(node, index))
+                            : null;
+
+                        const chartNode = aiItem.chartImage ? (
+                            <Image key={`chart-${i}`} src={aiItem.chartImage} style={{ width: '100%', height: 250, marginBottom: 10 }} />
+                        ) : null;
+                        console.log(textNodes, 'text nodes')
+                        return (
+                            <View key={i}>
+                                {textNodes}
+                                {chartNode}
+                            </View>
+                        );
+                    })}
+                </View>
+            </Page>
+        </Document>
+    )
+};
 
 export default ChatPdf;
