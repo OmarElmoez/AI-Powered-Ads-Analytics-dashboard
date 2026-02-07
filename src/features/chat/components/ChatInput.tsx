@@ -1,10 +1,5 @@
 import {
   PromptInput,
-  PromptInputModelSelect,
-  PromptInputModelSelectContent,
-  PromptInputModelSelectItem,
-  PromptInputModelSelectTrigger,
-  PromptInputModelSelectValue,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
@@ -35,7 +30,7 @@ const ChatInput = ({
   setQuestion,
   sendMessage,
   status,
-  models,
+  // models,
   controllerRef,
   openMoreSuggestions,
   setOpenMoreSuggestions
@@ -45,7 +40,7 @@ const ChatInput = ({
   const { isMobile, state } = useSidebar();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
-  const { model, setModel } = useChatStore();
+  const { model } = useChatStore();
   const chatId = searchParams.get("chatId");
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
@@ -127,21 +122,21 @@ const ChatInput = ({
         </div>
 
         <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openMoreSuggestions && "rounded-t-none")}>
-          <PromptInputModelSelect onValueChange={setModel} value={model}>
-            <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
-              <PromptInputModelSelectValue />
-            </PromptInputModelSelectTrigger>
-            <PromptInputModelSelectContent>
-              {models?.map((model) => (
-                <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}
-                  onClick={() => setModel(model?.models[0])}
-                  className=''
-                >
-                  {model?.models[0]}
-                </PromptInputModelSelectItem>
-              ))}
-            </PromptInputModelSelectContent>
-          </PromptInputModelSelect>
+          {/*<PromptInputModelSelect onValueChange={setModel} value={model}>*/}
+          {/*  <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>*/}
+          {/*    <PromptInputModelSelectValue />*/}
+          {/*  </PromptInputModelSelectTrigger>*/}
+          {/*  <PromptInputModelSelectContent>*/}
+          {/*    {models?.map((model) => (*/}
+          {/*      <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}*/}
+          {/*        onClick={() => setModel(model?.models[0])}*/}
+          {/*        className=''*/}
+          {/*      >*/}
+          {/*        {model?.models[0]}*/}
+          {/*      </PromptInputModelSelectItem>*/}
+          {/*    ))}*/}
+          {/*  </PromptInputModelSelectContent>*/}
+          {/*</PromptInputModelSelect>*/}
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
             value={question}
