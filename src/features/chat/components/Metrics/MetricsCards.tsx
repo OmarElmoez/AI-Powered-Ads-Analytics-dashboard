@@ -76,6 +76,22 @@ const MetricsCards = () => {
     return `translate-y-12 xl:translate-0`
   }
 
+  const formatNumber = (num: number, unit: string) => {
+    if (unit === "%") {
+      if (Number.isInteger(num)) return `${num}${unit}`;
+      return `${num.toFixed(2).replace(/\.?0+$/, '')}${unit}`;
+    }
+
+    const formatted = new Intl.NumberFormat("en", {
+      notation: "compact",
+      compactDisplay: "short",
+      maximumFractionDigits: 1
+    }).format(num);
+
+    return `${unit}${formatted}`;
+  };
+
+
   return (
     <section className={cn(chatId && "flex items-center  flex-col")}>
       <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
@@ -116,8 +132,7 @@ const MetricsCards = () => {
                       "text-xs sm:text-md font-bold truncate",
                       chatId ? "md:text-[16px]" : "md:text-xl"
                     )}>
-                      {item?.value?.toFixed(2) || ""}
-                      <span className="text-xs text-muted-foreground ml-px">{item?.unit}</span>
+                      {formatNumber(item?.value, item?.unit)}
                     </div>
 
                     <div className="flex gap-1 sm:gap-2 items-center">
@@ -149,8 +164,7 @@ const MetricsCards = () => {
 
                 <p>
                   <span className="text-lg">Value : </span>
-                  <span>{item?.value?.toFixed(2)}</span>
-                  <span className="text-xs">{item?.unit}</span>
+                  <span>{formatNumber(item?.value, item?.unit)}</span>
                 </p>
 
               </TooltipContent>

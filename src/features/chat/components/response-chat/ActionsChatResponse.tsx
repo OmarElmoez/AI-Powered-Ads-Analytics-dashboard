@@ -2,12 +2,14 @@ import { Action, Actions } from "@/components/ui/shadcn-io/ai/actions"
 import { Check, Copy, Download } from "lucide-react"
 import type { TMessages } from "../../hooks/useChat";
 import { useState } from "react";
+import { Spinner } from "@/components/ui/spinner";
 
 
 const ActionsChatResponse = ({ item, index }: { item: TMessages, index: number }) => {
 
     const [copiedIndex, setCopiedIndex] = useState<boolean>(false);
-
+    const [loadingPdf, setLoadingPdf] = useState<boolean>(false);
+    
     const handleCopy = async () => {
         if (!item.ai) return
         let result = "";
@@ -19,6 +21,7 @@ const ActionsChatResponse = ({ item, index }: { item: TMessages, index: number }
 
 
     const handleDownloadPdf = async (item: any, index: number) => {
+        setLoadingPdf(true);
         const aiItems = item.ai;
         for (let i = 0; i < aiItems.length; i++) {
             if (aiItems[i].chart) {
@@ -47,18 +50,27 @@ const ActionsChatResponse = ({ item, index }: { item: TMessages, index: number }
         a.download = `chat-${index + 1}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
+        setLoadingPdf(false)
     };
 
     return (
         <Actions className="mt-2">
-            <Action
-                tooltip="Export Pdf"
-                onClick={() => handleDownloadPdf(item, index)}
-            >
-                <Download className="size-4" />
-            </Action>
+            {
+                !loadingPdf ?
+                    <Action
+                        tooltip="Export Pdf"
+                        onClick={() => handleDownloadPdf(item, index)}
+                    >
+                        <Download className="size-4" />
+                    </Action>
+                    :
+                    <Action disabled>
+                        <Spinner />
+                    </Action>
+            }
+
             <Action label="Copy" tooltip="Copy" onClick={() => handleCopy()}>
-                {copiedIndex? (
+                {copiedIndex ? (
                     <Check className="size-4 text-green-500" />
                 ) : (
                     <Copy className="size-4" />

@@ -25,18 +25,30 @@ const renderNode = (node: any, index: number): any => {
     switch (node.type) {
         case "image":
             return (
-                <Image
-                    key={index}
-                    src={node.url}
-                    style={{ width: 512, height: 250, borderRadius: 25 }}
-                />
+                <View
+                    style={{
+                        width: 512,
+                        borderRadius: 10,
+                        overflow: "hidden",
+                    }}
+                >
+                    <Image
+                        src={node.url}
+                        style={{
+                            width: "100%",
+                        }}
+                    />
+                </View>
             );
+
+
+
 
         case "heading":
             return (
                 <Text
                     key={index}
-                    style={{ fontSize: 14, fontWeight: "bold", marginBottom: 4 }}
+                    style={{ fontSize: 14, fontWeight: "bold", marginBottom: 4, marginTop: 4 }}
                 >
                     {node?.children?.map((child: any, index: number) => renderNode(child, index))}
                 </Text>
@@ -44,14 +56,15 @@ const renderNode = (node: any, index: number): any => {
 
         case "paragraph":
             return (
-                <Text key={index}
-                    style={{ marginBottom: 4 }}>
-                    {node?.children?.map((child: any, index: number) => renderNode(child, index))}
-                </Text>
+                <View key={index} style={{ marginBottom: 6 }}>
+                    {node.children.map((child: any, i: number) =>
+                        renderNode(child, i)
+                    )}
+                </View>
             );
 
         case "text":
-            return <Text key={index} style={{ marginHorizontal: 100 }}>{node.value}</Text>;
+            return <Text key={index} style={{ marginTop: 4 }}>{node.value}</Text>;
 
         case "strong":
             return (
@@ -90,7 +103,7 @@ const renderNode = (node: any, index: number): any => {
         case "table":
             return (
                 <View key={index} style={{ marginVertical: 8 }}>
-                    {node.children.map((row: any, rowIndex: number) => (
+                    {node?.children?.map((row: any, rowIndex: number) => (
                         <View
                             key={rowIndex}
                             style={{ flexDirection: "row", borderBottomWidth: 1, borderColor: "#ccc" }}
@@ -128,6 +141,16 @@ const renderNode = (node: any, index: number): any => {
     }
 };
 
+
+const EMOJI_REGEX =
+    /(\p{Extended_Pictographic}|\p{Emoji_Presentation})/gu;
+
+
+function removeEmojis(text: string) {
+    return text.replace(EMOJI_REGEX, "");
+}
+
+
 const ChatPdf = ({ item }: { item: any }) => {
     const labelCurrentConversation = useChatStore((s) => s?.currentConversation?.label)
     return (
@@ -149,13 +172,12 @@ const ChatPdf = ({ item }: { item: any }) => {
                 <View>
                     {item?.ai?.map((aiItem: any, i: number) => {
                         const textNodes = aiItem.text
-                            ? parseMarkdown(aiItem.text).children.map((node: any, index: number) => renderNode(node, index))
+                            ? parseMarkdown(removeEmojis(aiItem.text))?.children.map((node: any, index: number) => renderNode(node, index))
                             : null;
 
                         const chartNode = aiItem.chartImage ? (
                             <Image key={`chart-${i}`} src={aiItem.chartImage} style={{ width: '100%', height: 250, marginBottom: 10 }} />
                         ) : null;
-                        console.log(textNodes, 'text nodes')
                         return (
                             <View key={i}>
                                 {textNodes}
