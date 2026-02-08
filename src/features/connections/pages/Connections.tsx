@@ -59,6 +59,7 @@ const Connections = () => {
   const [searchParams] = useSearchParams()
   const rawPlatform = searchParams.get('platform')
   const connection_error = searchParams.get('error')
+  const [selectedIntegratorEmail, setSelectedIntegratorEmail] = useState("")
 
   const platform = rawPlatform?.split('?')[0] as TPlatform
 
@@ -105,7 +106,7 @@ const Connections = () => {
   }, []);
 
   const handleConfirmDialog = async () => {
-    const res = await confirmAccount({ adAccountId: selectedAccountId, platform, name: selectedAccountName })
+    const res = await confirmAccount({ adAccountId: selectedAccountId, platform, name: selectedAccountName, integratorEmail: selectedIntegratorEmail })
 
     if (isApiError(res)) {
       toast.error(res.message)
@@ -153,6 +154,17 @@ const Connections = () => {
         .includes(debouncedQuery.toLowerCase())
     )
     : [];
+
+  const handleAccountChange = (id: string) => {
+    setSelectedAccountId(id);
+
+    const account = filteredAccounts.find((a) => a.accountId === id);
+
+    if (account) {
+      setSelectedIntegratorEmail(account.integratorEmail);
+      setSelectedAccountName(account.accountName);
+    }
+  };
 
 
   useEffect(() => {
@@ -299,7 +311,7 @@ const Connections = () => {
           {isFetchingAccounts && <LoadingSpinner size={10} />}
           {!isFetchingAccounts && <RadioGroup
             value={selectedAccountId}
-            onValueChange={setSelectedAccountId}
+            onValueChange={handleAccountChange}
             className="flex flex-col gap-3"
           >
             {filteredAccounts.length > 0 && filteredAccounts.map((account: TAccount) => {
@@ -312,7 +324,6 @@ const Connections = () => {
                   <FieldLabel
                     htmlFor={id}
                     className="font-normal"
-                    onClick={() => setSelectedAccountName(account.accountName)}
                   >
                     {account.accountName || account.accountId}
                   </FieldLabel>
@@ -355,6 +366,7 @@ const Connections = () => {
           <TableRow>
             <TableHead>Platform</TableHead>
             <TableHead>Integration name</TableHead>
+            <TableHead>Integration Email</TableHead>
             <TableHead>Email</TableHead>
             <TableHead></TableHead>
           </TableRow>
@@ -381,6 +393,7 @@ const Connections = () => {
                   ? `${account.name} (${account?.adAccountId?.replace(/^act_/, "")})`
                   : account?.adAccountId?.replace(/^act_/, "")}
               </TableCell>
+              <TableCell>{account?.integratorEmail || "-"}</TableCell>
               <TableCell>{account.email}</TableCell>
               <TableCell className="text-right">
                 <Button variant="destructive" color="secondary" size="sm"

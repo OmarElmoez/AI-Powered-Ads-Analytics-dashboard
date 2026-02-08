@@ -38,9 +38,9 @@ export const getPlatformAccounts = async ({ platform }: { platform: TPlatform })
   }
 }
 
-export const confirmAccount = async ({ adAccountId, platform, name }: { adAccountId: string, platform: TPlatform, name: string }) => {
+export const confirmAccount = async ({ adAccountId, platform, name, integratorEmail }: { adAccountId: string, platform: TPlatform, name: string, integratorEmail: string }) => {
   try {
-    const res = await apiClient.post('/connection', { adAccountId, platform, name });
+    const res = await apiClient.post('/connection', { adAccountId, platform, name, integratorEmail });
     return res.data;
   } catch (error) {
     return error as ApiError;
