@@ -10,6 +10,7 @@ import 'katex/dist/katex.min.css';
 import hardenReactMarkdown from 'harden-react-markdown';
 import { Dialog, DialogContent, DialogHeader } from '../../dialog';
 import { DialogTitle } from '@radix-ui/react-dialog';
+import { Skeleton } from '../../skeleton';
 
 
 /**
@@ -178,14 +179,16 @@ const components: Options['components'] = {
 
   img: ({ node, ...props }) => {
     const [isOpen, setIsOpen] = useState(false);
+    const [loadImage, setLoadImage] = useState(false);
     return (
       <>
         <img
           {...props}
           className='max-w-[150px] rounded-md cursor-pointer hover:scale-105 transition-all my-2 hover:shadow'
           onClick={() => setIsOpen(true)}
+          onLoad={() => setLoadImage(true)}
         />
-
+        {!loadImage && <Skeleton className={cn("rounded-md h-[120px] w-[150px]")} />}
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
 
           <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">

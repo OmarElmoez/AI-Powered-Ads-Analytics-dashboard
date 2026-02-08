@@ -25,7 +25,7 @@ const ShareChat = () => {
     const [open, setOpen] = useState(false);
     const [searchParams] = useSearchParams();
     const chatId = searchParams.get("chatId");
-    const messages = useChatStore((s) => s.messages);
+    const messages = useChatStore((s) => s.currentConversation.messages);
     const message = messages[0]
     const displayText = message?.ai?.find((item) => item?.text);
     const linkShare = `${window.location.origin}/share/${chatId}`;
