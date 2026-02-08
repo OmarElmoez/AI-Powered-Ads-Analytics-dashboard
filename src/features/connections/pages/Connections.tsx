@@ -161,7 +161,7 @@ const Connections = () => {
     const account = filteredAccounts.find((a) => a.accountId === id);
 
     if (account) {
-      setSelectedIntegratorEmail(account.integratorEmail);
+      setSelectedIntegratorEmail(account.integratorEmail || "Not Available");
       setSelectedAccountName(account.accountName);
     }
   };
