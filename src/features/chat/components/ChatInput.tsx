@@ -1,10 +1,6 @@
 import {
-  PromptInput,
-  PromptInputModelSelect,
-  PromptInputModelSelectContent,
-  PromptInputModelSelectItem,
-  PromptInputModelSelectTrigger,
-  PromptInputModelSelectValue,
+  PromptInput, PromptInputModelSelect,
+  PromptInputModelSelectContent, PromptInputModelSelectItem, PromptInputModelSelectTrigger, PromptInputModelSelectValue,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
@@ -18,6 +14,7 @@ import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import SuggestionsPopver from './suggestions/SuggestionsPopver';
 import { useChatStore } from '../store/chat';
+import { useFlags } from 'launchdarkly-react-client-sdk';
 
 type ChatInputProps = {
   question: string;
@@ -47,6 +44,8 @@ const ChatInput = ({
   const [searchParams] = useSearchParams();
   const { model, setModel } = useChatStore();
   const chatId = searchParams.get("chatId");
+
+  const { selectAiProviders } = useFlags();
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     if(status === "streaming"){
@@ -127,21 +126,20 @@ const ChatInput = ({
         </div>
 
         <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openMoreSuggestions && "rounded-t-none")}>
-          <PromptInputModelSelect onValueChange={setModel} value={model}>
-            <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
-              <PromptInputModelSelectValue />
-            </PromptInputModelSelectTrigger>
-            <PromptInputModelSelectContent>
-              {models?.map((model) => (
-                <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}
-                  onClick={() => setModel(model?.models[0])}
-                  className=''
-                >
-                  {model?.models[0]}
-                </PromptInputModelSelectItem>
-              ))}
-            </PromptInputModelSelectContent>
-          </PromptInputModelSelect>
+          {selectAiProviders && (
+            <PromptInputModelSelect value={model} onValueChange={setModel}>
+              <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
+                <PromptInputModelSelectValue />
+              </PromptInputModelSelectTrigger>
+              <PromptInputModelSelectContent>
+                {models?.map((model) => (
+                  <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}>
+                    {model?.models[0]}
+                  </PromptInputModelSelectItem>
+                ))}
+              </PromptInputModelSelectContent>
+            </PromptInputModelSelect>
+          )}
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
             value={question}

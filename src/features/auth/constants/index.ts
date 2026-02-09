@@ -42,7 +42,7 @@ export const ORGANIZATIONS: TOrganization[] = [
     type: 'Agency',
     title: "Agency",
     description: "I manage performance for multiple brands",
-    available: true
+    available: false
   }
 ]
 
