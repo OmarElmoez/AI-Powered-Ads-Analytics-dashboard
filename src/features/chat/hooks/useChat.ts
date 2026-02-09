@@ -4,9 +4,9 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { chatKeys } from "@/lib/query-keys";
 import { useChatStore } from "../store/chat";
-import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth/store";
 import { useBrandStore } from "@/features/brands/store";
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 
 export type TMessages = {
@@ -34,6 +34,7 @@ export const useChat = () => {
     const scrollRef = useRef(false);
     let chatId = searchParams.get("chatId");
     const [status, setStatus] = useState<'submitted' | 'streaming' | 'ready' | 'error'>('ready');
+    const { selectAiProviders } = useFlags();
 
 
     useEffect(() => {
@@ -50,7 +51,7 @@ export const useChat = () => {
 
 
 
-    const { data: models, isLoading: isModelsLoading } = useQuery({
+    const { data: models } = useQuery({
         queryKey: chatKeys.aiModels(),
         queryFn: ({ signal }) => getAiModels({ signal }),
         staleTime: Infinity,
@@ -61,6 +62,12 @@ export const useChat = () => {
     })
 
     useEffect(() => {
+
+        if(!selectAiProviders) {
+            setModel('claude-sonnet-4-5')
+            return;
+        }
+
         if (models) {
             setModel(models[models.length - 1]?.models[0])
         }
@@ -71,10 +78,6 @@ export const useChat = () => {
 
     const sendMessage = async (question: string, promptId?: string) => {
         if (!question) return;
-        if (!model) {
-            toast.error("please select model ai")
-            return
-        }
         let requireRefetch = false;
         if (!chatId) {
             chatId = `user-${crypto.randomUUID()}`;
@@ -175,7 +178,7 @@ export const useChat = () => {
         }
     };
 
-    return { sendMessage, status, models, model, setModel, messages, controllerRef, isModelsLoading };
+    return { sendMessage, status, models, model, setModel, messages, controllerRef };
 
 };
 

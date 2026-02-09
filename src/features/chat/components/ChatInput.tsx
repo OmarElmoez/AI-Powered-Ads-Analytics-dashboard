@@ -14,7 +14,6 @@ import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import SuggestionsPopver from './suggestions/SuggestionsPopver';
 import { useChatStore } from '../store/chat';
-import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 import { useFlags } from 'launchdarkly-react-client-sdk';
 
 type ChatInputProps = {
@@ -23,7 +22,6 @@ type ChatInputProps = {
   sendMessage: (question: string) => Promise<void>;
   status: "submitted" | "streaming" | "ready" | "error",
   models: TAiModels[] | undefined,
-  isModelsLoading: boolean,
   controllerRef: RefObject<AbortController | null>,
   openMoreSuggestions: boolean,
   setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
@@ -35,7 +33,6 @@ const ChatInput = ({
   sendMessage,
   status,
   models,
-  isModelsLoading,
   controllerRef,
   openMoreSuggestions,
   setOpenMoreSuggestions
@@ -129,28 +126,19 @@ const ChatInput = ({
         </div>
 
         <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openMoreSuggestions && "rounded-t-none")}>
-          {selectAiProviders ? (
+          {selectAiProviders && (
             <PromptInputModelSelect value={model} onValueChange={setModel}>
               <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
                 <PromptInputModelSelectValue />
               </PromptInputModelSelectTrigger>
               <PromptInputModelSelectContent>
                 {models?.map((model) => (
-                  <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}
-                                              onClick={() => setModel(model?.models[0])}
-                                              className=''
-                  >
+                  <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}>
                     {model?.models[0]}
                   </PromptInputModelSelectItem>
                 ))}
               </PromptInputModelSelectContent>
             </PromptInputModelSelect>
-          ) : (
-            <div className="flex items-center px-3 py-2 text-sm border rounded-3xl bg-secondary/50">
-              {isModelsLoading ? (<LoadingSpinner size={10} />) : (<span className="truncate md:overflow-visible">
-                {models && models[0]?.models[0]}
-              </span>)}
-            </div>
           )}
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
