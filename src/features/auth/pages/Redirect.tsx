@@ -29,7 +29,7 @@ const Redirect = () => {
         navigate('/auth/organization-type', { replace: true })
         return;
       } else if (!user?.brand) {
-        navigate('/auth/setup-brand', { replace: true })
+        navigate('/auth/setup-workspace/brand', { replace: true })
         return;
       } else {
         navigate('/', { replace: true })

@@ -1,4 +1,5 @@
-import { Cast, CreditCard, Handshake, Hexagon, UsersRound } from "lucide-react";
+import { Cast, CreditCard, Handshake } from "lucide-react";
+import { Hexagon, UsersRound} from "lucide-react"
 
 export const LINK_SETTINGS_SIDEBAR_OWNER = [
   {

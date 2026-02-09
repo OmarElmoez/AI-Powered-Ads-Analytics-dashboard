@@ -97,7 +97,7 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="Brand">Brand Staff</SelectItem>
-                                            <SelectItem value="Agency">Agency Staff</SelectItem>
+                                             <SelectItem value="Agency">Agency Staff</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </Field>

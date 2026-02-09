@@ -35,7 +35,7 @@ const Collaboration = () => {
 
                     <li className="mt-2">
                         <strong>Agency 
-                            {/* <em>(coming soon)</em> */}
+                            <em> (coming soon) </em>
                             :</strong>
                         <ul className="list-disc list-inside ml-5 mt-1">
                             <li>Owner can invite agencies to your team.</li>

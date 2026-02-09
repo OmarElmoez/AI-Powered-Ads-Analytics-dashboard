@@ -1,6 +1,6 @@
 import { Action, Actions } from "@/components/ui/shadcn-io/ai/actions"
 import { useState } from "react";
-import { Check, Copy, Pencil } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 
 
 const ActionChatQuestion = ({ item }: { item: string }) => {
@@ -14,11 +14,11 @@ const ActionChatQuestion = ({ item }: { item: string }) => {
 
     return (
         <Actions className="justify-end">
-            <Action
+            {/* <Action
                 tooltip="Edit"
             >
                 <Pencil className="size-4" />
-            </Action>
+            </Action> */}
             <Action label="Copy" tooltip="Copy" onClick={() => handleCopy()}>
                 {copiedIndex ? (
                     <Check className="size-4 text-green-500" />
