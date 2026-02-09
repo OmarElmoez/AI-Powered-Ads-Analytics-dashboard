@@ -83,7 +83,7 @@ export const subscriptionFlow = async (page: Page) => {
   await page
     .getByRole("textbox", { name: "Card number" })
     .fill("4242 4242 4242 4242");
-  await page.getByRole("textbox", { name: "Expiration" }).fill("02/26");
+  await page.getByRole("textbox", { name: "Expiration" }).fill("12/45");
   await page.getByRole("textbox", { name: "CVC" }).fill("123");
   await page
     .getByRole("textbox", { name: "Cardholder name" })
