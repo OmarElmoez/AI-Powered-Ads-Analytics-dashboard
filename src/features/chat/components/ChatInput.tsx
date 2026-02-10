@@ -133,9 +133,9 @@ const ChatInput = ({
             <Cpu />
             <AlertTitle className='w-fit'>Memory full</AlertTitle>
 
-            <AlertDescription className='min-w-full'>
-              Your payment of $29.99 has been processed. A receipt has been sent to
-              your email address.
+            <AlertDescription className='text-start pr-2'>
+              Responses may feel less personalized in this conversation.
+              For better results, we recommend starting a new chat.
             </AlertDescription>
             <Button variant={"ghost"} className='absolute right-0 top-px rounded-full' onClick={handleHiddenWarningSummarization}>
               <X />
