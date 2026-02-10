@@ -12,8 +12,8 @@ const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMod
         Error,
         TUpgradeVariables
     >({
-        mutationFn: ({ planTitle, interval }) =>
-            upgradeSubscriptionApi(planTitle, interval),
+        mutationFn: () =>
+            upgradeSubscriptionApi(),
         onSuccess: (data: TCheckoutResponse) => {
             if (data?.url) {
                 window.location.href = data.url;
@@ -25,26 +25,14 @@ const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMod
     const currentPlan = subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser?.billingInterval === interval;
 
     const handleCheckout = () => {
-        if (currentPlan) {
-            checkoutUpgrateMutation.mutate({});
-            return;
-        }
-
-        checkoutUpgrateMutation.mutate({
-            planTitle: plan.title,
-            interval
-        });
+        checkoutUpgrateMutation.mutate({});
     };
 
 
     const buttonText =
         checkoutUpgrateMutation.isPending
             ? "Loading..."
-            : !currentPlan
-                ? "Upgrade"
-                : subscriptionUser?.cancelAtPeriodEnd
-                    ? "Manage Subscription"
-                    : "Cancel Subscription";
+            : "Manage Subscription"
 
     return (
         <Button

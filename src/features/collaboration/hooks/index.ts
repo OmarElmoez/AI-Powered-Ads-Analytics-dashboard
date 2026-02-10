@@ -6,7 +6,13 @@ import type { TResponseTokenInvite } from "../types";
 import type { TInviteAccept, TInviteMember } from "../schema";
 
 export const useCollaborations = () => {
-    const { data: collaborations, isLoading: isLoadingCollaborations, isError: isErrorFetchCollaboration, error: ErrorFetchCollaboration, refetch: refetchCollaboartion } = useQuery<any>({
+    const {
+        data: collaborations,
+        isLoading: isLoadingCollaborations,
+        isError: isErrorFetchCollaboration,
+        error: ErrorFetchCollaboration,
+        refetch: refetchCollaboartion
+    } = useQuery<any>({
         queryKey: collaborationKeys.allCollaborations(),
         queryFn: () => getCollaborations(),
         meta: {

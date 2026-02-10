@@ -23,7 +23,6 @@ export type TStatusSubscription = "Active" | "Canceled";
 export type TSubscriptionPlan = "Essentials" | "Advanced" | "Pro" | "Enterprise"
 
 export type TCheckoutVariables = {
-    planTitle: string;
     interval: "Monthly" | "Yearly";
 };
 

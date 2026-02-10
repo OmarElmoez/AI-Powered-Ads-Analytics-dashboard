@@ -17,7 +17,13 @@ const TableMembers = () => {
 
     const [openDialogDelete, setOpenDialogDelete] = useState<null | string>(null);
     const { user } = useAuthStore();
-    const { collaborations, isLoadingCollaborations, isErrorFetchCollaboration, ErrorFetchCollaboration, refetchCollaboartion } = useCollaborations();
+    const {
+        collaborations,
+        isLoadingCollaborations,
+        isErrorFetchCollaboration,
+        ErrorFetchCollaboration,
+        refetchCollaboartion
+    } = useCollaborations();
 
     const collaborationsCombined: TCombainedMembers[] = [
 

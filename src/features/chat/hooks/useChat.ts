@@ -168,7 +168,7 @@ export const useChat = () => {
 
             setStatus('ready');
             if (requireRefetchConverstionHistory) {
-                queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory(selectBrand) })
+                // queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory(selectBrand) })
                 const newHistory = await queryClient.fetchQuery({
                     queryKey: chatKeys.chatHistory(selectBrand),
                     queryFn: ({ signal }) => getChatHistory(signal),

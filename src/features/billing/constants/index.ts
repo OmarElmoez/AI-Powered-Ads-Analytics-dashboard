@@ -4,14 +4,14 @@ const currencySymbol = "$";
 
 export const BILLING_PLANS: BillingPlan[] = [
     {
-        title: "Essentials",
+        title: "Base",
         description: "for brands under $2.5M/year",
         monthly: {
-            price: 199,
+            price: 299,
             text: "/month"
         },
         annually: {
-            current_price: 2388,
+            current_price: 3588,
             text: "/year"
         },
         features: [

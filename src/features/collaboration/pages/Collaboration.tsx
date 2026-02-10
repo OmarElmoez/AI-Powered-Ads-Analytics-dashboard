@@ -6,7 +6,7 @@ import { useSubscription } from "@/features/billing/hooks";
 const Collaboration = () => {
     const { user } = useAuthStore();
     const { subscriptionUser } = useSubscription();
-
+    
     return (
         <>
 
@@ -21,7 +21,7 @@ const Collaboration = () => {
                 </p>
                 <p className="text-sm sm:text-base text-muted-foreground mb-4">
                     Your workspace is on the <strong>{subscriptionUser?.planType}</strong> plan.
-                    Owner can add up to {subscriptionUser && subscriptionUser?.seatsNumber < 0 ? "Unlimited" : (subscriptionUser?.seatsNumber || 0) + 1} users.
+                    Owner can add up to {subscriptionUser && subscriptionUser?.seatsNumber < 0 ? "Unlimited" : (subscriptionUser?.seatsNumber || 0)} users.
                 </p>
                 <ul className="text-xs sm:text-sm text-muted-foreground list-disc list-inside">
                     <li>

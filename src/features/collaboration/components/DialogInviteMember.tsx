@@ -8,10 +8,12 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { useState } from "react"
 import { useInviteMember } from "../hooks"
+// import { useSubscription } from "@/features/billing/hooks"
 
 
 const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
     const [open, setOpen] = useState<boolean>(false)
+    // const { subscriptionUser } = useSubscription();
     const form = useForm<TInviteMember>({
         resolver: zodResolver(inviteMemberSchema),
         defaultValues: {
@@ -97,13 +99,13 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="Brand">Brand Staff</SelectItem>
-                                             <SelectItem value="Agency">Agency Staff</SelectItem>
+                                            <SelectItem value="Agency">Agency Staff</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </Field>
                             )}
                         />
-
+                        
                         <Button
                             type="submit"
                             disabled={inviteMemberMutation.isPending}
