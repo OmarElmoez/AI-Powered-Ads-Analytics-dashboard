@@ -8,10 +8,12 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { useState } from "react"
 import { useInviteMember } from "../hooks"
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 
 const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
     const [open, setOpen] = useState<boolean>(false)
+  const { activateAgencyFlow } = useFlags();
     const form = useForm<TInviteMember>({
         resolver: zodResolver(inviteMemberSchema),
         defaultValues: {
@@ -97,7 +99,7 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="Brand">Brand Staff</SelectItem>
-                                             <SelectItem value="Agency">Agency Staff</SelectItem>
+                                          {activateAgencyFlow && <SelectItem value="Agency">Agency Staff</SelectItem>}
                                         </SelectContent>
                                     </Select>
                                 </Field>

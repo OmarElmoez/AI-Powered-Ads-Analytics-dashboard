@@ -16,6 +16,7 @@ import { ORGANIZATIONS } from "@/features/auth/constants";
 import { Button } from "@/components/ui/button.tsx";
 import { useNavigate } from "react-router-dom";
 import TopBarUser from "../components/TopBarUser";
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 const OrganizationType = () => {
   const { control, handleSubmit, formState: { isSubmitting, isValid } } = useForm<TRoleValues>({
@@ -26,6 +27,7 @@ const OrganizationType = () => {
     },
   })
   const navigate = useNavigate();
+  const { activateAgencyFlow } = useFlags();
 
   const onSubmit = async (data: TRoleValues) => {
     if (data.organization_type === "Brand") {
@@ -35,6 +37,11 @@ const OrganizationType = () => {
       navigate("/auth/setup-workspace/agency");
     }
   }
+
+  const ORGANIZATIONS_OPTIONS = ORGANIZATIONS.map(org => ({
+    ...org,
+    available: org.type === 'Agency' ? activateAgencyFlow : org.available
+  }));
 
   return (
     <>
@@ -53,7 +60,7 @@ const OrganizationType = () => {
                   onValueChange={field.onChange}
                   aria-invalid={fieldState.invalid}
                 >
-                  {ORGANIZATIONS.map((organization) => (
+                  {ORGANIZATIONS_OPTIONS.map((organization) => (
                     <FieldLabel
                       key={organization.type}
                       htmlFor={organization.type}
