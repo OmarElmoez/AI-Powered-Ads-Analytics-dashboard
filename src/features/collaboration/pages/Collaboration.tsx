@@ -2,10 +2,12 @@ import { useAuthStore } from "@/features/auth/store"
 import DialogInviteMember from "../components/DialogInviteMember"
 import TableMembers from "../components/TableMembers"
 import { useSubscription } from "@/features/billing/hooks";
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 const Collaboration = () => {
     const { user } = useAuthStore();
     const { subscriptionUser } = useSubscription();
+    const { activateAgencyFlow } = useFlags();
 
     return (
         <>
@@ -34,8 +36,8 @@ const Collaboration = () => {
                     </li>
 
                     <li className="mt-2">
-                        <strong>Agency 
-                            {/* <em> (coming soon) </em> */}
+                        <strong>Agency
+                            {!activateAgencyFlow && <em> (coming soon) </em>}
                             :</strong>
                         <ul className="list-disc list-inside ml-5 mt-1">
                             <li>Owner can invite agencies to your team.</li>
