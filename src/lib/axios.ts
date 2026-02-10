@@ -52,7 +52,6 @@ const applyInterceptors = (instance: AxiosInstance) => {
         originalRequest._retry = true;
         try {
           const res = await getNewToken({ refreshToken: refreshToken! });
-          console.log(res, 'yyty')
           const newAccessToken = res?.data.accessToken
           setTokens({
             accessToken: newAccessToken,

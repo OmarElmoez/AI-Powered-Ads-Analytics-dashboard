@@ -7,13 +7,17 @@ type ChatStore = {
     platform: string | null;
     rangeFrom: Range[];
     rangeTo: Range[];
-    messages: TMessages[];
+    currentConversation: {
+        label: string;
+        messages: TMessages[];
+    };
     isNewConversition: boolean
     model: string
 
     setPlatform: (platform: string) => void;
     setRangeFrom: (range: Range[]) => void;
     setRangeTo: (range: Range[]) => void;
+    setCurrentConversation: (conversation: Partial<{ label: string; messages: TMessages[] }>) => void;
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void
@@ -25,7 +29,10 @@ const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
     platform: null,
-    messages: [],
+    currentConversation: {
+        label: "",
+        messages: [],
+    },
     isNewConversition: false,
     model: "",
     rangeFrom: [
@@ -45,16 +52,46 @@ export const useChatStore = create<ChatStore>((set) => ({
     ],
 
     setPlatform: (platform) => set({ platform }),
-    setMessages: (messages) => set({ messages }),
+
+    setCurrentConversation: (conversation) =>
+        set((state) => ({
+            currentConversation: {
+                ...state.currentConversation,
+                ...conversation, 
+            }
+        })),
+    setMessages: (messages) =>
+        set((state) => ({
+            currentConversation: {
+                ...state.currentConversation,
+                messages,
+            },
+        })),
+
     setModel: (model) => set({ model }),
+
     updateLastMessage: (updater) =>
         set((state) => {
-            const last = state.messages[state.messages.length - 1];
+            const last = state.currentConversation.messages[state.currentConversation.messages.length - 1];
             if (!last) return state;
             const updated = updater(last);
-            return { messages: [...state.messages.slice(0, -1), updated] };
+            return {
+                currentConversation: {
+                    ...state.currentConversation,
+                    messages: [
+                        ...state.currentConversation.messages.slice(0, -1),
+                        updated,
+                    ],
+                },
+            };
         }),
+
     setRangeFrom: (rangeFrom) => set({ rangeFrom }),
+
     setRangeTo: (rangeTo) => set({ rangeTo }),
+
     setisNewConversition: (val) => set({ isNewConversition: val })
 }));
+
+
+

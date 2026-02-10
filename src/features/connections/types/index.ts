@@ -4,7 +4,7 @@ export type TAccount = {
   id: string,
   accountName: string,
   accountId: string,
-  integratorEmail: string
+  integratorEmail: string,
 }
 
 export type TTableData = {
@@ -12,5 +12,5 @@ export type TTableData = {
   platform: string,
   name: string,
   email: string,
-  integratorEmail: string
+  integratorEmail: string,
 }

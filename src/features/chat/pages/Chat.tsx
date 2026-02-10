@@ -19,13 +19,16 @@ const ChatPage = () => {
   const chatId = searchParams.get("chatId");
   const { sendMessage, status, models, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
-  const { setMessages } = useChatStore();
+  const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
   const { brands, isLoadingBrands } = useGetBrands();
   const user = useAuthStore((s) => s.user);
 
   useEffect(() => {
     if (!chatId) {
-      setMessages([]);
+      setCurrentConversation({
+        label: "",
+        messages: []
+      });
     }
   }, [chatId])
   if (isLoadingBrands) return <LoadingSpinner />

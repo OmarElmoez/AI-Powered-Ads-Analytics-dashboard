@@ -11,22 +11,32 @@ import { useChatStore } from "../../store/chat";
 import { useAuthStore } from "@/features/auth/store";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getInitials } from "@/components/nav-user";
-import ActionsChat from "./ActionsChat";
 import FaildLoadData from "@/components/shared/FaildLoadData";
+import ActionChatQuestion from "./ActionChatQuestion";
+import ActionsChatResponse from "./ActionsChatResponse";
 
 const ResponseChat = () => {
 
-  const messages = useChatStore((s) => s.messages);
+  const currentConversation = useChatStore((s) => s.currentConversation);
   const setMessages = useChatStore((s) => s.setMessages);
+  const setCurrentConversation = useChatStore((s) => s.setCurrentConversation)
   const { user } = useAuthStore();
 
-  const { conversition, isLoadingConversition, isErrorConversition, errorConversition, refetchConversition } = useGetConversitions();
-  
+  const {
+    conversition,
+    isLoadingConversition,
+    isErrorConversition,
+    errorConversition,
+    refetchConversition
+  } = useGetConversitions();
+
   useEffect(() => {
     if (!conversition?.messages || isLoadingConversition) return;
     const result: TMessages[] = [];
     let current: TMessages | null = null;
-
+    setCurrentConversation({
+      label: conversition?.label,
+    });
     for (let i = 0; i < conversition.messages.length; i++) {
       const msg = conversition.messages[i];
 
@@ -79,23 +89,30 @@ const ResponseChat = () => {
         ))}
       </div>
     )
+
   if (isErrorConversition) return <FaildLoadData refetch={refetchConversition} text={errorConversition?.message} />
   return (
     <div className="flex flex-col gap-4 min-h-[80vh]  pt-0 w-full  pb-56">
-      {messages?.map((item, index) => (
+      {currentConversation?.messages?.map((item, index) => (
         <div key={item.id}>
+          <div className="flex flex-col">
+            <Message from="user">
+              <Avatar className="h-10 w-10 rounded-full">
+                <AvatarImage src={user?.image} alt={user?.firstName} />
+                <AvatarFallback
+                  className="rounded-full">
+                  {getInitials(user?.firstName,
+                    user?.lastName) || "BR"}
+                </AvatarFallback>
+              </Avatar>
+              <MessageContent>
+                {item?.user}
+              </MessageContent>
+            </Message>
+            <ActionChatQuestion item={item?.user} />
+          </div>
 
-          <Message from="user">
-            <Avatar className="h-10 w-10 rounded-full">
 
-              <AvatarImage src={user?.image} alt={user?.firstName} />
-              <AvatarFallback className="rounded-full">{getInitials(user?.firstName,
-                user?.lastName) || "BR"}</AvatarFallback>
-            </Avatar>
-            <MessageContent>
-              {item?.user}
-            </MessageContent>
-          </Message>
 
           <Message from="assistant" className="relative items-start">
             <div
@@ -119,7 +136,7 @@ const ResponseChat = () => {
               {item?.useTool && <ThinkingAnimationResponse text={item?.messageTool} />}
               {item?.isLoading && <AnimationResponse />}
               {!item?.isLoading && item?.isFinished &&
-                <ActionsChat item={item} index={index} />
+                <ActionsChatResponse item={item} index={index} />
               }
             </div>
             <img src={LogoCollapse} alt="AI" />

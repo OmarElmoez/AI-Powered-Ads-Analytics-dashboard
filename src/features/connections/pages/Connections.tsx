@@ -55,11 +55,11 @@ const Connections = () => {
   const [loadingTable, setLoadingTable] = useState(false)
   const [isDisconnect, setIsDisconnect] = useState(false)
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedIntegratorEmail, setSelectedIntegratorEmail] = useState("")
   const debouncedQuery = useDebounce(searchQuery);
   const [searchParams] = useSearchParams()
   const rawPlatform = searchParams.get('platform')
   const connection_error = searchParams.get('error')
+  const [selectedIntegratorEmail, setSelectedIntegratorEmail] = useState("")
 
   const platform = rawPlatform?.split('?')[0] as TPlatform
 
@@ -165,7 +165,6 @@ const Connections = () => {
       setSelectedAccountName(account.accountName);
     }
   };
-
 
   useEffect(() => {
     if (isLoadingBrands) return;
@@ -394,7 +393,7 @@ const Connections = () => {
                   : account?.adAccountId?.replace(/^act_/, "")}
               </TableCell>
               <TableCell>{account?.integratorEmail || "-"}</TableCell>
-              <TableCell>{account?.email}</TableCell>
+              <TableCell>{account.email}</TableCell>
               <TableCell className="text-right">
                 <Button variant="destructive" color="secondary" size="sm"
                   onClick={() => {

@@ -29,7 +29,16 @@ export const useChat = () => {
     const selectBrand = useBrandStore((state) => state?.selectBrand?.id);
     const controllerRef = useRef<AbortController | null>(null);
     const queryClient = useQueryClient();
-    const { rangeFrom, messages, setMessages, updateLastMessage, setisNewConversition, model, setModel } = useChatStore();
+    const {
+        rangeFrom,
+        currentConversation,
+        setMessages,
+        updateLastMessage,
+        setisNewConversition,
+        model,
+        setModel,
+        setCurrentConversation
+    } = useChatStore();
     const [searchParams, setSearchParams] = useSearchParams();
     const scrollRef = useRef(false);
     let chatId = searchParams.get("chatId");
@@ -47,7 +56,7 @@ export const useChat = () => {
             scrollRef.current = false;
             return;
         }
-    }, [messages]);
+    }, [currentConversation.messages]);
 
 
 
@@ -78,7 +87,7 @@ export const useChat = () => {
 
     const sendMessage = async (question: string, promptId?: string) => {
         if (!question) return;
-        let requireRefetch = false;
+        let requireRefetchConverstionHistory = false;
         if (!chatId) {
             chatId = `user-${crypto.randomUUID()}`;
             const params = new URLSearchParams(searchParams);
@@ -86,13 +95,14 @@ export const useChat = () => {
             setMessages([]);
             setSearchParams(params);
             setisNewConversition(true);
-            requireRefetch = true;
+            requireRefetchConverstionHistory = true;
         }
+
         const controller = new AbortController();
         controllerRef.current = controller;
         scrollRef.current = true;
         setMessages([
-            ...messages,
+            ...currentConversation.messages,
             {
                 user: question,
                 ai: [{ text: null, chart: null, id: crypto.randomUUID() }],
@@ -157,16 +167,25 @@ export const useChat = () => {
             );
 
             setStatus('ready');
+            if (requireRefetchConverstionHistory) {
+                queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory(selectBrand) })
+                const newHistory = await queryClient.fetchQuery({
+                    queryKey: chatKeys.chatHistory(selectBrand),
+                    queryFn: ({ signal }) => getChatHistory(signal),
+                });
+                const currentConv = newHistory.find((conv) => conv.threadId === chatId);
+                if (!currentConv) return;
+                setCurrentConversation({
+                    label: currentConv?.label || ""
+                });
+            }
+
             updateLastMessage((last) => ({
                 ...last,
                 isLoading: false,
                 useTool: false,
                 isFinished: true,
             }));
-
-            if (requireRefetch) {
-                queryClient.invalidateQueries({ queryKey: chatKeys.chatHistory(selectBrand) })
-            }
         } catch (err) {
             setStatus("ready");
             updateLastMessage((last) => ({
@@ -178,7 +197,7 @@ export const useChat = () => {
         }
     };
 
-    return { sendMessage, status, models, model, setModel, messages, controllerRef };
+    return { sendMessage, status, models, model, setModel, controllerRef };
 
 };
 
@@ -201,14 +220,26 @@ export const useGetConversitions = () => {
     const { chatIdShare } = useParams();
     const isNewConversition = useChatStore((s) => s.isNewConversition);
 
-    const { data: conversitionNormall, isLoading: isLoadingConversitionNormal, isError: isErrorConversitionNormal, error: errorConversitionNormal, refetch: refetchConversitionNormal } = useQuery({
+    const {
+        data: conversitionNormall,
+        isLoading: isLoadingConversitionNormal,
+        isError: isErrorConversitionNormal,
+        error: errorConversitionNormal,
+        refetch: refetchConversitionNormal
+    } = useQuery({
         queryKey: chatKeys.getConversitions(chatId),
         queryFn: ({ signal }) => getConversitions(signal, chatId),
         enabled: !!chatId && !isNewConversition
     });
 
 
-    const { data: conversitionShare, isLoading: isLoadingConversitionShare, isError: isErrorConversitionShare, error: errorConversitionShare, refetch: refetchConversitionShare } = useQuery({
+    const {
+        data: conversitionShare,
+        isLoading: isLoadingConversitionShare,
+        isError: isErrorConversitionShare,
+        error: errorConversitionShare,
+        refetch: refetchConversitionShare
+    } = useQuery({
         queryKey: chatKeys.getConversitionsShare(chatIdShare),
         queryFn: ({ signal }) => getConversitionsShare(signal, chatIdShare),
         enabled: !!chatIdShare
@@ -222,5 +253,3 @@ export const useGetConversitions = () => {
 
     return { conversition, isLoadingConversition, isErrorConversition, errorConversition, refetchConversition }
 }
-
-
