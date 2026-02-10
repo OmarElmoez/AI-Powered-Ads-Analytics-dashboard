@@ -9,6 +9,7 @@ type ChatStore = {
     rangeTo: Range[];
     currentConversation: {
         label: string;
+        isSummarization: boolean;
         messages: TMessages[];
     };
     isNewConversition: boolean
@@ -17,7 +18,7 @@ type ChatStore = {
     setPlatform: (platform: string) => void;
     setRangeFrom: (range: Range[]) => void;
     setRangeTo: (range: Range[]) => void;
-    setCurrentConversation: (conversation: Partial<{ label: string; messages: TMessages[] }>) => void;
+    setCurrentConversation: (conversation: Partial<{ label: string; messages: TMessages[]; isSummarization: boolean; }>) => void;
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void
@@ -30,6 +31,7 @@ const prevMonth = subMonths(now, 1);
 export const useChatStore = create<ChatStore>((set) => ({
     platform: null,
     currentConversation: {
+        isSummarization: false,
         label: "",
         messages: [],
     },
@@ -57,7 +59,7 @@ export const useChatStore = create<ChatStore>((set) => ({
         set((state) => ({
             currentConversation: {
                 ...state.currentConversation,
-                ...conversation, 
+                ...conversation,
             }
         })),
     setMessages: (messages) =>

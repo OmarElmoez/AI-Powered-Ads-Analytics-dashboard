@@ -21,6 +21,7 @@ export const streamMessage = async (
     onToken: (token: string) => void,
     onTool: (content: string) => void,
     onChart: (chart: string) => void,
+    onSummarization: () => void,
     rangeFrom: any,
     signal?: AbortSignal,
     promptId?: string
@@ -85,6 +86,9 @@ export const streamMessage = async (
                 }
                 if (parsed.node === "chart") {
                     onChart(parsed.content)
+                }
+                if (parsed.node === "SummarizationMiddleware.before_model") {
+                    onSummarization();
                 }
             } catch (err) {
                 console.warn("Invalid JSON chunk, waiting for more data:", json);
