@@ -11,9 +11,11 @@ import { useInviteMember } from "../hooks"
 import { useFlags } from "launchdarkly-react-client-sdk";
 
 
-const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
+const DialogInviteMember = ({ availableSeats }: { availableSeats: number }) => {
+    const showBillingAlert = availableSeats === 0;
+    const [agreeBilling, setAgreeBilling] = useState(false);
     const [open, setOpen] = useState<boolean>(false)
-  const { activateAgencyFlow } = useFlags();
+    const { activateAgencyFlow } = useFlags();
     const form = useForm<TInviteMember>({
         resolver: zodResolver(inviteMemberSchema),
         defaultValues: {
@@ -26,6 +28,7 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
     const inviteMemberMutation = useInviteMember();
 
     const onSubmit = (data: TInviteMember) => {
+        if (showBillingAlert && !agreeBilling) return;
         inviteMemberMutation.mutate(data, {
             onSuccess: () => {
                 form.reset();
@@ -34,11 +37,10 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
         });
     };
 
-
     return (
         <Dialog open={open} onOpenChange={setOpen} >
             <DialogTrigger asChild>
-                <Button size={"lg"} hidden={hidden}>Invite</Button>
+                <Button size={"lg"}>Invite</Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg">
                 <DialogHeader>
@@ -65,26 +67,6 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                             )}
                         />
 
-                        {/* <Controller
-                            name="role"
-                            control={form.control}
-                            render={({ field, fieldState }) => (
-                                <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel htmlFor="role" data-required={true}>
-                                        Select role
-                                    </FieldLabel>
-                                    <Select value={field.value} onValueChange={field.onChange}>
-                                        <SelectTrigger aria-invalid={fieldState.invalid}>
-                                            <SelectValue placeholder="Select role" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="Member">Brand Staff</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                </Field>
-                            )}
-                        /> */}
-
                         <Controller
                             name="organization_type"
                             control={form.control}
@@ -99,16 +81,34 @@ const DialogInviteMember = ({ hidden }: { hidden: boolean }) => {
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="Brand">Brand Staff</SelectItem>
-                                          {activateAgencyFlow && <SelectItem value="Agency">Agency Staff</SelectItem>}
+                                            {activateAgencyFlow && <SelectItem value="Agency">Agency Staff</SelectItem>}
                                         </SelectContent>
                                     </Select>
                                 </Field>
                             )}
                         />
-                        
+
+                        {showBillingAlert &&
+                            <div className="rounded-lg border border-yellow-300 bg-yellow-50 dark:bg-transparent p-4 text-sm">
+                                <p className="text-yellow-800 dark:text-yellow-600 mb-1">
+                                    Adding this member will increase your subscription cost.
+                                    Do you want to continue?
+                                </p>
+                                {!agreeBilling &&
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => setAgreeBilling(true)}
+                                    >
+                                        yes
+                                    </Button>
+                                }
+                            </div>
+                        }
                         <Button
                             type="submit"
-                            disabled={inviteMemberMutation.isPending}
+                            disabled={inviteMemberMutation.isPending || (showBillingAlert && !agreeBilling)}
                         >
                             {inviteMemberMutation.isPending ? "Loading ..." : "Send invite"}
 

@@ -22,7 +22,7 @@ const ActionPlans = ({ mode }: { mode: BillingPlanMode }) => {
 
 
   const handleCheckout = async () => {
-    const interval = mode === "monthly" ? "Monthly" : "Yearly"
+    const interval = mode
     checkoutMutation.mutate({
       interval
     });

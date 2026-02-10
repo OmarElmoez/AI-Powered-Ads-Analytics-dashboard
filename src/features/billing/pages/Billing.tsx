@@ -40,16 +40,16 @@ const Billing = () => {
             <p className="text-muted-foreground">Your workspace is currently on the {dataInformationBilling?.subscription?.planType} Plan</p>
           </div>
 
-          <Tabs defaultValue={dataInformationBilling?.subscription?.billingInterval === 'Yearly' ? "annually" : "monthly"} className="mt-10 items-center">
+          <Tabs defaultValue={dataInformationBilling?.subscription?.billingInterval === 'Yearly' ? "Yearly" : "Monthly"} className="mt-10 items-center">
             <TabsList >
-              <TabsTrigger value="monthly">Monthly</TabsTrigger>
-              <TabsTrigger value="annually">Annually</TabsTrigger>
+              <TabsTrigger value="Monthly">Monthly</TabsTrigger>
+              <TabsTrigger value="Yearly">Annually</TabsTrigger>
             </TabsList>
-            <TabsContent value="annually">
-              <PlansList mode="annually" />
+            <TabsContent value="Yearly">
+              <PlansList mode="Yearly" />
             </TabsContent>
-            <TabsContent value="monthly">
-              <PlansList mode="monthly" />
+            <TabsContent value="Monthly">
+              <PlansList mode="Monthly" />
             </TabsContent>
           </Tabs>
 

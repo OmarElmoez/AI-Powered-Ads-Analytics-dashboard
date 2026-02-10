@@ -15,7 +15,7 @@ export type BillingPlan = {
     currency_symbol: string;
 };
 
-export type BillingPlanMode = 'annually' | 'monthly'
+export type BillingPlanMode = 'Yearly' | 'Monthly'
 
 
 export type TStatusSubscription = "Active" | "Canceled";

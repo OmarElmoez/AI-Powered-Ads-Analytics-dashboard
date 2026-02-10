@@ -1,12 +1,10 @@
 import { Button } from "@/components/ui/button"
-import type { BillingPlan, BillingPlanMode, TCheckoutResponse, TUpgradeVariables } from "../types"
+import type { TCheckoutResponse, TUpgradeVariables } from "../types"
 import { useMutation } from "@tanstack/react-query";
 import { upgradeSubscriptionApi } from "../services";
 import { cn } from "@/lib/utils";
-import { useSubscription } from "../hooks";
 
-const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode }) => {
-    const { subscriptionUser } = useSubscription();
+const ActionBilling = () => {
     const checkoutUpgrateMutation = useMutation<
         TCheckoutResponse,
         Error,
@@ -21,8 +19,6 @@ const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMod
         }
     });
 
-    const interval = mode === "monthly" ? "Monthly" : "Yearly";
-    const currentPlan = subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser?.billingInterval === interval;
 
     const handleCheckout = () => {
         checkoutUpgrateMutation.mutate({});
@@ -36,7 +32,7 @@ const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMod
 
     return (
         <Button
-            className={cn("w-full h-[50px]  cursor-pointer", currentPlan && "bg-green-500 dark:bg-green-600 hover:bg-green-600 dark:hover:bg-green-700 font-bold")}
+            className={cn("w-full h-[50px]  cursor-pointer")}
             onClick={handleCheckout}
             disabled={checkoutUpgrateMutation.isPending}
         >

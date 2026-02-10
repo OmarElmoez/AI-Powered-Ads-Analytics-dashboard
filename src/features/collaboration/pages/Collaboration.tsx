@@ -1,29 +1,36 @@
 import { useAuthStore } from "@/features/auth/store"
 import DialogInviteMember from "../components/DialogInviteMember"
 import TableMembers from "../components/TableMembers"
-import { useSubscription } from "@/features/billing/hooks";
 import { useFlags } from "launchdarkly-react-client-sdk";
+import { useCollaborations } from "../hooks";
+import SkeletonTable from "@/components/shared/SkeletonTable";
+import FaildLoadData from "@/components/shared/FaildLoadData";
 
 const Collaboration = () => {
     const { user } = useAuthStore();
-    const { subscriptionUser } = useSubscription();
     const { activateAgencyFlow } = useFlags();
-
+    const {
+        collaborations,
+        isLoadingCollaborations,
+        isErrorFetchCollaboration,
+        ErrorFetchCollaboration,
+        refetchCollaboartion
+    } = useCollaborations();
     return (
         <>
 
             <header>
                 <div className="flex items-center justify-between mb-3">
                     <h1 className="text-xl sm:text-2xl font-semibold ">Collaborators</h1>
-                    <DialogInviteMember hidden={user?.role !== "Owner"} />
+                    {user?.role === "Owner" && <DialogInviteMember availableSeats={collaborations?.subscription?.availableSeats} />}
                 </div>
 
                 <p className="text-sm sm:text-base text-muted-foreground mb-2">
                     Manage your workspace collaborators here. Owner can invite both <strong>Brands</strong> and <strong>Agencies</strong> to your team.
                 </p>
                 <p className="text-sm sm:text-base text-muted-foreground mb-4">
-                    Your workspace is on the <strong>{subscriptionUser?.planType}</strong> plan.
-                    Owner can add up to {subscriptionUser && subscriptionUser?.seatsNumber < 0 ? "Unlimited" : (subscriptionUser?.seatsNumber || 0)} users.
+                    Your workspace is on the <strong>{collaborations?.subscription?.planType}</strong> plan.
+                    Owner can add up to {collaborations?.subscription?.totalSeats} users.
                 </p>
                 <ul className="text-xs sm:text-sm text-muted-foreground list-disc list-inside">
                     <li>
@@ -49,7 +56,9 @@ const Collaboration = () => {
             </header>
 
             <section className="mt-3">
-                <TableMembers />
+                {isLoadingCollaborations && <SkeletonTable column={3} row={3} />}
+                {isErrorFetchCollaboration && <FaildLoadData refetch={refetchCollaboartion} text={ErrorFetchCollaboration?.message} />}
+                {!isLoadingCollaborations && !isErrorFetchCollaboration && <TableMembers collaborations={collaborations} />}
             </section>
         </>
     )

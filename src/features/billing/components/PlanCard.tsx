@@ -2,21 +2,32 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckMark } from "../../auth/assets"
 import { cn } from "@/lib/utils.ts";
 import { Separator } from "@/components/ui/separator.tsx";
-import type { BillingPlan, BillingPlanMode} from "../types";
+import type { BillingPlan, BillingPlanMode } from "../types";
 import { useMatch } from "react-router-dom";
 import ActionPlans from "./ActionPlans";
 import ActionBilling from "./ActionBilling";
+import { useSubscription } from "../hooks";
+import { Badge } from "@/components/ui/badge";
 
 
-const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) => {
+const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode }) => {
   const isMatch = useMatch("/plans");
-  const isAnnually = mode === 'annually';
+  const isAnnually = mode === 'Yearly';
+  const { subscriptionUser } = useSubscription()
 
+  const currentPlan = !isMatch && subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser?.billingInterval === mode;
 
 
   return (
     <Card className={cn("min-w-[300px] flex-1 relative px-2 bg-background-input-sidebar border-lines-boarders")}>
-
+      {currentPlan && (
+        <Badge
+          className="absolute top-3 right-3 border-green-500 text-green-600 bg-green-50"
+          variant="outline"
+        >
+          Current Plan
+        </Badge>
+      )}
       <CardHeader className="px-0">
         <CardTitle className="text-black-1 text-xl border-2 text-center py-4">{plan.title}</CardTitle>
         <CardDescription className="text-base text-sub-heading h-12">{plan.description}</CardDescription>
@@ -35,7 +46,7 @@ const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode}) =
         </section>
 
 
-        {isMatch ? <ActionPlans mode={mode}/> : <ActionBilling mode={mode} plan={plan} />}
+        {isMatch ? <ActionPlans mode={mode} /> : <ActionBilling />}
 
 
         <Separator />

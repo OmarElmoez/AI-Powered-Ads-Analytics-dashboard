@@ -21,11 +21,11 @@ const parseMarkdown = (markdown: string) => {
 
 
 const renderNode = (node: any, index: number): any => {
-    console.log(node)
     switch (node.type) {
         case "image":
             return (
                 <View
+                    key={index}
                     style={{
                         width: 512,
                         borderRadius: 10,
