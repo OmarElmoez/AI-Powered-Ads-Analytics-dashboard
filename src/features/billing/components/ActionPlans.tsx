@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button"
 import { useSubscription } from "../hooks";
-import type { BillingPlanMode, TCheckoutResponse, TCheckoutVariables } from "../types";
+import type { BillingPlan, BillingPlanMode, TCheckoutResponse, TCheckoutVariables } from "../types";
 import { useMutation } from "@tanstack/react-query";
 import { createCheckoutApi } from "../services";
 import { cn } from "@/lib/utils";
 
-const ActionPlans = ({ mode }: { mode: BillingPlanMode }) => {
+const ActionPlans = ({ mode, plan }: { mode: BillingPlanMode, plan: BillingPlan }) => {
   const { subscriptionUser } = useSubscription();
   const checkoutMutation = useMutation<
     TCheckoutResponse,
@@ -29,7 +29,7 @@ const ActionPlans = ({ mode }: { mode: BillingPlanMode }) => {
   }
 
 
-  const buttonText = checkoutMutation?.isPending ? "Loading..." : subscriptionUser ? "Subscribe" : "Start Free Trial"
+  const buttonText = checkoutMutation?.isPending ? "Loading..." : subscriptionUser ? "Subscribe" : `Start Free ${plan?.durationFree}-Day Trial`
 
   return (
     <Button

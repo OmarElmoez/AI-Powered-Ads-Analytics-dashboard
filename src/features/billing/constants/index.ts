@@ -8,17 +8,23 @@ export const BILLING_PLANS: BillingPlan[] = [
         description: "for brands under $2.5M/year",
         monthly: {
             price: 299,
-            text: "/month"
+            text: "/month",
+            addtianalUser: 49
         },
         annually: {
             current_price: 3588,
-            text: "/year"
+            text: "/year",
+            addtianalUser: 588
         },
         features: [
             "Up to 3 users",
-            "Clarity to grow confidently",
-            "Avoid expensive mistakes"
+            "AI answers across all marketing platforms",
+            "All LLMs (Chat GPT, Grok, Claude, & more)",
+            "Unlimited questions",
+            "Unlimited monthly ad spend",
+            "Unlimited Shopify GMV"
         ],
+        durationFree: 7,
         currency_symbol: currencySymbol
     },
     // {

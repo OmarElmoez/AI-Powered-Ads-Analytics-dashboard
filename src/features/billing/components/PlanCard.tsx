@@ -43,10 +43,12 @@ const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode }) 
               <span className="text-sm text-muted-foreground"> {`${isAnnually ? plan.annually.text : plan.monthly.text}`}</span>
             </div>
           </div>
+          <p className="text-muted-foreground text-center mt-2 text-lg">
+            + {plan.currency_symbol}{isAnnually ? plan?.annually?.addtianalUser : plan?.monthly?.addtianalUser} per additional user
+          </p>
         </section>
 
-
-        {isMatch ? <ActionPlans mode={mode} /> : <ActionBilling />}
+        {isMatch ? <ActionPlans mode={mode} plan={plan}/> : <ActionBilling />}
 
 
         <Separator />

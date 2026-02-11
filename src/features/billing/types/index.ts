@@ -4,14 +4,16 @@ export type BillingPlan = {
     monthly: {
         price: number;
         text: string
+        addtianalUser: number
     },
     annually: {
         current_price: number;
         text: string,
-        discount_percentage?: number
+        addtianalUser: number
     },
     features: string[];
     isRecommended?: boolean;
+    durationFree: number
     currency_symbol: string;
 };
 
