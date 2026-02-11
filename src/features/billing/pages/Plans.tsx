@@ -9,7 +9,7 @@ import TopBarUser from "@/features/auth/components/TopBarUser";
 const Plans = () => {
   const { isLoadingSubscription, subscriptionUser, isErrorSubscription } = useSubscription();
   const { isLoggin, isPending, user } = useAuthStore();
-
+  console.log(user);
   const navigate = useNavigate()
   useEffect(() => {
     if (isPending || isLoadingSubscription) return;
