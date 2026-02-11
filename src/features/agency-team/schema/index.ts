@@ -96,12 +96,12 @@ export type TPendingTeamMemberSchema = z.infer<typeof pendingTeamMemberSchema>;
 export const inviteAcceptAgencyTeamSchema = z.object({
     firstName: z.string().trim().min(1, "First name is required").max(255).refine((val) => {
         const letters = val.replace(/[^\p{L}]/gu, "");
-        return letters.length >= 4;
-    }, "First name must contain at least 4 letters"),
+        return letters.length >= 3;
+    }, "First name must contain at least 3 letters"),
     lastName: z.string().trim().min(1, "Last name is required").max(255).refine((val) => {
         const letters = val.replace(/[^\p{L}]/gu, "");
-        return letters.length >= 4;
-    }, "Last name must contain at least 4 letters"),
+        return letters.length >= 3;
+    }, "Last name must contain at least 3 letters"),
     password: passwordSchema
 })
 export type TInviteAcceptAgencyTeam = z.infer<typeof inviteAcceptAgencyTeamSchema>
