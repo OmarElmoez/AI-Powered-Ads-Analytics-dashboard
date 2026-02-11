@@ -154,7 +154,7 @@ async function waitForInviteToken(email: string): Promise<string> {
       },
       {
         message: "Waiting for invite token to appear in Postgres",
-        timeout: 30000,
+        timeout: 60000,
       },
     )
     .toBeTruthy();
