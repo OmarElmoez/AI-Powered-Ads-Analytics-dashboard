@@ -26,7 +26,12 @@ async function sendInviteFromCollaborations(
     .getByRole("combobox")
     .filter({ hasText: /Select organization type/i })
     .click();
-  await page.getByRole("option", { name: organizationType }).click();
+  await page.getByRole("option", { name: new RegExp(organizationType, "i") }).click();
+  const yesButton = page.getByRole("button", { name: /Yes/i });
+
+  if (await yesButton.isVisible()) {
+    await yesButton.click();
+  }
   await page.getByRole("button", { name: "Send invite" }).click();
 
   if (expectError) {
