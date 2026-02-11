@@ -3,13 +3,14 @@ import { Check, Copy, Download } from "lucide-react"
 import type { TMessages } from "../../hooks/useChat";
 import { useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
+import { useChatStore } from "../../store/chat";
 
 
 const ActionsChatResponse = ({ item, index }: { item: TMessages, index: number }) => {
 
     const [copiedIndex, setCopiedIndex] = useState<boolean>(false);
     const [loadingPdf, setLoadingPdf] = useState<boolean>(false);
-    
+    const labelCurrentChat = useChatStore((s) => s.currentConversation.label)
     const handleCopy = async () => {
         if (!item.ai) return
         let result = "";
@@ -47,7 +48,7 @@ const ActionsChatResponse = ({ item, index }: { item: TMessages, index: number }
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `chat-${index + 1}.pdf`;
+        a.download = `ATMK AI Agent Answer - ${labelCurrentChat}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
         setLoadingPdf(false)
