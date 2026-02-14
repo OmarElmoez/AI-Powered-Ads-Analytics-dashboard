@@ -15,7 +15,8 @@ export const LINK_SETTINGS_SIDEBAR_OWNER = [
   {
     name: "Connections",
     to: "/settings/connections",
-    icon: <Cast />
+    icon: <Cast />,
+    
   },
 ]
 
