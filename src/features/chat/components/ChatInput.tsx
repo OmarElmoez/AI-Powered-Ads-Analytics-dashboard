@@ -190,15 +190,15 @@ const ChatInput = ({
           </PromptInputToolbar>
         </PromptInput>
         {toggleEnableSystemMasterPrompt &&
-          <div className="flex flex-wrap gap-2 mt-2 justify-center">
+          <div className="flex gap-1 md:gap-3 mt-2 justify-center">
             <div className="flex items-center space-x-2">
-              <Switch checked={enableSystemPrompt} id="toggle-system-master-prompt" onClick={handleEnableSystemPrompt} />
-              <Label htmlFor="toggle-system-master-prompt">Toggle System prompt</Label>
+              <Switch checked={enableSystemPrompt} id="toggle-system-prompt" onClick={handleEnableSystemPrompt} />
+              <Label className='text-xs md:text-sm'  htmlFor="toggle-system-prompt">Toggle System prompt</Label>
             </div>
 
-            <div className="flex  items-center space-x-2">
-              <Switch checked={enableMasterPrompt} id="toggle-system-master-prompt" onClick={handleEnableMasterPrompt} />
-              <Label htmlFor="toggle-system-master-prompt">Toggle Master prompt</Label>
+            <div className="flex items-center space-x-2">
+              <Switch checked={enableMasterPrompt} id="toggle-master-prompt" onClick={handleEnableMasterPrompt} />
+              <Label className='text-xs md:text-sm' htmlFor="toggle-master-prompt">Toggle Master prompt</Label>
             </div>
 
           </div>
