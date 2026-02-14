@@ -13,7 +13,8 @@ type ChatStore = {
         messages: TMessages[];
     };
     isNewConversition: boolean,
-    enableSystemAndMasterPrompt: boolean
+    enableSystemPrompt: boolean,
+    enableMasterPrompt: boolean,
     model: string
 
     setPlatform: (platform: string) => void;
@@ -23,7 +24,8 @@ type ChatStore = {
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void;
-    setEnableSystemAndMasterPrompt: (val: boolean) => void;
+    setEnableSystemPrompt: (val: boolean) => void;
+    setEnableMasterPrompt: (val: boolean) => void;
     setModel: (val: string) => void
 };
 
@@ -38,7 +40,8 @@ export const useChatStore = create<ChatStore>((set) => ({
         messages: [],
     },
     isNewConversition: false,
-    enableSystemAndMasterPrompt: false,
+    enableSystemPrompt: false,
+    enableMasterPrompt: false,
     model: "",
     rangeFrom: [
         {
@@ -97,7 +100,8 @@ export const useChatStore = create<ChatStore>((set) => ({
 
     setisNewConversition: (val) => set({ isNewConversition: val }),
 
-    setEnableSystemAndMasterPrompt: (val) => set({ enableSystemAndMasterPrompt: val })
+    setEnableSystemPrompt: (val) => set({ enableSystemPrompt: val }),
+    setEnableMasterPrompt: (val) => set({ enableMasterPrompt: val })
 }));
 
 
