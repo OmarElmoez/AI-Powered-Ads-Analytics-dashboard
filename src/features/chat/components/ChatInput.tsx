@@ -48,8 +48,10 @@ const ChatInput = ({
   const model = useChatStore(s => s.model);
   const setModel = useChatStore(s => s.setModel);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
-  const enableSystemAndMasterPrompt = useChatStore((s) => s.enableSystemAndMasterPrompt)
-  const setEnableSystemAndMasterPrompt = useChatStore((s) => s.setEnableSystemAndMasterPrompt)
+  const enableSystemPrompt = useChatStore((s) => s.enableSystemPrompt)
+  const setEnableSystemPrompt = useChatStore((s) => s.setEnableSystemPrompt)
+  const enableMasterPrompt = useChatStore((s) => s.enableMasterPrompt)
+  const setEnableMasterPrompt = useChatStore((s) => s.setEnableMasterPrompt)
   const isSummarizationcurrentConversation = useChatStore((s) => s.currentConversation.isSummarization);
   const chatId = searchParams.get("chatId");
   const { selectAiProviders, toggleEnableSystemMasterPrompt } = useFlags();
@@ -112,8 +114,12 @@ const ChatInput = ({
     });
   }
 
-  const handleEnableSystemMasterPrompt = () => {
-    setEnableSystemAndMasterPrompt(!enableSystemAndMasterPrompt)
+  const handleEnableSystemPrompt = () => {
+    setEnableSystemPrompt(!enableSystemPrompt)
+  }
+
+  const handleEnableMasterPrompt = () => {
+    setEnableMasterPrompt(!enableMasterPrompt)
   }
   return (
     <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5 bg-background',
@@ -184,10 +190,19 @@ const ChatInput = ({
           </PromptInputToolbar>
         </PromptInput>
         {toggleEnableSystemMasterPrompt &&
-          <div className="flex justify-center items-center space-x-2 mt-2">
-            <Switch checked={enableSystemAndMasterPrompt} id="toggle-system-master-prompt" onClick={handleEnableSystemMasterPrompt} />
-            <Label htmlFor="toggle-system-master-prompt">Toggle System/Master prompt</Label>
+          <div className="flex flex-wrap gap-2 mt-2 justify-center">
+            <div className="flex items-center space-x-2">
+              <Switch checked={enableSystemPrompt} id="toggle-system-master-prompt" onClick={handleEnableSystemPrompt} />
+              <Label htmlFor="toggle-system-master-prompt">Toggle System prompt</Label>
+            </div>
+
+            <div className="flex  items-center space-x-2">
+              <Switch checked={enableMasterPrompt} id="toggle-system-master-prompt" onClick={handleEnableMasterPrompt} />
+              <Label htmlFor="toggle-system-master-prompt">Toggle Master prompt</Label>
+            </div>
+
           </div>
+
         }
       </div>
     </div >

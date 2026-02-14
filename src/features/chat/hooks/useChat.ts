@@ -38,7 +38,8 @@ export const useChat = () => {
         model,
         setModel,
         setCurrentConversation,
-        enableSystemAndMasterPrompt
+        enableSystemPrompt,
+        enableMasterPrompt
     } = useChatStore();
     const [searchParams, setSearchParams] = useSearchParams();
     const scrollRef = useRef(false);
@@ -167,7 +168,8 @@ export const useChat = () => {
                 },
                 rangeFrom,
                 toggleEnableSystemMasterPrompt,
-                enableSystemAndMasterPrompt,
+                enableSystemPrompt,
+                enableMasterPrompt,
                 controller.signal,
                 promptId,
             );
