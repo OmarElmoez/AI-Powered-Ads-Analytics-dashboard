@@ -20,6 +20,7 @@ import { getCurrentUser, updateUserProfile } from "@/features/auth/services";
 import { isApiError } from "@/lib/api-helper.ts";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
 import { toast } from "sonner";
+import { usePostHog } from "@posthog/react"
 
 export const getInitials = (firstName?: string, lastName?: string) => {
   const first = firstName?.trim()?.[0] ?? '';
@@ -32,9 +33,11 @@ const NavUser = () => {
   const navigate = useNavigate()
   const { clearTokens, user } = useAuthStore();
   const [isUploading, setIsUploading] = useState(false)
+  const posthog = usePostHog()
 
   const handleSignOut = async () => {
     clearTokens();
+    posthog.reset()
     navigate('/auth/sign-in', { replace: true });
   }
   const AVAILABLE_lINKS = user?.organization_type === "Brand" ? user?.role === "Member" ? LINK_SETTINGS_SIDEBAR_MEMBER : LINK_SETTINGS_SIDEBAR_OWNER : LINK_SETTINGS_SIDEBAR_AGENCY
