@@ -28,14 +28,18 @@ const renderNode = (node: any, index: number): any => {
                     key={index}
                     style={{
                         width: 512,
-                        borderRadius: 10,
-                        overflow: "hidden",
+                        display: 'flex',
+                        alignItems: "center",
+                        borderRadius:20,
+                        paddingTop: 20,
+                        paddingBottom: 20
                     }}
                 >
                     <Image
                         src={node.url}
                         style={{
-                            width: "100%",
+                            width: "70%",
+                            borderRadius:10
                         }}
                     />
                 </View>

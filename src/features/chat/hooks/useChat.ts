@@ -37,14 +37,14 @@ export const useChat = () => {
         setisNewConversition,
         model,
         setModel,
-        setCurrentConversation
+        setCurrentConversation,
+        enableSystemAndMasterPrompt
     } = useChatStore();
     const [searchParams, setSearchParams] = useSearchParams();
     const scrollRef = useRef(false);
     let chatId = searchParams.get("chatId");
     const [status, setStatus] = useState<'submitted' | 'streaming' | 'ready' | 'error'>('ready');
-    const { selectAiProviders } = useFlags();
-
+    const { selectAiProviders, toggleEnableSystemMasterPrompt } = useFlags();
 
     useEffect(() => {
         if (scrollRef.current) {
@@ -97,7 +97,6 @@ export const useChat = () => {
             setisNewConversition(true);
             requireRefetchConverstionHistory = true;
         }
-
         const controller = new AbortController();
         controllerRef.current = controller;
         scrollRef.current = true;
@@ -167,8 +166,10 @@ export const useChat = () => {
                     });
                 },
                 rangeFrom,
+                toggleEnableSystemMasterPrompt,
+                enableSystemAndMasterPrompt,
                 controller.signal,
-                promptId
+                promptId,
             );
 
             setStatus('ready');

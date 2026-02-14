@@ -16,6 +16,8 @@ import SuggestionsPopver from './suggestions/SuggestionsPopver';
 import { useChatStore } from '../store/chat';
 import { useFlags } from 'launchdarkly-react-client-sdk';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 
 type ChatInputProps = {
   question: string;
@@ -46,10 +48,11 @@ const ChatInput = ({
   const model = useChatStore(s => s.model);
   const setModel = useChatStore(s => s.setModel);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
+  const enableSystemAndMasterPrompt = useChatStore((s) => s.enableSystemAndMasterPrompt)
+  const setEnableSystemAndMasterPrompt = useChatStore((s) => s.setEnableSystemAndMasterPrompt)
   const isSummarizationcurrentConversation = useChatStore((s) => s.currentConversation.isSummarization);
   const chatId = searchParams.get("chatId");
-  const { selectAiProviders } = useFlags();
-
+  const { selectAiProviders, toggleEnableSystemMasterPrompt } = useFlags();
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     if (status === "streaming") {
       event.preventDefault();
@@ -108,6 +111,10 @@ const ChatInput = ({
       isSummarization: false
     });
   }
+
+  const handleEnableSystemMasterPrompt = () => {
+    setEnableSystemAndMasterPrompt(!enableSystemAndMasterPrompt)
+  }
   return (
     <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5 bg-background',
       !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
@@ -164,6 +171,8 @@ const ChatInput = ({
               </PromptInputModelSelectContent>
             </PromptInputModelSelect>
           )}
+
+
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
             value={question}
@@ -174,6 +183,12 @@ const ChatInput = ({
             <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
           </PromptInputToolbar>
         </PromptInput>
+        {toggleEnableSystemMasterPrompt &&
+          <div className="flex justify-center items-center space-x-2 mt-2">
+            <Switch checked={enableSystemAndMasterPrompt} id="toggle-system-master-prompt" onClick={handleEnableSystemMasterPrompt} />
+            <Label htmlFor="toggle-system-master-prompt">Toggle System/Master prompt</Label>
+          </div>
+        }
       </div>
     </div >
   );

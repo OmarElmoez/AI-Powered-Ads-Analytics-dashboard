@@ -12,7 +12,8 @@ type ChatStore = {
         isSummarization: boolean;
         messages: TMessages[];
     };
-    isNewConversition: boolean
+    isNewConversition: boolean,
+    enableSystemAndMasterPrompt: boolean
     model: string
 
     setPlatform: (platform: string) => void;
@@ -21,7 +22,8 @@ type ChatStore = {
     setCurrentConversation: (conversation: Partial<{ label: string; messages: TMessages[]; isSummarization: boolean; }>) => void;
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
-    setisNewConversition: (val: boolean) => void
+    setisNewConversition: (val: boolean) => void;
+    setEnableSystemAndMasterPrompt: (val: boolean) => void;
     setModel: (val: string) => void
 };
 
@@ -36,6 +38,7 @@ export const useChatStore = create<ChatStore>((set) => ({
         messages: [],
     },
     isNewConversition: false,
+    enableSystemAndMasterPrompt: false,
     model: "",
     rangeFrom: [
         {
@@ -92,7 +95,9 @@ export const useChatStore = create<ChatStore>((set) => ({
 
     setRangeTo: (rangeTo) => set({ rangeTo }),
 
-    setisNewConversition: (val) => set({ isNewConversition: val })
+    setisNewConversition: (val) => set({ isNewConversition: val }),
+
+    setEnableSystemAndMasterPrompt: (val) => set({ enableSystemAndMasterPrompt: val })
 }));
 
 
