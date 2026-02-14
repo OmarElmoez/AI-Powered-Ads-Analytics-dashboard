@@ -12,8 +12,6 @@ const ProtectedRoutedNotAuthRequired = ({ children }: { children: ReactNode }) =
         <Spinner />
     </div>
 
-
-
     if (user) {
         if (!user?.organization_type) {
             return <Navigate to="/auth/organization-type" replace />
@@ -31,12 +29,6 @@ const ProtectedRoutedNotAuthRequired = ({ children }: { children: ReactNode }) =
             return <Navigate to="/" replace />
         }
     }
-
-    if (isPending) return <div className=" h-screen flex justify-center items-center">
-        <Spinner />
-    </div>
-
-
 
     return children
 }
