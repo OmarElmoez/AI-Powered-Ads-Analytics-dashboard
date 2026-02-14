@@ -15,12 +15,7 @@ export const chatHistoryListSchema = z.array(chatHistorySchema);
 
 
 const chartSchema = z.object({
-    data: z.array(
-        z.object({
-            name: z.string(),
-            value: z.number(),
-        })
-    ),
+    data: z.array(z.record(z.string(), z.any())),
     type: z.enum(["line", "pie", "default"]),
     title: z.string(),
     nameKey: z.string(),
@@ -46,7 +41,7 @@ export const conversitonListSchema = z.object({
     id: z.string(),
     threadId: z.string(),
     userId: z.string().optional(),
-    shared:z.boolean().optional(),
+    shared: z.boolean().optional(),
     label: z.string(),
     messages: z.array(messageSchema),
     createdAt: z.string(),

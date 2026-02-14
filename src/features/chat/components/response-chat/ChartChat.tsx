@@ -42,7 +42,6 @@ const ChartChat = ({ chart, id }: { chart: any, id: string }) => {
         "#d6d6d6",
     ];
 
-
     switch (parsed?.type) {
         case "line":
             return (
@@ -104,7 +103,7 @@ const ChartChat = ({ chart, id }: { chart: any, id: string }) => {
         case "default":
             return (
                 <div id={id}>
-                    <ChartContainer config={{}} className="h-[400px] w-fit mb-20" >
+                    <ChartContainer config={{}} className="h-[400px] w-fit max-w-full mb-20" >
                         <BarChart
                             accessibilityLayer
                             data={data}
