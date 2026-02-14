@@ -24,7 +24,8 @@ export const streamMessage = async (
     onSummarization: () => void,
     rangeFrom: any,
     toggleEnableSystemMasterPrompt: boolean,
-    enableSystemAndMasterPrompt: boolean,
+    enableSystemPrompt: boolean,
+    enableMasterPrompt: boolean,
     signal?: AbortSignal,
     promptId?: string,
 ) => {
@@ -48,8 +49,8 @@ export const streamMessage = async (
 
     const newData = toggleEnableSystemMasterPrompt ? {
         ...data,
-        includeSystemPrompt: enableSystemAndMasterPrompt,
-        includeMasterPrompt: enableSystemAndMasterPrompt
+        includeSystemPrompt: enableSystemPrompt,
+        includeMasterPrompt: enableMasterPrompt
     } : data
     const res = await fetch(`${import.meta.env.VITE_API_URL}/agent/stream`, {
         method: "POST",
