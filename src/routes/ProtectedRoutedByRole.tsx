@@ -16,11 +16,15 @@ const ProtectedRoutedByRole = ({ children, organizationType, roles }: Props) => 
         return <LoadingSpinner size={15} />;
     }
 
-    if (user?.role && roles && !roles.includes(user?.role)) {
+    if (!user?.role || !roles || !organizationType || !user.organization_type) {
+        return <Navigate to="/" replace />
+    }
+    
+    if (!roles.includes(user?.role)) {
         return <Navigate to="/" replace />
     }
 
-    if (user?.organization_type && organizationType && !organizationType.includes(user?.organization_type)) {
+    if (!organizationType.includes(user?.organization_type)) {
         return <Navigate to="/" replace />
     }
 
