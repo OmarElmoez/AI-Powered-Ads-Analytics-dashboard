@@ -23,8 +23,10 @@ export const streamMessage = async (
     onChart: (chart: string) => void,
     onSummarization: () => void,
     rangeFrom: any,
+    toggleEnableSystemMasterPrompt: boolean,
+    enableSystemAndMasterPrompt: boolean,
     signal?: AbortSignal,
-    promptId?: string
+    promptId?: string,
 ) => {
     const selectedBrand = useBrandStore.getState().selectBrand;
     const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
@@ -35,8 +37,7 @@ export const streamMessage = async (
         model: model,
         startDate: startFrom,
         endDate: endFrom,
-        expertPromptId: promptId
-
+        expertPromptId: promptId,
     } : {
         message,
         threadId: chatId,
@@ -44,6 +45,12 @@ export const streamMessage = async (
         startDate: startFrom,
         endDate: endFrom,
     }
+
+    const newData = toggleEnableSystemMasterPrompt ? {
+        ...data,
+        includeSystemPrompt: enableSystemAndMasterPrompt,
+        includeMasterPrompt: enableSystemAndMasterPrompt
+    } : data
     const res = await fetch(`${import.meta.env.VITE_API_URL}/agent/stream`, {
         method: "POST",
         headers: {
@@ -51,7 +58,7 @@ export const streamMessage = async (
             Authorization: `Bearer ${accessToken}`,
             "x-brand-id": selectedBrand?.id || ""
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(newData),
         signal
     });
 
