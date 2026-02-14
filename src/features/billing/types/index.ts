@@ -4,18 +4,20 @@ export type BillingPlan = {
     monthly: {
         price: number;
         text: string
+        addtianalUser: number
     },
     annually: {
         current_price: number;
         text: string,
-        discount_percentage?: number
+        addtianalUser: number
     },
     features: string[];
     isRecommended?: boolean;
+    durationFree: number
     currency_symbol: string;
 };
 
-export type BillingPlanMode = 'annually' | 'monthly'
+export type BillingPlanMode = 'Yearly' | 'Monthly'
 
 
 export type TStatusSubscription = "Active" | "Canceled";
@@ -23,7 +25,6 @@ export type TStatusSubscription = "Active" | "Canceled";
 export type TSubscriptionPlan = "Essentials" | "Advanced" | "Pro" | "Enterprise"
 
 export type TCheckoutVariables = {
-    planTitle: string;
     interval: "Monthly" | "Yearly";
 };
 

@@ -27,6 +27,7 @@ const ChatPage = () => {
     if (!chatId) {
       setCurrentConversation({
         label: "",
+        isSummarization: false,
         messages: []
       });
     }

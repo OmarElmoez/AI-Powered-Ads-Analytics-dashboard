@@ -1,19 +1,17 @@
 import { Button } from "@/components/ui/button"
-import type { BillingPlan, BillingPlanMode, TCheckoutResponse, TUpgradeVariables } from "../types"
+import type { TCheckoutResponse, TUpgradeVariables } from "../types"
 import { useMutation } from "@tanstack/react-query";
 import { upgradeSubscriptionApi } from "../services";
 import { cn } from "@/lib/utils";
-import { useSubscription } from "../hooks";
 
-const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode }) => {
-    const { subscriptionUser } = useSubscription();
+const ActionBilling = () => {
     const checkoutUpgrateMutation = useMutation<
         TCheckoutResponse,
         Error,
         TUpgradeVariables
     >({
-        mutationFn: ({ planTitle, interval }) =>
-            upgradeSubscriptionApi(planTitle, interval),
+        mutationFn: () =>
+            upgradeSubscriptionApi(),
         onSuccess: (data: TCheckoutResponse) => {
             if (data?.url) {
                 window.location.href = data.url;
@@ -21,34 +19,20 @@ const ActionBilling = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMod
         }
     });
 
-    const interval = mode === "monthly" ? "Monthly" : "Yearly";
-    const currentPlan = subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser?.billingInterval === interval;
 
     const handleCheckout = () => {
-        if (currentPlan) {
-            checkoutUpgrateMutation.mutate({});
-            return;
-        }
-
-        checkoutUpgrateMutation.mutate({
-            planTitle: plan.title,
-            interval
-        });
+        checkoutUpgrateMutation.mutate({});
     };
 
 
     const buttonText =
         checkoutUpgrateMutation.isPending
             ? "Loading..."
-            : !currentPlan
-                ? "Upgrade"
-                : subscriptionUser?.cancelAtPeriodEnd
-                    ? "Manage Subscription"
-                    : "Cancel Subscription";
+            : "Manage Subscription"
 
     return (
         <Button
-            className={cn("w-full h-[50px]  cursor-pointer", currentPlan && "bg-green-500 dark:bg-green-600 hover:bg-green-600 dark:hover:bg-green-700 font-bold")}
+            className={cn("w-full h-[50px]  cursor-pointer")}
             onClick={handleCheckout}
             disabled={checkoutUpgrateMutation.isPending}
         >

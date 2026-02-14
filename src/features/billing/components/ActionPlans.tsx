@@ -3,43 +3,33 @@ import { useSubscription } from "../hooks";
 import type { BillingPlan, BillingPlanMode, TCheckoutResponse, TCheckoutVariables } from "../types";
 import { useMutation } from "@tanstack/react-query";
 import { createCheckoutApi } from "../services";
-import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
-const ActionPlans = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode }) => {
+const ActionPlans = ({ mode, plan }: { mode: BillingPlanMode, plan: BillingPlan }) => {
   const { subscriptionUser } = useSubscription();
-  const navigate = useNavigate();
   const checkoutMutation = useMutation<
     TCheckoutResponse,
     Error,
     TCheckoutVariables
   >({
-    mutationFn: ({ planTitle, interval }) => createCheckoutApi(planTitle, interval),
+    mutationFn: ({ interval }) => createCheckoutApi(interval),
     onSuccess: (data) => {
       if (data?.url) {
         window.location.href = data.url;
       }
     },
-    onError: (error) => {
-      if (error?.message === "Brand not found") {
-        navigate('/auth/organization-type');
-      } else if (error?.message === "Insufficient role permissions") {
-        navigate('/auth/organization-type');
-      }
-    }
   });
 
 
   const handleCheckout = async () => {
-    const interval = mode === "monthly" ? "Monthly" : "Yearly"
+    const interval = mode
     checkoutMutation.mutate({
-      planTitle: plan.title,
       interval
     });
   }
 
 
-  const buttonText = checkoutMutation?.isPending ? "Loading..." : subscriptionUser ? "Subscribe" : "Start Free Trial"
+  const buttonText = checkoutMutation?.isPending ? "Loading..." : subscriptionUser ? "Subscribe" : `Start Free ${plan?.durationFree}-Day Trial`
 
   return (
     <Button

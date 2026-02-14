@@ -40,16 +40,16 @@ const Plans = () => {
           for every stage of growth in your brand</p>
       </header>
 
-      <Tabs defaultValue="monthly" className="mt-10 items-center">
+      <Tabs defaultValue="Monthly" className="mt-10 items-center">
         <TabsList >
-          <TabsTrigger value="monthly">Monthly</TabsTrigger>
-          <TabsTrigger value="annually">Annually</TabsTrigger>
+          <TabsTrigger value="Monthly">Monthly</TabsTrigger>
+          <TabsTrigger value="Yearly">Annually</TabsTrigger>
         </TabsList>
-        <TabsContent value="annually">
-          <PlansList mode="annually" />
+        <TabsContent value="Yearly">
+          <PlansList mode="Yearly" />
         </TabsContent>
-        <TabsContent value="monthly">
-          <PlansList mode="monthly" />
+        <TabsContent value="Monthly">
+          <PlansList mode="Monthly" />
         </TabsContent>
       </Tabs>
     </>

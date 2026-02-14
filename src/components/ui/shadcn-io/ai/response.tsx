@@ -305,7 +305,7 @@ const components: Options['components'] = {
   ),
   th: ({ node, children, className, ...props }) => (
     <th
-      className={cn('px-4 py-2 text-left font-semibold text-sm', className)}
+      className={cn('px-4 py-2 text-left font-semibold text-sm whitespace-nowrap', className)}
       {...(props as any)}
     >
       {children}

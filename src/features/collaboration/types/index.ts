@@ -52,8 +52,8 @@ export type TCombainedMembers = {
     firstName: string,
     lastName: string
     role: string
-    image: string
-    status: "pending" | "accepted"
+    image?: string
+    status: string
     organization_type?: "Agency" | "Brand" | null,
     isRestricted: boolean,
 }

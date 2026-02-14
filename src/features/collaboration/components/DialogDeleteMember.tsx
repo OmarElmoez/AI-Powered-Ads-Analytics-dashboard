@@ -6,11 +6,10 @@ import type { Dispatch, SetStateAction } from 'react'
 import { deleteMemberInvite } from '../services';
 
 const DialogDeleteMember = ({ openDialogDelete, setOpenDialogDelete }: { openDialogDelete: null | string, setOpenDialogDelete: Dispatch<SetStateAction<null | string>> }) => {
-
     const queryClient = useQueryClient();
     const deleteMemberMutation = useMutation({
         mutationFn: () => deleteMemberInvite(openDialogDelete!),
-        onSuccess: () => {
+        onSuccess: async () => {
             queryClient.invalidateQueries({ queryKey: collaborationKeys.allCollaborations() })
             setOpenDialogDelete(null)
         },

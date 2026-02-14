@@ -5,19 +5,15 @@ import { cn } from "@/lib/utils";
 import { CircleCheck, Ellipsis, Trash, User, UsersRound } from "lucide-react";
 import { useState } from "react";
 import DialogDeleteMember from "./DialogDeleteMember";
-import { useCollaborations } from "../hooks";
-import type { TCombainedMembers, TMemberPendingInvitations, TMemberSeatsInvitations } from "../types";
+import type { TCombainedMembers, TMemberPendingInvitations, TMemberSeatsInvitations, TResponseCollaboration } from "../types";
 import { useAuthStore } from "@/features/auth/store";
 import { toast } from "sonner";
-import SkeletonTable from "@/components/shared/SkeletonTable";
-import FaildLoadData from "@/components/shared/FaildLoadData";
 
 
-const TableMembers = () => {
+const TableMembers = ({ collaborations }: { collaborations: TResponseCollaboration }) => {
 
     const [openDialogDelete, setOpenDialogDelete] = useState<null | string>(null);
     const { user } = useAuthStore();
-    const { collaborations, isLoadingCollaborations, isErrorFetchCollaboration, ErrorFetchCollaboration, refetchCollaboartion } = useCollaborations();
 
     const collaborationsCombined: TCombainedMembers[] = [
 
@@ -53,11 +49,6 @@ const TableMembers = () => {
         }
         setOpenDialogDelete(member?.userId);
     }
-
-
-
-    if (isLoadingCollaborations) return <SkeletonTable column={3} row={3} />
-    if (isErrorFetchCollaboration) return <FaildLoadData refetch={refetchCollaboartion} text={ErrorFetchCollaboration?.message} />
 
     return (
         <>
