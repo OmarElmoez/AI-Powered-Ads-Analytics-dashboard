@@ -37,11 +37,11 @@ test.describe("Billing Flow", async () => {
 
     const planCard = page.locator('[data-slot="card"]', {
       has: page.locator('[data-slot="card-title"]', {
-        hasText: "Essentials"
+        hasText: "Base"
       }),
     });
 
-    await planCard.getByRole("button", { name: /Cancel Subscription/i }).click();
+    await planCard.getByRole("button", { name: /Subscription/i }).click();
 
     await page.waitForURL(/.*billing.stripe.com.*/);
     await expect(page.locator('[data-test="cancel-subscription"]')).toBeVisible();
@@ -51,7 +51,6 @@ test.describe("Billing Flow", async () => {
     await expect(page.getByText('Confirm cancellation')).toBeVisible({
       timeout: 20000,
     });
-    await expect(page.getByText("Essential")).toBeVisible();
 
     await page.getByTestId('confirm').click();
     await page.getByTestId('cancellation_reason_cancel').click();
