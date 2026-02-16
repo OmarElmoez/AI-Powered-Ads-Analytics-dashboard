@@ -122,7 +122,7 @@ pipelines:
           caches:
             - node
           script:
-            - export DATABASE_URL=postgresql://postgres:postgres@3.129.19.112:5431/Atmk?schema=public
+            - export DATABASE_URL=postgresql://postgres:postgres@3.17.85.67:5431/Atmk?schema=public
             - npm ci
             - npx playwright test
           artifacts:
