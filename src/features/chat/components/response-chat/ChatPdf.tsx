@@ -19,7 +19,6 @@ const parseMarkdown = (markdown: string) => {
     return unified().use(remarkParse).use(remarkGfm).parse(markdown);
 };
 
-
 const renderNode = (node: any, index: number): any => {
     switch (node.type) {
         case "image":
