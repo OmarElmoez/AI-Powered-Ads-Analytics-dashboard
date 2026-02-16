@@ -383,8 +383,8 @@ const Connections = () => {
             <TableRow>
               <TableCell className="font-medium">
                 <div className="flex items-center gap-2">
-                  {ICONS[account.platform as keyof typeof ICONS]}
-                  <span>{account.platform}</span>
+                  {ICONS[account?.platform as keyof typeof ICONS]}
+                  <span>{account?.platform}</span>
                 </div>
               </TableCell>
               <TableCell>
@@ -397,8 +397,8 @@ const Connections = () => {
               <TableCell className="text-right">
                 <Button variant="destructive" color="secondary" size="sm"
                   onClick={() => {
-                    setSelectedAccountId(account.adAccountId)
-                    setSelectedAccountName(account.name)
+                    setSelectedAccountId(account?.adAccountId)
+                    setSelectedAccountName(account?.name)
                     setOpenDisconnectDialog(true)
                   }}>Disconnect</Button>
               </TableCell>
