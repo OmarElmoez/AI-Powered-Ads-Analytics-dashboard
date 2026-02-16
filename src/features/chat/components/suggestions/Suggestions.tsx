@@ -2,6 +2,8 @@ import { Suggestion, Suggestions as ShadcnSuggestions } from "@/components/ui/sh
 import { useInitialPrompts } from "../../hooks/usePrompts";
 import { Button } from "@/components/ui/button";
 import { useSearchParams } from "react-router-dom";
+import { useFlags } from "launchdarkly-react-client-sdk";
+import { cn } from "@/lib/utils";
 
 
 const Suggestions = ({
@@ -11,16 +13,16 @@ const Suggestions = ({
   sendMessage: (question: string, promptId?: string) => void,
   setOpenMoreSuggestions: (open: boolean) => void
 }) => {
-  
+  const { toggleEnableSystemMasterPrompt } = useFlags()
   const { data } = useInitialPrompts();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
 
   return (
-    <section className="flex flex-col items-center relative  pb-25 ">
+    <section className={cn("flex flex-col items-center relative", toggleEnableSystemMasterPrompt ? "pb-31" : "pb-25")}>
       <ShadcnSuggestions className="w-full justify-center flex-wrap">
         {data?.map((item, index) => (
-          <Suggestion className="text-xs md:text-sm"  key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title, item.id)} />
+          <Suggestion className="text-xs md:text-sm" key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title, item.id)} />
         ))}
 
 

@@ -30,7 +30,7 @@ const renderNode = (node: any, index: number): any => {
                         width: 512,
                         display: 'flex',
                         alignItems: "center",
-                        borderRadius:20,
+                        borderRadius: 20,
                         paddingTop: 20,
                         paddingBottom: 20
                     }}
@@ -39,14 +39,11 @@ const renderNode = (node: any, index: number): any => {
                         src={node.url}
                         style={{
                             width: "70%",
-                            borderRadius:10
+                            borderRadius: 10
                         }}
                     />
                 </View>
             );
-
-
-
 
         case "heading":
             return (
@@ -139,6 +136,23 @@ const renderNode = (node: any, index: number): any => {
                 >
                     {node.children?.map((child: any, i: number) => renderNode(child, i))}
                 </Link>
+            );
+
+        case "code":
+            return (
+                <View
+                    key={index}
+                    style={{
+                        backgroundColor: "#f5f5f5",
+                        borderRadius: 6,
+                        padding: 6,
+                        marginVertical: 4,
+                    }}
+                >
+                    <Text style={{ fontFamily: "Courier", fontSize: 12 }}>
+                        {node.value}
+                    </Text>
+                </View>
             );
         default:
             return null;

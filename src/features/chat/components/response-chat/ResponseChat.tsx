@@ -79,7 +79,6 @@ const ResponseChat = () => {
 
   }, [conversition]);
 
-  console.log(currentConversation)
   if (isLoadingConversition)
     return (
       <div className="flex flex-col gap-4 min-h-[80vh]  pt-6 w-full  overflow-y-auto pb-56">

@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 
 const LoadingSpinner = ({ size = 15, color }: { size?: number, color?: string }) => {
   const { pathname } = useLocation();
-  const specialPages = ["/plans", '/share'];
+  const specialPages = ["/plans", '/share' , '/redirect'];
   const isSpecialPage = specialPages.some((page) =>
     pathname.startsWith(page)
   );
