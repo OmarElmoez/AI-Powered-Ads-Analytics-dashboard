@@ -51,7 +51,7 @@ const Header = () => {
     return (
 
       <header className={cn(
-        "flex flex-col gap-3 bg-background transition-transform duration-100 z-50 pt-2 w-full",
+        "flex flex-col gap-3 bg-background transition-transform duration-100  pt-2 w-full",
         isFixed && chatId && "sticky top-0",
         positionHeader()
       )}>

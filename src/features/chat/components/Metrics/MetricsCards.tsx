@@ -98,8 +98,8 @@ const MetricsCards = () => {
                 asChild>
                 <Card
                   className={cn(
-                    "cursor-pointer py-3 z-50",
-                    chatId && "py-2!",
+                    "cursor-pointer py-3",
+                    chatId && "py-2! z-50",
                     metricDataOpen === item?.metric && "border border-muted-foreground"
                   )}
                   onClick={() => {
