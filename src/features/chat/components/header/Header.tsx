@@ -8,9 +8,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { useAuthStore } from "@/features/auth/store";
 import { cn } from "@/lib/utils";
-import { useScrollNavbar } from "../../hooks/useScrollNavbar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import ShareChat from "./ShareChat";
+import MetricsCards from "../Metrics/MetricsCards";
+import { useScrollNavbar } from "../../hooks/useScrollNavbar";
 
 
 const ToolipOpenSidebar = () => {
@@ -19,7 +20,7 @@ const ToolipOpenSidebar = () => {
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
-            <SidebarTrigger className="-ml-1 hover:cursor-e-resize" aria-label="Close sidebar" onClick={() => setOpen(true)}/>
+          <SidebarTrigger className="-ml-1 hover:cursor-e-resize" aria-label="Close sidebar" onClick={() => setOpen(true)} />
         </TooltipTrigger>
 
         <TooltipContent side="bottom">
@@ -34,39 +35,58 @@ const ToolipOpenSidebar = () => {
 const Header = () => {
   const isMatch = useMatch("/");
   const { user } = useAuthStore()
-  const { show } = useScrollNavbar();
-  const { isMobile, state } = useSidebar();
+  const { isMobile } = useSidebar();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
+  const { show, isFixed } = useScrollNavbar();
+
+  
+  const positionHeader = () => {
+    if (!chatId) return ""
+    if (show) return "translate-y-0";
+    return "-translate-y-[200%]"
+  }
 
   if (isMatch)
     return (
 
-      <header className={cn(" transition-transform duration-300 z-50",
-        !isMobile && chatId ? state === "collapsed" ? "w-[calc(100%-var(--sidebar-width-icon))]" : "w-[calc(100%-var(--sidebar-width))]" : "w-full",
-        show ? "translate-y-0" : "-translate-y-[200%]",
-        chatId && "fixed",
+      <header className={cn(
+        "flex flex-col gap-3 bg-background transition-transform duration-100 z-50 pt-2 w-full",
+        isFixed && chatId && "sticky top-0",
+        positionHeader()
       )}>
-        <div
-          className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+        <nav className="flex justify-between items-start gap-2 px-4">
 
           <div className="flex items-center gap-2">
-            {isMobile &&
-              <ToolipOpenSidebar />
-            }
+            {isMobile && <ToolipOpenSidebar />}
             {user?.organization_type === 'Agency' && <BrandsDropdown />}
             <PlatformSelect />
           </div>
 
+          <div
+            className={cn(
+              "transition-transform  duration-300 w-full max-w-4xl",
+              chatId
+                ? "translate-y-0 opacity-0 xl:opacity-100 max-h-0 xl:max-h-fit"
+                : "overflow-hidden max-w-0 max-h-0 translate-y-6 opacity-100 pointer-events-none"
+            )}
+          >
+            <MetricsCards />
+          </div>
+
           <div className="flex items-center gap-2 ">
-            {chatId &&
-              <ShareChat />
-            }
+            {chatId && <ShareChat />}
             <DateRanges />
             <ToggleTheme />
           </div>
+        </nav>
 
+        <div className={cn("max-w-5xl mx-auto w-full px-4",
+          chatId && "xl:hidden")}
+        >
+          <MetricsCards />
         </div>
+
       </header>
     )
 
