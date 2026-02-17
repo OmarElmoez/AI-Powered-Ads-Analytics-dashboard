@@ -5,7 +5,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { useEffect, useState } from "react"
-import MetricsChart from "./MetricsChart"
 import { useMetrices } from "../../hooks/useMertics"
 import SkeletonCard from "@/components/shared/SkeletonCard"
 import { cn } from "@/lib/utils"
@@ -17,18 +16,16 @@ import NotConnectedMetrics from "./NotConnectedMetrics"
 import { useGetPlatformsConnection } from "@/features/connections/hooks"
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 import { TooltipTrigger } from "@radix-ui/react-tooltip"
-import { useScrollNavbar } from "../../hooks/useScrollNavbar"
-import { useSidebar } from "@/components/ui/sidebar"
+import { useChatStore } from "../../store/chat"
 
 const MetricsCards = () => {
-  const { open } = useSidebar()
-  const [metricDataOpen, setMetricDataOpen] = useState<string | null>(null);
+  const metricDataOpen = useChatStore((s) => s.metricDataOpen);
+  const setMetricDataOpen = useChatStore((s) => s.setMetricDataOpen);
   const [expandMatrics, setExpandMatrics] = useState<boolean>(false);
   const { metrics, isLoading, isError, refetch, errorMatrics } = useMetrices();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
-  const { show, isFixed } = useScrollNavbar();
   const firstItemMetric = metrics?.data[0];
 
   useEffect(() => {
@@ -39,7 +36,7 @@ const MetricsCards = () => {
 
   if (isLoading || isLoadingPlatformConnections)
     return (
-      <section className={cn(chatId && "transition-all duration-300 mt-12 xl:mt-0")}>
+      <section>
         <SkeletonCard count={chatId ? 4 : 8} height={"h-[60px] lg:h-[80px] "} />
       </section>
     )
@@ -47,14 +44,14 @@ const MetricsCards = () => {
 
   if (!dataPlatformConnections || dataPlatformConnections?.length === 0)
     return (
-      <section className={cn(chatId && "transition-all duration-300 mt-12 xl:mt-0")}>
+      <section>
         <NotConnectedMetrics />
       </section>
     )
 
   if (isError) {
     return (
-      <section className={cn(chatId && "transition-all duration-300 mt-12 xl:mt-0")}>
+      <section>
         <FaildLoadData refetch={refetch} text={errorMatrics?.message} />
       </section>
     )
@@ -62,19 +59,11 @@ const MetricsCards = () => {
   }
 
   if (metrics?.data?.length === 0) return (
-    <section className={cn(chatId && "transition-all duration-300", "flex justify-center items-center text-xl")}>
+    <section>
       Not Found Data
     </section>
   )
 
-  const classTranslateMetricsCards = () => {
-    if (!chatId) return;
-    if (!show) return "-translate-y-[200%]";
-    if (open) {
-      return `translate-y-12 2xl:translate-y-0`
-    }
-    return `translate-y-12 xl:translate-0`
-  }
 
   const formatNumber = (num: number, unit: string) => {
     if (unit === "%") {
@@ -91,13 +80,9 @@ const MetricsCards = () => {
     return `${unit}${formatted}`;
   };
 
-
   return (
     <section className={cn(chatId && "flex items-center  flex-col")}>
-      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full transition-all",
-        chatId && "  w-fit xl:max-w-4xl z-50 mb-4",
-        chatId && isFixed && show && "fixed",
-        classTranslateMetricsCards(),
+      <div className={cn("grid gap-2 md:gap-4 grid-cols-2 lg:grid-cols-4 w-full",
       )}>
 
         {metrics?.data?.slice(0, chatId && !expandMatrics ? 4 : undefined).map((item) => {
@@ -109,14 +94,18 @@ const MetricsCards = () => {
               key={item?.metric}
             >
 
-              <TooltipTrigger asChild>
+              <TooltipTrigger
+                asChild>
                 <Card
                   className={cn(
-                    "cursor-pointer py-3",
+                    "cursor-pointer py-3 z-50",
                     chatId && "py-2!",
                     metricDataOpen === item?.metric && "border border-muted-foreground"
                   )}
-                  onClick={() => setMetricDataOpen(item?.metric)}
+                  onClick={() => {
+                    console.log("hello")
+                    setMetricDataOpen(item?.metric)
+                  }}
                 >
                   <CardHeader className={cn(
                     "flex flex-row items-center justify-between space-y-0 pb-2",
@@ -186,9 +175,6 @@ const MetricsCards = () => {
         }
 
       </div>
-
-
-      {metricDataOpen && <MetricsChart metricDataOpen={metricDataOpen} setMetricDataOpen={setMetricDataOpen} />}
 
     </section>
   )
