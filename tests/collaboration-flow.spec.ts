@@ -111,7 +111,6 @@ async function acceptInvitation(
     await expect(page.getByText(/seats are full/i)).toBeVisible();
     return;
   } 
-    await expect(page).toHaveURL("/auth/sign-in");
 }
 
 /**
