@@ -72,7 +72,7 @@ const FileUpload = ({
         />
       </label>
       {
-        !previewUrl ? <p className="text-sm font-medium text-sub-heading">Only support .jpg, .png and .svg .</p> :
+        !previewUrl ? <p className="text-sm font-medium text-sub-heading">Only .jpg, .png, and .svg files are supported.</p> :
           <div className="p-4 flex items-center justify-between gap-4 shadow-sm rounded-xl border">
             <div className="flex items-center gap-3">
               {previewUrl && <img src={previewUrl} alt="upload" className="w-11 h-11" />}

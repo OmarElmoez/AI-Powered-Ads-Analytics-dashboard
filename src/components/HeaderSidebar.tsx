@@ -23,7 +23,7 @@ export const HeaderSidebar = () => {
                         </TooltipTrigger>
 
                         <TooltipContent side="bottom">
-                            Open sidebar
+                            Open Sidebar
                         </TooltipContent>
                     </Tooltip>
                 </TooltipProvider>
@@ -39,7 +39,7 @@ export const HeaderSidebar = () => {
                         </TooltipTrigger>
 
                         <TooltipContent side="bottom">
-                            Close sidebar
+                            Close Sidebar
                         </TooltipContent>
                     </Tooltip>
                 </TooltipProvider>

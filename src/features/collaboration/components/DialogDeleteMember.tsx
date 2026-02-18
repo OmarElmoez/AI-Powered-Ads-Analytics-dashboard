@@ -26,13 +26,13 @@ const DialogDeleteMember = ({ openDialogDelete, setOpenDialogDelete }: { openDia
         <Dialog open={!!openDialogDelete} onOpenChange={() => setOpenDialogDelete(null)}>
             <DialogContent className="max-w-lg">
                 <DialogHeader>
-                    <DialogTitle>Are you sure delete this Member </DialogTitle>
+                    <DialogTitle>Are you sure you want to delete this member? </DialogTitle>
                     <DialogDescription>
                         This action cannot be reversed.
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className='mt-5'>
-                    <Button variant={"destructive"} onClick={handleDeleteMember} disabled={deleteMemberMutation?.isPending}>{deleteMemberMutation?.isPending ? "Loading ..." : "Delete"} </Button>
+                    <Button variant={"destructive"} onClick={handleDeleteMember} disabled={deleteMemberMutation?.isPending}>{deleteMemberMutation?.isPending ? "Loading..." : "Delete"} </Button>
                     <DialogClose asChild>
                         <Button variant={"outline"} className='w-full sm:w-fit'>Cancel</Button>
                     </DialogClose>

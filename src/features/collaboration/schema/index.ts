@@ -3,8 +3,8 @@ import z from "zod"
 
 export const inviteMemberSchema = z.object({
     email: z.email({ message: "Invalid email address" }),
-    role: z.string().min(1, "role is required"),
-    organization_type: z.string().min(1, "organization type is required"),
+    role: z.string().min(1, "Role is required"),
+    organization_type: z.string().min(1, "Organization type is required"),
 })
 
 export type TInviteMember = z.infer<typeof inviteMemberSchema>
@@ -30,7 +30,7 @@ export const inviteAcceptSchema = z.object({
             ctx.addIssue({
                 code: "custom",
                 path: ["agencyName"],
-                message: "agency name is required",
+                message: "Agency name is required",
             });
         }
     }

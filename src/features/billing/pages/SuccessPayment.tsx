@@ -21,15 +21,14 @@ const SuccessPayment = () => {
                 </h1>
 
                 <p className="text-muted-foreground mb-6">
-                    Your payment has been completed successfully.
-                    You now have access to your subscription.
+                    Your payment was successful! You now have full access to your subscription.
                 </p>
 
                 <Button
                     onClick={navigateToDashboard}
                     className="w-full rounded-xl bg-primary text-primary-foreground py-3 font-medium hover:opacity-90 transition"
                 >
-                    Go To Dashboard
+                    Go to Dashboard
                 </Button>
             </div>
         </div>

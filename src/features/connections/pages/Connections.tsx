@@ -304,7 +304,7 @@ const Connections = () => {
       }}>
         <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto pt-0">
           <DialogHeader className="sticky top-0 bg-background pt-6 pb-1">
-            <DialogTitle>Choose your account?</DialogTitle>
+            <DialogTitle>Select an account</DialogTitle>
             <Input type="search" placeholder="Search by account name" value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)} className="mt-2" />
           </DialogHeader>
@@ -343,7 +343,7 @@ const Connections = () => {
       <Dialog open={openDisconnectDialog} onOpenChange={setOpenDisconnectDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Are you absolutely sure?</DialogTitle>
+            <DialogTitle>Disconnect account?</DialogTitle>
             <DialogDescription>
               This action cannot be undone. This will permanently delete (<span
                 className="font-bold text-black dark:text-white">{selectedAccountName || selectedAccountId}</span>)
@@ -378,7 +378,7 @@ const Connections = () => {
             </TableCell>
           </TableRow>}
           {tableData?.length === 0 && !loadingTable && <TableRow>
-            <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
+            <TableCell colSpan={4} className="text-center">No connected accounts</TableCell>
           </TableRow>}
           {!loadingTable && tableData?.map((account) => (
             <TableRow>

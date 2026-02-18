@@ -64,7 +64,7 @@ const CreateBrand = () => {
                                         <FieldLabel htmlFor="name" data-required={true}>
                                             Brand Name
                                         </FieldLabel>
-                                        <Input id="name" aria-invalid={fieldState.invalid} placeholder="Enter Brand name" {...field} />
+                                        <Input id="name" aria-invalid={fieldState.invalid} placeholder="Enter brand name" {...field} />
                                     </Field>
                                 )}
                             />

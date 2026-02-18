@@ -85,7 +85,7 @@ const TableBrands = () => {
                     )) :
                         <TableRow>
                             <TableCell colSpan={3} className='text-center font-medium p-6 text-muted-foreground'>
-                                No Brands found
+                                No brands found
                             </TableCell>
                         </TableRow>
                     }

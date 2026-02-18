@@ -19,7 +19,7 @@ const Suggestions = ({
   const chatId = searchParams.get("chatId");
 
   return (
-    <section className={cn("flex flex-col items-center relative", toggleEnableSystemMasterPrompt ? "pb-31" : "pb-25")}>
+    <section className={cn("flex flex-col items-center relative", toggleEnableSystemMasterPrompt ? "pb-33" : "pb-27")}>
       <ShadcnSuggestions className="w-full justify-center flex-wrap">
         {data?.map((item, index) => (
           <Suggestion className="text-xs md:text-sm" key={item.title + index} suggestion={item?.title} onClick={() => sendMessage(item.title, item.id)} />

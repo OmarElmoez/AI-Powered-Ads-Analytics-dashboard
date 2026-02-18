@@ -12,7 +12,7 @@ const AgencyTeam = () => {
                     <DialogInviteAgencyMember />
                 }
             </header>
-            <h4 className="text-sm text-muted-foreground">Manage your agency team from one place </h4>
+            <h4 className="text-sm text-muted-foreground">Manage your agency team from one place.</h4>
 
             <section className="mt-3">
                 <TableAgencyTeam />

@@ -142,17 +142,17 @@ const MetricsCards = () => {
               <TooltipContent>
 
                 <p>
-                  <span className="text-lg">Stands for : </span>
+                  <span className="text-lg">Stands for: </span>
                   <span>{item?.stands_for}</span>
                 </p>
 
                 <p>
-                  <span className="text-lg">Summary :  </span>
+                  <span className="text-lg">Summary:  </span>
                   <span>{item?.summary}</span>
                 </p>
 
                 <p>
-                  <span className="text-lg">Value : </span>
+                  <span className="text-lg">Value: </span>
                   <span>{formatNumber(item?.value, item?.unit)}</span>
                 </p>
 

@@ -32,7 +32,7 @@ export type TSignUpValues = z.infer<typeof signUpSchema>
 // ======================= Sign-In =======================
 export const signInSchema = z.object({
   email: z.email({ message: "Invalid email address" }),
-  password: passwordSchema,
+  password: z.string().min(1, "Password is required"),
 })
 export type TSignInValues = z.infer<typeof signInSchema>
 
@@ -43,12 +43,12 @@ export const roleSchema = z.object({
 })
 export type TRoleValues = z.infer<typeof roleSchema>
 
-// ======================= Setup Brand =======================
-export const setupBrandSchema = z.object({
-  name: z.string().min(1, "Brand name is required").max(255),
+// ======================= Setup Workspace =======================
+export const setupWorkspaceSchema = z.object({
+  name: z.string().min(1, "Workspace name is required").max(255),
   logo: z.file().optional(),
 })
-export type TSetupBrandValues = z.infer<typeof setupBrandSchema>
+export type TSetupWorkspaceValues = z.infer<typeof setupWorkspaceSchema>
 
 
 // ======================= Reset Password =======================
@@ -58,5 +58,5 @@ export const resetPasswordSchema = z
     newPassword: passwordSchema,
     reEnteredPassword: z.string(),
   })
-  .refine((data) => data.newPassword === data.reEnteredPassword, { path: ["reEnteredPassword"], message: "password and confirm password do not match" });
+  .refine((data) => data.newPassword === data.reEnteredPassword, { path: ["reEnteredPassword"], message: "Passwords do not match" });
 export type TResetPasswordValues = z.infer<typeof resetPasswordSchema>

@@ -122,7 +122,7 @@ const ChatInput = ({
     setEnableMasterPrompt(!enableMasterPrompt)
   }
   return (
-    <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-5 bg-background',
+    <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-2 bg-background',
       !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
     )}>
 
@@ -193,17 +193,16 @@ const ChatInput = ({
           <div className="flex gap-1 md:gap-3 mt-2 justify-center">
             <div className="flex items-center space-x-2">
               <Switch checked={enableSystemPrompt} id="toggle-system-prompt" onClick={handleEnableSystemPrompt} />
-              <Label className='text-xs md:text-sm'  htmlFor="toggle-system-prompt">Toggle System prompt</Label>
+              <Label className='text-xs md:text-sm'  htmlFor="toggle-system-prompt">Toggle System Prompt</Label>
             </div>
 
             <div className="flex items-center space-x-2">
               <Switch checked={enableMasterPrompt} id="toggle-master-prompt" onClick={handleEnableMasterPrompt} />
-              <Label className='text-xs md:text-sm' htmlFor="toggle-master-prompt">Toggle Master prompt</Label>
+              <Label className='text-xs md:text-sm' htmlFor="toggle-master-prompt">Toggle Master Prompt</Label>
             </div>
-
           </div>
-
         }
+        <small className='text-muted-foreground font-medium'>AI can make mistakes, so double-check responses.</small>
       </div>
     </div >
   );
