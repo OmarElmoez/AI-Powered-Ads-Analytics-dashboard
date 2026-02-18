@@ -68,17 +68,17 @@ const InvitationAgencyTeam = () => {
 
         <div className="space-y-2 text-sm">
           <p>
-            <span className="text-muted-foreground font-medium">Invited email :</span>{" "}
+            <span className="text-muted-foreground font-medium">Invited email:</span>{" "}
             {dataTokenInvitationAgencyTeam?.invitation?.email}
           </p>
 
           <p>
-            <span className="text-muted-foreground font-medium">Invited by : </span>{" "}
+            <span className="text-muted-foreground font-medium">Invited By: </span>{" "}
             {dataTokenInvitationAgencyTeam?.invitation?.invitedBy?.firstName} {dataTokenInvitationAgencyTeam?.invitation?.invitedBy?.lastName}
           </p>
 
           <p>
-            <span className="text-muted-foreground font-medium">Expires at : </span>{" "}
+            <span className="text-muted-foreground font-medium">Expires At: </span>{" "}
             {dataTokenInvitationAgencyTeam?.invitation?.expiresAt?.slice(0, 10)}
           </p>
         </div>
@@ -150,7 +150,7 @@ const InvitationAgencyTeam = () => {
               type="submit"
               disabled={acceptInviteMutation.isPending}
             >
-              {acceptInviteMutation.isPending ? "Loading ..." : " Accept Invitation"}
+              {acceptInviteMutation.isPending ? "Loading ..." : "Accept Invitation"}
 
             </Button>
           </FieldGroup>

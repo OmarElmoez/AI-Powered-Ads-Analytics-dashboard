@@ -10,7 +10,7 @@ import z from "zod"
 
 export const inviteAgencyMemberSchema = z.object({
     email: z.email({ message: "Invalid email address" }),
-    role: z.string().min(1, "role is required"),
+    role: z.string().min(1, "Role is required"),
 })
 
 export type TInviteAgencyMember = z.infer<typeof inviteAgencyMemberSchema>

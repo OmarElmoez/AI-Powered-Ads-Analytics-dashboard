@@ -58,7 +58,7 @@ test.describe("Billing Flow", async () => {
     await page.getByTestId("return-to-business-link").click();
     await page.waitForURL("/settings/billing");
 
-    await expect(page.getByText('Your subscription is')).toBeVisible({
+    await expect(page.getByText('Your subscription has')).toBeVisible({
       timeout: 15000, 
     });
   });

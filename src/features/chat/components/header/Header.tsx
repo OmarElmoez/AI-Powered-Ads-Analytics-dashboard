@@ -20,7 +20,7 @@ const ToolipOpenSidebar = () => {
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <SidebarTrigger className="-ml-1 hover:cursor-e-resize" aria-label="Close sidebar" onClick={() => setOpen(true)} />
+          <SidebarTrigger className="-ml-1 hover:cursor-e-resize" aria-label="Open sidebar" onClick={() => setOpen(true)} />
         </TooltipTrigger>
 
         <TooltipContent side="bottom">
@@ -40,7 +40,7 @@ const Header = () => {
   const chatId = searchParams.get("chatId");
   const { show, isFixed } = useScrollNavbar();
 
-  
+
   const positionHeader = () => {
     if (!chatId) return ""
     if (show) return "translate-y-0";
@@ -103,7 +103,7 @@ const Header = () => {
         <Link to="/">
           <Button variant="link" className="text-muted-foreground px-0!">
             <ArrowLeft />
-            Back To Chat
+            Back to Chat
           </Button>
         </Link>
 

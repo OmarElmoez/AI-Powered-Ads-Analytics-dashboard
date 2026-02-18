@@ -27,7 +27,7 @@ export const client = new QueryClient({
       if (isApiError(error)) {
         toast.error(`Error: ${error.message}`);
       }
-        else {
+      else {
         toast.error('Something went wrong');
       }
     },
@@ -40,7 +40,7 @@ export const client = new QueryClient({
       if (mutation.meta?.successMessage) {
         toast.success(mutation.meta.successMessage as string);
       } else {
-        toast.success('Operation successful!');
+        toast.success('Operation completed successfully!');
       }
     },
 

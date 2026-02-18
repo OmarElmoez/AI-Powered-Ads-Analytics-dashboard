@@ -16,7 +16,7 @@ export const useInviteAgencyMember = () => {
             });
         },
         meta: {
-            successMessage: "Invite Agency Member Successfully! ",
+            successMessage: "Agency Member Invited Successfully!",
         },
     });
 };
@@ -34,7 +34,7 @@ export const useDeleteAgencyMember = () => {
             });
         },
         meta: {
-            successMessage: "delete Agency Member Successfully! ",
+            successMessage: "Agency Member Deleted Successfully!",
         },
     });
 };
@@ -84,7 +84,7 @@ export const useAcceptInviteAgencyTeam = () => {
 
     return useMutation({
         mutationFn: async (data: TInviteAcceptAgencyTeam) => {
-            if (!token) throw new Error("Invitation token is missing");
+            if (!token) throw new Error("Invitation Token is Missing");
 
             return acceptInvitationAgencyTeam(token, data);
 

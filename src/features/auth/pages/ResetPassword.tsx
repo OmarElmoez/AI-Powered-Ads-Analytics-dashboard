@@ -41,7 +41,7 @@ const RestPassword = () => {
         setIsSubmitting(false)
         return
       }
-      const res = await forgetPassword({email: data.email})
+      const res = await forgetPassword({ email: data.email })
       if (typeof res !== 'string') {
         toast.error(res.message)
         setIsSubmitting(false)
@@ -56,7 +56,7 @@ const RestPassword = () => {
         setIsSubmitting(false)
         return
       }
-      const res = await resetPassword({newPassword: data.newPassword, reEnteredPassword: data.reEnteredPassword, resetToken: params.get('reset-token')!})
+      const res = await resetPassword({ newPassword: data.newPassword, reEnteredPassword: data.reEnteredPassword, resetToken: params.get('reset-token')! })
       if (isApiError(res)) {
         toast.error(res.message)
         return
@@ -77,57 +77,57 @@ const RestPassword = () => {
       }} className="h-full flex flex-col justify-center">
         <FieldGroup>
           {!showPasswordFields && <Controller
-              name="email"
-              control={form.control}
-              render={({field, fieldState}) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="email" data-required={true}>
-                    Email
-                  </FieldLabel>
-                  <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field} />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]}/>
-                  )}
-                </Field>
-              )}
+            name="email"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="email" data-required={true}>
+                  Email
+                </FieldLabel>
+                <Input id="email" aria-invalid={fieldState.invalid} placeholder="Enter your email" {...field} />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
           />}
 
           {showPasswordFields &&
-              <>
-                  <Controller
-                      name="newPassword"
-                      control={form.control}
-                      render={({field, fieldState}) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor="password" data-required={true}>
-                            Password
-                          </FieldLabel>
-                          <PasswordInput aria_invalid={fieldState.invalid} id="password" field={field}
-                                         hasError={fieldState.invalid}/>
-                          {fieldState.invalid && (
-                            <FieldError errors={[fieldState.error]}/>
-                          )}
-                        </Field>
-                      )}
-                  />
+            <>
+              <Controller
+                name="newPassword"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="password" data-required={true}>
+                      New Password
+                    </FieldLabel>
+                    <PasswordInput aria_invalid={fieldState.invalid} id="password" field={field}
+                      hasError={fieldState.invalid} />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
 
-                  <Controller
-                      name="reEnteredPassword"
-                      control={form.control}
-                      render={({field, fieldState}) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor="confirm-password" data-required={true}>
-                            Confirm Password
-                          </FieldLabel>
-                          <PasswordInput aria_invalid={fieldState.invalid} id="confirm-password" field={field}
-                                         hasError={fieldState.invalid}/>
-                          {fieldState.invalid && (
-                            <FieldError errors={[fieldState.error]}/>
-                          )}
-                        </Field>
-                      )}
-                  />
-              </>
+              <Controller
+                name="reEnteredPassword"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="confirm-password" data-required={true}>
+                      Confirm Password
+                    </FieldLabel>
+                    <PasswordInput aria_invalid={fieldState.invalid} id="confirm-password" field={field}
+                      hasError={fieldState.invalid} />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+            </>
           }
 
           <Button
@@ -136,7 +136,7 @@ const RestPassword = () => {
             disabled={isSubmitting}
           >
             {isSubmitting ?
-              <LoadingSpinner size={10} color="white"/> : showPasswordFields ? "Confirm Password" : "Reset Password"}
+              <LoadingSpinner size={10} color="white" /> : showPasswordFields ? "Save New Password" : "Reset Password"}
           </Button>
 
         </FieldGroup>
@@ -155,7 +155,7 @@ const RestPassword = () => {
             </h1>
 
             <p className="text-muted-foreground mb-6">
-              please check your email for further instructions.
+              Please check your email for further instructions.
             </p>
           </div>
         </div>

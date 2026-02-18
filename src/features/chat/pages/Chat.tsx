@@ -33,7 +33,7 @@ const ChatPage = () => {
       });
     }
   }, [chatId])
-  console.log(metricDataOpen)
+
   if (isLoadingBrands) return <LoadingSpinner />
   if (user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active").length === 0)) return <NotHaveBrands />
   return (

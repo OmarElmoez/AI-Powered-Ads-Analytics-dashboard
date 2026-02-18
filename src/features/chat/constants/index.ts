@@ -13,7 +13,7 @@ export const CATEGORY = [
     },
     {
         name: "google",
-        displayName: "google"
+        displayName: "Google"
     },
 ]
 

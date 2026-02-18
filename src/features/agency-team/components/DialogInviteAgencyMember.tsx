@@ -40,7 +40,7 @@ const DialogInviteAgencyMember = () => {
                 <DialogHeader>
                     <DialogTitle>Invite Agency Member</DialogTitle>
                     <DialogDescription>
-                        Invite a new Agency member to your team.
+                        Invite a new agency member to your team.
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -67,7 +67,7 @@ const DialogInviteAgencyMember = () => {
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid}>
                                     <FieldLabel htmlFor="role" data-required={true}>
-                                        Select role
+                                        Select Role
                                     </FieldLabel>
                                     <Select value={field.value} onValueChange={field.onChange} >
                                         <SelectTrigger aria-invalid={fieldState.invalid}>
@@ -85,7 +85,7 @@ const DialogInviteAgencyMember = () => {
                             type="submit"
                             disabled={inviteAgencyMemberMutation.isPending}
                         >
-                            {inviteAgencyMemberMutation.isPending ? "Loading ..." : "Send invite"}
+                            {inviteAgencyMemberMutation.isPending ? "Loading..." : "Send invite"}
 
                         </Button>
 

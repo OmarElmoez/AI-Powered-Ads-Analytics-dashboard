@@ -73,11 +73,11 @@ const DialogInviteMember = ({ availableSeats }: { availableSeats: number }) => {
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid}>
                                     <FieldLabel htmlFor="organization_type" data-required={true}>
-                                        Organization type
+                                        Organization Type
                                     </FieldLabel>
                                     <Select value={field.value} onValueChange={field.onChange}>
                                         <SelectTrigger aria-invalid={fieldState.invalid}>
-                                            <SelectValue placeholder="Select organization type" />
+                                            <SelectValue placeholder="Select Organization Type" />
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="Brand">Brand Staff</SelectItem>
@@ -110,7 +110,7 @@ const DialogInviteMember = ({ availableSeats }: { availableSeats: number }) => {
                             type="submit"
                             disabled={inviteMemberMutation.isPending || (showBillingAlert && !agreeBilling)}
                         >
-                            {inviteMemberMutation.isPending ? "Loading ..." : "Send invite"}
+                            {inviteMemberMutation.isPending ? "Loading..." : "Send invite"}
 
                         </Button>
                     </FieldGroup>

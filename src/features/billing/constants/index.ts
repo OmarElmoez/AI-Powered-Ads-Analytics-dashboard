@@ -5,7 +5,7 @@ const currencySymbol = "$";
 export const BILLING_PLANS: BillingPlan[] = [
     {
         title: "Base",
-        description: "for brands under $2.5M/year",
+        description: "For brands under $2.5M/year",
         monthly: {
             price: 299,
             text: "/month",

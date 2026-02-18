@@ -29,13 +29,13 @@ const BillingInfo = ({ paymentMethod, subscriptionUser }: { paymentMethod: TPaym
                 </div>
 
                 <div className="flex flex-col gap-3 items-center">
-                    <p className="text-muted-foreground">total</p>
+                    <p className="text-muted-foreground">Total</p>
                     <h4 className="font-medium text-lg md:text-xl">${pricePlan}</h4>
                 </div>
             </article>
 
 
-            <h6 className="text-lg mt-8">Payment method</h6>
+            <h6 className="text-lg mt-8">Payment Method</h6>
 
             <article className="px-6 py-8 border rounded-md mt-6">
                 <div className="flex items-center gap-5">

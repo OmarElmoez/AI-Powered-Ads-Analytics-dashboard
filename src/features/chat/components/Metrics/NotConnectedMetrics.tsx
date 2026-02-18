@@ -64,7 +64,7 @@ const NotConnectedMetrics = () => {
 
                 <Link to={organizationType === "Brand" ? "/settings/connections" : "/settings/brands"} className="mt-4" >
                     <Button>
-                        Connect account
+                        Connect Account
                     </Button>
                 </Link>
             </article>
