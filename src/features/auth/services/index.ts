@@ -1,4 +1,4 @@
-import type { TRoleValues, TSetupBrandValues, TSignInValues, TSignUpValues } from "@/features/auth/schemas";
+import type { TRoleValues, TSetupWorkspaceValues, TSignInValues, TSignUpValues } from "@/features/auth/schemas";
 import { apiClient, refreshClient, type ApiError } from "@/lib/axios.ts";
 import type { TUser } from "../types";
 
@@ -41,14 +41,14 @@ export const updateUserProfile = async ({ data }: { data: TRoleValues | { image:
   }
 }
 
-export const createBrand = async (data: TSetupBrandValues) => {
+export const createBrand = async (data: TSetupWorkspaceValues) => {
   const res = await apiClient.post('/brand', data, {
     headers: { 'Content-Type': 'multipart/form-data' }
   })
   return res.data;
 }
 
-export const createAgency = async (data: TSetupBrandValues) => {
+export const createAgency = async (data: TSetupWorkspaceValues) => {
   const res = await apiClient.post('/agency', data, {
     headers: { 'Content-Type': 'multipart/form-data' }
   })

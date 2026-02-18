@@ -13,7 +13,7 @@ const Brands = () => {
                     <Link to="/settings/brands/create">Create Brand</Link>
                 </Button>
             </header>
-            <h4 className="text-sm text-muted-foreground">Manage your brands from one place </h4>
+            <h4 className="text-sm text-muted-foreground">Manage all your brands in one place </h4>
 
             <section className="mt-3">
                 <TableBrands />

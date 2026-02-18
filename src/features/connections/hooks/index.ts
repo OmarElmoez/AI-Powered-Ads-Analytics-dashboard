@@ -22,7 +22,7 @@ export const useConnectPlatform = (platform: TPlatform) =>
     },
 
     onError: () => {
-      toast.error('Failed to connect platform')
+      toast.error('Failed to connect to the platform')
     },
   })
 
@@ -41,7 +41,7 @@ export const useConnectShopify = () =>
     },
 
     onError: () => {
-      toast.error('Failed to connect Shopify')
+      toast.error('Failed to connect to Shopify')
     },
   })
 
@@ -53,7 +53,7 @@ export const usePlatformAccounts = (
     queryKey: ['platformAccounts', platform],
     queryFn: async () => {
       if (connection_error) {
-        throw new Error(`You canceled ${platform} connection`)
+        throw new Error(`You canceled the ${platform} connection`)
       }
 
       const res = await getPlatformAccounts({ platform });

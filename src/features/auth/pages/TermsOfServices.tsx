@@ -20,7 +20,7 @@ const TermsOfService: React.FC = () => {
         </h1>
         <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
           These Terms of Service (“Terms”) govern your access to and use of the
-          automatik platform (“Service”). By using our Service, you agree to be
+          Automatik platform (“Service”). By using our Service, you agree to be
           bound by these Terms.
         </p>
       </header>
@@ -54,7 +54,7 @@ const TermsOfService: React.FC = () => {
       <section className="mb-6">
         <h2 className="text-2xl font-bold mb-3">4. Third-Party Integrations</h2>
         <p className="leading-relaxed">
-          automatik connects with services such as Google Ads and Meta Ads. You
+          Automatik connects with services such as Google Ads and Meta Ads. You
           are responsible for complying with the respective terms and policies
           of those services.
         </p>
@@ -63,8 +63,8 @@ const TermsOfService: React.FC = () => {
       <section className="mb-6">
         <h2 className="text-2xl font-bold mb-3">5. Intellectual Property</h2>
         <p className="leading-relaxed">
-          All content and software associated with automatik is the property of
-          automatik or its licensors. You may not copy, distribute, or reverse
+          All content and software associated with Automatik is the property of
+          Automatik or its licensors. You may not copy, distribute, or reverse
           engineer any part of the platform.
         </p>
       </section>
@@ -83,7 +83,7 @@ const TermsOfService: React.FC = () => {
         </h2>
         <p className="leading-relaxed">
           The Service is provided "as is" without warranties of any kind.
-          automatik is not liable for any damages arising from your use of the
+          Automatik is not liable for any damages arising from your use of the
           Service.
         </p>
       </section>

@@ -58,7 +58,7 @@ const Invoices = ({ invoices }: { invoices: TInvoice[] | undefined }) => {
                     )) :
                         <TableRow>
                             <TableCell colSpan={4} className='text-center  font-medium p-6 text-muted-foreground'>
-                                No Invoices found
+                                No invoices found
                             </TableCell>
                         </TableRow>
 

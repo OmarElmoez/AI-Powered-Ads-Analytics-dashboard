@@ -181,7 +181,7 @@ const routes = createBrowserRouter([
         element: <PrivacyPolicy />
       },
       {
-        path: 'terms-of-services',
+        path: 'terms-of-service',
         element: <TermsOfService />
       },
       {

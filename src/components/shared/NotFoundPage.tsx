@@ -5,7 +5,7 @@ const NotFoundPage = () => {
         <div className="h-screen flex flex-col items-center justify-center text-center">
             <h1 className="text-6xl font-bold">404</h1>
             <p className="text-muted-foreground mt-2">
-                Page not found
+                Page Not Found
             </p>
 
             <Link

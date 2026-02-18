@@ -20,7 +20,7 @@ const DialogDeleteAgencyMember = ({ openDialogDelete, setOpenDialogDelete }: { o
         <Dialog open={!!openDialogDelete} onOpenChange={() => setOpenDialogDelete(null)}>
             <DialogContent className="max-w-lg">
                 <DialogHeader>
-                    <DialogTitle>Are you sure delete this Member </DialogTitle>
+                    <DialogTitle>Are you sure you want to delete this member?</DialogTitle>
                     <DialogDescription>
                         This action cannot be reversed.
                     </DialogDescription>
@@ -30,7 +30,7 @@ const DialogDeleteAgencyMember = ({ openDialogDelete, setOpenDialogDelete }: { o
                         variant={"destructive"}
                         onClick={handleDeleteMember}
                         disabled={deleteAgencyMemberMutation?.isPending}>
-                        {deleteAgencyMemberMutation?.isPending ? "Loading ..." : "Delete"}
+                        {deleteAgencyMemberMutation?.isPending ? "Loading..." : "Delete"}
                     </Button>
                     <DialogClose asChild>
                         <Button variant={"outline"} className='w-full sm:w-fit'>Cancel</Button>

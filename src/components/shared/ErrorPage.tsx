@@ -10,7 +10,7 @@ const ErrorPage = () => {
       <h1 className="text-3xl font-bold">😵 Oops!</h1>
 
       <p className="text-muted-foreground mt-2">
-        Something went wrong in the app
+        Something went wrong. Please try refreshing the page.
       </p>
 
       {error?.message && (
@@ -23,7 +23,7 @@ const ErrorPage = () => {
         onClick={() => window.location.reload()}
         className="mt-4 px-4 py-2 rounded bg-black text-white"
       >
-        Refresh
+        Reload Page
       </button>
     </div>
   );

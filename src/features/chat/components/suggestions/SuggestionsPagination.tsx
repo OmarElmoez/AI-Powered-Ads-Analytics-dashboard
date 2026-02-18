@@ -8,7 +8,7 @@ import type { Dispatch, SetStateAction } from 'react';
 const SuggestionsPagination = ({ currentPage, totalPages, setPage }: { currentPage: number, totalPages: number, setPage: Dispatch<SetStateAction<number>> }) => {
     return (
         <div className={cn("px-4 pt-6  flex items-center justify-between ")}>
-            <span className="font-semibold text-sm ">Showing {currentPage} of {totalPages} page</span>
+            <span className="font-semibold text-sm ">Showing {currentPage} of {totalPages} {totalPages > 1 ? 'pages' : 'page'}</span>
             <Pagination>
                 <PaginationContent className="flex gap-2.5">
                     <PaginationItem>

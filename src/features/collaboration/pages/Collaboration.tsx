@@ -26,18 +26,18 @@ const Collaboration = () => {
                 </div>
 
                 <p className="text-sm sm:text-base text-muted-foreground mb-2">
-                    Manage your workspace collaborators here. Owner can invite both <strong>Brands</strong> and <strong>Agencies</strong> to your team.
+                    Manage your workspace collaborators here. The owner can invite both <strong>Brands</strong> and <strong>Agencies</strong> to your team.
                 </p>
                 <p className="text-sm sm:text-base text-muted-foreground mb-4">
                     Your workspace is on the <strong>{collaborations?.subscription?.planType}</strong> plan.
-                    Owner can add up to {collaborations?.subscription?.totalSeats} users.
+                    The owner can add up to {collaborations?.subscription?.totalSeats} users.
                 </p>
                 <ul className="text-xs sm:text-sm text-muted-foreground list-disc list-inside">
                     <li>
                         <strong>Brand:</strong>
                         <ul className="list-disc list-inside ml-5 mt-1">
-                            <li>Owner can invite new brand users to your team.</li>
-                            <li>If the user is already part of your team, they cannot be added again.</li>
+                            <li>The owner can invite new brand users to your team.</li>
+                            <li>If a user is already part of another team, they cannot be added again.</li>
                             <li>Otherwise, they'll receive an invitation email to join.</li>
                         </ul>
                     </li>
@@ -47,7 +47,7 @@ const Collaboration = () => {
                             {!activateAgencyFlow && <em> (coming soon) </em>}
                             :</strong>
                         <ul className="list-disc list-inside ml-5 mt-1">
-                            <li>Owner can invite agencies to your team.</li>
+                            <li>The owner can invite agencies to your team.</li>
                             <li>Existing agencies will be notified.</li>
                             <li>New agencies will receive an invitation email.</li>
                         </ul>

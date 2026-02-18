@@ -50,7 +50,7 @@ export const useInviteMember = () => {
             });
         },
         meta: {
-            successMessage: "Invite Member Successfully! ",
+            successMessage: "Member invited successfully!",
         },
     });
 };
@@ -88,7 +88,7 @@ export const useAcceptInvite = (isInviteAgency: boolean) => {
 
         },
         meta: {
-            successMessage: "Accept Invitation Successfully!",
+            successMessage: "Invitation accepted successfully!",
         },
     });
 };
