@@ -1,4 +1,3 @@
-import type { Dispatch, SetStateAction } from "react"
 import { ChartContainer, ChartTooltip } from "@/components/ui/chart"
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
 import { Button } from "@/components/ui/button"
@@ -6,16 +5,13 @@ import { X } from "lucide-react"
 import { useMetriceChart } from "../../hooks/useMertics"
 import { Spinner } from "@/components/ui/spinner"
 import { useTheme } from "@/providers/Theme"
+import { useChatStore } from "../../store/chat"
 
-const MetricsChart = ({
-    metricDataOpen,
-    setMetricDataOpen
-}: {
-    metricDataOpen: string | null,
-    setMetricDataOpen: Dispatch<SetStateAction<string | null>>
-}) => {
+const MetricsChart = () => {
+    const metricDataOpen = useChatStore((s) => s.metricDataOpen);
+    const setMetricDataOpen = useChatStore((s) => s.setMetricDataOpen);
     const { isLoading, metricChart } = useMetriceChart(metricDataOpen);
-    const {theme} = useTheme();
+    const { theme } = useTheme();
 
 
     const chartDataPrimary = metricChart ? metricChart.primary.map(item => ({

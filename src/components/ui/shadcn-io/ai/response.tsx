@@ -2,9 +2,9 @@ import { cn } from '@/lib/utils';
 import type { ComponentProps, HTMLAttributes } from 'react';
 import { isValidElement, memo, useState } from 'react';
 import ReactMarkdown, { type Options } from 'react-markdown';
-import rehypeKatex from 'rehype-katex';
+// import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
-import remarkMath from 'remark-math';
+// import remarkMath from 'remark-math';
 import { CodeBlock, CodeBlockCopyButton } from './code-block';
 import 'katex/dist/katex.min.css';
 import hardenReactMarkdown from 'harden-react-markdown';
@@ -178,6 +178,7 @@ export type ResponseProps = HTMLAttributes<HTMLDivElement> & {
 const components: Options['components'] = {
 
   img: ({ node, ...props }) => {
+    console.log(props)
     const [isOpen, setIsOpen] = useState(false);
     const [loadImage, setLoadImage] = useState(false);
     return (
@@ -207,9 +208,9 @@ const components: Options['components'] = {
   },
 
   ol: ({ node, children, className, ...props }) => (
-    <ol className={cn('ml-4 list-outside list-decimal', className)} {...(props as any)}>
+    <ol ol className={cn('ml-4 list-outside list-decimal', className)} {...(props as any)}>
       {children}
-    </ol>
+    </ol >
   ),
   li: ({ node, children, className, ...props }) => (
     <li className={cn('py-1', className)} {...(props as any)}>
@@ -408,8 +409,9 @@ export const Response = memo(
           allowedLinkPrefixes={allowedLinkPrefixes ?? ['*']}
           components={components}
           defaultOrigin={defaultOrigin}
-          rehypePlugins={[rehypeKatex]}
-          remarkPlugins={[remarkGfm, remarkMath]}
+          // rehypePlugins={[rehypeKatex]}
+          // remarkPlugins={[remarkGfm, remarkMath]}
+          remarkPlugins={[remarkGfm]}
           {...options}
         >
           {parsedChildren}

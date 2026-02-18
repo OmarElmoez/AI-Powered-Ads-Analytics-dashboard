@@ -4,6 +4,7 @@ import { endOfMonth, startOfMonth, subMonths } from "date-fns";
 import type { TMessages } from "../hooks/useChat";
 
 type ChatStore = {
+    metricDataOpen: string | null;
     platform: string | null;
     rangeFrom: Range[];
     rangeTo: Range[];
@@ -17,6 +18,7 @@ type ChatStore = {
     enableMasterPrompt: boolean,
     model: string
 
+    setMetricDataOpen: (metric: string | null) => void;
     setPlatform: (platform: string) => void;
     setRangeFrom: (range: Range[]) => void;
     setRangeTo: (range: Range[]) => void;
@@ -33,6 +35,7 @@ const now = new Date();
 const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
+    metricDataOpen: null,
     platform: null,
     currentConversation: {
         isSummarization: false,
@@ -59,6 +62,7 @@ export const useChatStore = create<ChatStore>((set) => ({
         },
     ],
 
+    setMetricDataOpen: (val) => set({ metricDataOpen: val }),
     setPlatform: (platform) => set({ platform }),
 
     setCurrentConversation: (conversation) =>
