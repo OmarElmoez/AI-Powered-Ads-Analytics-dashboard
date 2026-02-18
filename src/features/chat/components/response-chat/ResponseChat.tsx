@@ -1,6 +1,6 @@
 import { Message, MessageContent } from "@/components/ui/shadcn-io/ai/message"
 import { Response } from "@/components/ui/shadcn-io/ai/response"
-import { AnimationResponse, ThinkingAnimationResponse } from "../AnimationResponse";
+import {  AnimationResponse, ThinkingAnimationResponse } from "../AnimationResponse";
 import { useGetConversitions, type TMessages } from "../../hooks/useChat";
 import LogoCollapse from '@/assets/collapse-logo.svg'
 import { useEffect } from "react";
