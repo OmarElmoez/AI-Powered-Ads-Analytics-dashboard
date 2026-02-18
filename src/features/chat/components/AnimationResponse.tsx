@@ -1,4 +1,5 @@
 import { ChevronRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export const NormallAnimationResponse = () => {
     return (
@@ -61,22 +62,21 @@ export const ThinkingAnimationResponse = ({ text }: { text: string }) => {
 };
 
 export const AnimationResponse = () => {
-    // const [step, setStep] = useState<"normal" | "thinking">("normal");
+    const [step, setStep] = useState<"normal" | "thinking">("normal");
 
-    // useEffect(() => {
-    //     const timer = setTimeout(() => {
-    //         setStep("thinking");
-    //     }, 1500);
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setStep("thinking");
+        }, 1500);
 
-    //     return () => clearTimeout(timer);
-    // }, []);
+        return () => clearTimeout(timer);
+    }, []);
 
-    // if (step === "normal") {
-    //     return <NormallAnimationResponse />;
-    // }
+    if (step === "normal") {
+        return <NormallAnimationResponse />;
+    }
 
-    // return <ThinkingAnimationResponse text="Thinking" />;
-    return <NormallAnimationResponse />;
+    return <ThinkingAnimationResponse text="Thinking" />;
 };
 
 

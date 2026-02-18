@@ -143,6 +143,7 @@ export const useChat = () => {
                     updateLastMessage((last) => ({
                         ...last,
                         useTool: true,
+                        isLoading: false,
                         messageTool: content,
                     }));
                 },

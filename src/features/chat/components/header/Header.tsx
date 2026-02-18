@@ -53,6 +53,7 @@ const Header = () => {
       <header className={cn(
         "flex flex-col gap-3 bg-background transition-transform duration-100  pt-2 w-full",
         isFixed && chatId && "sticky top-0",
+        chatId && "z-10",
         positionHeader()
       )}>
         <nav className="flex justify-between items-start gap-2 px-4">
