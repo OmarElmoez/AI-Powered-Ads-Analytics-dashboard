@@ -21,7 +21,7 @@ const ProtectedRoutedAuthRequired = ({ children, setup = false }: { children: Re
         return <Navigate to="/auth/organization-type" replace />
     }
 
-    if (user?.brand && (!subscriptionUser || subscriptionUser.status === "Canceled")) {
+    if (user?.organization_type === "Brand" && (!subscriptionUser || subscriptionUser.status === "Canceled")) {
         return <Navigate to="/plans" replace />
     }
 

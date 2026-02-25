@@ -126,9 +126,10 @@ const MetricsCards = () => {
 
                     <div className="flex gap-1 sm:gap-2 items-center">
                       {
-                        percentageCompare >= 0 ?
+                        percentageCompare > 0 ?
                           <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
-                          <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} />
+                          percentageCompare < 0 ?
+                            <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> : ""
                       }
 
                       <p className="text-xs text-muted-foreground">

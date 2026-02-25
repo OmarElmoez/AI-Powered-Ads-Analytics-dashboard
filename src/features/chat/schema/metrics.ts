@@ -4,7 +4,7 @@ import z from "zod";
 
 const comparisonSchema = z.object({
     value: z.number(),
-    direction: z.enum(["up", "down"]),
+    direction: z.enum(["up", "down"]).nullable(),
 });
 
 const metricItemSchema = z.object({
