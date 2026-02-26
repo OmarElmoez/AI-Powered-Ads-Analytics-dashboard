@@ -64,17 +64,24 @@ const MetricsCards = () => {
     </section>
   )
 
-
   const formatNumber = (num: number, unit: string) => {
     if (unit === "%") {
       if (Number.isInteger(num)) return `${num}${unit}`;
-      return `${num.toFixed(2).replace(/\.?0+$/, '')}${unit}`;
+
+      const rounded = Math.round(num * 100) / 100;
+      return `${rounded.toString().replace(/\.?0+$/, '')}${unit}`;
     }
 
+    if (num < 1000) {
+      if (Number.isInteger(num)) return `${unit}${num}`;
+
+      const rounded = Math.round(num * 100) / 100;
+      return `${unit}${rounded.toString().replace(/\.?0+$/, '')}`;
+    }
     const formatted = new Intl.NumberFormat("en", {
       notation: "compact",
       compactDisplay: "short",
-      maximumFractionDigits: 1
+      maximumFractionDigits: 2
     }).format(num);
 
     return `${unit}${formatted}`;
