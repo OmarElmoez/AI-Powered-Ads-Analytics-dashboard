@@ -78,11 +78,23 @@ const MetricsCards = () => {
       const rounded = Math.round(num * 100) / 100;
       return `${unit}${rounded.toString().replace(/\.?0+$/, '')}`;
     }
+
+    let maximumFractionDigits;
+
+    if (num < 10000) {
+      maximumFractionDigits = 2;
+    } else if (num < 100000) {
+      maximumFractionDigits = 1;
+    } else {
+      maximumFractionDigits = 0;
+    }
+
     const formatted = new Intl.NumberFormat("en", {
       notation: "compact",
       compactDisplay: "short",
-      maximumFractionDigits: 2
+      maximumFractionDigits
     }).format(num);
+
 
     return `${unit}${formatted}`;
   };
