@@ -72,13 +72,6 @@ const MetricsCards = () => {
       return `${rounded.toString().replace(/\.?0+$/, '')}${unit}`;
     }
 
-    if (num < 1000) {
-      if (Number.isInteger(num)) return `${unit}${num}`;
-
-      const rounded = Math.round(num * 100) / 100;
-      return `${unit}${rounded.toString().replace(/\.?0+$/, '')}`;
-    }
-
     let maximumFractionDigits;
 
     if (num < 10000) {
