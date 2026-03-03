@@ -27,6 +27,7 @@ import { useAuthStore } from "@/features/auth/store";
 import CurrentBrand from "../components/CurrentBrand";
 import { useBrandStore } from "@/features/brands/store";
 import { useGetBrands } from "@/features/brands/hooks";
+import BrandProfile from "@/features/connections/components/BrandProfile.tsx";
 
 
 const Connections = () => {
@@ -78,7 +79,7 @@ const Connections = () => {
 
     if (isFetchingAccountsError) {
       searchParams.delete('platform')
-      navigate('/settings/connections')
+      navigate('/settings/data-sources')
     }
 
     if (accounts && accounts.length > 0) {
@@ -115,7 +116,7 @@ const Connections = () => {
     setOpenDialog(false)
     await getTableData()
     searchParams.delete('platform')
-    navigate('/settings/connections', { replace: true })
+    navigate('/settings/data-sources', { replace: true })
   }
 
   const connectionState = tableData.reduce<Record<'google' | 'meta' | 'shopify', boolean>>(
@@ -298,7 +299,7 @@ const Connections = () => {
       <Dialog open={openDialog} onOpenChange={(open) => {
         if (!open) {
           searchParams.delete('platform')
-          navigate('/settings/connections', { replace: true })
+          navigate('/settings/data-sources', { replace: true })
         }
         setOpenDialog(open)
       }}>
@@ -407,6 +408,9 @@ const Connections = () => {
           ))}
         </TableBody>
       </Table>
+
+      {/* ==================== BRAND PROFILE ==================== */}
+      <BrandProfile />
     </>
   )
 }

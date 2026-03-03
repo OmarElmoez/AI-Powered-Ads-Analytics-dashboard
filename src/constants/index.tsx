@@ -13,8 +13,8 @@ export const LINK_SETTINGS_SIDEBAR_OWNER = [
     icon: <CreditCard />
   },
   {
-    name: "Connections",
-    to: "/settings/connections",
+    name: "Data Sources",
+    to: "/settings/data-sources",
     icon: <Cast />,
     
   },
@@ -27,8 +27,8 @@ export const LINK_SETTINGS_SIDEBAR_MEMBER = [
     icon: <Handshake />
   },
   {
-    name: "Connections",
-    to: "/settings/connections",
+    name: "Data Sources",
+    to: "/settings/data-sources",
     icon: <Cast />
   },
 ]

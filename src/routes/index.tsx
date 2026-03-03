@@ -65,7 +65,7 @@ const routes = createBrowserRouter([
 
           },
           {
-            path: 'connections',
+            path: 'data-sources',
             element:
               <Connections />
           },
