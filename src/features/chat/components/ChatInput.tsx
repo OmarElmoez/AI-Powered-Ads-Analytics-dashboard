@@ -1,12 +1,10 @@
 import {
-  PromptInput, PromptInputModelSelect,
-  PromptInputModelSelectContent, PromptInputModelSelectItem, PromptInputModelSelectTrigger, PromptInputModelSelectValue,
+  PromptInput,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
 } from '@/components/ui/shadcn-io/ai/prompt-input';
 import { useEffect, useRef, useState, type Dispatch, type FormEventHandler, type RefObject, type SetStateAction } from 'react';
-import type { TAiModels } from '../types';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, Cpu, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
@@ -24,7 +22,6 @@ type ChatInputProps = {
   setQuestion: Dispatch<SetStateAction<string>>;
   sendMessage: (question: string) => Promise<void>;
   status: "submitted" | "streaming" | "ready" | "error",
-  models: TAiModels[] | undefined,
   controllerRef: RefObject<AbortController | null>,
   openMoreSuggestions: boolean,
   setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
@@ -35,7 +32,6 @@ const ChatInput = ({
   setQuestion,
   sendMessage,
   status,
-  models,
   controllerRef,
   openMoreSuggestions,
   setOpenMoreSuggestions
@@ -45,8 +41,6 @@ const ChatInput = ({
   const { isMobile, state } = useSidebar();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
-  const model = useChatStore(s => s.model);
-  const setModel = useChatStore(s => s.setModel);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
   const enableSystemPrompt = useChatStore((s) => s.enableSystemPrompt)
   const setEnableSystemPrompt = useChatStore((s) => s.setEnableSystemPrompt)
@@ -54,7 +48,7 @@ const ChatInput = ({
   const setEnableMasterPrompt = useChatStore((s) => s.setEnableMasterPrompt)
   const isSummarizationcurrentConversation = useChatStore((s) => s.currentConversation.isSummarization);
   const chatId = searchParams.get("chatId");
-  const { selectAiProviders, toggleEnableSystemMasterPrompt } = useFlags();
+  const { toggleEnableSystemMasterPrompt } = useFlags();
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     if (status === "streaming") {
       event.preventDefault();
@@ -163,21 +157,6 @@ const ChatInput = ({
         </div>
 
         <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openMoreSuggestions && "rounded-t-none")}>
-          {selectAiProviders && (
-            <PromptInputModelSelect value={model} onValueChange={setModel}>
-              <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
-                <PromptInputModelSelectValue />
-              </PromptInputModelSelectTrigger>
-              <PromptInputModelSelectContent>
-                {models?.map((model) => (
-                  <PromptInputModelSelectItem key={model?.provider} value={model?.models[0]}>
-                    {model?.models[0]}
-                  </PromptInputModelSelectItem>
-                ))}
-              </PromptInputModelSelectContent>
-            </PromptInputModelSelect>
-          )}
-
 
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
@@ -186,7 +165,7 @@ const ChatInput = ({
             className="min-h-0 py-4 placeholder:text-sm translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
           <PromptInputToolbar className="p-0" onClick={handleStopStream}>
-            <PromptInputSubmit disabled={!model || (!question && status != "streaming")} status={status} className="rounded-full" />
+            <PromptInputSubmit disabled={(!question && status != "streaming")} status={status} className="rounded-full" />
           </PromptInputToolbar>
         </PromptInput>
         {toggleEnableSystemMasterPrompt &&

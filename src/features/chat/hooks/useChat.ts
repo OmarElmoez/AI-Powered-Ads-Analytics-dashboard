@@ -54,65 +54,43 @@ export const useChat = () => {
                 behavior: "smooth",
             });
 
-            scrollRef.current = false;
-            return;
-        }
-    }, [currentConversation.messages]);
+      scrollRef.current = false;
+      return;
+    }
+  }, [currentConversation.messages]);
 
-
-
-    const { data: models } = useQuery({
-        queryKey: chatKeys.aiModels(),
-        queryFn: ({ signal }) => getAiModels({ signal }),
-        staleTime: Infinity,
-        refetchOnWindowFocus: false,
-        refetchOnMount: false,
-        gcTime: 1000 * 60 * 60,
-        enabled: isLoggin
-    })
-
-    useEffect(() => {
-
-        if (!selectAiProviders) {
-            setModel('claude-sonnet-4-5')
-            return;
-        }
-
-        if (models) {
-            setModel(models[models.length - 1]?.models[0])
-        }
-    }, [models])
-
-
-
-
-    const sendMessage = async (question: string, promptId?: string) => {
-        if (!question) return;
-        let requireRefetchConverstionHistory = false;
-        if (!chatId) {
-            chatId = `user-${crypto.randomUUID()}`;
-            const params = new URLSearchParams(searchParams);
-            params.set("chatId", chatId);
-            setMessages([]);
-            setSearchParams(params);
-            setisNewConversition(true);
-            requireRefetchConverstionHistory = true;
-        }
-        const controller = new AbortController();
-        controllerRef.current = controller;
-        scrollRef.current = true;
-        setMessages([
-            ...currentConversation.messages,
-            {
-                user: question,
-                ai: [{ text: null, chart: null, id: crypto.randomUUID() }],
-                isLoading: true,
-                useTool: false,
-                isFinished: false,
-                messageTool: "",
+  const sendMessage = async (question: string, promptId?: string) => {
+    if (!question) return;
+    let outgoingQuestion = question;
+    if (!firstMessageSentRef.current) {
+      outgoingQuestion = `${question} and call get_brand_budget tool now`;
+      firstMessageSentRef.current = true;
+    }
+    let requireRefetchConverstionHistory = false;
+    if (!chatId) {
+      chatId = `user-${crypto.randomUUID()}`;
+      const params = new URLSearchParams(searchParams);
+      params.set("chatId", chatId);
+      setMessages([]);
+      setSearchParams(params);
+      setisNewConversition(true);
+      requireRefetchConverstionHistory = true;
+    }
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    scrollRef.current = true;
+    setMessages([
+      ...currentConversation.messages,
+      {
+        user: question,
+        ai: [{ text: null, chart: null, id: crypto.randomUUID() }],
+        isLoading: true,
+        useTool: false,
+        isFinished: false,
+        messageTool: "",
                 id: crypto.randomUUID()
             }
-        ]);
+    ]);
 
 
         setStatus('submitted');
@@ -205,8 +183,7 @@ export const useChat = () => {
         }
     };
 
-    return { sendMessage, status, models, model, setModel, controllerRef };
-
+  return { sendMessage, status, controllerRef };
 };
 
 

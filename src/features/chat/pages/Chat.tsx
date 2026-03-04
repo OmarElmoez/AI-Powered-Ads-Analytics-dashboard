@@ -17,7 +17,7 @@ const ChatPage = () => {
   const [question, setQuestion] = useState("");
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const { sendMessage, status, models, controllerRef } = useChat();
+  const { sendMessage, status, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
   const metricDataOpen = useChatStore((s) => s.metricDataOpen)

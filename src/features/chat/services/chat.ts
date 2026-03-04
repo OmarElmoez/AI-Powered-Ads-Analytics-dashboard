@@ -17,7 +17,6 @@ export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
 export const streamMessage = async (
     message: string,
     chatId: string,
-    model: string,
     onToken: (token: string) => void,
     onTool: (content: string) => void,
     onChart: (chart: string) => void,
@@ -35,14 +34,12 @@ export const streamMessage = async (
     const accessToken = useAuthStore.getState().accessToken
     const data = promptId ? {
         threadId: chatId,
-        model: model,
         startDate: startFrom,
         endDate: endFrom,
         expertPromptId: promptId,
     } : {
         message,
         threadId: chatId,
-        model: model,
         startDate: startFrom,
         endDate: endFrom,
     }

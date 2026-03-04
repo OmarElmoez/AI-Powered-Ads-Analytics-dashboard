@@ -16,7 +16,6 @@ type ChatStore = {
     isNewConversition: boolean,
     enableSystemPrompt: boolean,
     enableMasterPrompt: boolean,
-    model: string
 
     setMetricDataOpen: (metric: string | null) => void;
     setPlatform: (platform: string) => void;
@@ -28,7 +27,6 @@ type ChatStore = {
     setisNewConversition: (val: boolean) => void;
     setEnableSystemPrompt: (val: boolean) => void;
     setEnableMasterPrompt: (val: boolean) => void;
-    setModel: (val: string) => void
 };
 
 const now = new Date();
@@ -45,7 +43,6 @@ export const useChatStore = create<ChatStore>((set) => ({
     isNewConversition: false,
     enableSystemPrompt: false,
     enableMasterPrompt: false,
-    model: "",
     rangeFrom: [
         {
             startDate: startOfMonth(now),
@@ -80,7 +77,6 @@ export const useChatStore = create<ChatStore>((set) => ({
             },
         })),
 
-    setModel: (model) => set({ model }),
 
     updateLastMessage: (updater) =>
         set((state) => {
