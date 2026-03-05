@@ -10,34 +10,49 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { DollarSign, Info } from 'lucide-react';
-// import { Input } from "@/components/ui/input.tsx";
 import { Separator } from "@/components/ui/separator.tsx";
+import { useChat } from "@/features/chat/hooks/useChat.ts";
+
+const removeCommas = (value: string) => {
+  return value.replace(/,/, '');
+}
 
 const BrandProfile = () => {
+
+  const {setInformAI} = useChat()
 
   const {handleSubmit, control} = useForm<brandProfileValues>({
     resolver: zodResolver(brandProfileSchema),
     mode: "onChange",
     defaultValues: {
-      meta_budget: "",
-      google_budget: "",
-      roas: "",
-      mer: "",
-      cpa: ""
+      metaBudget: "",
+      googleBudget: "",
+      targetROAS: "",
+      targetMER: "",
+      targetCPA: ""
     }
   })
 
   const [meta, google] = useWatch({
     control,
-    name: ["meta_budget", "google_budget"],
+    name: ["metaBudget", "googleBudget"],
   });
 
   const total = new Intl.NumberFormat("en-US").format(
-    (Number(meta.replace(/,/g, "")) || 0) + (Number(google.replace(/,/, "") || 0))
+    (Number(removeCommas(meta)) || 0) + (Number(removeCommas(google) || 0))
   );
 
   const onSubmit = (data: brandProfileValues) => {
-    console.log(data)
+    const modifiedGoogleBudget = removeCommas(google);
+    const modifiedMetaBudget = removeCommas(meta);
+
+    const formattedData = {
+      ...data,
+      googleBudget: modifiedGoogleBudget,
+      metaBudget: modifiedMetaBudget,
+    }
+    console.log(formattedData)
+    setInformAI(true)
   }
 
   return (
@@ -49,7 +64,7 @@ const BrandProfile = () => {
         <FieldGroup>
           <div className="flex gap-6">
             <Controller
-              name="meta_budget"
+              name="metaBudget"
               control={control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid} className="gap-2 flex-2">
@@ -69,7 +84,7 @@ const BrandProfile = () => {
             />
 
             <Controller
-              name="roas"
+              name="targetROAS"
               control={control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid} className="gap-2 flex-1">
@@ -86,16 +101,17 @@ const BrandProfile = () => {
                       x
                     </InputGroupAddon>
                   </InputGroup>
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
               )}
             />
 
             <Controller
-              name="mer"
+              name="targetMER"
               control={control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid} className="gap-2 flex-1">
-                  <FieldLabel htmlFor={field.name} className="text-sm font-semibold text-gray-700">Target MER</FieldLabel>
+                  <FieldLabel htmlFor={field.name} className="text-sm font-semibold text-gray-700 min-w-max">Target MER</FieldLabel>
                   {/*<Input*/}
                   {/*  {...field}*/}
                   {/*  id={field.name}*/}
@@ -108,6 +124,7 @@ const BrandProfile = () => {
                       %
                     </InputGroupAddon>
                   </InputGroup>
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
               )}
             />
@@ -115,7 +132,7 @@ const BrandProfile = () => {
 
           <div className="flex gap-6">
             <Controller
-              name="google_budget"
+              name="googleBudget"
               control={control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid} className="gap-2 flex-2">
@@ -135,7 +152,7 @@ const BrandProfile = () => {
             />
 
             <Controller
-              name="cpa"
+              name="targetCPA"
               control={control}
               render={({ field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid} className="gap-2 flex-1">
@@ -152,6 +169,7 @@ const BrandProfile = () => {
                       x
                     </InputGroupAddon>
                   </InputGroup>
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
               )}
             />
