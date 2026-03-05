@@ -13,6 +13,8 @@ import { useGetBrands } from "@/features/brands/hooks";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import MetricsChart from "../components/Metrics/MetricsChart";
 import { Button } from "@/components/ui/button.tsx";
+import { useQuery } from "@tanstack/react-query";
+import { getBrandProfile } from "@/features/brands/services";
 
 const ChatPage = () => {
   const [question, setQuestion] = useState("");
@@ -35,6 +37,11 @@ const ChatPage = () => {
     }
   }, [chatId])
 
+  const {data: brandProfile} = useQuery({
+    queryKey: ["brand-profile"],
+    queryFn: getBrandProfile
+  })
+
   if (isLoadingBrands) return <LoadingSpinner />
   if (user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active").length === 0)) return <NotHaveBrands />
   return (
@@ -49,7 +56,7 @@ const ChatPage = () => {
       <div className="max-w-full">
         {!chatId && <WelcomMessages />}
         <div className="relative">
-          {false && <article className={cn(
+          {(brandProfile && (!brandProfile.metaBudget && !brandProfile.googleBudget)) && <article className={cn(
             "absolute top-0 inset-0 flex flex-col items-center justify-center gap-1 bg-background/60 backdrop-blur-sm",
             chatId ? "z-0" : "z-20")}>
             <p className="text-sm font-medium text-foreground">

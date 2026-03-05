@@ -12,6 +12,9 @@ import {
 import { DollarSign, Info } from 'lucide-react';
 import { Separator } from "@/components/ui/separator.tsx";
 import { useChat } from "@/features/chat/hooks/useChat.ts";
+import { setBrandProfile } from "@/features/brands/services";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button.tsx";
 
 const removeCommas = (value: string) => {
   return value.replace(/,/g, '');
@@ -21,7 +24,7 @@ const BrandProfile = () => {
 
   const {setInformAI} = useChat()
 
-  const {handleSubmit, control} = useForm<brandProfileValues>({
+  const {handleSubmit, control, formState: {isSubmitting}} = useForm<brandProfileValues>({
     resolver: zodResolver(brandProfileSchema),
     mode: "onChange",
     defaultValues: {
@@ -42,7 +45,7 @@ const BrandProfile = () => {
     (Number(removeCommas(meta)) || 0) + (Number(removeCommas(google) || 0))
   );
 
-  const onSubmit = (data: brandProfileValues) => {
+  const onSubmit = async (data: brandProfileValues) => {
     const modifiedGoogleBudget = removeCommas(google);
     const modifiedMetaBudget = removeCommas(meta);
 
@@ -51,8 +54,14 @@ const BrandProfile = () => {
       googleBudget: modifiedGoogleBudget,
       metaBudget: modifiedMetaBudget,
     }
-    console.log(formattedData)
-    setInformAI(true)
+    await setBrandProfile(formattedData).then(r => {
+      if (r.success) {
+        toast.success(r.message)
+        setInformAI(true)
+      } else {
+        toast.error(r.message)
+      }
+    })
   }
 
   return (
@@ -196,10 +205,9 @@ const BrandProfile = () => {
             <Info className="text-gray-400" width={13} />
             <span className="text-gray-400 text-xs">Changes will be reflected to AI recommendations immediately.</span>
           </div>
-          <button
-            className="bg-slate-900 text-white px-8 py-2.5 rounded-lg text-sm font-semibold hover:bg-black transition-colors cursor-pointer">
-            Save Profile
-          </button>
+          <Button disabled={isSubmitting} type="submit">
+            {isSubmitting ? "Saving..." : "Save Profile"}
+          </Button>
         </section>
       </form>
     </section>
