@@ -8,7 +8,6 @@ import { useEffect, useRef, useState, type Dispatch, type FormEventHandler, type
 import { Button } from '@/components/ui/button';
 import { ArrowDown, Cpu, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import SuggestionsPopver from './suggestions/SuggestionsPopver';
 import { useChatStore } from '../store/chat';
@@ -38,7 +37,6 @@ const ChatInput = ({
 }: ChatInputProps) => {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const { isMobile, state } = useSidebar();
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
@@ -116,8 +114,9 @@ const ChatInput = ({
     setEnableMasterPrompt(!enableMasterPrompt)
   }
   return (
-    <div className={cn('fixed bottom-0 right-0 w-full flex justify-center px-2 pb-2 bg-background',
-      !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full"
+    <div className={cn('bottom-0 right-0 w-full flex justify-center px-2 pb-2 bg-background w-full',
+      // !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full",
+      chatId ? 'fixed' : "relative"
     )}>
 
       <div
@@ -162,7 +161,7 @@ const ChatInput = ({
             onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
             value={question}
             placeholder="Write your question..."
-            className="min-h-0 py-4 placeholder:text-sm translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
+            className="min-h-0 py-4 placeholder:text-sm! translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
           <PromptInputToolbar className="p-0" onClick={handleStopStream}>
             <PromptInputSubmit disabled={(!question && status != "streaming")} status={status} className="rounded-full" />

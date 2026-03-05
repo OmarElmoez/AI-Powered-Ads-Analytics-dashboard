@@ -14,6 +14,7 @@ type ChatStore = {
         messages: TMessages[];
     };
     isNewConversition: boolean,
+    informAI: boolean,
     enableSystemPrompt: boolean,
     enableMasterPrompt: boolean,
 
@@ -25,6 +26,7 @@ type ChatStore = {
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void;
+    setInformAI: (val: boolean) => void;
     setEnableSystemPrompt: (val: boolean) => void;
     setEnableMasterPrompt: (val: boolean) => void;
 };
@@ -41,6 +43,7 @@ export const useChatStore = create<ChatStore>((set) => ({
         messages: [],
     },
     isNewConversition: false,
+    informAI: true,
     enableSystemPrompt: false,
     enableMasterPrompt: false,
     rangeFrom: [
@@ -99,6 +102,8 @@ export const useChatStore = create<ChatStore>((set) => ({
     setRangeTo: (rangeTo) => set({ rangeTo }),
 
     setisNewConversition: (val) => set({ isNewConversition: val }),
+
+    setInformAI: (val) => set({ informAI: val }),
 
     setEnableSystemPrompt: (val) => set({ enableSystemPrompt: val }),
     setEnableMasterPrompt: (val) => set({ enableMasterPrompt: val })

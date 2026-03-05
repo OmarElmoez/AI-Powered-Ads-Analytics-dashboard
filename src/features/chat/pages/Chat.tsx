@@ -1,7 +1,7 @@
 import ChatInput from "@/features/chat/components/ChatInput.tsx";
 import { useEffect, useState } from "react";
 import Suggestions from "../components/suggestions/Suggestions";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import ResponseChat from "../components/response-chat/ResponseChat";
 import { useChat } from "../hooks/useChat";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,7 @@ import NotHaveBrands from "../components/NotHaveBrands";
 import { useGetBrands } from "@/features/brands/hooks";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import MetricsChart from "../components/Metrics/MetricsChart";
+import { Button } from "@/components/ui/button.tsx";
 
 const ChatPage = () => {
   const [question, setQuestion] = useState("");
@@ -47,17 +48,35 @@ const ChatPage = () => {
 
       <div className="max-w-full">
         {!chatId && <WelcomMessages />}
-        {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
-        <ChatInput
-          question={question}
-          setQuestion={setQuestion}
-          sendMessage={sendMessage}
-          status={status}
-          models={models}
-          controllerRef={controllerRef}
-          openMoreSuggestions={openMoreSuggestions}
-          setOpenMoreSuggestions={setOpenMoreSuggestions}
-        />
+        <div className="relative">
+          {false && <article className={cn(
+            "absolute top-0 inset-0 flex flex-col items-center justify-center gap-1 bg-background/60 backdrop-blur-sm",
+            chatId ? "z-0" : "z-20")}>
+            <p className="text-sm font-medium text-foreground">
+              Empty Brand Profile
+            </p>
+
+            <p className="text-xs text-muted-foreground">
+              Please set your brand profile to use chat.
+            </p>
+
+            <Link to="/settings/data-sources" className="mt-4">
+              <Button>
+                Set Profile
+              </Button>
+            </Link>
+          </article>}
+          {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
+          <ChatInput
+            question={question}
+            setQuestion={setQuestion}
+            sendMessage={sendMessage}
+            status={status}
+            controllerRef={controllerRef}
+            openMoreSuggestions={openMoreSuggestions}
+            setOpenMoreSuggestions={setOpenMoreSuggestions}
+          />
+        </div>
       </div>
 
     </div>

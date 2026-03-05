@@ -17,6 +17,7 @@ export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
 export const streamMessage = async (
     message: string,
     chatId: string,
+    informAI: boolean,
     onToken: (token: string) => void,
     onTool: (content: string) => void,
     onChart: (chart: string) => void,
@@ -37,11 +38,13 @@ export const streamMessage = async (
         startDate: startFrom,
         endDate: endFrom,
         expertPromptId: promptId,
+        informAI,
     } : {
         message,
         threadId: chatId,
         startDate: startFrom,
         endDate: endFrom,
+        informAI,
     }
 
     const newData = toggleEnableSystemMasterPrompt ? {
