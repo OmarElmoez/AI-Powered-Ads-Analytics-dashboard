@@ -14,7 +14,7 @@ import { Separator } from "@/components/ui/separator.tsx";
 import { useChat } from "@/features/chat/hooks/useChat.ts";
 
 const removeCommas = (value: string) => {
-  return value.replace(/,/, '');
+  return value.replace(/,/g, '');
 }
 
 const BrandProfile = () => {
