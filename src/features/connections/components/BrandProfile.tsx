@@ -1,30 +1,48 @@
-import { Controller, useForm, useWatch } from "react-hook-form";
-import brandProfileSchema, {
-  type brandProfileValues
-} from "../schemas/brand-profile.tsx";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field.tsx";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/components/ui/input-group"
-import { DollarSign, Info } from 'lucide-react';
+} from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator.tsx";
+import { getBrandProfile, setBrandProfile } from "@/features/brands/services";
 import { useChat } from "@/features/chat/hooks/useChat.ts";
-import { setBrandProfile } from "@/features/brands/services";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery } from "@tanstack/react-query";
+import { DollarSign, Info } from "lucide-react";
+import { useEffect } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button.tsx";
+import brandProfileSchema, {
+  type brandProfileReceivedValues,
+  type brandProfileValues,
+} from "../schemas/brand-profile.tsx";
 
 const removeCommas = (value: string) => {
-  return value.replace(/,/g, '');
-}
+  return value.replace(/,/g, "");
+};
 
 const BrandProfile = () => {
+  const { setInformAI } = useChat();
 
-  const {setInformAI} = useChat()
+  const { data: brandProfile } = useQuery<brandProfileReceivedValues>({
+    queryKey: ["brand-profile"],
+    queryFn: getBrandProfile,
+  });
 
-  const {handleSubmit, control, formState: {isSubmitting}} = useForm<brandProfileValues>({
+  const {
+    handleSubmit,
+    control,
+    formState: { isSubmitting },
+    reset,
+  } = useForm<brandProfileValues>({
     resolver: zodResolver(brandProfileSchema),
     mode: "onChange",
     defaultValues: {
@@ -32,9 +50,23 @@ const BrandProfile = () => {
       googleBudget: "",
       targetROAS: "",
       targetMER: "",
-      targetCPA: ""
+      targetCPA: "",
+    },
+  });
+
+  useEffect(() => {
+    if (brandProfile) {
+      const formatBudget = (n: number) =>
+        new Intl.NumberFormat("en-US").format(n);
+      reset({
+        metaBudget: formatBudget(brandProfile.metaBudget),
+        googleBudget: formatBudget(brandProfile.googleBudget),
+        targetROAS: String(brandProfile.targetROAS),
+        targetMER: String(brandProfile.targetMER),
+        targetCPA: String(brandProfile.targetCPA),
+      });
     }
-  })
+  }, [brandProfile, reset]);
 
   const [meta, google] = useWatch({
     control,
@@ -42,7 +74,7 @@ const BrandProfile = () => {
   });
 
   const total = new Intl.NumberFormat("en-US").format(
-    (Number(removeCommas(meta)) || 0) + (Number(removeCommas(google)) || 0)
+    (Number(removeCommas(meta)) || 0) + (Number(removeCommas(google)) || 0),
   );
 
   const onSubmit = async (data: brandProfileValues) => {
@@ -53,21 +85,24 @@ const BrandProfile = () => {
       ...data,
       googleBudget: modifiedGoogleBudget,
       metaBudget: modifiedMetaBudget,
-    }
-    await setBrandProfile(formattedData).then(r => {
+    };
+    await setBrandProfile(formattedData).then((r) => {
       if (r.success) {
-        toast.success(r.message)
-        setInformAI(true)
+        toast.success(r.message);
+        setInformAI(true);
       } else {
-        toast.error(r.message)
+        toast.error(r.message);
       }
-    })
-  }
+    });
+  };
 
   return (
     <section className="mt-20">
       <h2 className="text-xl font-bold text-gray-900">Brand Profile</h2>
-      <p className="text-gray-500 mt-1">This data helps ATMK make budget-aware recommendations for your daily operations</p>
+      <p className="text-gray-500 mt-1">
+        This data helps ATMK make budget-aware recommendations for your daily
+        operations
+      </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-14">
         <FieldGroup>
@@ -75,19 +110,36 @@ const BrandProfile = () => {
             <Controller
               name="metaBudget"
               control={control}
-              render={({ field, fieldState}) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2 flex-2">
+              render={({ field, fieldState }) => (
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="gap-2 flex-2"
+                >
                   <div className="flex items-center gap-4">
-                    <FieldLabel htmlFor={field.name} className="text-sm font-semibold text-gray-700">Meta Monthly Budget *</FieldLabel>
-                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                    <FieldLabel
+                      htmlFor={field.name}
+                      className="text-sm font-semibold text-gray-700"
+                    >
+                      Meta Monthly Budget *
+                    </FieldLabel>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
                   </div>
                   <InputGroup>
-                    <InputGroupInput placeholder="4500" {...field} id={field.name} aria-invalid={fieldState.invalid} />
+                    <InputGroupInput
+                      placeholder="4500"
+                      {...field}
+                      id={field.name}
+                      aria-invalid={fieldState.invalid}
+                    />
                     <InputGroupAddon>
                       <DollarSign />
                     </InputGroupAddon>
                   </InputGroup>
-                  <FieldDescription>Total planned spend across all Meta properties.</FieldDescription>
+                  <FieldDescription>
+                    Total planned spend across all Meta properties.
+                  </FieldDescription>
                 </Field>
               )}
             />
@@ -95,9 +147,17 @@ const BrandProfile = () => {
             <Controller
               name="targetROAS"
               control={control}
-              render={({ field, fieldState}) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2 flex-1">
-                  <FieldLabel htmlFor={field.name} className="text-sm font-semibold text-gray-700">Target ROAS</FieldLabel>
+              render={({ field, fieldState }) => (
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="gap-2 flex-1"
+                >
+                  <FieldLabel
+                    htmlFor={field.name}
+                    className="text-sm font-semibold text-gray-700"
+                  >
+                    Target ROAS
+                  </FieldLabel>
                   {/*<Input*/}
                   {/*  {...field}*/}
                   {/*  id={field.name}*/}
@@ -105,12 +165,17 @@ const BrandProfile = () => {
                   {/*  placeholder="e.g. 4.5x"*/}
                   {/*/>*/}
                   <InputGroup>
-                    <InputGroupInput {...field} id={field.name} aria-invalid={fieldState.invalid} placeholder="e.g. 4.5x" />
-                    <InputGroupAddon align="inline-end">
-                      x
-                    </InputGroupAddon>
+                    <InputGroupInput
+                      {...field}
+                      id={field.name}
+                      aria-invalid={fieldState.invalid}
+                      placeholder="e.g. 4.5x"
+                    />
+                    <InputGroupAddon align="inline-end">x</InputGroupAddon>
                   </InputGroup>
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
                 </Field>
               )}
             />
@@ -118,9 +183,17 @@ const BrandProfile = () => {
             <Controller
               name="targetMER"
               control={control}
-              render={({ field, fieldState}) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2 flex-1">
-                  <FieldLabel htmlFor={field.name} className="text-sm font-semibold text-gray-700 min-w-max">Target MER</FieldLabel>
+              render={({ field, fieldState }) => (
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="gap-2 flex-1"
+                >
+                  <FieldLabel
+                    htmlFor={field.name}
+                    className="text-sm font-semibold text-gray-700 min-w-max"
+                  >
+                    Target MER
+                  </FieldLabel>
                   {/*<Input*/}
                   {/*  {...field}*/}
                   {/*  id={field.name}*/}
@@ -128,12 +201,17 @@ const BrandProfile = () => {
                   {/*  placeholder="e.g. 25%"*/}
                   {/*/>*/}
                   <InputGroup>
-                    <InputGroupInput {...field} id={field.name} aria-invalid={fieldState.invalid} placeholder="e.g. 25%" />
-                    <InputGroupAddon align="inline-end">
-                      %
-                    </InputGroupAddon>
+                    <InputGroupInput
+                      {...field}
+                      id={field.name}
+                      aria-invalid={fieldState.invalid}
+                      placeholder="e.g. 25%"
+                    />
+                    <InputGroupAddon align="inline-end">%</InputGroupAddon>
                   </InputGroup>
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
                 </Field>
               )}
             />
@@ -143,19 +221,36 @@ const BrandProfile = () => {
             <Controller
               name="googleBudget"
               control={control}
-              render={({ field, fieldState}) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2 flex-2">
+              render={({ field, fieldState }) => (
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="gap-2 flex-2"
+                >
                   <div className="flex items-center gap-4">
-                    <FieldLabel htmlFor={field.name} className="text-sm font-semibold text-gray-700">Google Monthly Budget *</FieldLabel>
-                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                    <FieldLabel
+                      htmlFor={field.name}
+                      className="text-sm font-semibold text-gray-700"
+                    >
+                      Google Monthly Budget *
+                    </FieldLabel>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
                   </div>
                   <InputGroup>
-                    <InputGroupInput placeholder="3200" {...field} id={field.name} aria-invalid={fieldState.invalid} />
+                    <InputGroupInput
+                      placeholder="3200"
+                      {...field}
+                      id={field.name}
+                      aria-invalid={fieldState.invalid}
+                    />
                     <InputGroupAddon>
                       <DollarSign />
                     </InputGroupAddon>
                   </InputGroup>
-                  <FieldDescription>Total planned spend for Search, Display, and Video.</FieldDescription>
+                  <FieldDescription>
+                    Total planned spend for Search, Display, and Video.
+                  </FieldDescription>
                 </Field>
               )}
             />
@@ -163,9 +258,17 @@ const BrandProfile = () => {
             <Controller
               name="targetCPA"
               control={control}
-              render={({ field, fieldState}) => (
-                <Field data-invalid={fieldState.invalid} className="gap-2 flex-1">
-                  <FieldLabel htmlFor={field.name} className="text-sm font-semibold text-gray-700">Target CPA</FieldLabel>
+              render={({ field, fieldState }) => (
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="gap-2 flex-1"
+                >
+                  <FieldLabel
+                    htmlFor={field.name}
+                    className="text-sm font-semibold text-gray-700"
+                  >
+                    Target CPA
+                  </FieldLabel>
                   {/*<Input*/}
                   {/*  {...field}*/}
                   {/*  id={field.name}*/}
@@ -173,12 +276,17 @@ const BrandProfile = () => {
                   {/*  placeholder="e.g. 4.5x"*/}
                   {/*/>*/}
                   <InputGroup>
-                    <InputGroupInput {...field} id={field.name} aria-invalid={fieldState.invalid} placeholder="e.g. 4.5x" />
-                    <InputGroupAddon align="inline-end">
-                      x
-                    </InputGroupAddon>
+                    <InputGroupInput
+                      {...field}
+                      id={field.name}
+                      aria-invalid={fieldState.invalid}
+                      placeholder="e.g. 4.5x"
+                    />
+                    <InputGroupAddon align="inline-end">x</InputGroupAddon>
                   </InputGroup>
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
                 </Field>
               )}
             />
@@ -191,8 +299,12 @@ const BrandProfile = () => {
               <DollarSign />
             </div>
             <div>
-              <h3 className="font-bold text-gray-900">Total Monthly Ad Budget</h3>
-              <p className="text-sm text-gray-500">Consolidated spend target for ATMK optimization.</p>
+              <h3 className="font-bold text-gray-900">
+                Total Monthly Ad Budget
+              </h3>
+              <p className="text-sm text-gray-500">
+                Consolidated spend target for ATMK optimization.
+              </p>
             </div>
           </div>
           <div className="text-4xl font-bold tracking-tight text-black">{`$${total}`}</div>
@@ -203,7 +315,9 @@ const BrandProfile = () => {
         <section className="mt-8 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Info className="text-gray-400" width={13} />
-            <span className="text-gray-400 text-xs">Changes will be reflected to AI recommendations immediately.</span>
+            <span className="text-gray-400 text-xs">
+              Changes will be reflected to AI recommendations immediately.
+            </span>
           </div>
           <Button disabled={isSubmitting} type="submit">
             {isSubmitting ? "Saving..." : "Save Profile"}
@@ -211,7 +325,7 @@ const BrandProfile = () => {
         </section>
       </form>
     </section>
-  )
-}
+  );
+};
 
 export default BrandProfile;
