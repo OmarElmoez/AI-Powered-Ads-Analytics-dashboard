@@ -14,9 +14,9 @@ type ChatStore = {
         messages: TMessages[];
     };
     isNewConversition: boolean,
+    informAI: boolean,
     enableSystemPrompt: boolean,
     enableMasterPrompt: boolean,
-    model: string
 
     setMetricDataOpen: (metric: string | null) => void;
     setPlatform: (platform: string) => void;
@@ -26,9 +26,9 @@ type ChatStore = {
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void;
+    setInformAI: (val: boolean) => void;
     setEnableSystemPrompt: (val: boolean) => void;
     setEnableMasterPrompt: (val: boolean) => void;
-    setModel: (val: string) => void
 };
 
 const now = new Date();
@@ -43,9 +43,9 @@ export const useChatStore = create<ChatStore>((set) => ({
         messages: [],
     },
     isNewConversition: false,
+    informAI: true,
     enableSystemPrompt: false,
     enableMasterPrompt: false,
-    model: "",
     rangeFrom: [
         {
             startDate: startOfMonth(now),
@@ -80,7 +80,6 @@ export const useChatStore = create<ChatStore>((set) => ({
             },
         })),
 
-    setModel: (model) => set({ model }),
 
     updateLastMessage: (updater) =>
         set((state) => {
@@ -103,6 +102,8 @@ export const useChatStore = create<ChatStore>((set) => ({
     setRangeTo: (rangeTo) => set({ rangeTo }),
 
     setisNewConversition: (val) => set({ isNewConversition: val }),
+
+    setInformAI: (val) => set({ informAI: val }),
 
     setEnableSystemPrompt: (val) => set({ enableSystemPrompt: val }),
     setEnableMasterPrompt: (val) => set({ enableMasterPrompt: val })
