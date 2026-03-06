@@ -42,7 +42,7 @@ const BrandProfile = () => {
   });
 
   const total = new Intl.NumberFormat("en-US").format(
-    (Number(removeCommas(meta)) || 0) + (Number(removeCommas(google) || 0))
+    (Number(removeCommas(meta)) || 0) + (Number(removeCommas(google)) || 0)
   );
 
   const onSubmit = async (data: brandProfileValues) => {
