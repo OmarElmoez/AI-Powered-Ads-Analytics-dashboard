@@ -17,7 +17,6 @@ import { useChat } from "@/features/chat/hooks/useChat.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
 import { DollarSign, Info } from "lucide-react";
-import { useEffect } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import brandProfileSchema, {
@@ -41,32 +40,27 @@ const BrandProfile = () => {
     handleSubmit,
     control,
     formState: { isSubmitting },
-    reset,
   } = useForm<brandProfileValues>({
     resolver: zodResolver(brandProfileSchema),
     mode: "onChange",
     defaultValues: {
-      metaBudget: "",
-      googleBudget: "",
-      targetROAS: "",
-      targetMER: "",
-      targetCPA: "",
-    },
+    metaBudget: brandProfile 
+      ? new Intl.NumberFormat("en-US").format(brandProfile.metaBudget)
+      : "",
+    googleBudget: brandProfile 
+      ? new Intl.NumberFormat("en-US").format(brandProfile.googleBudget)
+      : "",
+    targetROAS: brandProfile 
+      ? String(brandProfile.targetROAS)
+      : "",
+    targetMER: brandProfile 
+      ? String(brandProfile.targetMER)
+      : "",
+    targetCPA: brandProfile 
+      ? String(brandProfile.targetCPA)
+      : "",
+  },
   });
-
-  useEffect(() => {
-    if (brandProfile) {
-      const formatBudget = (n: number) =>
-        new Intl.NumberFormat("en-US").format(n);
-      reset({
-        metaBudget: formatBudget(brandProfile.metaBudget),
-        googleBudget: formatBudget(brandProfile.googleBudget),
-        targetROAS: String(brandProfile.targetROAS),
-        targetMER: String(brandProfile.targetMER),
-        targetCPA: String(brandProfile.targetCPA),
-      });
-    }
-  }, [brandProfile, reset]);
 
   const [meta, google] = useWatch({
     control,
