@@ -99,7 +99,7 @@ export const streamMessage = async (
                     onSummarization();
                 }
             } catch (err) {
-                console.warn("Invalid JSON chunk, waiting for more data:", json);
+                console.warn("Invalid JSON chunk, waiting for more data:", json); 
             }
         }
     }
