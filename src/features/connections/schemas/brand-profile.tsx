@@ -7,7 +7,7 @@ const decimalNumber = z.string().min(1, "Please set a budget").regex(
 .refine((n) => !/\.$/.test(n), "Period must be followed by at least one number")
 
 const decimalNumberNoCommas = z.string()
-  .regex(/^[0-9.]+$/, "Only numbers, and periods are allowed")
+  .regex(/^$|^[0-9.]+$/, "Only numbers, and periods are allowed")
   .refine((n) => !isNaN(Number(n)), "Invalid number format")
   .refine((n) => !/\.$/.test(n), "Period must be followed by at least one number")
   .optional();
