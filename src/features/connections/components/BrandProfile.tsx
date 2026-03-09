@@ -35,7 +35,6 @@ const BrandProfile = () => {
     queryKey: ["brand-profile"],
     queryFn: getBrandProfile,
   });
-
   const {
     handleSubmit,
     control,
@@ -44,22 +43,22 @@ const BrandProfile = () => {
     resolver: zodResolver(brandProfileSchema),
     mode: "onChange",
     defaultValues: {
-    metaBudget: brandProfile 
-      ? new Intl.NumberFormat("en-US").format(brandProfile.metaBudget)
-      : "",
-    googleBudget: brandProfile 
-      ? new Intl.NumberFormat("en-US").format(brandProfile.googleBudget)
-      : "",
-    targetROAS: brandProfile 
-      ? String(brandProfile.targetROAS)
-      : "",
-    targetMER: brandProfile 
-      ? String(brandProfile.targetMER)
-      : "",
-    targetCPA: brandProfile 
-      ? String(brandProfile.targetCPA)
-      : "",
-  },
+      metaBudget: brandProfile
+        ? new Intl.NumberFormat("en-US").format(brandProfile.metaBudget)
+        : "",
+      googleBudget: brandProfile
+        ? new Intl.NumberFormat("en-US").format(brandProfile.googleBudget)
+        : "",
+      targetROAS: brandProfile
+        ? String(brandProfile.targetROAS)
+        : "",
+      targetMER: brandProfile
+        ? String(brandProfile.targetMER)
+        : "",
+      targetCPA: brandProfile
+        ? String(brandProfile.targetCPA)
+        : "",
+    },
   });
 
   const [meta, google] = useWatch({
