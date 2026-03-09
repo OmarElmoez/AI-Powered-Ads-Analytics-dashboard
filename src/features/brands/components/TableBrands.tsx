@@ -59,7 +59,7 @@ const TableBrands = () => {
 
                             <TableCell className="flex gap-3">
                                 {brand?.status === "Active" ?
-                                    <Link to={`/settings/connections`} onClick={() => setSelectBrandForConnection(brand?.brandId)}>
+                                    <Link to={`/settings/data-sources`} onClick={() => setSelectBrandForConnection(brand?.brandId)}>
                                         <Button variant={"outline"}>
                                             Manage Account
                                         </Button>
@@ -85,7 +85,7 @@ const TableBrands = () => {
                     )) :
                         <TableRow>
                             <TableCell colSpan={3} className='text-center font-medium p-6 text-muted-foreground'>
-                                No Brands found
+                                No brands found
                             </TableCell>
                         </TableRow>
                     }

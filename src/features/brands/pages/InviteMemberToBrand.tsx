@@ -85,7 +85,7 @@ const InviteMemberToBrand = () => {
     return (
         <>
             <header className="flex justify-between items-center">
-                <h1 className="text-xl md:text-2xl font-semibold">Invite  Member</h1>
+                <h1 className="text-xl md:text-2xl font-semibold">Invite Member</h1>
                 <Button asChild size="lg">
                     <Link to="/settings/brands">Brands</Link>
                 </Button>
@@ -96,11 +96,11 @@ const InviteMemberToBrand = () => {
 
                     <div className="text-center">
                         <h2 className="text-xl md:text-2xl font-semibold">
-                            Add a team member to brand
+                            Add a Team Member to Brand
                         </h2>
                         <p className="text-sm md:text-base mt-2 text-muted-foreground px-2">
                             Invite one of your agency team members to collaborate on this brand.
-                            They will get access to this brand.
+                            They will receive access immediately.
                         </p>
                     </div>
 
@@ -173,31 +173,31 @@ const InviteMemberToBrand = () => {
 
                 <aside className="flex flex-col gap-4">
 
-                        <div className="border rounded-lg p-4 bg-muted/30">
-                            <h3 className="font-medium mb-2">How this works</h3>
-                            <ul className="text-sm text-muted-foreground space-y-2 list-disc list-inside">
-                                <li>You are inviting a specific email to this brand</li>
-                                <li>The member will get access based on the role</li>
-                                <li>Access is granted immediately after adding.</li>
-                                <li>If the brand has no available seats, the brand owner will be notified to upgrade the plan</li>
-                            </ul>
-                        </div>
+                    <div className="border rounded-lg p-4 bg-muted/30">
+                        <h3 className="font-medium mb-2">How this works</h3>
+                        <ul className="text-sm text-muted-foreground space-y-2 list-disc list-inside">
+                            <li>You are inviting a specific email to this brand.</li>
+                            <li>The member will get access based on the role.</li>
+                            <li>Access is granted immediately after adding.</li>
+                            <li>If the brand has no available seats, the owner will be notified to upgrade the plan.</li>
+                        </ul>
+                    </div>
 
-                        <div className="border rounded-lg p-4">
-                            <h3 className="font-medium mb-2">Brand Info</h3>
-                            <div className="flex items-center gap-3">
-                                <Avatar>
-                                    <AvatarImage src={brand?.brand?.logo || ""} />
-                                    <AvatarFallback>
-                                        {brand?.brand?.name[0]}
-                                    </AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <p className="text-sm font-medium">{brand?.brand?.name}</p>
-                                    <p className="text-xs text-muted-foreground">Active Brand</p>
-                                </div>
+                    <div className="border rounded-lg p-4">
+                        <h3 className="font-medium mb-2">Brand Info</h3>
+                        <div className="flex items-center gap-3">
+                            <Avatar>
+                                <AvatarImage src={brand?.brand?.logo || ""} />
+                                <AvatarFallback>
+                                    {brand?.brand?.name[0]}
+                                </AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <p className="text-sm font-medium">{brand?.brand?.name}</p>
+                                <p className="text-xs text-muted-foreground">Active Brand</p>
                             </div>
                         </div>
+                    </div>
 
                 </aside>
 

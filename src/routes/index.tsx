@@ -65,7 +65,7 @@ const routes = createBrowserRouter([
 
           },
           {
-            path: 'connections',
+            path: 'data-sources',
             element:
               <Connections />
           },
@@ -181,7 +181,7 @@ const routes = createBrowserRouter([
         element: <PrivacyPolicy />
       },
       {
-        path: 'terms-of-services',
+        path: 'terms-of-service',
         element: <TermsOfService />
       },
       {

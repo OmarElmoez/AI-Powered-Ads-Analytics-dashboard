@@ -14,7 +14,7 @@ export const SLIDES = [
     classParent: ""
   },
   {
-    title: "connect your ads accounts",
+    title: "Connect your ad accounts",
     description:
       "Connect your ad accounts and analytics tools to get insights in one place.",
     icon: HyperLink,
@@ -22,7 +22,7 @@ export const SLIDES = [
     classParent: " flex justify-center items-center "
   },
   {
-    title: "invite team members & agencies",
+    title: "Invite team members & agencies",
     description:
       "Start a new workspace as an owner or join your team to collaborate and manage projects together.",
     icon: GroupAccount,
@@ -35,7 +35,7 @@ export const ORGANIZATIONS: TOrganization[] = [
   {
     type: 'Brand',
     title: "Brand",
-    description: "I run or manage an eCommerce brand",
+    description: "I run or manage an e-commerce brand",
     available: true
   },
   {

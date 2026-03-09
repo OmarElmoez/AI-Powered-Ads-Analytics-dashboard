@@ -4,6 +4,7 @@ import { endOfMonth, startOfMonth, subMonths } from "date-fns";
 import type { TMessages } from "../hooks/useChat";
 
 type ChatStore = {
+    metricDataOpen: string | null;
     platform: string | null;
     rangeFrom: Range[];
     rangeTo: Range[];
@@ -13,10 +14,11 @@ type ChatStore = {
         messages: TMessages[];
     };
     isNewConversition: boolean,
+    informAI: boolean,
     enableSystemPrompt: boolean,
     enableMasterPrompt: boolean,
-    model: string
 
+    setMetricDataOpen: (metric: string | null) => void;
     setPlatform: (platform: string) => void;
     setRangeFrom: (range: Range[]) => void;
     setRangeTo: (range: Range[]) => void;
@@ -24,15 +26,16 @@ type ChatStore = {
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void;
+    setInformAI: (val: boolean) => void;
     setEnableSystemPrompt: (val: boolean) => void;
     setEnableMasterPrompt: (val: boolean) => void;
-    setModel: (val: string) => void
 };
 
 const now = new Date();
 const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
+    metricDataOpen: null,
     platform: null,
     currentConversation: {
         isSummarization: false,
@@ -40,9 +43,9 @@ export const useChatStore = create<ChatStore>((set) => ({
         messages: [],
     },
     isNewConversition: false,
+    informAI: true,
     enableSystemPrompt: false,
     enableMasterPrompt: false,
-    model: "",
     rangeFrom: [
         {
             startDate: startOfMonth(now),
@@ -59,6 +62,7 @@ export const useChatStore = create<ChatStore>((set) => ({
         },
     ],
 
+    setMetricDataOpen: (val) => set({ metricDataOpen: val }),
     setPlatform: (platform) => set({ platform }),
 
     setCurrentConversation: (conversation) =>
@@ -76,7 +80,6 @@ export const useChatStore = create<ChatStore>((set) => ({
             },
         })),
 
-    setModel: (model) => set({ model }),
 
     updateLastMessage: (updater) =>
         set((state) => {
@@ -99,6 +102,8 @@ export const useChatStore = create<ChatStore>((set) => ({
     setRangeTo: (rangeTo) => set({ rangeTo }),
 
     setisNewConversition: (val) => set({ isNewConversition: val }),
+
+    setInformAI: (val) => set({ informAI: val }),
 
     setEnableSystemPrompt: (val) => set({ enableSystemPrompt: val }),
     setEnableMasterPrompt: (val) => set({ enableMasterPrompt: val })

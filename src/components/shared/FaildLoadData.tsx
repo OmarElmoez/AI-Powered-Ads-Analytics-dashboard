@@ -10,7 +10,7 @@ const FaildLoadData = ({ text, refetch }: { text?: string, refetch: () => void }
                 variant="outline"
                 onClick={() => refetch()}
             >
-                Try again
+                Try Again
             </Button>
         </div>
     )

@@ -91,7 +91,7 @@ const ShareChat = () => {
                         :
                         <>
                             <DialogHeader>
-                                <DialogTitle>Share your conversation</DialogTitle>
+                                <DialogTitle>Share Your Conversation</DialogTitle>
                             </DialogHeader>
                             <div className="flex flex-col gap-5">
 

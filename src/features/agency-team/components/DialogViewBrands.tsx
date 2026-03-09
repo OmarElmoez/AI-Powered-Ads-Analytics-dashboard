@@ -20,14 +20,14 @@ const DialogViewBrands = ({
             <DialogContent className="max-w-lg">
                 <DialogHeader>
                     <DialogTitle>
-                        Brands access for {openDialogViewBrands?.firstName} {openDialogViewBrands?.lastName}
+                        Brand Access for  {openDialogViewBrands?.firstName} {openDialogViewBrands?.lastName}
                     </DialogTitle>
                 </DialogHeader>
 
                 <div className="mt-4 space-y-3">
                     {openDialogViewBrands?.brands.length === 0 ? (
                         <p className="text-sm text-muted-foreground">
-                            This member has no assigned brands.
+                            This member has no brands assigned.
                         </p>
                     ) : (
                         openDialogViewBrands?.brands.map((item) => (

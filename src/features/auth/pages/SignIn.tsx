@@ -81,7 +81,7 @@ const SignIn = () => {
               )}
             />
 
-            <Link to='/auth/reset-password' className="underline ml-auto w-fit">Forget Password</Link>
+            <Link to='/auth/reset-password' className="underline ml-auto w-fit">Forgot your password?</Link>
 
             <Button
               type="submit"
@@ -97,16 +97,16 @@ const SignIn = () => {
         <div className='w-full flex justify-center items-center relative'>
           <div className='h-px w-[90%] bg-black mt-2'></div>
           <span
-            className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-background'>or</span>
+            className='absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] px-6 bg-background'>OR</span>
         </div>
 
         <SignWithGoogle/>
 
         <footer className='flex flex-col justify-center items-center gap-4 w-full'>
           <p className='text-sub-heading font-medium text-sm'>
-            Don't have an account ? <Link to="/auth" className='underline'>Sign up</Link>
+            Don't have an account? <Link to="/auth" className='underline'>Sign up</Link>
           </p>
-          <p>By proceeding, you agree to our <Link to="/terms-of-services"
+          <p>By proceeding, you agree to our <Link to="/terms-of-service"
             className="underline font-semibold">Terms of Service</Link> and <Link to="/privacy-policy" className="underline font-semibold">Privacy Policy</Link>
           </p>
         </footer>

@@ -4,11 +4,11 @@ import { Eye, EyeOff } from "lucide-react"
 import type { ControllerRenderProps, FieldValues } from "react-hook-form";
 
 const PasswordInput = <T extends FieldValues>({
-                                                field,
-                                                hasError,
-                                                id,
-                                                aria_invalid,
-                                              }: {
+  field,
+  hasError,
+  id,
+  aria_invalid,
+}: {
   field: ControllerRenderProps<T>;
   hasError: boolean,
   id?: string,
@@ -33,9 +33,9 @@ const PasswordInput = <T extends FieldValues>({
         aria-label={showPassword ? "Hide password" : "Show password"}
       >
         {showPassword ? (
-          <EyeOff className="text-sub-heading" size={25}/>
+          <EyeOff className="text-sub-heading" size={25} />
         ) : (
-          <Eye className="text-sub-heading" size={25}/>
+          <Eye className="text-sub-heading" size={25} />
         )}
       </button>
     </div>

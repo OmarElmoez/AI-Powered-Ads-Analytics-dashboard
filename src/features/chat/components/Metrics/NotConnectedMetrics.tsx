@@ -62,9 +62,9 @@ const NotConnectedMetrics = () => {
                     Please connect your account to view metrics.
                 </p>
 
-                <Link to={organizationType === "Brand" ? "/settings/connections" : "/settings/brands"} className="mt-4" >
+                <Link to={organizationType === "Brand" ? "/settings/data-sources" : "/settings/brands"} className="mt-4" >
                     <Button>
-                        Connect account
+                        Connect Account
                     </Button>
                 </Link>
             </article>

@@ -59,8 +59,8 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
 
           {isNotBrands &&
             <div className="w-full min-h-[150px] flex flex-col justify-center items-center">
-              <h4>Not Found Chats Yet</h4>
-              <p className="text-center text-sm pr-2 mt-2">Start by creating your first brand to get chats.</p>
+              <h4>No Chats Found Yet</h4>
+              <p className="text-center text-sm pr-2 mt-2">Create your first brand to start receiving chats.</p>
             </div>}
 
 

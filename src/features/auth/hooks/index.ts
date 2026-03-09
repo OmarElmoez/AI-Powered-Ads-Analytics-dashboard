@@ -25,7 +25,7 @@ export const useCreateBrand = () => {
             navigate("/plans")
         },
         meta: {
-            successMessage: "Create Brand Successfully!",
+            successMessage: "Brand created successfully!",
         },
     });
 };
@@ -52,7 +52,7 @@ export const useCreateAgency = () => {
             navigate("/")
         },
         meta: {
-            successMessage: "Create Agency Successfully!",
+            successMessage: "Agency created successfully!",
         },
     });
 };
@@ -72,7 +72,7 @@ export const useSignUp = () => {
             window.location.assign('/auth/organization-type');
         },
         meta: {
-            successMessage: "Sign up Successfully!",
+            successMessage: "Account created successfully!",
         },
     });
 };

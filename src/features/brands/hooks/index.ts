@@ -38,7 +38,7 @@ export const useCreateBrandByAgency = () => {
                 });
         },
         meta: {
-            successMessage: "Send invite Successfully!",
+            successMessage: "Invite sent successfully!",
         },
     });
 };
@@ -62,7 +62,7 @@ export const useInviteMemberAgencyToBrand = () => {
             navigate("/settings/brands");
         },
         meta: {
-            successMessage: "Send invite Successfully!",
+            successMessage: "Invite sent successfully!",
         },
     });
 };

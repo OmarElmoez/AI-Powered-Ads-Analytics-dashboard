@@ -87,7 +87,7 @@ const ChatHistory = () => {
                         </DropdownMenu>
 
                     </SidebarMenuItem>
-                )) : <div className="h-full w-full min-h-[150px] flex justify-center items-center">Not Found Chats Yet</div>}
+                )) : <div className="h-full w-full min-h-[150px] flex justify-center items-center">No Chats Found Yet</div>}
             </SidebarMenu>
         </SidebarGroup>
     )

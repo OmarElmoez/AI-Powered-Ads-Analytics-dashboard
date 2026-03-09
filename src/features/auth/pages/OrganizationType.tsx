@@ -48,7 +48,7 @@ const OrganizationType = () => {
       <TopBarUser />
       <form onSubmit={handleSubmit(onSubmit)} className="my-auto">
         <FieldGroup>
-          <FieldLegend>Choose your account type</FieldLegend>
+          <FieldLegend>Select your account type</FieldLegend>
           <Controller
             name="organization_type"
             control={control}
@@ -77,7 +77,7 @@ const OrganizationType = () => {
                         />
                         <FieldContent>
                           <FieldTitle className="w-full">{organization.title} {!organization.available &&
-                            <span className="ml-auto">Coming Soon</span>}</FieldTitle>
+                            <span className="ml-auto">Coming soon!</span>}</FieldTitle>
                           <FieldDescription>
                             {organization.description}
                           </FieldDescription>

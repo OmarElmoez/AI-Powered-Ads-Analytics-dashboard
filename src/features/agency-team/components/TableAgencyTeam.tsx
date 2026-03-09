@@ -103,7 +103,7 @@ const TableAgencyTeam = () => {
                                         <AvatarFallback className="h-12 w-12 rounded-lg border-3">{member?.email?.slice(0, 2)?.toUpperCase()}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <h4>{member?.firstName ? member?.firstName + " " + member?.lastName : "Not Name"}</h4>
+                                        <h4>{member?.firstName ? member?.firstName + " " + member?.lastName : "No Name"}</h4>
                                         <p className="text-muted-foreground">{member?.email}</p>
                                     </div>
                                 </TableCell>
@@ -135,7 +135,7 @@ const TableAgencyTeam = () => {
                         )) :
                             <TableRow>
                                 <TableCell colSpan={3} className='text-center font-medium p-6 text-muted-foreground'>
-                                    No Agency Member found
+                                    No agency members found
                                 </TableCell>
                             </TableRow>
                         }

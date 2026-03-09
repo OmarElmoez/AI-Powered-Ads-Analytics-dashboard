@@ -27,12 +27,15 @@ import { useAuthStore } from "@/features/auth/store";
 import CurrentBrand from "../components/CurrentBrand";
 import { useBrandStore } from "@/features/brands/store";
 import { useGetBrands } from "@/features/brands/hooks";
+import BrandProfile from "@/features/connections/components/BrandProfile.tsx";
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 
 const Connections = () => {
   const { theme } = useTheme();
   const { user } = useAuthStore();
   const { brands, isLoadingBrands } = useGetBrands();
+  const { enableBrandProfile } = useFlags();
   const brandIdConnection = useBrandStore(
     (state) => state.selectBrandForConnection
   );
@@ -78,7 +81,7 @@ const Connections = () => {
 
     if (isFetchingAccountsError) {
       searchParams.delete('platform')
-      navigate('/settings/connections')
+      navigate('/settings/data-sources')
     }
 
     if (accounts && accounts.length > 0) {
@@ -115,7 +118,7 @@ const Connections = () => {
     setOpenDialog(false)
     await getTableData()
     searchParams.delete('platform')
-    navigate('/settings/connections', { replace: true })
+    navigate('/settings/data-sources', { replace: true })
   }
 
   const connectionState = tableData.reduce<Record<'google' | 'meta' | 'shopify', boolean>>(
@@ -297,13 +300,13 @@ const Connections = () => {
       <Dialog open={openDialog} onOpenChange={(open) => {
         if (!open) {
           searchParams.delete('platform')
-          navigate('/settings/connections', { replace: true })
+          navigate('/settings/data-sources', { replace: true })
         }
         setOpenDialog(open)
       }}>
         <DialogContent className="max-w-xl max-h-[600px] overflow-y-auto pt-0">
           <DialogHeader className="sticky top-0 bg-background pt-6 pb-1">
-            <DialogTitle>Choose your account?</DialogTitle>
+            <DialogTitle>Select an account</DialogTitle>
             <Input type="search" placeholder="Search by account name" value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)} className="mt-2" />
           </DialogHeader>
@@ -342,7 +345,7 @@ const Connections = () => {
       <Dialog open={openDisconnectDialog} onOpenChange={setOpenDisconnectDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Are you absolutely sure?</DialogTitle>
+            <DialogTitle>Disconnect account?</DialogTitle>
             <DialogDescription>
               This action cannot be undone. This will permanently delete (<span
                 className="font-bold text-black dark:text-white">{selectedAccountName || selectedAccountId}</span>)
@@ -377,10 +380,10 @@ const Connections = () => {
             </TableCell>
           </TableRow>}
           {tableData?.length === 0 && !loadingTable && <TableRow>
-            <TableCell colSpan={4} className="text-center">No Accounts Yet</TableCell>
+            <TableCell colSpan={4} className="text-center">No connected accounts</TableCell>
           </TableRow>}
           {!loadingTable && tableData?.map((account) => (
-            <TableRow>
+            <TableRow key={account?.adAccountId}>
               <TableCell className="font-medium">
                 <div className="flex items-center gap-2">
                   {ICONS[account?.platform as keyof typeof ICONS]}
@@ -406,6 +409,10 @@ const Connections = () => {
           ))}
         </TableBody>
       </Table>
+
+      {/* ==================== BRAND PROFILE ==================== */}
+      {enableBrandProfile &&
+        <BrandProfile />}
     </>
   )
 }

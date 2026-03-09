@@ -33,11 +33,11 @@ const Plans = () => {
     <>
       <TopBarUser />
       <header className="text-center">
-        <h1 className="text-main-heading font-semibold text-xl md:text-2xl lg:text-[32px]">plans that support
+        <h1 className="text-main-heading font-semibold text-xl md:text-2xl lg:text-[32px]">Plans that support
           your growth</h1>
-        <p className="text-muted-foreground font-medium text-base md:text-lg mt-3 md:mt-4">our pricing plans provide the
-          necessary features
-          for every stage of growth in your brand</p>
+        <p className="text-muted-foreground font-medium text-base md:text-lg mt-3 md:mt-4">Our pricing plans provide the
+          essential features
+          to support every stage of your brand's growth.</p>
       </header>
 
       <Tabs defaultValue="Monthly" className="mt-10 items-center">

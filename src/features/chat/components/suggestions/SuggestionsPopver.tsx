@@ -28,13 +28,13 @@ const SuggestionsPopver = ({
     } = usePrompts(openMoreSuggestions);
 
     return (
-        <section className={cn("absolute bottom-10  shadow w-full bg-popover",
+        <section className={cn("absolute bottom-10 shadow w-full bg-popover z-999999999",
             "px-6 translate-y-10  rounded-t-xl transition-all border-t duration-300",
-            openMoreSuggestions && "max-h-[90vh] overflow-y-auto p-6 opacity-100",
+            openMoreSuggestions && "max-h-[70vh] overflow-y-auto p-6 opacity-100",
             !openMoreSuggestions && "h-0 py-0 overflow-hidden opacity-0"
         )}>
 
-            <h4 className="font-medium text-lg text-start mb-7">Get started with Prompt library</h4>
+            <h4 className="font-medium text-lg text-start mb-7">Get Started with Prompt Library</h4>
 
             <div className="flex flex-col-gap-3 mt-4">
                 <div className="flex flex-wrap gap-3 mb-6">
@@ -55,7 +55,7 @@ const SuggestionsPopver = ({
 
             {isLoading ? <SkeletonCard count={4} />
                 : prompts?.length === 0 ?
-                    <div className="flex justify-center items-center text-muted-foreground h-24 text-xl font-semibold">No Prompts found</div> :
+                    <div className="flex justify-center items-center text-muted-foreground h-24 text-xl font-semibold">No Prompts Found</div> :
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {prompts?.map((item, index) => (
                             <Card key={item.id}

@@ -44,7 +44,7 @@ const TableMembers = ({ collaborations }: { collaborations: TResponseCollaborati
 
     const handleOpenDeleteDialog = (member: TCombainedMembers) => {
         if (member?.userId === user?.id) {
-            toast.error("cannot delete your account ");
+            toast.error("Cannot delete your account");
             return;
         }
         setOpenDialogDelete(member?.userId);
@@ -86,7 +86,7 @@ const TableMembers = ({ collaborations }: { collaborations: TResponseCollaborati
                                         <AvatarFallback className="h-12 w-12 rounded-lg border-3">{member?.email?.slice(0, 2)?.toUpperCase()}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <h4>{member?.firstName ? member?.firstName + " " + member?.lastName : "Not Name"}</h4>
+                                        <h4>{member?.firstName ? member?.firstName + " " + member?.lastName : "No Name"}</h4>
                                         <p className="text-muted-foreground">{member?.email}</p>
                                     </div>
                                 </TableCell>
@@ -111,7 +111,7 @@ const TableMembers = ({ collaborations }: { collaborations: TResponseCollaborati
                                     {member?.status === "pending" &&
                                         <>
                                             <br />
-                                            <span className="text-xs text-muted-foreground">pending...</span>
+                                            <span className="text-xs text-muted-foreground">Pending...</span>
                                         </>
                                     }
                                     {member?.isRestricted &&
@@ -140,7 +140,7 @@ const TableMembers = ({ collaborations }: { collaborations: TResponseCollaborati
                         )) :
                             <TableRow>
                                 <TableCell colSpan={user?.role === "Owner" ? 3 : 2} className='text-center font-medium p-6 text-muted-foreground'>
-                                    No Member found
+                                    No Members Found
                                 </TableCell>
                             </TableRow>
                         }

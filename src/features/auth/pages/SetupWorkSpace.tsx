@@ -3,27 +3,27 @@ import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input.tsx";
 import FileUpload from "@/features/auth/components/FileUpload.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import { setupBrandSchema, type TSetupBrandValues } from "@/features/auth/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useParams } from "react-router-dom";
 import TopBarUser from "../components/TopBarUser";
 import { useCreateAgency, useCreateBrand } from "../hooks";
 import NotFoundPage from "@/components/shared/NotFoundPage";
+import { setupWorkspaceSchema, type TSetupWorkspaceValues } from "../schemas";
 
 
 const SetupWorkSpace = () => {
   const { workspace } = useParams();
   const createBrandMutation = useCreateBrand();
   const createAgencyMutation = useCreateAgency();
-  const { control, handleSubmit, formState: { isValid } } = useForm<TSetupBrandValues>({
-    resolver: zodResolver(setupBrandSchema),
+  const { control, handleSubmit, formState: { isValid } } = useForm<TSetupWorkspaceValues>({
+    resolver: zodResolver(setupWorkspaceSchema),
     defaultValues: {
       name: "",
     },
   })
 
 
-  const onSubmit = async (data: TSetupBrandValues) => {
+  const onSubmit = async (data: TSetupWorkspaceValues) => {
     if (workspace === "brand") {
       createBrandMutation.mutate(data);
       return
@@ -37,12 +37,14 @@ const SetupWorkSpace = () => {
   }
 
   if (workspace !== "brand" && workspace !== "agency") return <NotFoundPage />
-  
+
   return (
     <>
       <TopBarUser />
-      <h1 className="text-2xl font-semibold mt-8">Setup your {workspace} workspace</h1>
-      <p className="mt-2 text-muted-foreground mb-6">Enter the details of your workspace, you can change them later in workspace settings</p>
+      <h1 className="text-2xl font-semibold mt-8">Set up your {workspace} workspace</h1>
+      <p className="mt-2 text-muted-foreground mb-6">
+        Enter the details of your workspace. You can change them later in your workspace settings.
+      </p>
       <form className="my-auto" onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className='flex flex-col gap-12'>
           <Controller
