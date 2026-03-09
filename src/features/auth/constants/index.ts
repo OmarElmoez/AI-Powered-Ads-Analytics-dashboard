@@ -35,7 +35,7 @@ export const ORGANIZATIONS: TOrganization[] = [
   {
     type: 'Brand',
     title: "Brand",
-    description: "I run or manage an eCommerce brand",
+    description: "I run or manage an e-commerce brand",
     available: true
   },
   {
