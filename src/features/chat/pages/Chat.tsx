@@ -15,6 +15,7 @@ import MetricsChart from "../components/Metrics/MetricsChart";
 import { Button } from "@/components/ui/button.tsx";
 import { useQuery } from "@tanstack/react-query";
 import { getBrandProfile } from "@/features/brands/services";
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 const ChatPage = () => {
   const [question, setQuestion] = useState("");
@@ -26,6 +27,7 @@ const ChatPage = () => {
   const metricDataOpen = useChatStore((s) => s.metricDataOpen)
   const { brands, isLoadingBrands } = useGetBrands();
   const user = useAuthStore((s) => s.user);
+  const { enableBrandProfile } = useFlags();
 
   useEffect(() => {
     if (!chatId) {
@@ -37,9 +39,10 @@ const ChatPage = () => {
     }
   }, [chatId])
 
-  const {data: brandProfile} = useQuery({
+  const { data: brandProfile } = useQuery({
     queryKey: ["brand-profile"],
-    queryFn: getBrandProfile
+    queryFn: getBrandProfile,
+    enabled: enableBrandProfile
   })
 
   if (isLoadingBrands) return <LoadingSpinner />
@@ -56,23 +59,25 @@ const ChatPage = () => {
       <div className="max-w-full">
         {!chatId && <WelcomMessages />}
         <div className="relative">
-          {(brandProfile && (!brandProfile.metaBudget && !brandProfile.googleBudget)) && <article className={cn(
-            "absolute top-0 inset-0 flex flex-col items-center justify-center gap-1 bg-background/60 backdrop-blur-sm",
-            chatId ? "z-0" : "z-20")}>
-            <p className="text-sm font-medium text-foreground">
-              Empty Brand Profile
-            </p>
+          {enableBrandProfile && (brandProfile && (!brandProfile.metaBudget && !brandProfile.googleBudget)) &&
+            <article className={cn(
+              "absolute top-0 inset-0 flex flex-col items-center justify-center gap-1 bg-background/60 backdrop-blur-sm",
+              chatId ? "z-0" : "z-20")}>
+              <p className="text-sm font-medium text-foreground">
+                Empty Brand Profile
+              </p>
 
-            <p className="text-xs text-muted-foreground">
-              Please set your brand profile to use chat.
-            </p>
+              <p className="text-xs text-muted-foreground">
+                Please set your brand profile to use chat.
+              </p>
 
-            <Link to="/settings/data-sources" className="mt-4">
-              <Button>
-                Set Profile
-              </Button>
-            </Link>
-          </article>}
+              <Link to="/settings/data-sources" className="mt-4">
+                <Button>
+                  Set Profile
+                </Button>
+              </Link>
+            </article>
+          }
           {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
           <ChatInput
             question={question}

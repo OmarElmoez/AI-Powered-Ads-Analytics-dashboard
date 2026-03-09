@@ -28,12 +28,14 @@ import CurrentBrand from "../components/CurrentBrand";
 import { useBrandStore } from "@/features/brands/store";
 import { useGetBrands } from "@/features/brands/hooks";
 import BrandProfile from "@/features/connections/components/BrandProfile.tsx";
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 
 const Connections = () => {
   const { theme } = useTheme();
   const { user } = useAuthStore();
   const { brands, isLoadingBrands } = useGetBrands();
+  const { enableBrandProfile } = useFlags();
   const brandIdConnection = useBrandStore(
     (state) => state.selectBrandForConnection
   );
@@ -381,7 +383,7 @@ const Connections = () => {
             <TableCell colSpan={4} className="text-center">No connected accounts</TableCell>
           </TableRow>}
           {!loadingTable && tableData?.map((account) => (
-            <TableRow>
+            <TableRow key={account?.adAccountId}>
               <TableCell className="font-medium">
                 <div className="flex items-center gap-2">
                   {ICONS[account?.platform as keyof typeof ICONS]}
@@ -409,7 +411,8 @@ const Connections = () => {
       </Table>
 
       {/* ==================== BRAND PROFILE ==================== */}
-      <BrandProfile />
+      {enableBrandProfile &&
+        <BrandProfile />}
     </>
   )
 }

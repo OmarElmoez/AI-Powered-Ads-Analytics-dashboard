@@ -114,7 +114,7 @@ const ChatInput = ({
     setEnableMasterPrompt(!enableMasterPrompt)
   }
   return (
-    <div className={cn('bottom-0 right-0 w-full flex justify-center px-2 pb-2 bg-background w-full',
+    <div className={cn('bottom-0 right-0 w-full flex justify-center px-2 pb-2 bg-background',
       // !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full",
       chatId ? 'fixed' : "relative"
     )}>
