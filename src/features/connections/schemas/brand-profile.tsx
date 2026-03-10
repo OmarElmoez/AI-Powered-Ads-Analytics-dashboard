@@ -20,16 +20,15 @@ const brandProfileSchema = z.object({
   targetCPA: decimalNumberNoCommas
 })
 
-export const getBrandProfileSchema = z.union([
-  z.object({
-    metaBudget: z.number(),
-    googleBudget: z.number(),
-    targetROAS: z.number(),
-    targetMER: z.number(),
-    targetCPA: z.number()
-  }),
-  z.literal('')
-])
+export const getBrandProfileSchema = z.object({
+  metaBudget: z.number(),
+  googleBudget: z.number(),
+  targetROAS: z.number(),
+  targetMER: z.number(),
+  targetCPA: z.number(),
+  requiresMonthlyUpdate: z.boolean()
+})
+
 export type brandProfileValues = z.input<typeof brandProfileSchema>
 export type brandProfileReceivedValues = z.input<typeof getBrandProfileSchema>
 
