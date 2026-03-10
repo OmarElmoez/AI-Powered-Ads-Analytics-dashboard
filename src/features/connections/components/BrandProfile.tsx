@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator.tsx";
 import { getBrandProfile, setBrandProfile } from "@/features/brands/services";
 import { useChat } from "@/features/chat/hooks/useChat.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { DollarSign, Info } from "lucide-react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
@@ -30,6 +30,7 @@ const removeCommas = (value: string) => {
 
 const BrandProfile = () => {
   const { setInformAI } = useChat();
+  const queryClient = useQueryClient();
 
   const { data: brandProfile } = useQuery<brandProfileReceivedValues>({
     queryKey: ["brand-profile"],
@@ -42,23 +43,13 @@ const BrandProfile = () => {
   } = useForm<brandProfileValues>({
     resolver: zodResolver(brandProfileSchema),
     mode: "onChange",
-    defaultValues: {
-      metaBudget: brandProfile
-        ? new Intl.NumberFormat("en-US").format(brandProfile.metaBudget)
-        : "",
-      googleBudget: brandProfile
-        ? new Intl.NumberFormat("en-US").format(brandProfile.googleBudget)
-        : "",
-      targetROAS: brandProfile
-        ? String(brandProfile.targetROAS)
-        : "",
-      targetMER: brandProfile
-        ? String(brandProfile.targetMER)
-        : "",
-      targetCPA: brandProfile
-        ? String(brandProfile.targetCPA)
-        : "",
-    },
+    values: {
+      metaBudget: brandProfile ? new Intl.NumberFormat("en-US").format(brandProfile.metaBudget) : "",
+      googleBudget: brandProfile ? new Intl.NumberFormat("en-US").format(brandProfile.googleBudget) : "",
+      targetROAS: brandProfile ? String(brandProfile.targetROAS) : "",
+      targetMER: brandProfile ? String(brandProfile.targetMER) : "",
+      targetCPA: brandProfile ? String(brandProfile.targetCPA) : "",
+  },
   });
 
   const [meta, google] = useWatch({
@@ -83,6 +74,7 @@ const BrandProfile = () => {
       if (r.success) {
         toast.success(r.message);
         setInformAI(true);
+        queryClient.invalidateQueries({ queryKey: ["brand-profile"] });
       } else {
         toast.error(r.message);
       }

@@ -1,30 +1,39 @@
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import {
   PromptInput,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
-} from '@/components/ui/shadcn-io/ai/prompt-input';
-import { useEffect, useRef, useState, type Dispatch, type FormEventHandler, type RefObject, type SetStateAction } from 'react';
-import { Button } from '@/components/ui/button';
-import { ArrowDown, Cpu, X } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
-import { cn } from '@/lib/utils';
-import SuggestionsPopver from './suggestions/SuggestionsPopver';
-import { useChatStore } from '../store/chat';
-import { useFlags } from 'launchdarkly-react-client-sdk';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
+} from "@/components/ui/shadcn-io/ai/prompt-input";
+import { useSidebar } from "@/components/ui/sidebar";
+import { Switch } from "@/components/ui/switch";
+import { cn } from "@/lib/utils";
+import { useFlags } from "launchdarkly-react-client-sdk";
+import { ArrowDown, Cpu, X } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type FormEventHandler,
+  type RefObject,
+  type SetStateAction,
+} from "react";
+import { useSearchParams } from "react-router-dom";
+import { useChatStore } from "../store/chat";
+import SuggestionsPopver from "./suggestions/SuggestionsPopver";
 
 type ChatInputProps = {
   question: string;
   setQuestion: Dispatch<SetStateAction<string>>;
   sendMessage: (question: string) => Promise<void>;
-  status: "submitted" | "streaming" | "ready" | "error",
-  controllerRef: RefObject<AbortController | null>,
-  openMoreSuggestions: boolean,
-  setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>,
-}
+  status: "submitted" | "streaming" | "ready" | "error";
+  controllerRef: RefObject<AbortController | null>;
+  openMoreSuggestions: boolean;
+  setOpenMoreSuggestions: Dispatch<SetStateAction<boolean>>;
+};
 
 const ChatInput = ({
   question,
@@ -33,20 +42,22 @@ const ChatInput = ({
   status,
   controllerRef,
   openMoreSuggestions,
-  setOpenMoreSuggestions
+  setOpenMoreSuggestions,
 }: ChatInputProps) => {
-
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
-  const enableSystemPrompt = useChatStore((s) => s.enableSystemPrompt)
-  const setEnableSystemPrompt = useChatStore((s) => s.setEnableSystemPrompt)
-  const enableMasterPrompt = useChatStore((s) => s.enableMasterPrompt)
-  const setEnableMasterPrompt = useChatStore((s) => s.setEnableMasterPrompt)
-  const isSummarizationcurrentConversation = useChatStore((s) => s.currentConversation.isSummarization);
+  const enableSystemPrompt = useChatStore((s) => s.enableSystemPrompt);
+  const setEnableSystemPrompt = useChatStore((s) => s.setEnableSystemPrompt);
+  const enableMasterPrompt = useChatStore((s) => s.enableMasterPrompt);
+  const setEnableMasterPrompt = useChatStore((s) => s.setEnableMasterPrompt);
+  const isSummarizationcurrentConversation = useChatStore(
+    (s) => s.currentConversation.isSummarization,
+  );
   const chatId = searchParams.get("chatId");
   const { toggleEnableSystemMasterPrompt } = useFlags();
+  const { state, isMobile } = useSidebar();
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     if (status === "streaming") {
       event.preventDefault();
@@ -57,15 +68,14 @@ const ChatInput = ({
     setQuestion("");
   };
 
-
   const handleStopStream = () => {
-    if (status !== "streaming" || !controllerRef) return
-    controllerRef.current?.abort()
-  }
+    if (status !== "streaming" || !controllerRef) return;
+    controllerRef.current?.abort();
+  };
 
   const handleScrollBottom = () => {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
-  }
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,7 +90,6 @@ const ChatInput = ({
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
 
   useEffect(() => {
     if (!open) return;
@@ -102,87 +111,134 @@ const ChatInput = ({
 
   const handleHiddenWarningSummarization = () => {
     setCurrentConversation({
-      isSummarization: false
+      isSummarization: false,
     });
-  }
+  };
 
   const handleEnableSystemPrompt = () => {
-    setEnableSystemPrompt(!enableSystemPrompt)
-  }
+    setEnableSystemPrompt(!enableSystemPrompt);
+  };
 
   const handleEnableMasterPrompt = () => {
-    setEnableMasterPrompt(!enableMasterPrompt)
-  }
+    setEnableMasterPrompt(!enableMasterPrompt);
+  };
   return (
-    <div className={cn('bottom-0 right-0 w-full flex justify-center px-2 pb-2 bg-background',
-      // !isMobile ? state === "collapsed" ? " w-[calc(100%-var(--sidebar-width-icon))]" : " w-[calc(100%-var(--sidebar-width))]" : "w-full",
-      chatId ? 'fixed' : "relative"
-    )}>
-
+    <div
+      className={cn(
+        "bottom-0 right-0 flex justify-center px-2 pb-2 bg-background",
+        chatId ? "fixed" : "relative w-full",
+        chatId && !isMobile
+          ? state === "collapsed"
+            ? " w-[calc(100%-var(--sidebar-width-icon))]"
+            : " w-[calc(100%-var(--sidebar-width))]"
+          : chatId
+            ? "w-full"
+            : "",
+      )}
+    >
       <div
         ref={containerRef}
-        className={cn('pt-2 w-full text-center max-w-4xl lg:max-w-5xl')}
+        className={cn("pt-2 w-full text-center max-w-4xl lg:max-w-5xl")}
       >
-
-        {showButton && chatId &&
+        {showButton && chatId && (
           <Button
-            variant={"ghost"} className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white dark:bg-black border border-gray-300 px-2!"
+            variant={"ghost"}
+            className="absolute left-1/2 -translate-1/2 -top-3 rounded-full bg-white dark:bg-black border border-gray-300 px-2!"
             size={"sm"}
-            onClick={handleScrollBottom}>
+            onClick={handleScrollBottom}
+          >
             <ArrowDown />
           </Button>
-        }
+        )}
 
-        {chatId && isSummarizationcurrentConversation &&
-
-          <Alert className='mb-2 mx-auto w-fit'>
+        {chatId && isSummarizationcurrentConversation && (
+          <Alert className="mb-2 mx-auto w-fit">
             <Cpu />
-            <AlertTitle className='w-fit'>Memory full</AlertTitle>
+            <AlertTitle className="w-fit">Memory full</AlertTitle>
 
-            <AlertDescription className='text-start pr-2'>
-              Responses may feel less personalized in this conversation.
-              For better results, we recommend starting a new chat.
+            <AlertDescription className="text-start pr-2">
+              Responses may feel less personalized in this conversation. For
+              better results, we recommend starting a new chat.
             </AlertDescription>
-            <Button variant={"ghost"} className='absolute right-0 top-px rounded-full' onClick={handleHiddenWarningSummarization}>
+            <Button
+              variant={"ghost"}
+              className="absolute right-0 top-px rounded-full"
+              onClick={handleHiddenWarningSummarization}
+            >
               <X />
             </Button>
           </Alert>
-        }
+        )}
 
-        <div className='relative'>
-          {!chatId &&
-            <SuggestionsPopver sendMessage={sendMessage} openMoreSuggestions={openMoreSuggestions} setOpenMoreSuggestions={setOpenMoreSuggestions} />
-          }
+        <div className="relative">
+          {!chatId && (
+            <SuggestionsPopver
+              sendMessage={sendMessage}
+              openMoreSuggestions={openMoreSuggestions}
+              setOpenMoreSuggestions={setOpenMoreSuggestions}
+            />
+          )}
         </div>
 
-        <PromptInput onSubmit={handleSubmit} className={cn("flex items-center px-2 rounded-3xl transition-all duration-300 ", openMoreSuggestions && "rounded-t-none")}>
-
+        <PromptInput
+          onSubmit={handleSubmit}
+          className={cn(
+            "flex items-center px-2 rounded-3xl transition-all duration-300 ",
+            openMoreSuggestions && "rounded-t-none",
+          )}
+        >
           <PromptInputTextarea
-            onChange={(e: { target: { value: SetStateAction<string>; }; }) => setQuestion(e.target.value)}
+            onChange={(e: { target: { value: SetStateAction<string> } }) =>
+              setQuestion(e.target.value)
+            }
             value={question}
             placeholder="Write your question..."
             className="min-h-0 py-4 placeholder:text-sm! translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
           <PromptInputToolbar className="p-0" onClick={handleStopStream}>
-            <PromptInputSubmit disabled={(!question && status != "streaming")} status={status} className="rounded-full" />
+            <PromptInputSubmit
+              disabled={!question && status != "streaming"}
+              status={status}
+              className="rounded-full"
+            />
           </PromptInputToolbar>
         </PromptInput>
-        {toggleEnableSystemMasterPrompt &&
+        {toggleEnableSystemMasterPrompt && (
           <div className="flex gap-1 md:gap-3 mt-2 justify-center">
             <div className="flex items-center space-x-2">
-              <Switch checked={enableSystemPrompt} id="toggle-system-prompt" onClick={handleEnableSystemPrompt} />
-              <Label className='text-xs md:text-sm'  htmlFor="toggle-system-prompt">Toggle System Prompt</Label>
+              <Switch
+                checked={enableSystemPrompt}
+                id="toggle-system-prompt"
+                onClick={handleEnableSystemPrompt}
+              />
+              <Label
+                className="text-xs md:text-sm"
+                htmlFor="toggle-system-prompt"
+              >
+                Toggle System Prompt
+              </Label>
             </div>
 
             <div className="flex items-center space-x-2">
-              <Switch checked={enableMasterPrompt} id="toggle-master-prompt" onClick={handleEnableMasterPrompt} />
-              <Label className='text-xs md:text-sm' htmlFor="toggle-master-prompt">Toggle Master Prompt</Label>
+              <Switch
+                checked={enableMasterPrompt}
+                id="toggle-master-prompt"
+                onClick={handleEnableMasterPrompt}
+              />
+              <Label
+                className="text-xs md:text-sm"
+                htmlFor="toggle-master-prompt"
+              >
+                Toggle Master Prompt
+              </Label>
             </div>
           </div>
-        }
-        <small className='text-muted-foreground font-medium'>AI can make mistakes, so double-check responses.</small>
+        )}
+        <small className="text-muted-foreground font-medium">
+          AI can make mistakes, so double-check responses.
+        </small>
       </div>
-    </div >
+    </div>
   );
 };
 

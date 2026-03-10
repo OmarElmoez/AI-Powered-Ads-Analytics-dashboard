@@ -26,7 +26,8 @@ export const getBrandProfileSchema = z.union([
     googleBudget: z.number(),
     targetROAS: z.number(),
     targetMER: z.number(),
-    targetCPA: z.number()
+    targetCPA: z.number(),
+  requiresMonthlyUpdate: z.boolean()
   }),
   z.literal('')
 ])
