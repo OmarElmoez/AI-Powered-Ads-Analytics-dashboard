@@ -46,7 +46,7 @@ const MonthlyBudgetDialog = ({
   brandProfile: brandProfileReceivedValues;
 }) => {
   const [isOpen, setIsOpen] = useState(
-    () => brandProfile?.requiresMonthlyUpdate ?? false,
+    () => brandProfile?.requiresMonthlyUpdate,
   );
   const [isPerformanceOpen, setIsPerformanceOpen] = useState(true);
   const { setInformAI } = useChat();
