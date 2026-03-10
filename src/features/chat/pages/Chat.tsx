@@ -16,6 +16,7 @@ import WelcomMessages from "../components/WelcomMessages";
 import { useChat } from "../hooks/useChat";
 import { useChatStore } from "../store/chat";
 import { getBrandProfile } from "@/features/brands/services";
+import { useFlags } from "launchdarkly-react-client-sdk";
 
 const ChatPage = () => {
   const [question, setQuestion] = useState("");
