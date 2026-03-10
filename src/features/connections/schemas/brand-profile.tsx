@@ -25,7 +25,8 @@ export const getBrandProfileSchema = z.object({
   googleBudget: z.number(),
   targetROAS: z.number(),
   targetMER: z.number(),
-  targetCPA: z.number()
+  targetCPA: z.number(),
+  requiresMonthlyUpdate: z.boolean()
 })
 
 export type brandProfileValues = z.input<typeof brandProfileSchema>
