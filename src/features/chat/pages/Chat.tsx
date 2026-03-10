@@ -1,10 +1,20 @@
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
+import { Button } from "@/components/ui/button.tsx";
+import { useAuthStore } from "@/features/auth/store";
+import MonthlyBudgetDialog from "@/features/brands/components/MonthlyBudgetDialog";
+import { useGetBrands } from "@/features/brands/hooks";
+import { getBrandProfile } from "@/features/brands/services";
 import ChatInput from "@/features/chat/components/ChatInput.tsx";
-import { useEffect, useState } from "react";
-import Suggestions from "../components/suggestions/Suggestions";
-import { Link, useSearchParams } from "react-router-dom";
-import ResponseChat from "../components/response-chat/ResponseChat";
-import { useChat } from "../hooks/useChat";
 import { cn } from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import MetricsChart from "../components/Metrics/MetricsChart";
+import NotHaveBrands from "../components/NotHaveBrands";
+import ResponseChat from "../components/response-chat/ResponseChat";
+import Suggestions from "../components/suggestions/Suggestions";
+import WelcomMessages from "../components/WelcomMessages";
+import { useChat } from "../hooks/useChat";
 import { useChatStore } from "../store/chat";
 import WelcomMessages from "../components/WelcomMessages";
 import { useAuthStore } from "@/features/auth/store";
@@ -24,7 +34,7 @@ const ChatPage = () => {
   const { sendMessage, status, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
-  const metricDataOpen = useChatStore((s) => s.metricDataOpen)
+  const metricDataOpen = useChatStore((s) => s.metricDataOpen);
   const { brands, isLoadingBrands } = useGetBrands();
   const user = useAuthStore((s) => s.user);
   const { enableBrandProfile } = useFlags();
@@ -34,27 +44,30 @@ const ChatPage = () => {
       setCurrentConversation({
         label: "",
         isSummarization: false,
-        messages: []
+        messages: [],
       });
     }
-  }, [chatId])
+  }, [chatId]);
 
-  const { data: brandProfile } = useQuery({
+  const {  data: brandProfile  } = useQuery({
     queryKey: ["brand-profile"],
     queryFn: getBrandProfile,
-    enabled: enableBrandProfile
-  })
+    enabled: enableBrandProfile,
+  });
 
-  if (isLoadingBrands) return <LoadingSpinner />
-  if (user?.organization_type === "Agency" && (!brands || brands?.filter((item) => item?.status === "Active").length === 0)) return <NotHaveBrands />
+  if (isLoadingBrands) return <LoadingSpinner />;
+  if (
+    user?.organization_type === "Agency" &&
+    (!brands ||
+      brands?.filter((item) => item?.status === "Active").length === 0)
+  )
+    return <NotHaveBrands />;
   return (
     <div className={cn("flex flex-col justify-between h-full ")}>
-
       <div className="flex flex-col gap-2">
         {metricDataOpen && <MetricsChart />}
         {chatId && <ResponseChat />}
       </div>
-
 
       <div className="max-w-full">
         {!chatId && <WelcomMessages />}
@@ -90,9 +103,9 @@ const ChatPage = () => {
           />
         </div>
       </div>
-
+      {brandProfile && <MonthlyBudgetDialog brandProfile={brandProfile} />}
     </div>
-  )
-}
+  );
+};
 
 export default ChatPage;
