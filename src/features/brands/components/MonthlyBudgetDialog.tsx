@@ -105,7 +105,7 @@ const MonthlyBudgetDialog = ({
   return (
     <Dialog open={isOpen}>
       <DialogContent
-        className="max-w-[800px]! p-10 rounded-3xl border-none shadow-2xl"
+        className="max-w-[800px]! p-10 rounded-3xl border-none shadow-2xl max-h-[90vh] overflow-y-auto"
         showCloseButton={false}
       >
         <div className="flex flex-col items-center text-center space-y-5 mb-8">
