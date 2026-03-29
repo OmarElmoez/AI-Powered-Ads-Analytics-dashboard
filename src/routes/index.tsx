@@ -14,6 +14,7 @@ const SignUp = lazy(() => import("@/features/auth/pages/SignUp.tsx"));
 const OrganizationType = lazy(() => import("@/features/auth/pages/OrganizationType.tsx"));
 const SetupWorkSpace = lazy(() => import("@/features/auth/pages/SetupWorkSpace"));
 const Plans = lazy(() => import("@/features/billing/pages/Plans"));
+const ShopifyConnection = lazy(() => import("@/features/billing/pages/ShopifyConnection"));
 const EmptyLayout = lazy(() => import("@/layouts/Empty.tsx"));
 const DashboardLayout = lazy(() => import("@/layouts/Dashboard"));
 const Billing = lazy(() => import("@/features/billing/pages/Billing"));
@@ -159,6 +160,10 @@ const routes = createBrowserRouter([
       {
         path: "plans",
         element: <Plans />
+      },
+      {
+        path: "plans/shopify",
+        element: <ShopifyConnection />
       },
       {
         path: "success-payment",
