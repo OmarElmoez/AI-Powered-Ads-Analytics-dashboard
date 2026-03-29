@@ -2,20 +2,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckMark } from "../../auth/assets"
 import { cn } from "@/lib/utils.ts";
 import { Separator } from "@/components/ui/separator.tsx";
-import type { BillingPlan, BillingPlanMode } from "../types";
+import type { BillingPlan, BillingPlanMode, TSubscriptionUser } from "../types";
 import { useMatch } from "react-router-dom";
 import ActionPlans from "./ActionPlans";
 import ActionBilling from "./ActionBilling";
-import { useSubscription } from "../hooks";
 import { Badge } from "@/components/ui/badge";
 
 
-const PlanCard = ({ plan, mode }: { plan: BillingPlan, mode: BillingPlanMode }) => {
+const PlanCard = ({ plan, mode, currentSubscription }: { plan: BillingPlan, mode: BillingPlanMode, currentSubscription?: TSubscriptionUser }) => {
   const isMatch = useMatch("/plans");
   const isAnnually = mode === 'Yearly';
-  const { subscriptionUser } = useSubscription()
 
-  const currentPlan = !isMatch && subscriptionUser && subscriptionUser.planType === plan.title && subscriptionUser?.billingInterval === mode;
+  const currentPlan = !isMatch && currentSubscription && currentSubscription.planType === plan.title && currentSubscription?.billingInterval === mode;
 
 
   return (

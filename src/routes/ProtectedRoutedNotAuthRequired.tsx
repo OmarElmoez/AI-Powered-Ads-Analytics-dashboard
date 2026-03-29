@@ -1,6 +1,7 @@
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthStore } from "@/features/auth/store";
 import { useSubscription } from "@/features/billing/hooks";
+import { isActiveSubscriptionStatus } from "@/features/billing/utils/subscription";
 import { type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 
@@ -21,11 +22,11 @@ const ProtectedRoutedNotAuthRequired = ({ children }: { children: ReactNode }) =
             return <Navigate to="/" replace />
         }
 
-        if (user?.organization_type === "Brand" && (!subscriptionUser || subscriptionUser.status === "Canceled")) {
+        if (user?.organization_type === "Brand" && !isActiveSubscriptionStatus(subscriptionUser?.status)) {
             return <Navigate to="/plans" replace />
         }
 
-        if (user?.organization_type === "Brand" && (subscriptionUser && subscriptionUser.status !== "Canceled")) {
+        if (user?.organization_type === "Brand" && isActiveSubscriptionStatus(subscriptionUser?.status)) {
             return <Navigate to="/" replace />
         }
     }

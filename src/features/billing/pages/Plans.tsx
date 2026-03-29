@@ -2,32 +2,119 @@ import PlansList from "@/features/billing/components/PlansList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import { useAuthStore } from "@/features/auth/store";
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { useSubscription } from "../hooks";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useShopifyConnection, useSubscription } from "../hooks";
 import TopBarUser from "@/features/auth/components/TopBarUser";
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
+import FaildLoadData from "@/components/shared/FaildLoadData";
+import { hasActiveSubscription as hasEntitledSubscription } from "../utils/subscription";
 
 const Plans = () => {
   const { isLoadingSubscription, subscriptionUser, isErrorSubscription } = useSubscription();
   const { isLoggin, isPending, user } = useAuthStore();
+  const [searchParams] = useSearchParams();
+  const billingInterval = searchParams.get("interval") === "Yearly" ? "Yearly" : "Monthly";
+  const hasActiveSubscription = hasEntitledSubscription(subscriptionUser, isErrorSubscription);
+  const shouldCheckShopifyConnection =
+    !!isLoggin &&
+    !isPending &&
+    !isLoadingSubscription &&
+    user?.organization_type === "Brand" &&
+    !!user?.brandId &&
+    !hasActiveSubscription;
+  const {
+    shopifyConnection,
+    isLoadingShopifyConnection,
+    isErrorShopifyConnection,
+    refetchShopifyConnection
+  } = useShopifyConnection(shouldCheckShopifyConnection);
 
   const navigate = useNavigate()
   useEffect(() => {
-    if (isPending || isLoadingSubscription) return;
-    if (!isLoadingSubscription && !isPending) {
-      if (!isLoggin) {
-        navigate("/auth/sign-in", { replace: true });
-        return;
-      }
-      if (!user?.organization_type) {
-        navigate("/auth/organization-type", { replace: true });
-        return;
-      }
-      if (user?.organization_type === "Agency" || (subscriptionUser && subscriptionUser.status !== "Canceled" && !isErrorSubscription)) {
-        navigate("/");
-        return;
-      }
+    if (isPending || isLoadingSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) return;
+
+    if (!isLoggin) {
+      navigate("/auth/sign-in", { replace: true });
+      return;
     }
-  }, [isPending, isLoadingSubscription, isLoggin, navigate, subscriptionUser, isErrorSubscription])
+
+    if (!user?.organization_type) {
+      navigate("/auth/organization-type", { replace: true });
+      return;
+    }
+
+    if (user.organization_type === "Brand" && !user.brandId) {
+      navigate("/auth/setup-workspace/brand", { replace: true });
+      return;
+    }
+
+    if (user?.organization_type === "Agency" || hasActiveSubscription) {
+      navigate("/");
+      return;
+    }
+
+    if (shopifyConnection && shopifyConnection.status !== "connected") {
+      const params = new URLSearchParams({
+        returnTo: "/plans",
+        interval: billingInterval,
+      });
+
+      navigate(`/plans/shopify?${params.toString()}`, { replace: true });
+    }
+  }, [
+    billingInterval,
+    hasActiveSubscription,
+    isLoadingShopifyConnection,
+    isLoadingSubscription,
+    isLoggin,
+    isPending,
+    navigate,
+    shopifyConnection,
+    shouldCheckShopifyConnection,
+    user?.brandId,
+    user?.organization_type
+  ])
+
+  if (isPending || isLoadingSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) {
+    return <LoadingSpinner />;
+  }
+
+  if (
+    !isLoggin ||
+    !user?.organization_type ||
+    user.organization_type === "Agency" ||
+    (user.organization_type === "Brand" && !user.brandId) ||
+    hasActiveSubscription
+  ) {
+    return <LoadingSpinner />;
+  }
+
+  if (shouldCheckShopifyConnection && isErrorShopifyConnection) {
+    return (
+      <>
+        <TopBarUser />
+        <header className="text-center">
+          <h1 className="text-main-heading font-semibold text-xl md:text-2xl lg:text-[32px]">Plans that support
+            your growth</h1>
+          <p className="text-muted-foreground font-medium text-base md:text-lg mt-3 md:mt-4">
+            We couldn&apos;t verify your Shopify connection right now.
+          </p>
+        </header>
+        <div className="mt-10">
+          <FaildLoadData
+            text="Failed to check Shopify connection."
+            refetch={() => {
+              void refetchShopifyConnection();
+            }}
+          />
+        </div>
+      </>
+    );
+  }
+
+  if (shouldCheckShopifyConnection && shopifyConnection && shopifyConnection.status !== "connected") {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>
@@ -40,7 +127,7 @@ const Plans = () => {
           to support every stage of your brand's growth.</p>
       </header>
 
-      <Tabs defaultValue="Monthly" className="mt-10 items-center">
+      <Tabs key={billingInterval} defaultValue={billingInterval} className="mt-10 items-center">
         <TabsList >
           <TabsTrigger value="Monthly">Monthly</TabsTrigger>
           <TabsTrigger value="Yearly">Annually</TabsTrigger>
