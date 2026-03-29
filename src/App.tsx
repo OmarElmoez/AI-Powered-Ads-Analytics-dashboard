@@ -44,7 +44,10 @@ export const client = new QueryClient({
       }
     },
 
-    onError: (error) => {
+    onError: (error, _variables, _context, mutation) => {
+      if (mutation.meta?.errorMessage === false) {
+        return;
+      }
       if (isApiError(error)) {
         toast.error(`Error: ${error.message}`);
       } else {

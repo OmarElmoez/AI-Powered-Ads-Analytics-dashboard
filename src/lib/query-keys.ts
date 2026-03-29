@@ -29,7 +29,8 @@ export const authKeys = {
 
 export const billingKeys = {
     all: ["billing"],
-    informationBilling: () => [...billingKeys.all, "information-billing"]
+    informationBilling: () => [...billingKeys.all, "information-billing"],
+    shopifyConnection: (brandId: string | null | undefined) => [...billingKeys.all, "shopify-connection", brandId]
 }
 
 
