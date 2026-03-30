@@ -11,6 +11,10 @@ type TShopifyAuthResponse = {
   url: string
 }
 
+type TDisconnectShopifyResponse = {
+  message: string
+}
+
 export const connectPlatform = async ({ platform }: { platform: TPlatform }): Promise<TConnectPlatformResponse | ApiError> => {
   try {
     const res = await apiClient.post<TConnectPlatformResponse>(`/adylft-connection`, { platform });
@@ -23,6 +27,15 @@ export const connectPlatform = async ({ platform }: { platform: TPlatform }): Pr
 export const getShopifyAuthUrl = async (): Promise<TShopifyAuthResponse | ApiError> => {
   try {
     const res = await apiClient.get<TShopifyAuthResponse>('/shopify-connection/auth-url');
+    return res.data;
+  } catch (error) {
+    return error as ApiError;
+  }
+}
+
+export const disconnectShopify = async (): Promise<TDisconnectShopifyResponse | ApiError> => {
+  try {
+    const res = await apiClient.delete<TDisconnectShopifyResponse>('/shopify-connection');
     return res.data;
   } catch (error) {
     return error as ApiError;

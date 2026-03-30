@@ -1,14 +1,25 @@
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { isApiError } from "@/lib/api-helper";
 import { toast } from "sonner";
+import { useState } from "react";
 import { useCancelSubscription, useManageSubscription } from "../hooks";
 import SeatManagement from "./SeatManagement";
 import type { TResponseBilling } from "../types";
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
 
 const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
   const { subscription, paymentMethod, shopify } = billing;
   const manageSubscriptionMutation = useManageSubscription();
   const cancelSubscriptionMutation = useCancelSubscription();
+  const [openCancelDialog, setOpenCancelDialog] = useState(false);
   const total = shopify.recurringPrice
     ? `$${shopify.recurringPrice}`
     : "Managed in Shopify";
@@ -20,15 +31,9 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
       return;
     }
 
-    const confirmed = window.confirm(
-      "Cancel this Shopify subscription at the end of the current billing period?",
-    );
-    if (!confirmed) {
-      return;
-    }
-
     cancelSubscriptionMutation.mutate(undefined, {
       onSuccess: (data) => {
+        setOpenCancelDialog(false);
         toast.success(data.message);
       },
       onError: (error) => {
@@ -63,7 +68,7 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
         <Button
           type="button"
           variant="destructive"
-          onClick={handleCancelSubscription}
+          onClick={() => setOpenCancelDialog(true)}
           disabled={isCancellationScheduled || cancelSubscriptionMutation.isPending}
         >
           {cancelSubscriptionMutation.isPending
@@ -107,7 +112,7 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
       <h6 className="text-lg mt-8">Payment Method</h6>
 
       <article className="px-6 py-8 border rounded-md mt-6">
-        {paymentMethod ? (
+          {paymentMethod ? (
           <div className="flex items-center gap-5">
             <h4 className="font-bold font-mono text-2xl">
               <span className="text-3xl">
@@ -129,6 +134,42 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
           </div>
         )}
       </article>
+
+      <Dialog open={openCancelDialog} onOpenChange={setOpenCancelDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Cancel subscription?</DialogTitle>
+            <DialogDescription>
+              This will schedule your Shopify subscription to end at the end of
+              the current billing period. Your workspace will keep access until{" "}
+              <span className="font-bold text-black dark:text-white">
+                {subscription.currentPeriodEnd?.slice(0, 10) || "the current billing period ends"}
+              </span>
+              .
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setOpenCancelDialog(false)}
+            >
+              Keep subscription
+            </Button>
+            <Button
+              variant="destructive"
+              className="min-w-[84px]"
+              onClick={handleCancelSubscription}
+              disabled={cancelSubscriptionMutation.isPending}
+            >
+              {cancelSubscriptionMutation.isPending ? (
+                <LoadingSpinner size={10} />
+              ) : (
+                "Confirm"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
