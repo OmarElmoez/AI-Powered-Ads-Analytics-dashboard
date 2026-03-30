@@ -4,11 +4,19 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import TopBarUser from "@/features/auth/components/TopBarUser";
 import { useAuthStore } from "@/features/auth/store";
-import { useConnectShopify } from "@/features/connections/hooks";
+import { useConnectShopify, useDisconnectShopify } from "@/features/connections/hooks";
 import { useTheme } from "@/providers/Theme";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ShopifyLogo } from "@/assets";
 import { cn } from "@/lib/utils";
@@ -52,9 +60,11 @@ const ShopifyConnection = () => {
     refetchShopifyConnection
   } = useShopifyConnection(true);
   const shopify = useConnectShopify();
+  const disconnectShopify = useDisconnectShopify();
   const { theme } = useTheme();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const [openDisconnectDialog, setOpenDisconnectDialog] = useState(false);
 
   const returnTo = searchParams.get("returnTo");
   const safeReturnTo = returnTo?.startsWith("/") ? returnTo : "/plans";
@@ -140,6 +150,14 @@ const ShopifyConnection = () => {
 
   const statusMeta = STATUS_META[shopifyConnection.status];
   const reasonText = shopifyConnection.reason ? REASON_TEXT[shopifyConnection.reason] : null;
+  const handleDisconnect = () => {
+    disconnectShopify.mutate(undefined, {
+      onSuccess: async () => {
+        setOpenDisconnectDialog(false);
+        await refetchShopifyConnection();
+      },
+    });
+  };
 
   return (
     <>
@@ -197,11 +215,24 @@ const ShopifyConnection = () => {
             </div>
           </CardContent>
 
-          <CardFooter>
+          <CardFooter className="flex flex-col gap-3">
             {shopifyConnection.status === "connected" ? (
-              <Button asChild className="w-full">
-                <Link to={returnHref}>Continue to billing</Link>
-              </Button>
+              <>
+                <Button asChild className="w-full">
+                  <Link to={returnHref}>Continue to billing</Link>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => setOpenDisconnectDialog(true)}
+                  disabled={disconnectShopify.isPending}
+                >
+                  {disconnectShopify.isPending
+                    ? "Disconnecting..."
+                    : "Disconnect store"}
+                </Button>
+              </>
             ) : (
               <Button
                 className="w-full"
@@ -218,6 +249,41 @@ const ShopifyConnection = () => {
           </CardFooter>
         </Card>
       </section>
+
+      <Dialog open={openDisconnectDialog} onOpenChange={setOpenDisconnectDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Disconnect store?</DialogTitle>
+            <DialogDescription>
+              This will remove the current Shopify connection for{" "}
+              <span className="font-bold text-black dark:text-white">
+                {shopifyConnection.shopDomain || "this brand"}
+              </span>
+              . You can reconnect a different Shopify store before continuing to billing.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setOpenDisconnectDialog(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              className="min-w-[84px]"
+              onClick={handleDisconnect}
+              disabled={disconnectShopify.isPending}
+            >
+              {disconnectShopify.isPending ? (
+                <LoadingSpinner size={10} />
+              ) : (
+                "Confirm"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   )
 }

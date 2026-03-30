@@ -1,8 +1,9 @@
 import PlansList from "@/features/billing/components/PlansList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
+import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/features/auth/store";
 import { useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useShopifyConnection, useSubscription } from "../hooks";
 import TopBarUser from "@/features/auth/components/TopBarUser";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
@@ -30,6 +31,10 @@ const Plans = () => {
   } = useShopifyConnection(shouldCheckShopifyConnection);
 
   const navigate = useNavigate()
+  const shopifyConnectionHref = `/plans/shopify?${new URLSearchParams({
+    returnTo: "/plans",
+    interval: billingInterval,
+  }).toString()}`;
   useEffect(() => {
     if (isPending || isLoadingSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) return;
 
@@ -125,6 +130,13 @@ const Plans = () => {
         <p className="text-muted-foreground font-medium text-base md:text-lg mt-3 md:mt-4">Our pricing plans provide the
           essential features
           to support every stage of your brand's growth.</p>
+        {shopifyConnection?.status === "connected" && (
+          <div className="mt-4">
+            <Button variant="outline" asChild>
+              <Link to={shopifyConnectionHref}>Change Shopify connection</Link>
+            </Button>
+          </div>
+        )}
       </header>
 
       <Tabs key={billingInterval} defaultValue={billingInterval} className="mt-10 items-center">
