@@ -1,11 +1,12 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isApiError } from "@/lib/api-helper.ts";
-import { connectPlatform, getAllAccounts, getPlatformAccounts, getShopifyAuthUrl } from "@/features/connections/services";
+import { connectPlatform, disconnectShopify, getAllAccounts, getPlatformAccounts, getShopifyAuthUrl } from "@/features/connections/services";
 import { toast } from "sonner";
 import type { TPlatform, TTableData } from "@/features/connections/types";
 import { useEffect, useState } from "react";
 import { useAuthStore } from '@/features/auth/store';
 import { useBrandStore } from '@/features/brands/store';
+import { billingKeys } from '@/lib/query-keys';
 
 export const useConnectPlatform = (platform: TPlatform) =>
   useMutation({
@@ -44,6 +45,31 @@ export const useConnectShopify = () =>
       toast.error('Failed to connect to Shopify')
     },
   })
+
+export const useDisconnectShopify = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: () => disconnectShopify(),
+    meta: {
+      errorMessage: false,
+    },
+    onSuccess: async (res) => {
+      if (isApiError(res)) {
+        toast.error(res.message)
+        return
+      }
+
+      await queryClient.invalidateQueries({
+        queryKey: [...billingKeys.all, "shopify-connection"],
+      });
+      toast.success(res.message)
+    },
+    onError: () => {
+      toast.error('Failed to disconnect Shopify')
+    },
+  })
+}
 
 export const usePlatformAccounts = (
   platform: TPlatform,
