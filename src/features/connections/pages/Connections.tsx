@@ -29,11 +29,14 @@ import { useBrandStore } from "@/features/brands/store";
 import { useGetBrands } from "@/features/brands/hooks";
 import BrandProfile from "@/features/connections/components/BrandProfile.tsx";
 import { useFlags } from "launchdarkly-react-client-sdk";
+import { useQueryClient } from "@tanstack/react-query";
+import { authKeys, billingKeys } from "@/lib/query-keys";
 
 
 const Connections = () => {
   const { theme } = useTheme();
   const { user } = useAuthStore();
+  const queryClient = useQueryClient();
   const { brands, isLoadingBrands } = useGetBrands();
   const { enableBrandProfile } = useFlags();
   const brandIdConnection = useBrandStore(
@@ -54,6 +57,7 @@ const Connections = () => {
   const [openDisconnectDialog, setOpenDisconnectDialog] = useState(false)
   const [selectedAccountId, setSelectedAccountId] = useState("")
   const [selectedAccountName, setSelectedAccountName] = useState("")
+  const [selectedAccountPlatform, setSelectedAccountPlatform] = useState<string | null>(null)
   const [tableData, setTableData] = useState<TTableData[]>([])
   const [loadingTable, setLoadingTable] = useState(false)
   const [isDisconnect, setIsDisconnect] = useState(false)
@@ -145,6 +149,25 @@ const Connections = () => {
     setOpenDisconnectDialog(false)
     setIsDisconnect(false)
     await getTableData()
+
+    if (
+      selectedAccountPlatform === "shopify" &&
+      user?.organization_type === "Brand"
+    ) {
+      queryClient.removeQueries({
+        queryKey: authKeys.currentSubscription(),
+      })
+      queryClient.removeQueries({
+        queryKey: billingKeys.informationBilling(),
+      })
+      queryClient.removeQueries({
+        queryKey: billingKeys.shopifyConnection(user?.brandId),
+      })
+
+      navigate("/plans/shopify?returnTo=%2Fplans&interval=Monthly", {
+        replace: true,
+      })
+    }
   }
 
   const filteredAccounts: TAccount[] = Array.isArray(accounts)
@@ -403,6 +426,7 @@ const Connections = () => {
                   onClick={() => {
                     setSelectedAccountId(account.adAccountId)
                     setSelectedAccountName(account.name)
+                    setSelectedAccountPlatform(account.platform)
                     setOpenDisconnectDialog(true)
                   }}>Disconnect</Button>
               </TableCell>
