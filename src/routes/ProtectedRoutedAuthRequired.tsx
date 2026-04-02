@@ -7,9 +7,15 @@ import { Navigate } from "react-router-dom";
 
 const ProtectedRoutedAuthRequired = ({ children, setup = false }: { children: ReactNode, setup?: boolean }) => {
     const { user, isPending } = useAuthStore();
-    const { subscriptionUser, isLoadingSubscription } = useSubscription();
+    const { subscriptionUser, isLoadingSubscription, isFetchedSubscription, isErrorSubscription } = useSubscription();
+    const isBrandUser = user?.organization_type === "Brand";
+    const isResolvingBrandSubscription =
+        isBrandUser &&
+        !isLoadingSubscription &&
+        !isFetchedSubscription &&
+        !isErrorSubscription;
 
-    if (isPending || isLoadingSubscription) return <div className=" h-screen flex justify-center items-center">
+    if (isPending || isLoadingSubscription || isResolvingBrandSubscription) return <div className=" h-screen flex justify-center items-center">
         <Spinner />
     </div>
 
@@ -22,11 +28,11 @@ const ProtectedRoutedAuthRequired = ({ children, setup = false }: { children: Re
         return <Navigate to="/auth/organization-type" replace />
     }
 
-    if (user?.organization_type === "Brand" && !isActiveSubscriptionStatus(subscriptionUser?.status)) {
+    if (isBrandUser && !isActiveSubscriptionStatus(subscriptionUser?.status)) {
         return <Navigate to="/plans" replace />
     }
 
-    if (user?.organization_type === "Brand" && isActiveSubscriptionStatus(subscriptionUser?.status) && setup) {
+    if (isBrandUser && isActiveSubscriptionStatus(subscriptionUser?.status) && setup) {
         return <Navigate to="/" replace />
     }
 

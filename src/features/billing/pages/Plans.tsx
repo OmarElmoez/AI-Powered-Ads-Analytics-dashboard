@@ -11,7 +11,12 @@ import FaildLoadData from "@/components/shared/FaildLoadData";
 import { hasActiveSubscription as hasEntitledSubscription } from "../utils/subscription";
 
 const Plans = () => {
-  const { isLoadingSubscription, subscriptionUser, isErrorSubscription } = useSubscription();
+  const {
+    isLoadingSubscription,
+    subscriptionUser,
+    isErrorSubscription,
+    isFetchedSubscription,
+  } = useSubscription();
   const { isLoggin, isPending, user } = useAuthStore();
   const [searchParams] = useSearchParams();
   const billingInterval = searchParams.get("interval") === "Yearly" ? "Yearly" : "Monthly";
@@ -20,9 +25,17 @@ const Plans = () => {
     !!isLoggin &&
     !isPending &&
     !isLoadingSubscription &&
+    (isFetchedSubscription || isErrorSubscription) &&
     user?.organization_type === "Brand" &&
     !!user?.brandId &&
     !hasActiveSubscription;
+  const isResolvingBrandSubscription =
+    !!isLoggin &&
+    user?.organization_type === "Brand" &&
+    !isPending &&
+    !isLoadingSubscription &&
+    !isFetchedSubscription &&
+    !isErrorSubscription;
   const {
     shopifyConnection,
     isLoadingShopifyConnection,
@@ -36,7 +49,7 @@ const Plans = () => {
     interval: billingInterval,
   }).toString()}`;
   useEffect(() => {
-    if (isPending || isLoadingSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) return;
+    if (isPending || isLoadingSubscription || isResolvingBrandSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) return;
 
     if (!isLoggin) {
       navigate("/auth/sign-in", { replace: true });
@@ -80,7 +93,7 @@ const Plans = () => {
     user?.organization_type
   ])
 
-  if (isPending || isLoadingSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) {
+  if (isPending || isLoadingSubscription || isResolvingBrandSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) {
     return <LoadingSpinner />;
   }
 

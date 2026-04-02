@@ -52,7 +52,12 @@ const REASON_TEXT = {
 
 const ShopifyConnection = () => {
   const { isLoggin, isPending, user } = useAuthStore();
-  const { isLoadingSubscription, subscriptionUser, isErrorSubscription } = useSubscription();
+  const {
+    isLoadingSubscription,
+    subscriptionUser,
+    isErrorSubscription,
+    isFetchedSubscription,
+  } = useSubscription();
   const {
     shopifyConnection,
     isLoadingShopifyConnection,
@@ -74,9 +79,16 @@ const ShopifyConnection = () => {
       ? `${safeReturnTo}?interval=${interval}`
       : safeReturnTo;
   const hasActiveSubscription = hasEntitledSubscription(subscriptionUser, isErrorSubscription);
+  const isResolvingBrandSubscription =
+    !!isLoggin &&
+    user?.organization_type === "Brand" &&
+    !isPending &&
+    !isLoadingSubscription &&
+    !isFetchedSubscription &&
+    !isErrorSubscription;
 
   useEffect(() => {
-    if (isPending || isLoadingSubscription || isLoadingShopifyConnection) return;
+    if (isPending || isLoadingSubscription || isResolvingBrandSubscription || isLoadingShopifyConnection) return;
 
     if (!isLoggin) {
       navigate("/auth/sign-in", { replace: true });
@@ -112,7 +124,7 @@ const ShopifyConnection = () => {
     user?.organization_type
   ]);
 
-  if (isPending || isLoadingSubscription || isLoadingShopifyConnection) {
+  if (isPending || isLoadingSubscription || isResolvingBrandSubscription || isLoadingShopifyConnection) {
     return <LoadingSpinner />;
   }
 

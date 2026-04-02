@@ -26,6 +26,7 @@ export const useSubscription = () => {
     data: subscriptionUser,
     isError: isErrorSubscription,
     isLoading: isLoadingSubscription,
+    isFetched: isFetchedSubscription,
   } = useQuery<TSubscriptionUser>({
     queryKey: authKeys.currentSubscription(),
     queryFn: () => getSubscriptionUser(),
@@ -41,7 +42,12 @@ export const useSubscription = () => {
     retry: false,
   });
 
-  return { subscriptionUser, isErrorSubscription, isLoadingSubscription };
+  return {
+    subscriptionUser,
+    isErrorSubscription,
+    isLoadingSubscription,
+    isFetchedSubscription,
+  };
 };
 
 export const useGetInformationBilling = () => {
