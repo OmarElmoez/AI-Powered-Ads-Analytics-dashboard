@@ -10,13 +10,12 @@ import SkeletonCard from "@/components/shared/SkeletonCard"
 import { cn } from "@/lib/utils"
 import { useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { ChevronDown, ChevronUp, TrendingDown, TrendingUpIcon } from "lucide-react"
+import { ChevronDown, ChevronUp, Info, TrendingDown, TrendingUpIcon } from "lucide-react"
 import FaildLoadData from "@/components/shared/FaildLoadData"
 import NotConnectedMetrics from "./NotConnectedMetrics"
 import { useGetPlatformsConnection } from "@/features/connections/hooks"
-import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
-import { TooltipTrigger } from "@radix-ui/react-tooltip"
 import { useChatStore } from "../../store/chat"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
 const MetricsCards = () => {
   const metricDataOpen = useChatStore((s) => s.metricDataOpen);
@@ -102,75 +101,83 @@ const MetricsCards = () => {
           const isIncrease = item?.comparison && item?.comparison?.direction === "up" ? true : false
 
           return (
-            <Tooltip
+            <Card
               key={item?.metric}
+              className={cn(
+                "cursor-pointer py-3",
+                chatId && "py-2! z-50",
+                metricDataOpen === item?.metric && "border border-muted-foreground"
+              )}
+              onClick={() => {
+                setMetricDataOpen(item?.metric)
+              }}
             >
+              <CardHeader className={cn(
+                "flex flex-row items-center justify-between space-y-0 pb-2",
+                chatId ? "px-4" : "px-4 md:px-6")}>
+                <CardTitle className="text-xs md:text-sm font-medium truncate ">{item?.display_name || ""}</CardTitle>
 
-              <TooltipTrigger
-                asChild>
-                <Card
-                  className={cn(
-                    "cursor-pointer py-3",
-                    chatId && "py-2! z-50",
-                    metricDataOpen === item?.metric && "border border-muted-foreground"
-                  )}
-                  onClick={() => {
-                    console.log("hello")
-                    setMetricDataOpen(item?.metric)
-                  }}
-                >
-                  <CardHeader className={cn(
-                    "flex flex-row items-center justify-between space-y-0 pb-2",
-                    chatId ? "px-4" : "px-4 md:px-6")}>
-                    <CardTitle className="text-xs md:text-sm font-medium truncate ">{item?.display_name || ""}</CardTitle>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <button
+                      type="button"
+                      className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                      }}
+                      aria-label={`Show info for ${item?.display_name || item?.metric}`}
+                    >
+                      <Info className="h-4 w-4" />
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent
+                    align="end"
+                    className="w-80 space-y-3"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <p className="text-sm leading-6">
+                      <span className="font-semibold">Stands for: </span>
+                      <span>{item?.stands_for}</span>
+                    </p>
 
-                  </CardHeader>
-                  <CardContent className={cn(
-                    "flex items-center justify-between gap-2 -mt-7",
-                    chatId ? "px-4 " : "px-4 md:px-6"
-                  )}>
-                    <div className={cn(
-                      "text-xs sm:text-md font-bold truncate",
-                      chatId ? "md:text-[16px]" : "md:text-xl"
-                    )}>
-                      {formatNumber(item?.value, item?.unit)}
-                    </div>
+                    <p className="text-sm leading-6">
+                      <span className="font-semibold">Summary: </span>
+                      <span>{item?.summary}</span>
+                    </p>
 
-                    <div className="flex gap-1 sm:gap-2 items-center">
-                      {
-                        percentageCompare > 0 ?
-                          <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
-                          percentageCompare < 0 ?
-                            <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> : ""
-                      }
+                    <p className="text-sm leading-6">
+                      <span className="font-semibold">Value: </span>
+                      <span>{formatNumber(item?.value, item?.unit)}</span>
+                    </p>
+                  </PopoverContent>
+                </Popover>
+              </CardHeader>
+              <CardContent className={cn(
+                "flex items-center justify-between gap-2 -mt-7",
+                chatId ? "px-4 " : "px-4 md:px-6"
+              )}>
+                <div className={cn(
+                  "text-xs sm:text-md font-bold truncate",
+                  chatId ? "md:text-[16px]" : "md:text-xl"
+                )}>
+                  {formatNumber(item?.value, item?.unit)}
+                </div>
 
-                      <p className="text-xs text-muted-foreground">
-                        {percentageCompare > 0 ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
-                      </p>
-                    </div>
+                <div className="flex gap-1 sm:gap-2 items-center">
+                  {
+                    percentageCompare > 0 ?
+                      <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
+                      percentageCompare < 0 ?
+                        <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> : ""
+                  }
 
-                  </CardContent>
-                </Card>
-              </TooltipTrigger>
-              <TooltipContent>
+                  <p className="text-xs text-muted-foreground">
+                    {percentageCompare > 0 ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
+                  </p>
+                </div>
 
-                <p>
-                  <span className="text-lg">Stands for: </span>
-                  <span>{item?.stands_for}</span>
-                </p>
-
-                <p>
-                  <span className="text-lg">Summary:  </span>
-                  <span>{item?.summary}</span>
-                </p>
-
-                <p>
-                  <span className="text-lg">Value: </span>
-                  <span>{formatNumber(item?.value, item?.unit)}</span>
-                </p>
-
-              </TooltipContent>
-            </Tooltip>
+              </CardContent>
+            </Card>
           )
 
         })}

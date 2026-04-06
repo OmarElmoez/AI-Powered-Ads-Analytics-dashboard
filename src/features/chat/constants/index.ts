@@ -4,18 +4,33 @@ export const CATEGORY = [
         displayName: "All"
     },
     {
-        name: "meta",
-        displayName: "Meta"
+        name: "cross-channel",
+        displayName: "Cross-channel"
     },
     {
-        name: "shopify",
-        displayName: "Shopify"
+        name: "shopify-performance",
+        displayName: "Shopify (performance)"
     },
     {
         name: "google",
         displayName: "Google"
     },
+    {
+        name: "meta",
+        displayName: "Meta"
+    },
+    {
+        name: "shopify-merch-planning",
+        displayName: "Shopify (Merch&Planning)"
+    },
+    {
+        name: "email",
+        displayName: "Email"
+    },
 ]
+
+
+export const SUB_CATEGORIES_PROMPT = ["All", "Monitor", "Diagnose", "Optimize", "Plan", "Audit"]
 
 
 export const CARD_COLORS = [

@@ -3,11 +3,11 @@ import type { Range } from "react-date-range";
 
 export const chatKeys = {
     all: ['chat'],
-    allPrompts: (page: number, selectedCategory: string | null) => [
+    allPrompts: (selectedCategories: string[], selectedSubCategories: string[]) => [
         ...chatKeys.all,
         "all-prompts",
-        page,
-        selectedCategory,
+        selectedCategories,
+        selectedSubCategories
     ],
     intialPrompts: () => [...chatKeys.all, 'initial-prompts'],
     aiModels: () => [...chatKeys.all, 'ai-models'],
