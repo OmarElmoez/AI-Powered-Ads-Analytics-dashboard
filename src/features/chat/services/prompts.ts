@@ -15,18 +15,33 @@ export const PromptsInitialAPI = async (
 
 }
 
-
 export const PromptsAPI = async (
     page: number,
-    selectedCategory: string,
-    signal: AbortSignal
+    selectedCategories: string[],
+    selectedSubCategories: string[],
+    signal: AbortSignal,
+    limit?: number
 ) => {
+
     const queryParams = new URLSearchParams();
     queryParams.append("page", page.toString());
 
-    // if (selectedCategory !== "all") {
-        queryParams.append("category", selectedCategory);
-    // }
+    if (selectedCategories && selectedCategories.length > 0) {
+        selectedCategories.forEach(cat => {
+            queryParams.append("categories", cat);
+        });
+    }
+
+    if (selectedSubCategories && selectedSubCategories.length > 0) {
+        selectedSubCategories.forEach(sub => {
+            queryParams.append("subCategories", sub);
+        });
+    }
+    if (limit) {
+        queryParams.append("limit", limit.toString());
+    }
     return zRequest(promptSchema, promptClient.get(`/prompts?${queryParams.toString()}`, { signal }))
 
 }
+
+
