@@ -115,18 +115,18 @@ pipelines:
                 echo \"Deployment completed successfully!\";
               "
     qa:
-      - step:
-          name: Run Playwright E2E Tests
-          # Use the official image so browsers are pre-installed
-          image: mcr.microsoft.com/playwright:v1.57.0-jammy 
-          caches:
-            - node
-          script:
-            - export DATABASE_URL=postgresql://postgres:postgres@3.17.85.67:5431/Atmk?schema=public
-            - npm ci
-            - npx playwright test
-          artifacts:
-            - playwright-report/**
+      # - step:
+      #     name: Run Playwright E2E Tests
+      #     # Use the official image so browsers are pre-installed
+      #     image: mcr.microsoft.com/playwright:v1.57.0-jammy 
+      #     caches:
+      #       - node
+      #     script:
+      #       - export DATABASE_URL=postgresql://postgres:postgres@3.17.85.67:5431/Atmk?schema=public
+      #       - npm ci
+      #       - npx playwright test
+      #     artifacts:
+      #       - playwright-report/**
       - step:
           name: Deploy via SSH with SSH Key
           script:

@@ -17,6 +17,7 @@ import WelcomMessages from "../components/WelcomMessages";
 import { useChat } from "../hooks/useChat";
 import { useChatStore } from "../store/chat";
 import { useFlags } from "launchdarkly-react-client-sdk";
+import { useGetPlatformsConnection } from "@/features/connections/hooks";
 
 const ChatPage = () => {
   const [question, setQuestion] = useState("");
@@ -29,7 +30,7 @@ const ChatPage = () => {
   const { brands, isLoadingBrands } = useGetBrands();
   const user = useAuthStore((s) => s.user);
   const { enableBrandProfile } = useFlags();
-
+  const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection()
   useEffect(() => {
     if (!chatId) {
       setCurrentConversation({
@@ -46,7 +47,7 @@ const ChatPage = () => {
     enabled: enableBrandProfile
   })
 
-  if (isLoadingBrands) return <LoadingSpinner />;
+  if (isLoadingBrands || isLoadingPlatformConnections) return <LoadingSpinner />;
   if (
     user?.organization_type === "Agency" &&
     (!brands ||
@@ -78,6 +79,26 @@ const ChatPage = () => {
               <Link to="/settings/data-sources" className="mt-4">
                 <Button>
                   Set Profile
+                </Button>
+              </Link>
+            </article>
+          }
+
+          {dataPlatformConnections?.length === 0 &&
+            <article className={cn(
+              "absolute top-0 inset-0 flex flex-col items-center justify-center gap-1 bg-background/60 backdrop-blur-sm",
+              chatId ? "z-0" : "z-20")}>
+              <p className="text-sm font-medium text-foreground">
+                You’re not connected
+              </p>
+
+              <p className="text-xs text-muted-foreground">
+                Please connect your account to use chat.
+              </p>
+
+              <Link to="/settings/data-sources" className="mt-4">
+                <Button>
+                  Connect Account
                 </Button>
               </Link>
             </article>
