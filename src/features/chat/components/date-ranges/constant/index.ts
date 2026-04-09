@@ -8,5 +8,5 @@ export const DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 
 export const COMPAREOPTIONS = [
-    "Previous period", "Previous year", "Previous year (match day of week)", "Custom", "No comparison"
+   "No comparison", "Previous period", "Previous year", "Previous year (match day of week)", "Custom"
 ] as const
