@@ -21,7 +21,7 @@ interface DateState {
     finalCurrentView: TCurrentView;
     finalTypeLast: TLastType;
     finalLastValue: string;
-    finalInclude: boolean
+    finalInclude: boolean | null
     setDates: (
         start: Date,
         end: Date,
@@ -47,7 +47,7 @@ export const useDateStore = create<DateState>()(
             finalCurrentView: "current",
             finalTypeLast: null,
             finalLastValue: "1",
-            finalInclude: false,
+            finalInclude: null,
             setDates: (start, end, activePerset, currentView, typeLast, lastValue, include) => {
                 set({
                     finalStartDate: start,
