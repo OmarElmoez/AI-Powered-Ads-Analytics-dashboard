@@ -6,8 +6,10 @@ import { useMetriceChart } from "../../hooks/useMertics"
 import { Spinner } from "@/components/ui/spinner"
 import { useTheme } from "@/providers/Theme"
 import { useChatStore } from "../../store/chat"
+import { useDateStore } from "../../store/dateRange"
 
 const MetricsChart = () => {
+    const { compareOption } = useDateStore()
     const metricDataOpen = useChatStore((s) => s.metricDataOpen);
     const setMetricDataOpen = useChatStore((s) => s.setMetricDataOpen);
     const { isLoading, metricChart } = useMetriceChart(metricDataOpen);
@@ -25,18 +27,23 @@ const MetricsChart = () => {
     })) : [];
 
 
-
-    const maxLength = Math.max(
+    const maxLength = compareOption !== "No comparison" ? Math.max(
         chartDataPrimary.length,
         chartDataComparison.length
-    );
+    ) : Math.max(
+        chartDataPrimary.length,
+    )
 
-    const chartData = Array.from({ length: maxLength }).map((_, index) => ({
+    const chartData = compareOption !== "No comparison" ? Array.from({ length: maxLength }).map((_, index) => ({
         index: index + 1,
         primary: chartDataPrimary[index]?.value ?? null,
         comparison: chartDataComparison[index]?.value ?? null,
         primaryDate: chartDataPrimary[index]?.date,
         comparisonDate: chartDataComparison[index]?.date,
+    })) : Array.from({ length: maxLength }).map((_, index) => ({
+        index: index + 1,
+        primary: chartDataPrimary[index]?.value ?? null,
+        primaryDate: chartDataPrimary[index]?.date,
     }));
 
     if (isLoading) return (
@@ -68,12 +75,17 @@ const MetricsChart = () => {
                             content={({ payload }) => {
                                 if (!payload?.length) return null;
                                 const data = payload[0].payload;
-
+                                const hasComparison = compareOption !== "No comparison";
                                 return (
                                     <div className="rounded-md border bg-background p-2 text-xs space-y-1">
                                         <div><b>Day {data.index}</b></div>
                                         <div>Primary: {data?.primary?.toFixed(2)} - {data?.primaryDate}</div>
-                                        <div>Comparison: {data?.comparison?.toFixed(2)} - {data?.comparisonDate}</div>
+                                        {hasComparison && data.comparison !== null && (
+                                            <div>
+                                                Comparison: {data?.comparison?.toFixed(2)} - {data?.comparisonDate}
+                                            </div>
+                                        )}
+                                        {/* <div>Comparison: {data?.comparison?.toFixed(2)} - {data?.comparisonDate}</div> */}
                                     </div>
                                 );
                             }}
@@ -87,14 +99,15 @@ const MetricsChart = () => {
                             dot={false}
                         />
 
-
-                        <Line
-                            dataKey="comparison"
-                            type="monotone"
-                            stroke={theme === "dark" ? "#888" : "#CCC"}
-                            strokeWidth={2}
-                            dot={false}
-                        />
+                        {compareOption !== "No comparison" && (
+                            <Line
+                                dataKey="comparison"
+                                type="monotone"
+                                stroke={theme === "dark" ? "#888" : "#CCC"}
+                                strokeWidth={2}
+                                dot={false}
+                            />
+                        )}
 
                     </LineChart>
                 </ChartContainer>
