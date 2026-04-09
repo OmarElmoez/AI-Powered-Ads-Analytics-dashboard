@@ -407,17 +407,17 @@ export function finalFormat(
         }
 
         if ((finalTypeLast === "Weeks") && !include && (finalLastValue === "1")) {
-            return `Last ${finalLastValue} week`
+            return `Last week`
         }
         if ((finalTypeLast === "Years") && !include && (finalLastValue === "1")) {
-            return `Last ${finalLastValue} year`
+            return `Last year`
         }
         if ((finalTypeLast === "Quarters") && !include && (finalLastValue === "1")) {
-            return `Last ${finalLastValue} quarter`
+            return `Last quarter`
         }
 
         if ((finalTypeLast === "Months") && !include && (finalLastValue === "1" || finalLastValue === "12")) {
-            return `Last ${finalLastValue} month`
+            return `Last month`
         }
     }
 

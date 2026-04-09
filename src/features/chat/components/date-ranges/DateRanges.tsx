@@ -133,6 +133,14 @@ export default function DateRanges() {
     }
 
     useEffect(() => {
+        if (!finalInclude) {
+            if (typeLast === "Minutes" || typeLast === "Hours" || typeLast === "Days") {
+                setInclude(true)
+            } else {
+                setInclude(false)
+            }
+            return
+        }
         if (!include) {
             setInclude(finalInclude)
             return
@@ -167,7 +175,7 @@ export default function DateRanges() {
                                 finalTypeLast,
                                 finalLastValue,
                                 finalActivePerset,
-                                finalInclude
+                                finalInclude!
                             )}
                         </p>
                         <ChevronDown className={cn(chatId && "hidden w-3.5! h-3.5! mt-0.5")} />
