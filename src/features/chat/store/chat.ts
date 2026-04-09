@@ -1,13 +1,10 @@
 import { create } from "zustand";
-import type { Range } from 'react-date-range';
 import { endOfMonth, startOfMonth, subMonths } from "date-fns";
 import type { TMessages } from "../hooks/useChat";
 
 type ChatStore = {
     metricDataOpen: string | null;
     platform: string | null;
-    rangeFrom: Range[];
-    rangeTo: Range[];
     currentConversation: {
         label: string;
         isSummarization: boolean;
@@ -20,8 +17,6 @@ type ChatStore = {
 
     setMetricDataOpen: (metric: string | null) => void;
     setPlatform: (platform: string) => void;
-    setRangeFrom: (range: Range[]) => void;
-    setRangeTo: (range: Range[]) => void;
     setCurrentConversation: (conversation: Partial<{ label: string; messages: TMessages[]; isSummarization: boolean; }>) => void;
     setMessages: (messages: TMessages[]) => void;
     updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
@@ -96,10 +91,6 @@ export const useChatStore = create<ChatStore>((set) => ({
                 },
             };
         }),
-
-    setRangeFrom: (rangeFrom) => set({ rangeFrom }),
-
-    setRangeTo: (rangeTo) => set({ rangeTo }),
 
     setisNewConversition: (val) => set({ isNewConversition: val }),
 

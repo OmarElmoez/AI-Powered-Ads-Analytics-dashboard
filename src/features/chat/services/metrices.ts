@@ -3,12 +3,23 @@ import { apiClient } from "@/lib/axios"
 import { metricChartSchema, metricsSchema } from "../schema/metrics"
 import { format } from "date-fns"
 
-export const getMetrics = async (signal: AbortSignal, platform: string | null, rangeFrom: any, rangeTo: any) => {
+export const getMetrics = async (
+    signal: AbortSignal,
+    platform: string | null,
+    finalStartDate: Date,
+    finalEndDate: Date,
+    finalStartDateCompare: Date,
+    finalEndDateCompare: Date) => {
 
-    const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
-    const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
-    const startTo = format(rangeTo[0].startDate, "yyyy-MM-dd");
-    const endTo = format(rangeTo[0].endDate, "yyyy-MM-dd");
+    // const isShopify = platform === 'shopify';
+    const dateFormat = "yyyy-MM-dd";
+    // const dateFormat = isShopify ? "yyyy-MM-dd'T'HH:mm:ssXXX" : "yyyy-MM-dd";
+
+    const startFrom = format(finalStartDate, dateFormat);
+    const endFrom = format(finalEndDate, dateFormat);
+    const startTo = format(finalStartDateCompare, dateFormat);
+    const endTo = format(finalEndDateCompare, dateFormat);
+
 
     return zRequest(
         metricsSchema,
@@ -23,13 +34,21 @@ export const getMetrics = async (signal: AbortSignal, platform: string | null, r
 }
 
 
-export const getMetricChart = async (signal: AbortSignal, platform: string | null, rangeFrom: any, rangeTo: any, metric: string | null) => {
+export const getMetricChart = async (
+    signal: AbortSignal,
+    platform: string | null,
+    finalStartDate: Date,
+    finalEndDate: Date,
+    finalStartDateCompare: Date,
+    finalEndDateCompare: Date,
+    metric: string | null
+) => {
 
-    const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
-    const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
-    const startTo = format(rangeTo[0].startDate, "yyyy-MM-dd");
-    const endTo = format(rangeTo[0].endDate, "yyyy-MM-dd");
-    
+    const startFrom = format(finalStartDate, "yyyy-MM-dd")
+    const endFrom = format(finalEndDate, "yyyy-MM-dd")
+    const startTo = format(finalStartDateCompare, "yyyy-MM-dd");
+    const endTo = format(finalEndDateCompare, "yyyy-MM-dd");
+
     return zRequest(
         metricChartSchema,
         apiClient.post('/insights/chart', {

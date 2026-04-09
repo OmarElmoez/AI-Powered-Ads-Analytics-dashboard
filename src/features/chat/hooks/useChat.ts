@@ -12,19 +12,20 @@ import {
   streamMessage,
 } from "../services/chat";
 import { useChatStore } from "../store/chat";
+import { useDateStore } from "../store/dateRange";
 
 export type TMessages = {
-    id: string,
+  id: string,
   user: string;
   ai: {
-        text?: string | null,
-        chart?: any | null,
-        id: string
-    }[]
-    isLoading: boolean,
-    useTool: boolean,
-    isFinished: boolean,
-    messageTool: string
+    text?: string | null,
+    chart?: any | null,
+    id: string
+  }[]
+  isLoading: boolean,
+  useTool: boolean,
+  isFinished: boolean,
+  messageTool: string
 }
 
 
@@ -32,8 +33,9 @@ export const useChat = () => {
   const selectBrand = useBrandStore((state) => state?.selectBrand?.id);
   const controllerRef = useRef<AbortController | null>(null);
   const queryClient = useQueryClient();
+  const { finalStartDate, finalEndDate } = useDateStore()
+
   const {
-    rangeFrom,
     currentConversation,
     setMessages,
     updateLastMessage,
@@ -146,7 +148,8 @@ export const useChat = () => {
             isSummarization: true,
           });
         },
-        rangeFrom,
+        finalStartDate,
+        finalEndDate,
         toggleEnableSystemMasterPrompt,
         enableSystemPrompt,
         enableMasterPrompt,

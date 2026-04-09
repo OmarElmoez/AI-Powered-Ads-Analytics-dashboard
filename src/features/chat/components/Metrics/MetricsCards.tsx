@@ -16,8 +16,10 @@ import NotConnectedMetrics from "./NotConnectedMetrics"
 import { useGetPlatformsConnection } from "@/features/connections/hooks"
 import { useChatStore } from "../../store/chat"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { useDateStore } from "../../store/dateRange"
 
 const MetricsCards = () => {
+  const { compareOption } = useDateStore()
   const metricDataOpen = useChatStore((s) => s.metricDataOpen);
   const setMetricDataOpen = useChatStore((s) => s.setMetricDataOpen);
   const [expandMatrics, setExpandMatrics] = useState<boolean>(false);
@@ -162,20 +164,20 @@ const MetricsCards = () => {
                 )}>
                   {formatNumber(item?.value, item?.unit)}
                 </div>
+                {compareOption !== "No comparison" &&
+                  <div className="flex gap-1 sm:gap-2 items-center">
+                    {
+                      percentageCompare > 0 ?
+                        <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
+                        percentageCompare < 0 ?
+                          <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> : ""
+                    }
 
-                <div className="flex gap-1 sm:gap-2 items-center">
-                  {
-                    percentageCompare > 0 ?
-                      <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
-                      percentageCompare < 0 ?
-                        <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> : ""
-                  }
-
-                  <p className="text-xs text-muted-foreground">
-                    {percentageCompare > 0 ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
-                  </p>
-                </div>
-
+                    <p className="text-xs text-muted-foreground">
+                      {percentageCompare > 0 ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
+                    </p>
+                  </div>
+                }
               </CardContent>
             </Card>
           )

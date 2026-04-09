@@ -22,7 +22,8 @@ export const streamMessage = async (
     onTool: (content: string) => void,
     onChart: (chart: string) => void,
     onSummarization: () => void,
-    rangeFrom: any,
+    finalStartDate: Date,
+    finalEndDate: Date,
     toggleEnableSystemMasterPrompt: boolean,
     enableSystemPrompt: boolean,
     enableMasterPrompt: boolean,
@@ -30,8 +31,8 @@ export const streamMessage = async (
     promptId?: string,
 ) => {
     const selectedBrand = useBrandStore.getState().selectBrand;
-    const startFrom = format(rangeFrom[0].startDate, "yyyy-MM-dd")
-    const endFrom = format(rangeFrom[0].endDate, "yyyy-MM-dd")
+    const startFrom = format(finalStartDate, "yyyy-MM-dd")
+    const endFrom = format(finalEndDate, "yyyy-MM-dd")
     const accessToken = useAuthStore.getState().accessToken
     const data = promptId ? {
         threadId: chatId,
