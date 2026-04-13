@@ -54,9 +54,7 @@ export interface InputHeaderCustomProps {
     startDateCompare: Date | null,
     setStartDateCompare: Dispatch<SetStateAction<Date | null>>,
     endDateCompare: Date | null,
-    setEndDateCompare: Dispatch<SetStateAction<Date | null>>,
-    normalizeRange: any,
-    setSelecting: Dispatch<SetStateAction<boolean>>,
+    setEndDateCompare: Dispatch<SetStateAction<Date | null>>
     setRightView: any,
 }
 

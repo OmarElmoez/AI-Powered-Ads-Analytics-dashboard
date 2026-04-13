@@ -11,7 +11,6 @@ import { Label } from "@/components/ui/label";
 import TimeSelect from "./TimeSelect";
 
 
-
 const InputHeader = ({
     startDate,
     setStartDate,
@@ -160,9 +159,6 @@ const InputHeader = ({
         }
     }
 
-
-
-
     useEffect(() => {
         if (editingStartDate && startInputRef.current) {
             startInputRef.current.focus();
@@ -205,9 +201,9 @@ const InputHeader = ({
                             <button
                                 type="button"
                                 onClick={() => setEditingStartDate(true)}
-                                className="w-full text-left text-[13px] text-zinc-900 border border-black py-1.75 pl-2 rounded-lg"
+                                className="w-full text-left text-[13px] dark:bg-input/30 text-zinc-900 dark:text-gray-200 border border-input py-1.75 pl-2 rounded-lg"
                             >
-                                {formatDate(startDate) || <span className="text-zinc-400">YYYY-MM-DD</span>}
+                                {formatDate(startDate) || <span className="text-zinc-400 dark:text-gray-200">YYYY-MM-DD</span>}
                             </button>
                         )}
 
@@ -230,9 +226,9 @@ const InputHeader = ({
                             <button
                                 type="button"
                                 onClick={() => setEditingEndDate(true)}
-                                className="w-full text-left text-[13px] text-zinc-900 border border-black py-1.75  pl-2 rounded-lg"
+                                className="w-full text-left text-[13px] dark:bg-input/30 text-zinc-900 dark:text-gray-200 border  border-input py-1.75 pl-2 rounded-lg"
                             >
-                                {formatDate(endDate) || <span className="text-zinc-400">YYYY-MM-DD</span>}
+                                {formatDate(endDate) || <span className="text-zinc-400 dark:text-gray-200">YYYY-MM-DD</span>}
                             </button>
                         )}
 
@@ -279,7 +275,7 @@ const InputHeader = ({
             return (
                 <div className="mb-5">
                     <div className="flex items-center gap-3">
-                        <span className="text-[13px] font-medium text-zinc-900 shrink-0">Last</span>
+                        <span className="text-[13px] font-medium text-zinc-900dark:text-gray-200 shrink-0">Last</span>
 
                         <Input
                             type="text"
@@ -289,7 +285,7 @@ const InputHeader = ({
                                 const nextValue = e.target.value.replace(/[^\d]/g, "");
                                 setLastValue(nextValue);
                             }}
-                            className="h-8 w-36 rounded-md border border-gray-700 text-[13px] text-zinc-900"
+                            className="h-8 w-36 rounded-md border border-gray-700 text-[13px] text-zinc-900 dark:text-gray-200"
                         />
 
                         <div className="relative inline-block">
@@ -299,15 +295,16 @@ const InputHeader = ({
                                     setTypeLast(e.target.value as TLastType)
                                     setActivePreset(null)
                                 }}
-                                className="h-8 w-36 appearance-none rounded-md border border-gray-700 bg-white text-[13px] text-zinc-900 px-2 pr-8 outline-none"
+                                className={cn("h-8 w-36 appearance-none rounded-md",
+                                    "border border-gray-700 dark:bg-input/30 text-[13px] text-zinc-900 dark:text-gray-200 px-2 pr-8 outline-none")}
                             >
-                                <option value="Minutes">Minutes</option>
-                                <option value="Hours">Hours</option>
-                                <option value="Days">Days</option>
-                                <option value="Weeks">Weeks</option>
-                                <option value="Months">Months</option>
-                                <option value="Quarters">Quarters</option>
-                                <option value="Years">Years</option>
+                                <option value="Minutes" className="text-black">Minutes</option>
+                                <option value="Hours" className="text-black">Hours</option>
+                                <option value="Days" className="text-black">Days</option>
+                                <option value="Weeks" className="text-black">Weeks</option>
+                                <option value="Months" className="text-black">Months</option>
+                                <option value="Quarters" className="text-black">Quarters</option>
+                                <option value="Years" className="text-black">Years</option>
                             </select>
 
                             <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center">
@@ -326,7 +323,7 @@ const InputHeader = ({
                                 id="include-today"
                                 disabled={typeLast === "Minutes"}
                                 name="include-today"
-                                className="rounded-sm data-[state=checked]:bg-black data-[state=checked]:text-white cursor-pointer"
+                                className="rounded-[5px] data-[state=checked]:text-white dark:data-[state=checked]:text-black cursor-pointer"
 
                             />
                             <Label htmlFor="include-today text-[10px]">

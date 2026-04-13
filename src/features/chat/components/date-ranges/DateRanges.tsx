@@ -114,12 +114,16 @@ export default function DateRanges() {
 
 
     function applyPreset(p: Preset) {
+        if (p.typeLast === "Days" || p.typeLast === "Hours" || p.typeLast === "Minutes") {
+            setInclude(true)
+        } else if (p.typeLast === "Months" || p.typeLast === "Weeks" || p.typeLast === "Quarters" || p.typeLast === "Years") {
+            setInclude(false)
+        }
         if (!p.getRange) return
         const { start, end } = p.getRange();
 
         const isPreciseTime = p.label.toLowerCase().includes('minutes') ||
-            p.label.toLowerCase().includes('hours') ||
-            p.label.toLowerCase().includes('to date');
+            p.label.toLowerCase().includes('hours')
 
         if (!isPreciseTime) {
             start.setHours(0, 0, 0, 0);
@@ -133,24 +137,11 @@ export default function DateRanges() {
     }
 
     useEffect(() => {
-        if (!finalInclude) {
-            if (typeLast === "Minutes" || typeLast === "Hours" || typeLast === "Days") {
-                setInclude(true)
-            } else {
-                setInclude(false)
-            }
-            return
-        }
         if (!include) {
             setInclude(finalInclude)
             return
         }
-        if (typeLast === "Minutes" || typeLast === "Hours" || typeLast === "Days") {
-            setInclude(true)
-        } else {
-            setInclude(false)
-        }
-    }, [typeLast]);
+    }, []);
 
     const canNavigateNext =
         rightView.y < t.getFullYear() ||
@@ -164,10 +155,13 @@ export default function DateRanges() {
                     <Button
                         variant="outline"
                         data-empty={true}
-                        className="justify-start items-center text-left text-gray-700 bg-white shadow-md text-[13px] gap-1"
+                        className="justify-start items-center text-left text-gray-700 shadow-md text-[13px] gap-1"
                     >
-                        <CalendarIcon className="w-3.5! h-3.5! mt-0.5" />
-                        <p className={cn(chatId && "hidden")}>
+                        <CalendarIcon className="w-3.5! h-3.5! dark:text-gray-200" />
+                        <p className={cn(
+                            chatId ? "hidden" : "hidden md:block",
+                            "dark:text-gray-200"
+                            )}>
                             {finalFormat(
                                 finalStartDate,
                                 finalEndDate,
@@ -178,12 +172,15 @@ export default function DateRanges() {
                                 finalInclude!
                             )}
                         </p>
-                        <ChevronDown className={cn(chatId && "hidden w-3.5! h-3.5! mt-0.5")} />
+                        <ChevronDown className={cn("w-3.5! h-3.5! dark:text-gray-200", chatId ? "hidden" : "hidden md:block")} />
                     </Button>
                 </PopoverTrigger>
 
-                <PopoverContent className="w-auto p-0 flex flex-col ml-5">
-                    <div className="inline-flex border border-zinc-200 rounded-lg  shadow-sm text-sm overflow-hidden bg-gray-50">
+                <PopoverContent
+                    className="w-[350px] sm:w-[550px] md:w-195 p-0 flex flex-col ml-5 overflow-x-auto"
+                    align="end"
+                >
+                    <div className="inline-flex shadow-sm text-sm  bg-gray-50 dark:bg-[#0b0b0b]">
                         <SidebarDateRanges
                             activePreset={activePreset}
                             setActivePreset={setActivePreset}
@@ -198,7 +195,7 @@ export default function DateRanges() {
                             setLastValue={setLastValue}
                         />
 
-                        <div className="p-4 flex flex-col rounded-md border bg-white">
+                        <div className="p-4 flex flex-col rounded-md border bg-white dark:bg-[#1a1a1a]">
 
                             <InputHeader
                                 startDate={startDate}
@@ -248,8 +245,8 @@ export default function DateRanges() {
                                 />
                             </div>
 
-                            <div className="flex justify-between items-center gap-2 mt-5 pt-4 border-t border-zinc-100">
-                                <div className="text-[13px] font-medium text-gray-500">
+                            <div className="flex justify-between items-center gap-2 mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-500">
+                                <div className="text-[13px] font-medium text-gray-500 dark:text-gray-300">
                                     {formatSmartDate(startDate, endDate)}
                                 </div>
                                 <div className="flex items-center gap-2">
@@ -258,7 +255,7 @@ export default function DateRanges() {
                                     </Button>
                                     <Button
                                         size="sm"
-                                        className="bg-zinc-900 hover:bg-zinc-800 text-white"
+                                        className="bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 dark:border hover:bg-zinc-800 text-white"
                                         disabled={!startDate || !endDate}
                                         onClick={() => {
                                             if (!startDate || !endDate) return

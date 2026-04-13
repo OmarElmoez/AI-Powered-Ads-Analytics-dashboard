@@ -51,23 +51,23 @@ export default function Calendar({
                 <button
                     onClick={onNavPrev}
                     className={cn(
-                        "p-1 rounded hover:bg-zinc-100 text-zinc-500 transition-colors",
+                        "p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-600/20 text-zinc-500 transition-colors",
                         !showPrev && "invisible pointer-events-none"
                     )}
                 >
-                    <ChevronLeft className="w-4 h-4" />
+                    <ChevronLeft className="w-4 h-4 dark:text-gray-300" />
                 </button>
-                <span className="text-[13px] font-medium text-zinc-900">
+                <span className="text-[13px] font-medium text-zinc-900 dark:text-gray-300">
                     {MONTHS[month]} {year}
                 </span>
                 <button
                     onClick={onNavNext}
                     className={cn(
-                        "p-1 rounded hover:bg-zinc-100 text-zinc-500 transition-colors",
+                        "p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-600/20 text-zinc-500 transition-colors",
                         !showNext && "invisible pointer-events-none"
                     )}
                 >
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="w-4 h-4 dark:text-gray-300" />
                 </button>
             </div>
 
@@ -110,18 +110,18 @@ export default function Calendar({
                             className={cn(
                                 "relative text-center text-[13px] p-2  leading-4",
                                 // range background strip (no rounding)
-                                !isDisabled && inRange && "bg-zinc-100",
+                                !isDisabled && inRange && "bg-zinc-100 dark:bg-zinc-800/50",
                                 // start edge
-                                !isDisabled && isStart && !isSingleDay && "bg-zinc-900 text-white rounded-l-md",
+                                !isDisabled && isStart && !isSingleDay && "bg-zinc-900 text-white rounded-l-md dark:bg-zinc-100 dark:text-zinc-900",
                                 // end edge
-                                !isDisabled && (isEnd || isHoverEnd) && "bg-zinc-900 text-white rounded-r-md",
+                                !isDisabled && (isEnd || isHoverEnd) && "bg-zinc-900 text-white rounded-r-md dark:bg-zinc-100 dark:text-zinc-900",
                                 // single day
-                                !isDisabled && isSingleDay && "bg-zinc-900 text-white rounded-md",
+                                !isDisabled && isSingleDay && "bg-zinc-900 text-white rounded-md dark:bg-zinc-100 dark:text-zinc-900",
                                 // hover on non-selected
-                                !isDisabled && !isEdge && !inRange && "hover:bg-zinc-100 rounded-md cursor-pointer",
+                                !isDisabled && !isEdge && !inRange && "hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md cursor-pointer",
                                 // default color
-                                !isDisabled && !isEdge && "text-zinc-800",
-                                isDisabled && "cursor-not-allowed text-zinc-300"
+                                !isDisabled && !isEdge && "text-zinc-800 dark:text-zinc-200",
+                                isDisabled && "cursor-not-allowed text-zinc-300 dark:text-zinc-700"
                             )}
                         >
                             {d.getDate()}
@@ -132,3 +132,35 @@ export default function Calendar({
         </div>
     );
 }
+
+
+
+//    <div
+//                         key={d.getTime()}
+//                         onClick={() => {
+//                             if (isDisabled) return;
+//                             onPickDay(d);
+//                         }}
+//                         onMouseEnter={() => {
+//                             if (isDisabled) return;
+//                             onHoverDay(d);
+//                         }}
+//                         className={cn(
+//                             "relative text-center text-[13px] p-2  leading-4",
+//                             // range background strip (no rounding)
+//                             !isDisabled && inRange && "bg-zinc-100",
+//                             // start edge
+//                             !isDisabled && isStart && !isSingleDay && "bg-zinc-900 text-white rounded-l-md",
+//                             // end edge
+//                             !isDisabled && (isEnd || isHoverEnd) && "bg-zinc-900 text-white rounded-r-md",
+//                             // single day
+//                             !isDisabled && isSingleDay && "bg-zinc-900 text-white rounded-md",
+//                             // hover on non-selected
+//                             !isDisabled && !isEdge && !inRange && "hover:bg-zinc-100 rounded-md cursor-pointer",
+//                             // default color
+//                             !isDisabled && !isEdge && "text-zinc-800",
+//                             isDisabled && "cursor-not-allowed text-zinc-300"
+//                         )}
+//                     >
+//                         {d.getDate()}
+//                     </div>
