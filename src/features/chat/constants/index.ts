@@ -44,3 +44,7 @@ export const CARD_COLORS = [
     "bg-[#185FC51A] text-[#185FC5]",
     "bg-[#FEEFD2] text-[#9A5514]",
 ];
+
+export const formatDateChannel = () => {
+    return "yyyy-MM-dd'T'HH:mm:ssXXX" 
+}

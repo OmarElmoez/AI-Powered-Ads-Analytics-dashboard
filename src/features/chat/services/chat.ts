@@ -4,6 +4,7 @@ import { aiModelsListSchema, chatHistoryListSchema, conversitonListSchema } from
 import { format } from "date-fns";
 import { useAuthStore } from "@/features/auth/store";
 import { useBrandStore } from "@/features/brands/store";
+import { formatDateChannel } from "../constants";
 
 
 export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
@@ -30,9 +31,10 @@ export const streamMessage = async (
     signal?: AbortSignal,
     promptId?: string,
 ) => {
+    const dateFormat = formatDateChannel();
     const selectedBrand = useBrandStore.getState().selectBrand;
-    const startFrom = format(finalStartDate, "yyyy-MM-dd")
-    const endFrom = format(finalEndDate, "yyyy-MM-dd")
+    const startFrom = format(finalStartDate, dateFormat)
+    const endFrom = format(finalEndDate, dateFormat)
     const accessToken = useAuthStore.getState().accessToken
     const data = promptId ? {
         threadId: chatId,

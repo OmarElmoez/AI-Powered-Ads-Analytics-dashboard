@@ -44,7 +44,7 @@ export const useChat = () => {
     enableSystemPrompt,
     enableMasterPrompt,
     informAI,
-    setInformAI,
+    setInformAI
   } = useChatStore();
   const [searchParams, setSearchParams] = useSearchParams();
   const scrollRef = useRef(false);
