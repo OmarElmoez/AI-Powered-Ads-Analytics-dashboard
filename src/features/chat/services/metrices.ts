@@ -2,6 +2,8 @@ import { zRequest } from "@/lib/api-helper"
 import { apiClient } from "@/lib/axios"
 import { metricChartSchema, metricsSchema } from "../schema/metrics"
 import { format } from "date-fns"
+import { useDateStore } from "../store/dateRange"
+import { formatDateChannel } from "../constants"
 
 export const getMetrics = async (
     signal: AbortSignal,
@@ -10,10 +12,8 @@ export const getMetrics = async (
     finalEndDate: Date,
     finalStartDateCompare: Date,
     finalEndDateCompare: Date) => {
-
-    // const isShopify = platform === 'shopify';
-    const dateFormat = "yyyy-MM-dd";
-    // const dateFormat = isShopify ? "yyyy-MM-dd'T'HH:mm:ssXXX" : "yyyy-MM-dd";
+        
+    const dateFormat = formatDateChannel()
 
     const startFrom = format(finalStartDate, dateFormat);
     const endFrom = format(finalEndDate, dateFormat);
@@ -44,20 +44,29 @@ export const getMetricChart = async (
     metric: string | null
 ) => {
 
-    const startFrom = format(finalStartDate, "yyyy-MM-dd")
-    const endFrom = format(finalEndDate, "yyyy-MM-dd")
-    const startTo = format(finalStartDateCompare, "yyyy-MM-dd");
-    const endTo = format(finalEndDateCompare, "yyyy-MM-dd");
+    const dateFormat = formatDateChannel()
+    const { compareOption } = useDateStore.getState();
+
+    const startFrom = format(finalStartDate, dateFormat)
+    const endFrom = format(finalEndDate, dateFormat)
+    const startTo = format(finalStartDateCompare, dateFormat);
+    const endTo = format(finalEndDateCompare, dateFormat);
+    const date = compareOption !== "No comparison" ? {
+        channel: platform,
+        metric: metric,
+        startDate: startFrom,
+        endDate: endFrom,
+        comparisonStartDate: startTo,
+        comparisonEndDate: endTo
+    } : {
+        channel: platform,
+        metric: metric,
+        startDate: startFrom,
+        endDate: endFrom,
+    }
 
     return zRequest(
         metricChartSchema,
-        apiClient.post('/insights/chart', {
-            channel: platform,
-            metric: metric,
-            startDate: startFrom,
-            endDate: endFrom,
-            comparisonStartDate: startTo,
-            comparisonEndDate: endTo
-        }, { signal })
+        apiClient.post('/insights/chart', date, { signal })
     )
 }

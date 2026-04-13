@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { endOfMonth, startOfMonth, subMonths } from "date-fns";
 import type { TMessages } from "../hooks/useChat";
 
 type ChatStore = {
@@ -26,8 +25,6 @@ type ChatStore = {
     setEnableMasterPrompt: (val: boolean) => void;
 };
 
-const now = new Date();
-const prevMonth = subMonths(now, 1);
 
 export const useChatStore = create<ChatStore>((set) => ({
     metricDataOpen: null,
@@ -41,21 +38,6 @@ export const useChatStore = create<ChatStore>((set) => ({
     informAI: true,
     enableSystemPrompt: false,
     enableMasterPrompt: false,
-    rangeFrom: [
-        {
-            startDate: startOfMonth(now),
-            endDate: now,
-            key: "selection",
-        },
-    ],
-
-    rangeTo: [
-        {
-            startDate: startOfMonth(prevMonth),
-            endDate: endOfMonth(prevMonth),
-            key: "selection",
-        },
-    ],
 
     setMetricDataOpen: (val) => set({ metricDataOpen: val }),
     setPlatform: (platform) => set({ platform }),

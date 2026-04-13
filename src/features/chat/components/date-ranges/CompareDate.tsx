@@ -104,8 +104,8 @@ const CompareDate = () => {
         rightView.y < t.getFullYear() ||
         (rightView.y === t.getFullYear() && rightView.m < t.getMonth());
 
-    console.log(startDateCompare, 'startDate Compare')
-    console.log(finalStartDateCompare, 'final startDate comp')
+    console.log(finalStartDateCompare, 'startDate Compare')
+    console.log(finalEndDateCompare, 'final startDate comp')
 
 
     return (

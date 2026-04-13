@@ -39,7 +39,7 @@ export const useDateStore = create<DateState>()(
     persist(
         (set, get) => ({
             finalStartDate: startOfMonth(new Date()),
-            finalEndDate: endOfMonth(new Date()),
+            finalEndDate: new Date(),
             finalStartDateCompare: startOfMonth(subMonths(new Date(), 1)),
             finalEndDateCompare: endOfMonth(subMonths(new Date(), 1)),
             compareOption: "Previous period",
