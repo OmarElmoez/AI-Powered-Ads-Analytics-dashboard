@@ -226,7 +226,7 @@ export function buildDynamicQuarters(): Preset[] {
                 start: startOfQuarter,
                 end: endOfQuarter
             }),
-            typeLast: "Quarters"
+            typeLast: null
         });
     }
 
@@ -393,6 +393,12 @@ export function finalFormat(
     finalActivePerset: TActivePreset,
     include: boolean
 ) {
+    const isPrecise =
+        finalStartDate.getHours() !== 0 ||
+        finalStartDate.getMinutes() !== 0 ||
+        finalEndDate.getHours() !== 23 ||
+        finalEndDate.getMinutes() !== 59;
+        
     if (finalCurrentView === "last") {
         if (finalTypeLast === "Minutes" && finalLastValue === "30" && include) {
             return "Last 30 minutes"
@@ -421,7 +427,7 @@ export function finalFormat(
         }
     }
 
-    if (finalActivePerset && finalActivePerset !== "Custom Range") {
+    if (finalActivePerset && finalActivePerset !== "Custom Range" && !isPrecise) {
         return finalActivePerset
     }
 

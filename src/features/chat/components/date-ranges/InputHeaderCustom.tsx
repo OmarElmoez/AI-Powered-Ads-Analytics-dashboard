@@ -1,6 +1,6 @@
 import { Input } from "@/components/ui/input";
-import { formatDate, formatDateInputValue, getToday, isFutureDate, parseDateInputValue, withDatePart } from "./helper";
-import { useRef, useState } from "react";
+import { formatDate, formatDateInputValue, getToday, isFutureDate, normalizeRangeInput, parseDateInputValue, withDatePart } from "./helper";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Clock3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -13,8 +13,6 @@ const InputHeaderCustom = ({
     setStartDateCompare,
     endDateCompare,
     setEndDateCompare,
-    normalizeRange,
-    setSelecting,
     setRightView
 }: InputHeaderCustomProps) => {
     const t = getToday();
@@ -24,44 +22,53 @@ const InputHeaderCustom = ({
     const startInputRef = useRef<HTMLInputElement>(null);
     const endInputRef = useRef<HTMLInputElement>(null);
 
+
     function handleDateInputChange(field: "start" | "end", value: string) {
+        if (value.length < 10) return;
+
         const parsed = parseDateInputValue(value);
-        if (!parsed || isFutureDate(parsed, t)) return;
+        if (!parsed || isNaN(parsed.getTime()) || isFutureDate(parsed, t)) return;
 
         if (field === "start") {
             const nextStart = withDatePart(startDateCompare, parsed, 0, 0);
-            const normalized = normalizeRange(nextStart, endDateCompare);
+            const normalized = normalizeRangeInput(nextStart, endDateCompare, field);
             setStartDateCompare(normalized.start);
             setEndDateCompare(normalized.end);
-            setSelecting(false);
-            setRightView((current: any) => {
-                if (!normalized.end) return { y: parsed.getFullYear(), m: parsed.getMonth() };
-                return current;
-            });
-            return;
+            setRightView({ y: parsed.getFullYear(), m: parsed.getMonth() });
+        } else {
+            const nextEnd = withDatePart(endDateCompare, parsed, 23, 59);
+            const normalized = normalizeRangeInput(startDateCompare, nextEnd, field);
+            setStartDateCompare(normalized.start);
+            setEndDateCompare(normalized.end);
+            setRightView({ y: parsed.getFullYear(), m: parsed.getMonth() });
         }
-
-        const nextEnd = withDatePart(endDateCompare, parsed, 23, 59);
-        const normalized = normalizeRange(startDateCompare, nextEnd);
-        setStartDateCompare(normalized.start);
-        setEndDateCompare(normalized.end);
-        setSelecting(false);
-        setRightView({ y: parsed.getFullYear(), m: parsed.getMonth() });
     }
 
 
+    useEffect(() => {
+        if (editingStartDate && startInputRef.current) {
+            startInputRef.current.focus();
+        }
+    }, [editingStartDate]);
+
+    useEffect(() => {
+        if (editingEndDate && endInputRef.current) {
+            endInputRef.current.focus();
+        }
+    }, [editingEndDate]);
+
     return (
-        <div className="flex items-start gap-3 pt-4 px-4 min-w-98 ">
+        <div className="flex items-start gap-3 pt-4 px-4 w-full ">
             <div className="flex flex-col gap-3 w-full">
                 <div className="flex justify-between w-full  gap-2">
                     {editingStartDate ? (
                         <Input
                             ref={startInputRef}
-                            type="date"
-                            id="data-picker-start"
-                            step="1"
-                            max={formatDateInputValue(t)}
-                            value={formatDateInputValue(startDateCompare)}
+                            type="text"
+                            id="data-picker-compare-start"
+                            placeholder="YYYY-MM-DD"
+                            defaultValue={formatDateInputValue(startDateCompare)}
+                            className="h-9"
                             onChange={(e) => handleDateInputChange("start", e.target.value)}
                             onBlur={() => setEditingStartDate(false)}
                         />
@@ -69,7 +76,7 @@ const InputHeaderCustom = ({
                         <button
                             type="button"
                             onClick={() => setEditingStartDate(true)}
-                            className="w-full text-left text-[13px] text-zinc-900 border border-black py-1.75 pl-2 rounded-sm"
+                            className="w-full text-left text-[13px] dark:bg-input/30 text-zinc-900 dark:text-gray-200 border border-input py-1.75 pl-2 rounded-sm"
                         >
                             {formatDate(startDateCompare) || <span className="text-zinc-400">Start date</span>}
                         </button>
@@ -80,22 +87,21 @@ const InputHeaderCustom = ({
                     </div>
 
                     {editingEndDate ? (
-
                         <Input
                             ref={endInputRef}
-                            type="date"
-                            id="data-picker-end"
-                            step="1"
-                            max={formatDateInputValue(t)}
-                            value={formatDateInputValue(endDateCompare)}
+                            type="text"
+                            id="data-picker-compare-end"
+                            placeholder="YYYY-MM-DD"
+                            defaultValue={formatDateInputValue(endDateCompare)}
+                            className="h-9"
                             onChange={(e) => handleDateInputChange("end", e.target.value)}
-                            onBlur={() => setEditingEndDate(false)}
+                            onBlur={() => setEditingStartDate(false)}
                         />
                     ) : (
                         <button
                             type="button"
                             onClick={() => setEditingEndDate(true)}
-                            className="w-full text-left text-[13px] text-zinc-900 border border-black py-1.75 pl-2 rounded-sm"
+                            className="w-full text-left text-[13px] dark:bg-input/30 text-zinc-900 dark:text-gray-200 border border-input py-1.75 pl-2 rounded-sm"
                         >
                             {formatDate(endDateCompare) || <span className="text-zinc-400">End date</span>}
                         </button>
@@ -103,7 +109,7 @@ const InputHeaderCustom = ({
                 </div>
                 <div >
                     {showTimeInputs && (
-                        <div className="flex max-w-90 justify-between items-center gap-2">
+                        <div className="flex max-w-full justify-between items-center gap-2">
                             <TimeSelect
                                 valueDate={startDateCompare}
                                 setValueDate={setStartDateCompare}

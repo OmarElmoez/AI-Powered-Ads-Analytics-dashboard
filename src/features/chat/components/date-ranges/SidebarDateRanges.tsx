@@ -12,8 +12,9 @@ const CustomButton = ({ p, onClick, activePreset, icon = false }: any) => {
         key={p.label}
         onClick={() => onClick()}
         className={cn(
-            "text-left px-2 py-1.5 text-[12px] text-zinc-600 hover:bg-zinc-100 font-semibold transition-colors outline-none! rounded-md cursor-pointer",
-            activePreset && "bg-zinc-200 text-gray-600",
+            "text-left px-2 py-1.5 text-[12px] text-zinc-600 dark:text-gray-300 hover:bg-zinc-100 dark:hover:bg-[#161616]",
+            "font-semibold transition-colors outline-none! rounded-md cursor-pointer",
+            activePreset && "bg-zinc-200 dark:bg-[#161616] text-gray-600",
             "flex items-center justify-between"
         )}
         onMouseEnter={() => setHoverActive(true)}
@@ -50,7 +51,7 @@ const SidebarDateRanges = ({
 
     switch (currentView) {
         case "current":
-            return (<div className="w-44 py-3 flex flex-col gap-1 shrink-0 ">
+            return (<div className="w-30 md:w-44 py-3 flex flex-col gap-1 shrink-0 ">
                 <div className="flex flex-col gap-1 px-2 border-b pb-2">
                     {presetsTodayAndYesterday?.map((p) => (
                         <CustomButton
@@ -127,11 +128,11 @@ const SidebarDateRanges = ({
                     <div className="px-2 border-b py-1 text-left">
                         <Button
                             variant={"ghost"}
-                            className="text-gray-900 w-fit outline-none! pb-1"
+                            className="text-gray-900 w-fit outline-none! pb-1 dark:text-gray-300"
                             size={"sm"}
                             onClick={() => setCurrentView("current")}
                         >
-                            <ArrowLeft className=" text-gray-600" />Last
+                            <ArrowLeft className=" text-gray-600 dark:text-gray-300" />Last
                         </Button>
                     </div>
 
@@ -143,6 +144,7 @@ const SidebarDateRanges = ({
                                 onClick={() => {
                                     setTypeLast(p.typeLast || null)
                                     setLastValue(p.lastValue)
+                                    applyPreset(p)
                                 }}
                                 activePreset={lastValue === p.lastValue && p.label.toLowerCase().includes(typeLast?.toLowerCase() as string)}
                             />
@@ -157,6 +159,7 @@ const SidebarDateRanges = ({
                                 onClick={() => {
                                     setTypeLast(p.typeLast || null)
                                     setLastValue(p.lastValue)
+                                    applyPreset(p)
                                 }}
                                 activePreset={lastValue === p.lastValue && typeLast === "Days"}
                             />
@@ -186,11 +189,11 @@ const SidebarDateRanges = ({
                     <div className="px-2 border-b py-1 text-left">
                         <Button
                             variant={"ghost"}
-                            className="text-gray-900 w-fit outline-none! pb-1"
+                            className="text-gray-900 w-fit outline-none! pb-1 dark:text-gray-300"
                             size={"sm"}
                             onClick={() => setCurrentView("current")}
                         >
-                            <ArrowLeft className=" text-gray-600" />Period to date
+                            <ArrowLeft className=" text-gray-600 dark:text-gray-300" />Period to date
                         </Button>
                     </div>
 
@@ -217,11 +220,11 @@ const SidebarDateRanges = ({
                     <div className="px-2 border-b py-1 text-left">
                         <Button
                             variant={"ghost"}
-                            className="text-gray-900 w-fit outline-none! pb-1"
+                            className="text-gray-900 w-fit outline-none! pb-1 dark:text-gray-300"
                             size={"sm"}
                             onClick={() => setCurrentView("current")}
                         >
-                            <ArrowLeft className=" text-gray-600" />Quarters
+                            <ArrowLeft className=" text-gray-600 dark:text-gray-300" />Quarters
                         </Button>
                     </div>
 
@@ -248,11 +251,11 @@ const SidebarDateRanges = ({
                     <div className="px-2 border-b py-1 text-left">
                         <Button
                             variant={"ghost"}
-                            className="text-gray-900 w-fit outline-none! pb-1"
+                            className="text-gray-900 w-fit outline-none! pb-1 dark:text-gray-300"
                             size={"sm"}
                             onClick={() => setCurrentView("current")}
                         >
-                            <ArrowLeft className=" text-gray-600" />BFCM
+                            <ArrowLeft className=" text-gray-600 dark:text-gray-300" />BFCM
                         </Button>
                     </div>
 

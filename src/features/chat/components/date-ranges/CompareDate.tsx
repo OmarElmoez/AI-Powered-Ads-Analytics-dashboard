@@ -104,10 +104,6 @@ const CompareDate = () => {
         rightView.y < t.getFullYear() ||
         (rightView.y === t.getFullYear() && rightView.m < t.getMonth());
 
-    console.log(finalStartDateCompare, 'startDate Compare')
-    console.log(finalEndDateCompare, 'final startDate comp')
-
-
     return (
         <>
             <DropdownMenu open={openCompare} onOpenChange={setOpenCompare}>
@@ -116,15 +112,20 @@ const CompareDate = () => {
                         variant="outline"
                         className="justify-start items-center text-left text-gray-700 bg-white shadow-md text-[13px] gap-1"
                     >
-                        <CalendarSync className="w-3.5! h-3.5! mt-0.5" />
-                        <p className={cn(chatId && "hidden")}>{compareOption === "No comparison" ? "No comparison" : formatSmartDate(finalStartDateCompare, finalEndDateCompare)}</p>
-                        <ChevronDown  className={cn(chatId && "hidden w-3.5! h-3.5! mt-0.5")} />
+                        <CalendarSync className="w-3.5! h-3.5! dark:text-gray-200" />
+                        <p className={cn(
+                            chatId ? "hidden" : "hidden md:block",
+                            "dark:text-gray-200"
+                        )}>
+                            {compareOption === "No comparison" ? "No comparison" : formatSmartDate(finalStartDateCompare, finalEndDateCompare)}
+                        </p>
+                        <ChevronDown className={cn("w-3.5! h-3.5! dark:text-gray-200", chatId ? "hidden" : "hidden md:block")} />
                     </Button>
                 </DropdownMenuTrigger>
 
                 <DropdownMenuContent
                     align="start"
-                    className="min-w-60 rounded-xl border border-zinc-200 bg-white p-2 shadow-xl"
+                    className="min-w-60 rounded-xl p-2 shadow-xl"
                 >
                     {COMPAREOPTIONS.map((option) => (
                         <DropdownMenuItem
@@ -132,13 +133,16 @@ const CompareDate = () => {
                             onSelect={() => {
                                 setCompareOption(option)
                                 if (option === "Custom") {
-                                    setOpenCustomCompare(true)
+                                    setOpenCompare(false);
+                                    setTimeout(() => {
+                                        setOpenCustomCompare(true)
+                                    }, 300)
                                 }
 
                             }}
                             className={cn(
-                                "min-h-8 rounded-lg px-2 text-[13px] text-zinc-700 outline-none transition-colors mt-0.5",
-                                option === compareOption && "bg-zinc-200 font-semibold text-zinc-900",
+                                "min-h-8 rounded-lg px-2 text-[13px] text-zinc-700 dark:text-gray-200 outline-none transition-colors mt-0.5",
+                                option === compareOption && "bg-zinc-200 dark:bg-[#282727] font-semibold",
                             )}
                         >
                             {option}
@@ -147,27 +151,27 @@ const CompareDate = () => {
                 </DropdownMenuContent>
             </DropdownMenu>
 
-            <Popover open={openCustomCompare}>
+            <Popover open={openCustomCompare} onOpenChange={setOpenCustomCompare}>
                 <PopoverTrigger asChild>
                     <button className='-ml-3'></button>
                 </PopoverTrigger>
                 <PopoverContent
                     align="end"
-                    className="w-auto p-0 flex flex-col mt-4"
+                    className="p-0 flex flex-col mt-4 w-90 md:w-100"
                 >
 
                     <div className=" pt-2 pb-1 px-2 border-b">
 
                         <Button
                             variant={"ghost"}
-                            className="text-gray-900 outline-none! pb-1 w-full justify-start text-[12px]"
+                            className="text-gray-900 outline-none! pb-1 w-full justify-start text-[12px] dark:text-gray-200"
                             size={"sm"}
                             onClick={() => {
                                 setOpenCustomCompare(false)
                                 setOpenCompare(true)
                             }}
                         >
-                            <ArrowLeft className=" text-gray-600 mt-px w-3.5!" />Back
+                            <ArrowLeft className=" text-gray-600 mt-px w-3.5! dark:text-gray-200" />Back
                         </Button>
                     </div>
 
@@ -176,8 +180,6 @@ const CompareDate = () => {
                         setStartDateCompare={setStartDateCompare}
                         endDateCompare={endDateCompare}
                         setEndDateCompare={setEndDateCompare}
-                        normalizeRange={normalizeRange}
-                        setSelecting={setSelecting}
                         setRightView={setRightView}
                     />
 
@@ -201,14 +203,14 @@ const CompareDate = () => {
                             />
                         </div>
 
-                        <div className="flex justify-end items-center gap-2 mt-5 pt-4 border-t border-zinc-100">
+                        <div className="flex justify-end items-center gap-2 mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-500">
                             <div className="flex items-center gap-2">
                                 <Button variant="outline" size="sm" onClick={() => setOpenCustomCompare(false)}>
                                     Cancel
                                 </Button>
                                 <Button
                                     size="sm"
-                                    className="bg-zinc-900 hover:bg-zinc-800 text-white"
+                                    className="bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 hover:bg-zinc-800 text-white"
                                     disabled={!startDateCompare || !endDateCompare}
                                     onClick={() => {
                                         if (!startDateCompare || !endDateCompare) return
