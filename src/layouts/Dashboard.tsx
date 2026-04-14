@@ -1,6 +1,6 @@
 import { AppSidebar } from "@/components/app-sidebar"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
-import { Outlet, useMatch } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Header from "@/features/chat/components/header/Header";
 import { cn } from "@/lib/utils";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
@@ -9,7 +9,7 @@ import { useAuthStore } from "@/features/auth/store";
 import { usePostHog } from "@posthog/react";
 
 const DashboardLayout = () => {
-  const isMatch = useMatch("/");
+  // const isMatch = useMatch("/");
   const user = useAuthStore((s) => s.user);
   const postHog = usePostHog();
 
@@ -25,9 +25,9 @@ const DashboardLayout = () => {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset className={cn("pt-2", isMatch ? "max-w-5xl" : "max-w-7xl")}>
+      <SidebarInset className="pt-2 mx-auto">
         <Header />
-        <div className={cn("flex flex-1 flex-col gap-4 p-4 w-full mx-auto")}>
+        <div className={cn("flex flex-1 flex-col gap-4 p-4 w-full mx-auto max-w-5xl")}>
           <Suspense fallback={<LoadingSpinner />}>
             <Outlet />
           </Suspense>
