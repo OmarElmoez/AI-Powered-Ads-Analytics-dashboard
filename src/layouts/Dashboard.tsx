@@ -18,7 +18,7 @@ const DashboardContent = () => {
   const sidebarWidth = isCollapsed ? "50px" : "16rem";
 
   return (
-    <SidebarInset className="pt-2 mx-auto overflow-y-hidden">
+    <SidebarInset className="pt-2 mx-auto overflow-y-hidden max-w-7xl">
       <Header />
       <div
         className={cn("flex flex-1 flex-col gap-4 p-4 w-full mx-auto")}
