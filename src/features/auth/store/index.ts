@@ -35,7 +35,7 @@ export const useAuthStore = create<AuthState>()(
       },
       clearTokens: () => {
         useAuthStore.persist.clearStorage();
-        useBrandStore.getState().resetBrandConnection();
+        useBrandStore.getState().resetBrandState();
         set({ accessToken: null, refreshToken: null, user: null, isLoggin: false });
       }
     }),

@@ -1,12 +1,36 @@
-import { AppSidebar } from "@/components/app-sidebar"
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
-import { Outlet } from "react-router-dom";
+import { AppSidebar } from "@/components/app-sidebar";
+import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
+import {
+  SidebarInset,
+  SidebarProvider,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import { useAuthStore } from "@/features/auth/store";
 import Header from "@/features/chat/components/header/Header";
 import { cn } from "@/lib/utils";
-import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
-import { Suspense, useEffect } from "react";
-import { useAuthStore } from "@/features/auth/store";
 import { usePostHog } from "@posthog/react";
+import { Suspense, useEffect } from "react";
+import { Outlet } from "react-router-dom";
+
+const DashboardContent = () => {
+  const { state } = useSidebar();
+  const isCollapsed = state === "collapsed";
+  const sidebarWidth = isCollapsed ? "50px" : "16rem";
+
+  return (
+    <SidebarInset className="pt-2 mx-auto">
+      <Header />
+      <div
+        className={cn("flex flex-1 flex-col gap-4 p-4 w-full mx-auto")}
+        style={{ maxWidth: `calc(100vw - ${sidebarWidth})` }}
+      >
+        <Suspense fallback={<LoadingSpinner />}>
+          <Outlet />
+        </Suspense>
+      </div>
+    </SidebarInset>
+  );
+};
 
 const DashboardLayout = () => {
   // const isMatch = useMatch("/");
@@ -15,26 +39,16 @@ const DashboardLayout = () => {
 
   useEffect(() => {
     if (user?.email && user?.id) {
-      postHog.identify(
-        user?.id,
-        { email: user?.email }
-      );
+      postHog.identify(user?.id, { email: user?.email });
     }
   }, [postHog, user?.email, user?.id]);
 
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset className="pt-2 mx-auto">
-        <Header />
-        <div className={cn("flex flex-1 flex-col gap-4 p-4 w-full mx-auto max-w-5xl")}>
-          <Suspense fallback={<LoadingSpinner />}>
-            <Outlet />
-          </Suspense>
-        </div>
-      </SidebarInset>
+      <DashboardContent />
     </SidebarProvider>
-  )
-}
+  );
+};
 
-export default DashboardLayout
+export default DashboardLayout;
