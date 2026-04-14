@@ -22,7 +22,7 @@ const DashboardContent = () => {
       <Header />
       <div
         className={cn("flex flex-1 flex-col gap-4 p-4 w-full mx-auto")}
-        style={{ width: `min(calc(100% - ${sidebarWidth}))` }}
+        style={{ width: `min(calc(100% - ${sidebarWidth}), 100%)` }}
       >
         <Suspense fallback={<LoadingSpinner />}>
           <Outlet />
