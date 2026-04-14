@@ -404,7 +404,7 @@ const Connections = () => {
             </TableCell>
           </TableRow>}
           {tableData?.length === 0 && !loadingTable && <TableRow>
-            <TableCell colSpan={4} className="text-center">No connected accounts</TableCell>
+            <TableCell colSpan={5} className="text-center">No connected accounts</TableCell>
           </TableRow>}
           {!loadingTable && tableData?.map((account) => (
             <TableRow key={account?.adAccountId}>

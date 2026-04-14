@@ -25,9 +25,9 @@ const DashboardLayout = () => {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset className="pt-2">
+      <SidebarInset className={cn("pt-2", isMatch ? "max-w-5xl" : "max-w-7xl")}>
         <Header />
-        <div className={cn("flex flex-1 flex-col gap-4 p-4 w-full  mx-auto", isMatch ? "max-w-5xl" : "max-w-7xl")}>
+        <div className={cn("flex flex-1 flex-col gap-4 p-4 w-full mx-auto")}>
           <Suspense fallback={<LoadingSpinner />}>
             <Outlet />
           </Suspense>
