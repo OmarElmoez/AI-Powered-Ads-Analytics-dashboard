@@ -57,12 +57,8 @@ export type TSubscriptionUser = {
   trialDaysRemaining: number;
   createdAt: string;
   cancelAtPeriodEnd: boolean;
-  shopifyUsageCycleEnd?: string | null;
   shopifyCurrentApprovedSeats?: number | null;
   shopifyPendingApprovedSeats?: number | null;
-  shopifyUsageChargedSeats?: number;
-  shopifyUsageLastChargeAt?: string | null;
-  shopifyUsageLastChargeError?: string | null;
 };
 
 export type TInvoice = {
@@ -97,8 +93,6 @@ export type TResponseBilling = {
     recurringCurrency: string | null;
     currentApprovedSeats: number;
     nextCycleApprovedSeats: number;
-    usageCap: string | null;
-    usageSpent: string | null;
     pendingChange: {
       id: string;
       status: string;
@@ -117,10 +111,6 @@ export type TResponseBilling = {
     restrictedSeats: number;
     currentApprovedSeats: number;
     nextCycleApprovedSeats: number;
-    autoBillingEnabled: boolean;
-    usageCap: string | null;
-    usageSpent: string | null;
-    usageCapRemaining: number | null;
   };
 };
 

@@ -19,7 +19,7 @@ const DialogDeleteMember = ({ openDialogDelete, setOpenDialogDelete }: { openDia
             toast.success(
                 data.message ??
                     (data.billingUrl
-                        ? "Member removed. Redirecting to Shopify to confirm the annual seat change."
+                        ? "Member removed. Redirecting to Shopify to confirm the seat change."
                         : "Delete member successfully!"),
             );
 

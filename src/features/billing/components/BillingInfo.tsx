@@ -25,9 +25,10 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
     : "Managed in Shopify";
   const isCancellationScheduled =
     subscription.cancelAtPeriodEnd || subscription.status === "Canceled";
-  const showPendingAnnualChange =
-    subscription.billingInterval === "Yearly" && !!shopify.pendingChange;
-  const isPendingAnnualApproval =
+  const intervalLabel =
+    subscription.billingInterval === "Yearly" ? "annual" : "monthly";
+  const showPendingPlanChange = !!shopify.pendingChange;
+  const isPendingPlanApproval =
     shopify.pendingChange?.status === "PENDING";
 
   const handleCancelSubscription = () => {
@@ -111,11 +112,11 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
         </div>
       </article>
 
-      {showPendingAnnualChange && (
+      {showPendingPlanChange && (
         <div className="mt-6 rounded-md border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-200">
-          {isPendingAnnualApproval
-            ? "A Shopify annual change is awaiting approval:"
-            : "Shopify approved an annual change:"}
+          {isPendingPlanApproval
+            ? `A Shopify ${intervalLabel} change is awaiting approval:`
+            : `Shopify approved a ${intervalLabel} change:`}
           <span className="font-medium">
             {" "}
             {shopify.pendingChange?.seatsNumber ??
@@ -132,9 +133,9 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
               "0"}
           </span>
           .{" "}
-          {isPendingAnnualApproval
-            ? "Once you approve it in Shopify, Shopify replaces your current annual plan immediately."
-            : "Shopify is replacing the current annual plan now. Refresh if the billed amount has not updated yet."}
+          {isPendingPlanApproval
+            ? `Once you approve it in Shopify, Shopify replaces your current ${intervalLabel} plan immediately.`
+            : `Shopify is replacing the current ${intervalLabel} plan now. Refresh if the billed amount has not updated yet.`}
         </div>
       )}
 

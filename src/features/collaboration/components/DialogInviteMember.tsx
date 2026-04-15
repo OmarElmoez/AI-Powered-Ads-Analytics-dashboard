@@ -56,7 +56,7 @@ const DialogInviteMember = ({ availableSeats }: { availableSeats: number }) => {
         toast.success(
           response.message ??
             (response.billingUrl
-              ? "Invite sent. Redirecting to Shopify to confirm the annual seat change."
+              ? "Invite sent. Redirecting to Shopify to confirm the seat change."
               : "Member invited successfully!"),
         );
 

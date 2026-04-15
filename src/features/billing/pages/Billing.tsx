@@ -27,7 +27,7 @@ const Billing = () => {
     const seatAction = searchParams.get("shopifySeatAction");
     const rawTargetSeats = searchParams.get("shopifySeatTargetSeats");
 
-    if (seatAction !== "activate_yearly_trial_seat") {
+    if (seatAction !== "activate_recurring_trial_seat") {
       return;
     }
 
@@ -45,11 +45,9 @@ const Billing = () => {
       return;
     }
 
-    const { subscription, seatManagement } = dataInformationBilling;
+    const { subscription } = dataInformationBilling;
     const isEligibleForAutoActivation =
-      subscription.billingInterval === "Yearly" &&
-      subscription.status === "Trialing" &&
-      !seatManagement.autoBillingEnabled;
+      subscription.status === "Trialing";
 
     if (!isEligibleForAutoActivation) {
       clearAutoSeatActivationParams();
@@ -73,7 +71,7 @@ const Billing = () => {
         if (isApiError(error) && typeof error.billingUrl === "string") {
           toast.success(
             error.message ||
-              "Redirecting to Shopify to confirm the annual seat change.",
+              "Redirecting to Shopify to confirm the seat change.",
           );
           window.location.href = error.billingUrl;
           return;
