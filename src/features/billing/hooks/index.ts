@@ -63,8 +63,8 @@ export const useGetInformationBilling = () => {
 };
 
 export const useManageSubscription = () => {
-  return useMutation<TCheckoutResponse, Error>({
-    mutationFn: () => upgradeSubscriptionApi(),
+  return useMutation<TCheckoutResponse, Error, { interval?: "Monthly" | "Yearly" } | undefined>({
+    mutationFn: (variables) => upgradeSubscriptionApi(variables?.interval),
     meta: {
       disableSuccessToast: true,
     },

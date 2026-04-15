@@ -46,7 +46,15 @@ const PlanCard = ({ plan, mode, currentSubscription }: { plan: BillingPlan, mode
           </p>
         </section>
 
-        {isMatch ? <ActionPlans mode={mode} plan={plan}/> : <ActionBilling />}
+        {isMatch ? (
+          <ActionPlans mode={mode} plan={plan} />
+        ) : (
+          <ActionBilling
+            mode={mode}
+            isCurrentPlan={!!currentPlan}
+            currentSubscription={currentSubscription}
+          />
+        )}
 
 
         <Separator />

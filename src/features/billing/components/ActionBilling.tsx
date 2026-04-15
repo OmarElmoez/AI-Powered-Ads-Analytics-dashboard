@@ -1,44 +1,59 @@
-import { Button } from "@/components/ui/button"
-import type { TCheckoutResponse, TUpgradeVariables } from "../types"
-import { useMutation } from "@tanstack/react-query";
-import { upgradeSubscriptionApi } from "../services";
+import { Button } from "@/components/ui/button";
+import { isApiError } from "@/lib/api-helper";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import { useManageSubscription } from "../hooks";
+import type { BillingPlanMode, TSubscriptionUser } from "../types";
 
-const ActionBilling = () => {
-    const checkoutUpgrateMutation = useMutation<
-        TCheckoutResponse,
-        Error,
-        TUpgradeVariables
-    >({
-        mutationFn: () =>
-            upgradeSubscriptionApi(),
-        onSuccess: (data: TCheckoutResponse) => {
-            if (data?.url) {
-                window.location.href = data.url;
-            }
-        }
-    });
+const ActionBilling = ({
+  mode,
+  isCurrentPlan,
+  currentSubscription,
+}: {
+  mode: BillingPlanMode;
+  isCurrentPlan: boolean;
+  currentSubscription?: TSubscriptionUser;
+}) => {
+  const manageSubscriptionMutation = useManageSubscription();
+  const targetInterval = isCurrentPlan ? undefined : mode;
+  const isChangeAction = !!currentSubscription && !isCurrentPlan;
 
+  const handleCheckout = () => {
+    manageSubscriptionMutation.mutate(
+      targetInterval ? { interval: targetInterval } : undefined,
+      {
+        onError: (error) => {
+          if (isApiError(error)) {
+            toast.error(`Error: ${error.message}`);
+            return;
+          }
 
-    const handleCheckout = () => {
-        checkoutUpgrateMutation.mutate({});
-    };
+          toast.error("Something went wrong");
+        },
+      },
+    );
+  };
 
+  const buttonText = manageSubscriptionMutation.isPending
+    ? isChangeAction
+      ? "Redirecting..."
+      : "Opening..."
+    : isChangeAction
+      ? "Change Subscription"
+      : "Manage Subscription";
 
-    const buttonText =
-        checkoutUpgrateMutation.isPending
-            ? "Loading..."
-            : "Manage Subscription"
+  return (
+    <Button
+      className={cn(
+        "w-full h-[50px] cursor-pointer",
+        isChangeAction && "bg-sky-600 text-white hover:bg-sky-700",
+      )}
+      onClick={handleCheckout}
+      disabled={manageSubscriptionMutation.isPending}
+    >
+      {buttonText}
+    </Button>
+  );
+};
 
-    return (
-        <Button
-            className={cn("w-full h-[50px]  cursor-pointer")}
-            onClick={handleCheckout}
-            disabled={checkoutUpgrateMutation.isPending}
-        >
-            {buttonText}
-        </Button>
-    )
-}
-
-export default ActionBilling
+export default ActionBilling;

@@ -16,9 +16,12 @@ export const createCheckoutApi = async (interval: "Monthly" | "Yearly") => {
   return res.data;
 };
 
-export const upgradeSubscriptionApi = async () => {
+export const upgradeSubscriptionApi = async (
+  interval?: "Monthly" | "Yearly",
+) => {
   const data = {
     returnUrl: `${import.meta.env.VITE_FRONT_URL}/settings/billing`,
+    interval,
   };
   const res = await apiClient.post("/shopify/portal", data);
   return res.data;

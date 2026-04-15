@@ -63,7 +63,7 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
         <Button
           type="button"
           variant="outline"
-          onClick={() => manageSubscriptionMutation.mutate()}
+          onClick={() => manageSubscriptionMutation.mutate(undefined)}
           disabled={manageSubscriptionMutation.isPending}
         >
           {manageSubscriptionMutation.isPending
