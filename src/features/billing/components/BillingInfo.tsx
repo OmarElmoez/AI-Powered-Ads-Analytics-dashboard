@@ -21,10 +21,14 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
   const cancelSubscriptionMutation = useCancelSubscription();
   const [openCancelDialog, setOpenCancelDialog] = useState(false);
   const total = shopify.recurringPrice
-    ? `$${shopify.recurringPrice}`
+    ? `${shopify.recurringCurrency || "USD"} ${shopify.recurringPrice}`
     : "Managed in Shopify";
   const isCancellationScheduled =
     subscription.cancelAtPeriodEnd || subscription.status === "Canceled";
+  const showPendingAnnualChange =
+    subscription.billingInterval === "Yearly" && !!shopify.pendingChange;
+  const isPendingAnnualApproval =
+    shopify.pendingChange?.status === "PENDING";
 
   const handleCancelSubscription = () => {
     if (isCancellationScheduled || cancelSubscriptionMutation.isPending) {
@@ -106,6 +110,33 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
           <h4 className="font-medium text-lg md:text-xl">{total}</h4>
         </div>
       </article>
+
+      {showPendingAnnualChange && (
+        <div className="mt-6 rounded-md border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-200">
+          {isPendingAnnualApproval
+            ? "A Shopify annual change is awaiting approval:"
+            : "Shopify approved an annual change:"}
+          <span className="font-medium">
+            {" "}
+            {shopify.pendingChange?.seatsNumber ??
+              shopify.nextCycleApprovedSeats}{" "}
+            seats
+          </span>{" "}
+          at{" "}
+          <span className="font-medium">
+            {shopify.pendingChange?.recurringCurrency ||
+              shopify.recurringCurrency ||
+              "USD"}{" "}
+            {shopify.pendingChange?.recurringPrice ||
+              shopify.recurringPrice ||
+              "0"}
+          </span>
+          .{" "}
+          {isPendingAnnualApproval
+            ? "Once you approve it in Shopify, Shopify replaces your current annual plan immediately."
+            : "Shopify is replacing the current annual plan now. Refresh if the billed amount has not updated yet."}
+        </div>
+      )}
 
       <SeatManagement billing={billing} />
 

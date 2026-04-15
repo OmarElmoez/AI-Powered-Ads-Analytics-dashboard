@@ -7,15 +7,44 @@ import type { TResponseBilling } from "../types";
 const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
   const addSeatMutation = useAddSeat();
   const removeSeatMutation = useRemoveSeat();
-  const { seatManagement, subscription } = billing;
+  const { seatManagement, shopify, subscription } = billing;
   const canRemoveSeat =
     seatManagement.totalSeats > seatManagement.includedSeats;
+  const isYearlyRecurringPlan =
+    subscription.billingInterval === "Yearly" &&
+    !seatManagement.autoBillingEnabled;
+  const pendingAnnualChange = isYearlyRecurringPlan
+    ? shopify.pendingChange
+    : null;
+  const isPendingAnnualApproval = shopify.pendingChange?.status === "PENDING";
+
+  const handleSeatActionSuccess = (
+    data: { billingUrl?: string; message?: string },
+    fallbackMessage: string,
+  ) => {
+    toast.success(
+      data.message ??
+        (data.billingUrl
+          ? "Redirecting to Shopify to confirm the annual seat change."
+          : fallbackMessage),
+    );
+
+    if (data.billingUrl) {
+      window.location.href = data.billingUrl;
+    }
+  };
 
   const handleAddSeat = () => {
     addSeatMutation.mutate(1, {
+      onSuccess: (data) => {
+        handleSeatActionSuccess(data, "Seat added successfully.");
+      },
       onError: (error) => {
         if (isApiError(error) && typeof error.billingUrl === "string") {
-          toast.error(error.message);
+          toast.success(
+            error.message ||
+              "Redirecting to Shopify to confirm the annual seat change.",
+          );
           window.location.href = error.billingUrl;
           return;
         }
@@ -32,6 +61,9 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
 
   const handleRemoveSeat = () => {
     removeSeatMutation.mutate(1, {
+      onSuccess: (data) => {
+        handleSeatActionSuccess(data, "Seat removed successfully.");
+      },
       onError: (error) => {
         if (isApiError(error)) {
           toast.error(`Error: ${error.message}`);
@@ -48,9 +80,9 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
       <div>
         <h6 className="text-lg font-medium">Seats</h6>
         <p className="text-sm text-muted-foreground">
-          Add or remove paid seats for your workspace. Removing seats updates
-          the next cycle only and restricts overflow users if the workspace is
-          over capacity.
+          Add or remove paid seats for your workspace. Monthly plans use
+          Shopify usage charges. Yearly plan changes require Shopify approval
+          and replace the current annual plan immediately once approved.
         </p>
       </div>
 
@@ -107,6 +139,51 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
               {seatManagement.usageCapRemaining ?? 0}
             </h4>
           </div>
+        </article>
+      )}
+
+      {isYearlyRecurringPlan && (
+        <article
+          className={`grid gap-4 border rounded-md px-6 py-6 ${
+            pendingAnnualChange ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"
+          }`}
+        >
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-muted-foreground">
+              Current annual plan seats
+            </p>
+            <h4 className="text-lg font-medium">
+              {seatManagement.currentApprovedSeats}
+            </h4>
+            <p className="text-sm text-muted-foreground">
+              {shopify.recurringCurrency || "USD"} {shopify.recurringPrice || "0"}{" "}
+              billed for the current cycle
+            </p>
+          </div>
+          {pendingAnnualChange && (
+            <div className="flex flex-col gap-2">
+              <p className="text-sm text-muted-foreground">
+                {isPendingAnnualApproval
+                  ? "Requested annual plan seats"
+                  : "Replacement annual plan seats"}
+              </p>
+              <h4 className="text-lg font-medium">
+                {pendingAnnualChange.seatsNumber ??
+                  seatManagement.nextCycleApprovedSeats}
+              </h4>
+              <p className="text-sm text-muted-foreground">
+                {(pendingAnnualChange.recurringCurrency ||
+                  shopify.recurringCurrency ||
+                  "USD") + " "}
+                {pendingAnnualChange.recurringPrice ||
+                  shopify.recurringPrice ||
+                  "0"}{" "}
+                {isPendingAnnualApproval
+                  ? "awaiting Shopify approval to replace the current annual plan immediately"
+                  : "approved in Shopify and replacing the current annual plan now"}
+              </p>
+            </div>
+          )}
         </article>
       )}
 

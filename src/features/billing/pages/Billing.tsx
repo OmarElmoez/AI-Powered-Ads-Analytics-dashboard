@@ -1,13 +1,99 @@
+import { useEffect, useRef } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import BillingInfo from "../components/BillingInfo";
 import Invoices from "../components/Invoices";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import PlansList from "../components/PlansList";
-import { useGetInformationBilling } from "../hooks";
+import { useAddSeat, useGetInformationBilling } from "../hooks";
+import { useSearchParams } from "react-router-dom";
+import { isApiError } from "@/lib/api-helper";
+import { toast } from "sonner";
 
 const Billing = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const autoSeatActivationAttempted = useRef(false);
   const { isLoadingInformationBilling, dataInformationBilling } =
     useGetInformationBilling();
+  const addSeatMutation = useAddSeat();
+
+  const clearAutoSeatActivationParams = () => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("shopifySeatAction");
+    nextParams.delete("shopifySeatTargetSeats");
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  useEffect(() => {
+    const seatAction = searchParams.get("shopifySeatAction");
+    const rawTargetSeats = searchParams.get("shopifySeatTargetSeats");
+
+    if (seatAction !== "activate_yearly_trial_seat") {
+      return;
+    }
+
+    if (!dataInformationBilling?.subscription || !dataInformationBilling?.seatManagement) {
+      return;
+    }
+
+    if (autoSeatActivationAttempted.current || addSeatMutation.isPending) {
+      return;
+    }
+
+    const targetSeats = Number(rawTargetSeats);
+    if (!Number.isInteger(targetSeats) || targetSeats < 1) {
+      clearAutoSeatActivationParams();
+      return;
+    }
+
+    const { subscription, seatManagement } = dataInformationBilling;
+    const isEligibleForAutoActivation =
+      subscription.billingInterval === "Yearly" &&
+      subscription.status === "Trialing" &&
+      !seatManagement.autoBillingEnabled;
+
+    if (!isEligibleForAutoActivation) {
+      clearAutoSeatActivationParams();
+      return;
+    }
+
+    const quantityToActivate = Math.max(targetSeats - subscription.seatsNumber, 0);
+    if (quantityToActivate === 0) {
+      clearAutoSeatActivationParams();
+      return;
+    }
+
+    autoSeatActivationAttempted.current = true;
+
+    addSeatMutation.mutate(quantityToActivate, {
+      onSuccess: (data) => {
+        toast.success(data.message ?? "Seat activated successfully.");
+        clearAutoSeatActivationParams();
+      },
+      onError: (error) => {
+        if (isApiError(error) && typeof error.billingUrl === "string") {
+          toast.success(
+            error.message ||
+              "Redirecting to Shopify to confirm the annual seat change.",
+          );
+          window.location.href = error.billingUrl;
+          return;
+        }
+
+        if (isApiError(error)) {
+          toast.error(`Error: ${error.message}`);
+        } else {
+          toast.error("Something went wrong");
+        }
+
+        clearAutoSeatActivationParams();
+      },
+    });
+  }, [
+    addSeatMutation,
+    addSeatMutation.isPending,
+    dataInformationBilling,
+    searchParams,
+  ]);
 
   if (isLoadingInformationBilling) return <LoadingSpinner />;
 

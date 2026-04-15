@@ -49,9 +49,20 @@ const DialogInviteMember = ({ availableSeats }: { availableSeats: number }) => {
   const onSubmit = (data: TInviteMember) => {
     if (showBillingAlert && !agreeBilling) return;
     inviteMemberMutation.mutate(data, {
-      onSuccess: () => {
+      onSuccess: (response) => {
         form.reset();
         setOpen(false);
+
+        toast.success(
+          response.message ??
+            (response.billingUrl
+              ? "Invite sent. Redirecting to Shopify to confirm the annual seat change."
+              : "Member invited successfully!"),
+        );
+
+        if (response.billingUrl) {
+          window.location.href = response.billingUrl;
+        }
       },
       onError: (error) => {
         if (isApiError(error) && typeof error.billingUrl === "string") {

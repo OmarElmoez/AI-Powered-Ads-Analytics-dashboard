@@ -4,17 +4,31 @@ import { collaborationKeys } from '@/lib/query-keys';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Dispatch, SetStateAction } from 'react'
 import { deleteMemberInvite } from '../services';
+import { toast } from 'sonner';
 
 const DialogDeleteMember = ({ openDialogDelete, setOpenDialogDelete }: { openDialogDelete: null | string, setOpenDialogDelete: Dispatch<SetStateAction<null | string>> }) => {
     const queryClient = useQueryClient();
     const deleteMemberMutation = useMutation({
         mutationFn: () => deleteMemberInvite(openDialogDelete!),
-        onSuccess: async () => {
-            queryClient.invalidateQueries({ queryKey: collaborationKeys.allCollaborations() })
+        onSuccess: async (data) => {
+            if (!data.billingUrl) {
+                await queryClient.invalidateQueries({ queryKey: collaborationKeys.allCollaborations() })
+            }
             setOpenDialogDelete(null)
+
+            toast.success(
+                data.message ??
+                    (data.billingUrl
+                        ? "Member removed. Redirecting to Shopify to confirm the annual seat change."
+                        : "Delete member successfully!"),
+            );
+
+            if (data.billingUrl) {
+                window.location.href = data.billingUrl;
+            }
         },
         meta: {
-            successMessage: "Delete Memeber Successfully !"
+            disableSuccessToast: true,
         }
     });
 

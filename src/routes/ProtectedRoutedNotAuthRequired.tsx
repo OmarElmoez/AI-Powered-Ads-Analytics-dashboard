@@ -1,7 +1,7 @@
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthStore } from "@/features/auth/store";
 import { useSubscription } from "@/features/billing/hooks";
-import { isActiveSubscriptionStatus } from "@/features/billing/utils/subscription";
+import { hasActiveSubscription } from "@/features/billing/utils/subscription";
 import { type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 
@@ -9,6 +9,10 @@ const ProtectedRoutedNotAuthRequired = ({ children }: { children: ReactNode }) =
     const { user, isPending } = useAuthStore();
     const { subscriptionUser, isLoadingSubscription, isFetchedSubscription, isErrorSubscription } = useSubscription();
     const isBrandUser = user?.organization_type === "Brand";
+    const hasEntitledSubscription = hasActiveSubscription(
+        subscriptionUser,
+        isErrorSubscription,
+    );
     const isResolvingBrandSubscription =
         isBrandUser &&
         !isLoadingSubscription &&
@@ -28,11 +32,11 @@ const ProtectedRoutedNotAuthRequired = ({ children }: { children: ReactNode }) =
             return <Navigate to="/" replace />
         }
 
-        if (isBrandUser && !isActiveSubscriptionStatus(subscriptionUser?.status)) {
+        if (isBrandUser && !hasEntitledSubscription) {
             return <Navigate to="/plans" replace />
         }
 
-        if (isBrandUser && isActiveSubscriptionStatus(subscriptionUser?.status)) {
+        if (isBrandUser && hasEntitledSubscription) {
             return <Navigate to="/" replace />
         }
     }

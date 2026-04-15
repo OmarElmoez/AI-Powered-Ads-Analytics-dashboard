@@ -42,7 +42,7 @@ const applyInterceptors = (instance: AxiosInstance) => {
     (error) => Promise.reject(error),
   );
 
-  apiClient.interceptors.response.use(
+  instance.interceptors.response.use(
     (response) => response,
     async (error) => {
       const originalRequest = error.config;
@@ -61,7 +61,7 @@ const applyInterceptors = (instance: AxiosInstance) => {
             refreshToken: refreshToken!,
           });
           originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
-          return apiClient(originalRequest);
+          return instance(originalRequest);
         } catch {
           clearTokens();
           window.location.href = "/auth/sign-in";

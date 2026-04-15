@@ -9,4 +9,8 @@ export const isActiveSubscriptionStatus = (
 export const hasActiveSubscription = (
   subscription: TSubscriptionUser | undefined,
   isError = false,
-) => !!subscription && !isError && isActiveSubscriptionStatus(subscription.status);
+) =>
+  !!subscription &&
+  !isError &&
+  !subscription.cancelAtPeriodEnd &&
+  isActiveSubscriptionStatus(subscription.status);

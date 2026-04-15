@@ -7,7 +7,7 @@ import {
   sendInviteCollaboration,
 } from "../services";
 import { useParams } from "react-router-dom";
-import type { TResponseTokenInvite } from "../types";
+import type { TResponseInviteUser, TResponseTokenInvite } from "../types";
 import type { TInviteAccept, TInviteMember } from "../schema";
 
 export const useCollaborations = () => {
@@ -56,15 +56,19 @@ export const useGetTokenInvitation = () => {
 export const useInviteMember = () => {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  return useMutation<TResponseInviteUser, Error, TInviteMember>({
     mutationFn: (data: TInviteMember) => sendInviteCollaboration(data),
-    onSuccess: async () => {
+    onSuccess: async (data) => {
+      if (data.billingUrl) {
+        return;
+      }
+
       await queryClient.invalidateQueries({
         queryKey: collaborationKeys.allCollaborations(),
       });
     },
     meta: {
-      successMessage: "Member invited successfully!",
+      disableSuccessToast: true,
       errorMessage: false,
     },
   });

@@ -115,7 +115,11 @@ export const useAddSeat = () => {
 
   return useMutation<TSeatActionResponse, Error, number>({
     mutationFn: (quantity = 1) => addSeatApi(quantity),
-    onSuccess: async () => {
+    onSuccess: async (data) => {
+      if (data.billingUrl) {
+        return;
+      }
+
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: billingKeys.informationBilling(),
@@ -129,7 +133,7 @@ export const useAddSeat = () => {
       ]);
     },
     meta: {
-      successMessage: "Seat added successfully!",
+      disableSuccessToast: true,
       errorMessage: false,
     },
   });
@@ -140,7 +144,11 @@ export const useRemoveSeat = () => {
 
   return useMutation<TSeatActionResponse, Error, number>({
     mutationFn: (quantity = 1) => removeSeatApi(quantity),
-    onSuccess: async () => {
+    onSuccess: async (data) => {
+      if (data.billingUrl) {
+        return;
+      }
+
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: billingKeys.informationBilling(),
@@ -154,7 +162,7 @@ export const useRemoveSeat = () => {
       ]);
     },
     meta: {
-      successMessage: "Seat removed successfully!",
+      disableSuccessToast: true,
       errorMessage: false,
     },
   });
@@ -165,7 +173,39 @@ export const useCancelSubscription = () => {
 
   return useMutation<TCancelSubscriptionResponse, Error>({
     mutationFn: () => cancelSubscriptionApi(),
-    onSuccess: async () => {
+    onSuccess: async (data) => {
+      queryClient.setQueryData<TSubscriptionUser | undefined>(
+        authKeys.currentSubscription(),
+        (currentSubscription) =>
+          currentSubscription
+            ? {
+                ...currentSubscription,
+                status: data.status,
+                cancelAtPeriodEnd: data.cancelAtPeriodEnd,
+                currentPeriodEnd:
+                  data.currentPeriodEnd ?? currentSubscription.currentPeriodEnd,
+              }
+            : currentSubscription,
+      );
+
+      queryClient.setQueryData<TResponseBilling | undefined>(
+        billingKeys.informationBilling(),
+        (currentBilling) =>
+          currentBilling
+            ? {
+                ...currentBilling,
+                subscription: {
+                  ...currentBilling.subscription,
+                  status: data.status,
+                  cancelAtPeriodEnd: data.cancelAtPeriodEnd,
+                  currentPeriodEnd:
+                    data.currentPeriodEnd ??
+                    currentBilling.subscription.currentPeriodEnd,
+                },
+              }
+            : currentBilling,
+      );
+
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: billingKeys.informationBilling(),
