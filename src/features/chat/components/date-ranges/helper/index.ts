@@ -234,24 +234,23 @@ export function buildDynamicQuarters(): Preset[] {
 }
 
 
+export const getBlackFriday = (year: number) => {
+    let d = new Date(year, 10, 1);
+    let thursdayCount = 0;
+    while (thursdayCount < 4) {
+        if (d.getDay() === 4) thursdayCount++;
+        if (thursdayCount < 4) d.setDate(d.getDate() + 1);
+    }
+    const bf = new Date(d);
+    bf.setDate(d.getDate() + 1);
+    bf.setHours(0, 0, 0, 0);
+    return bf;
+};
+
 export function buildBFCM(): Preset[] {
     const presets: Preset[] = [];
     const now = new Date();
     const currentYear = now.getFullYear();
-
-    const getBlackFriday = (year: number) => {
-        let d = new Date(year, 10, 1);
-        let thursdayCount = 0;
-        while (thursdayCount < 4) {
-            if (d.getDay() === 4) thursdayCount++;
-            if (thursdayCount < 4) d.setDate(d.getDate() + 1);
-        }
-        const bf = new Date(d);
-        bf.setDate(d.getDate() + 1);
-        bf.setHours(0, 0, 0, 0);
-        return bf;
-    };
-
     const bfThisYear = getBlackFriday(currentYear);
     const cyberMondayThisYear = new Date(bfThisYear);
     cyberMondayThisYear.setDate(bfThisYear.getDate() + 3);
@@ -398,7 +397,7 @@ export function finalFormat(
         finalStartDate.getMinutes() !== 0 ||
         finalEndDate.getHours() !== 23 ||
         finalEndDate.getMinutes() !== 59;
-        
+
     if (finalCurrentView === "last") {
         if (finalTypeLast === "Minutes" && finalLastValue === "30" && include) {
             return "Last 30 minutes"
@@ -432,4 +431,103 @@ export function finalFormat(
     }
 
     return formatSmartDate(finalStartDate, finalEndDate)
+}
+
+
+
+export function calculateLastRange(value: string, unit: TLastType, shouldInclude: boolean): { start: Date, end: Date } | undefined {
+    const amount = Number(value);
+    if (!Number.isFinite(amount) || amount <= 0) return;
+
+    const today = getToday();
+    const now = new Date();
+    const end = new Date(now);
+    const start = new Date(now);
+
+    switch (unit) {
+        case "Minutes":
+            start.setMinutes(start.getMinutes() - amount);
+            break;
+        case "Hours": {
+            if (shouldInclude) {
+                end.setTime(now.getTime());
+            } else {
+                end.setHours(now.getHours() - 1, 59, 59, 999);
+            }
+            start.setHours(now.getHours() - (amount), 0, 0, 0);
+            break;
+        }
+        case "Days": {
+            const mustDecrease = shouldInclude ? 0 : 1
+            const endDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() - mustDecrease);
+            end.setFullYear(endDay.getFullYear(), endDay.getMonth(), endDay.getDate());
+            start.setTime(end.getTime());
+            start.setDate(start.getDate() - (amount - mustDecrease));
+            break;
+
+        }
+        case "Weeks": {
+            if (shouldInclude) {
+                end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
+            } else {
+                const dayOfWeek = today.getDay();
+                const diffToLastSunday = dayOfWeek === 0 ? 7 : dayOfWeek;
+                const lastSunday = new Date(today);
+                lastSunday.setDate(today.getDate() - diffToLastSunday);
+                end.setFullYear(lastSunday.getFullYear(), lastSunday.getMonth(), lastSunday.getDate());
+            }
+            start.setTime(end.getTime());
+            const currentDay = start.getDay();
+            const diffToMonday = currentDay === 0 ? 6 : currentDay - 1;
+            start.setDate(start.getDate() - diffToMonday);
+            const weeksToSubtract = shouldInclude ? amount : (amount - 1);
+            start.setDate(start.getDate() - (weeksToSubtract * 7));
+            break;
+        }
+        case "Months": {
+            if (shouldInclude) {
+                end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
+            } else {
+                const lastDayOfLastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                end.setFullYear(lastDayOfLastMonth.getFullYear(), lastDayOfLastMonth.getMonth(), lastDayOfLastMonth.getDate());
+            }
+            start.setTime(end.getTime());
+            start.setDate(1);
+            const monthsToSubtract = shouldInclude ? amount : (amount - 1);
+            start.setMonth(start.getMonth() - monthsToSubtract);
+            break;
+        }
+        case "Quarters": {
+            if (shouldInclude) {
+                end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
+            } else {
+                const currentQuarterStartMonth = Math.floor(today.getMonth() / 3) * 3;
+                const lastDayOfLastQuarter = new Date(today.getFullYear(), currentQuarterStartMonth, 0);
+                end.setFullYear(lastDayOfLastQuarter.getFullYear(), lastDayOfLastQuarter.getMonth(), lastDayOfLastQuarter.getDate());
+            }
+            start.setTime(end.getTime());
+            const quarterStartMonth = Math.floor(start.getMonth() / 3) * 3;
+            start.setMonth(quarterStartMonth);
+            start.setDate(1);
+            const quartersToSubtract = shouldInclude ? amount : (amount - 1);
+            start.setMonth(start.getMonth() - (quartersToSubtract * 3));
+            break;
+        }
+        case "Years": {
+            if (shouldInclude) {
+                end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
+            } else {
+                const lastDayOfLastYear = new Date(today.getFullYear() - 1, 11, 31);
+                end.setFullYear(lastDayOfLastYear.getFullYear(), lastDayOfLastYear.getMonth(), lastDayOfLastYear.getDate());
+            }
+            start.setTime(end.getTime());
+            start.setMonth(0);
+            start.setDate(1);
+            const yearsToSubtract = shouldInclude ? amount : (amount - 1);
+            start.setFullYear(start.getFullYear() - yearsToSubtract);
+            break;
+        }
+    }
+
+    return { start, end };
 }

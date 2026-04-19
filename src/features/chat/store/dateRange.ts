@@ -9,6 +9,7 @@ import {
     subYears
 } from 'date-fns';
 import type { TActivePreset, TCompareOption, TCurrentView, TLastType } from '../components/date-ranges/types';
+import { buildPresetsToDate, buildPresetsTodayAndYesterday, calculateLastRange, getBlackFriday } from '../components/date-ranges/helper';
 
 
 interface DateState {
@@ -91,6 +92,83 @@ export const useDateStore = create<DateState>()(
         }),
         {
             name: 'date-storage',
+            onRehydrateStorage: () => {
+                return (rehydratedState) => {
+                    if (!rehydratedState) return;
+                    if (rehydratedState.finalActivePerset === "Custom Range") return
+                    if (rehydratedState.finalActivePerset === "Today" || rehydratedState.finalActivePerset === "Yesterday") {
+                        const presetsTodayAndYesterday = buildPresetsTodayAndYesterday();
+                        const currentPreset = presetsTodayAndYesterday.find(p => p.label === rehydratedState.finalActivePerset);
+                        if (currentPreset && currentPreset.getRange) {
+                            const { start, end } = currentPreset.getRange();
+                            rehydratedState.finalStartDate = start;
+                            rehydratedState.finalEndDate = end;
+                        }
+                    }
+
+                    if (rehydratedState.finalCurrentView === "PeriodToDate" && rehydratedState.finalActivePerset) {
+                        const presetsToDate = buildPresetsToDate()
+                        const currentPreset = presetsToDate.find(p => p.label === rehydratedState.finalActivePerset);
+                        if (currentPreset && currentPreset.getRange) {
+                            const { start, end } = currentPreset.getRange();
+                            rehydratedState.finalStartDate = start;
+                            rehydratedState.finalEndDate = end;
+                        }
+                    }
+
+                    if (rehydratedState.finalCurrentView === "BFCM" && rehydratedState.finalActivePerset) {
+                        const label = rehydratedState.finalActivePerset;
+                        const yearMatch = label.match(/\d{4}/);
+                        if (yearMatch) {
+                            const year = parseInt(yearMatch[0]);
+                            const bf = getBlackFriday(year);
+                            const cm = new Date(bf);
+                            cm.setDate(bf.getDate() + 3);
+                            cm.setHours(23, 59, 59, 999);
+                            rehydratedState.finalStartDate = bf;
+                            rehydratedState.finalEndDate = cm;
+                        }
+                    }
+
+                    if (rehydratedState.finalCurrentView === "Quarters" && rehydratedState.finalActivePerset) {
+                        const label = rehydratedState.finalActivePerset;
+                        const match = label.match(/Q([1-4])\s+(\d{4})/);
+
+                        if (match) {
+                            const quarterNumber = parseInt(match[1]);
+                            const year = parseInt(match[2]);
+                            const startMonth = (quarterNumber - 1) * 3;
+                            const start = new Date(year, startMonth, 1);
+                            const end = new Date(year, startMonth + 3, 0);
+                            rehydratedState.finalStartDate = start;
+                            rehydratedState.finalEndDate = end;
+                        }
+                    }
+
+                    if (rehydratedState.finalCurrentView === "last" && rehydratedState.finalTypeLast && rehydratedState.finalLastValue) {
+                        const returnCalculateRange = calculateLastRange(rehydratedState.finalLastValue, rehydratedState.finalTypeLast, rehydratedState.finalInclude!);
+                        if (!returnCalculateRange) return;
+                        const { start, end } = returnCalculateRange;
+                        rehydratedState.finalStartDate = start;
+                        rehydratedState.finalEndDate = end;
+                    }
+                    
+                    const isPreciseTime = rehydratedState.finalCurrentView === "last" && (rehydratedState.finalTypeLast === "Minutes" || rehydratedState.finalTypeLast === "Hours");
+                    if (rehydratedState.finalStartDate && rehydratedState.finalEndDate && !isPreciseTime) {
+                        rehydratedState.finalStartDate.setHours(0, 0, 0, 0);
+                        rehydratedState.finalEndDate.setHours(23, 59, 59, 999);
+                    }
+                    const compare = calculateComparison(
+                        rehydratedState.finalStartDate,
+                        rehydratedState.finalEndDate,
+                        rehydratedState.compareOption
+                    );
+                    if (compare) {
+                        rehydratedState.finalStartDateCompare = compare.finalStartDateCompare;
+                        rehydratedState.finalEndDateCompare = compare.finalEndDateCompare;
+                    }
+                }
+            },
             storage: {
                 getItem: (name) => {
                     const str = localStorage.getItem(name);
@@ -123,13 +201,20 @@ function calculateComparison(
 ) {
     let finalStartDateCompare: Date;
     let finalEndDateCompare: Date;
-
+    const { finalTypeLast } = useDateStore.getState();
+    const isPreciseTime = finalTypeLast === "Minutes" || finalTypeLast === "Hours";
     const diffInDays = differenceInDays(endDate, startDate) + 1;
-    switch (option) {
 
+    switch (option) {
         case "Previous period":
-            finalStartDateCompare = subDays(startDate, diffInDays);
-            finalEndDateCompare = subDays(endDate, diffInDays);
+            if (isPreciseTime) {
+                const diffInMs = endDate.getTime() - startDate.getTime() + 1000;
+                finalStartDateCompare = new Date(startDate.getTime() - diffInMs);
+                finalEndDateCompare = new Date(endDate.getTime() - diffInMs);
+            } else {
+                finalStartDateCompare = subDays(startDate, diffInDays);
+                finalEndDateCompare = subDays(endDate, diffInDays);
+            }
             break;
 
         case "Previous year":

@@ -1,6 +1,6 @@
 import { ArrowRight, ChevronsUpDown, Clock3 } from "lucide-react";
 import type { InputHeaderProps, TLastType } from "./types";
-import { formatDate, formatDateInputValue, getToday, isFutureDate, normalizeRange, normalizeRangeInput, parseDateInputValue, withDatePart } from "./helper";
+import { calculateLastRange, formatDate, formatDateInputValue, getToday, isFutureDate, normalizeRange, normalizeRangeInput, parseDateInputValue, withDatePart } from "./helper";
 import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -34,98 +34,9 @@ const InputHeader = ({
     const endInputRef = useRef<HTMLInputElement>(null);
 
     function applyLastRange(value: string, unit: TLastType, shouldInclude: boolean) {
-        const amount = Number(value);
-        if (!Number.isFinite(amount) || amount <= 0) return;
-
-        const today = getToday();
-        const now = new Date();
-        const end = new Date(now);
-        const start = new Date(now);
-
-        switch (unit) {
-            case "Minutes":
-                start.setMinutes(start.getMinutes() - amount);
-                break;
-            case "Hours": {
-                if (shouldInclude) {
-                    end.setTime(now.getTime());
-                } else {
-                    end.setHours(now.getHours() - 1, 59, 59, 999);
-                }
-                start.setHours(now.getHours() - (amount), 0, 0, 0);
-                break;
-            }
-            case "Days": {
-                const mustDecrease = shouldInclude ? 0 : 1
-                const endDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() - mustDecrease);
-                end.setFullYear(endDay.getFullYear(), endDay.getMonth(), endDay.getDate());
-                start.setTime(end.getTime());
-                start.setDate(start.getDate() - (amount - mustDecrease));
-                break;
-
-            }
-            case "Weeks": {
-                if (shouldInclude) {
-                    end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
-                } else {
-                    const dayOfWeek = today.getDay();
-                    const diffToLastSunday = dayOfWeek === 0 ? 7 : dayOfWeek;
-                    const lastSunday = new Date(today);
-                    lastSunday.setDate(today.getDate() - diffToLastSunday);
-                    end.setFullYear(lastSunday.getFullYear(), lastSunday.getMonth(), lastSunday.getDate());
-                }
-                start.setTime(end.getTime());
-                const currentDay = start.getDay();
-                const diffToMonday = currentDay === 0 ? 6 : currentDay - 1;
-                start.setDate(start.getDate() - diffToMonday);
-                const weeksToSubtract = shouldInclude ? amount : (amount - 1);
-                start.setDate(start.getDate() - (weeksToSubtract * 7));
-                break;
-            }
-            case "Months": {
-                if (shouldInclude) {
-                    end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
-                } else {
-                    const lastDayOfLastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-                    end.setFullYear(lastDayOfLastMonth.getFullYear(), lastDayOfLastMonth.getMonth(), lastDayOfLastMonth.getDate());
-                }
-                start.setTime(end.getTime());
-                start.setDate(1);
-                const monthsToSubtract = shouldInclude ? amount : (amount - 1);
-                start.setMonth(start.getMonth() - monthsToSubtract);
-                break;
-            }
-            case "Quarters": {
-                if (shouldInclude) {
-                    end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
-                } else {
-                    const currentQuarterStartMonth = Math.floor(today.getMonth() / 3) * 3;
-                    const lastDayOfLastQuarter = new Date(today.getFullYear(), currentQuarterStartMonth, 0);
-                    end.setFullYear(lastDayOfLastQuarter.getFullYear(), lastDayOfLastQuarter.getMonth(), lastDayOfLastQuarter.getDate());
-                }
-                start.setTime(end.getTime());
-                const quarterStartMonth = Math.floor(start.getMonth() / 3) * 3;
-                start.setMonth(quarterStartMonth);
-                start.setDate(1);
-                const quartersToSubtract = shouldInclude ? amount : (amount - 1);
-                start.setMonth(start.getMonth() - (quartersToSubtract * 3));
-                break;
-            }
-            case "Years": {
-                if (shouldInclude) {
-                    end.setFullYear(today.getFullYear(), today.getMonth(), today.getDate());
-                } else {
-                    const lastDayOfLastYear = new Date(today.getFullYear() - 1, 11, 31);
-                    end.setFullYear(lastDayOfLastYear.getFullYear(), lastDayOfLastYear.getMonth(), lastDayOfLastYear.getDate());
-                }
-                start.setTime(end.getTime());
-                start.setMonth(0);
-                start.setDate(1);
-                const yearsToSubtract = shouldInclude ? amount : (amount - 1);
-                start.setFullYear(start.getFullYear() - yearsToSubtract);
-                break;
-            }
-        }
+        const returnCalculateRange = calculateLastRange(value, unit, shouldInclude);
+        if (!returnCalculateRange) return;
+        const { start, end } = returnCalculateRange;
         if (unit !== "Hours" && unit !== "Minutes") {
             start.setHours(0, 0, 0, 0);
             end.setHours(23, 59, 59, 999);
