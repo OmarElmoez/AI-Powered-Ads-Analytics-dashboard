@@ -101,8 +101,13 @@ pipelines:
                   git clone \"$REPO_URL\";
                   cd new-frontend-shadcn;
                 else
-                  echo \"Repository exists, pulling latest changes...\";
-                  cd new-frontend-shadcn && git pull \"$REPO_URL\" staging;
+                  echo \"Repository exists, syncing to latest staging...\";
+                  cd new-frontend-shadcn;
+                  git reset --hard;
+                  git clean -fd;
+                  git fetch \"$REPO_URL\" staging;
+                  git checkout -B staging FETCH_HEAD;
+                  git reset --hard FETCH_HEAD;
                 fi;
                 
                 echo \"Checking out staging branch...\";
