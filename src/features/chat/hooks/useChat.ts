@@ -44,6 +44,7 @@ export const useChat = () => {
     enableSystemPrompt,
     enableMasterPrompt,
     informAI,
+    model,
     setInformAI
   } = useChatStore();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -106,6 +107,7 @@ export const useChat = () => {
       await streamMessage(
         question,
         chatId,
+        model,
         currentInformAI,
         (token) => {
           updateLastMessage((last) => ({

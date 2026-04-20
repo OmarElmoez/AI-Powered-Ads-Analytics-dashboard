@@ -1,6 +1,9 @@
 import { create } from "zustand";
 import type { TMessages } from "../hooks/useChat";
 
+
+export type TModelName = 'claude-sonnet-4-6' | 'claude-opus-4-7';
+
 type ChatStore = {
     metricDataOpen: string | null;
     platform: string | null;
@@ -13,7 +16,9 @@ type ChatStore = {
     informAI: boolean,
     enableSystemPrompt: boolean,
     enableMasterPrompt: boolean,
+    model: TModelName;
 
+    setModel: (val: TModelName) => void
     setMetricDataOpen: (metric: string | null) => void;
     setPlatform: (platform: string) => void;
     setCurrentConversation: (conversation: Partial<{ label: string; messages: TMessages[]; isSummarization: boolean; }>) => void;
@@ -34,6 +39,7 @@ export const useChatStore = create<ChatStore>((set) => ({
         label: "",
         messages: [],
     },
+    model: 'claude-sonnet-4-6',
     isNewConversition: false,
     informAI: true,
     enableSystemPrompt: false,
@@ -79,7 +85,8 @@ export const useChatStore = create<ChatStore>((set) => ({
     setInformAI: (val) => set({ informAI: val }),
 
     setEnableSystemPrompt: (val) => set({ enableSystemPrompt: val }),
-    setEnableMasterPrompt: (val) => set({ enableMasterPrompt: val })
+    setEnableMasterPrompt: (val) => set({ enableMasterPrompt: val }),
+    setModel: (model) => set({ model }),
 }));
 
 

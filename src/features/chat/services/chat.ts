@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { useAuthStore } from "@/features/auth/store";
 import { useBrandStore } from "@/features/brands/store";
 import { formatDateChannel } from "../constants";
+import type { TModelName } from "../store/chat";
 
 
 export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
@@ -18,6 +19,7 @@ export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
 export const streamMessage = async (
     message: string,
     chatId: string,
+    model: TModelName,
     informAI: boolean,
     onToken: (token: string) => void,
     onTool: (content: string) => void,
@@ -42,12 +44,14 @@ export const streamMessage = async (
         endDate: endFrom,
         expertPromptId: promptId,
         informAI,
+        model,
     } : {
         message,
         threadId: chatId,
         startDate: startFrom,
         endDate: endFrom,
         informAI,
+        model,
     }
 
     const newData = toggleEnableSystemMasterPrompt ? {

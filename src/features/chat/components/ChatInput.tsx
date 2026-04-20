@@ -3,6 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
   PromptInput,
+  PromptInputModelSelect,
+  PromptInputModelSelectContent,
+  PromptInputModelSelectItem,
+  PromptInputModelSelectTrigger,
+  PromptInputModelSelectValue,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
@@ -47,6 +52,8 @@ const ChatInput = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
+  const model = useChatStore(s => s.model);
+  const setModel = useChatStore(s => s.setModel);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
   const enableSystemPrompt = useChatStore((s) => s.enableSystemPrompt);
   const setEnableSystemPrompt = useChatStore((s) => s.setEnableSystemPrompt);
@@ -187,6 +194,19 @@ const ChatInput = ({
             openMoreSuggestions && "rounded-t-none",
           )}
         >
+            <PromptInputModelSelect value={model} onValueChange={setModel}>
+              <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
+                <PromptInputModelSelectValue />
+              </PromptInputModelSelectTrigger>
+              <PromptInputModelSelectContent>
+                {["claude-sonnet-4-6", "claude-opus-4-7"]?.map((model) => (
+                  <PromptInputModelSelectItem key={model} value={model}>
+                    {model}
+                  </PromptInputModelSelectItem>
+                ))}
+              </PromptInputModelSelectContent>
+            </PromptInputModelSelect>
+
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string> } }) =>
               setQuestion(e.target.value)
