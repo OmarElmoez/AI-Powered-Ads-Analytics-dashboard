@@ -4,16 +4,29 @@ import BillingInfo from "../components/BillingInfo";
 import Invoices from "../components/Invoices";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import PlansList from "../components/PlansList";
-import { useAddSeat, useGetInformationBilling } from "../hooks";
+import {
+  useAddSeat,
+  useBillingPlansPricing,
+  useGetInformationBilling,
+} from "../hooks";
 import { useSearchParams } from "react-router-dom";
 import { isApiError } from "@/lib/api-helper";
 import { toast } from "sonner";
+import FaildLoadData from "@/components/shared/FaildLoadData";
+import { mergeBillingPlans } from "../constants";
 
 const Billing = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const autoSeatActivationAttempted = useRef(false);
   const { isLoadingInformationBilling, dataInformationBilling } =
     useGetInformationBilling();
+  const {
+    billingPlanPricing,
+    isLoadingBillingPlanPricing,
+    isErrorBillingPlanPricing,
+    refetchBillingPlanPricing,
+  } = useBillingPlansPricing();
+  const billingPlans = mergeBillingPlans(billingPlanPricing);
   const addSeatMutation = useAddSeat();
 
   const clearAutoSeatActivationParams = () => {
@@ -93,7 +106,25 @@ const Billing = () => {
     searchParams,
   ]);
 
-  if (isLoadingInformationBilling) return <LoadingSpinner />;
+  if (isLoadingInformationBilling || isLoadingBillingPlanPricing) {
+    return <LoadingSpinner />;
+  }
+
+  if (isErrorBillingPlanPricing || billingPlans.length === 0) {
+    return (
+      <>
+        <header>
+          <h1 className="text-xl lg:text-2xl font-semibold mb-4">Billing</h1>
+        </header>
+        <FaildLoadData
+          text="Failed to load billing plans."
+          refetch={() => {
+            void refetchBillingPlanPricing();
+          }}
+        />
+      </>
+    );
+  }
 
   return (
     <>
@@ -156,12 +187,14 @@ const Billing = () => {
             </TabsList>
             <TabsContent value="Yearly">
               <PlansList
+                plans={billingPlans}
                 mode="Yearly"
                 currentSubscription={dataInformationBilling?.subscription}
               />
             </TabsContent>
             <TabsContent value="Monthly">
               <PlansList
+                plans={billingPlans}
                 mode="Monthly"
                 currentSubscription={dataInformationBilling?.subscription}
               />

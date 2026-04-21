@@ -1,5 +1,6 @@
 import { apiClient } from "@/lib/axios";
 import type {
+  TBillingPlansPricingResponse,
   TCancelSubscriptionResponse,
   TResponseBilling,
   TSeatActionResponse,
@@ -42,6 +43,12 @@ export const getInformationBilling = async (): Promise<TResponseBilling> => {
   const res = await apiClient.get("/shopify/billing");
   return res.data;
 };
+
+export const getBillingPlanPricing =
+  async (): Promise<TBillingPlansPricingResponse> => {
+    const res = await apiClient.get("/shopify/pricing");
+    return res.data;
+  };
 
 export const getShopifyConnection = async (): Promise<TShopifyConnection> => {
   const res = await apiClient.get("/shopify/connection");

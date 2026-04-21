@@ -4,11 +4,16 @@ import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/features/auth/store";
 import { useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useShopifyConnection, useSubscription } from "../hooks";
+import {
+  useBillingPlansPricing,
+  useShopifyConnection,
+  useSubscription,
+} from "../hooks";
 import TopBarUser from "@/features/auth/components/TopBarUser";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import FaildLoadData from "@/components/shared/FaildLoadData";
 import { hasActiveSubscription as hasEntitledSubscription } from "../utils/subscription";
+import { mergeBillingPlans } from "../constants";
 
 const Plans = () => {
   const {
@@ -21,6 +26,18 @@ const Plans = () => {
   const [searchParams] = useSearchParams();
   const billingInterval = searchParams.get("interval") === "Yearly" ? "Yearly" : "Monthly";
   const hasActiveSubscription = hasEntitledSubscription(subscriptionUser, isErrorSubscription);
+  const shouldLoadBillingPlanPricing =
+    !!isLoggin &&
+    !isPending &&
+    user?.organization_type === "Brand" &&
+    !!user?.brandId;
+  const {
+    billingPlanPricing,
+    isLoadingBillingPlanPricing,
+    isErrorBillingPlanPricing,
+    refetchBillingPlanPricing,
+  } = useBillingPlansPricing(shouldLoadBillingPlanPricing);
+  const billingPlans = mergeBillingPlans(billingPlanPricing);
   const shouldCheckShopifyConnection =
     !!isLoggin &&
     !isPending &&
@@ -93,7 +110,13 @@ const Plans = () => {
     user?.organization_type
   ])
 
-  if (isPending || isLoadingSubscription || isResolvingBrandSubscription || (shouldCheckShopifyConnection && isLoadingShopifyConnection)) {
+  if (
+    isPending ||
+    isLoadingSubscription ||
+    isResolvingBrandSubscription ||
+    isLoadingBillingPlanPricing ||
+    (shouldCheckShopifyConnection && isLoadingShopifyConnection)
+  ) {
     return <LoadingSpinner />;
   }
 
@@ -130,6 +153,29 @@ const Plans = () => {
     );
   }
 
+  if (isErrorBillingPlanPricing || billingPlans.length === 0) {
+    return (
+      <>
+        <TopBarUser />
+        <header className="text-center">
+          <h1 className="text-main-heading font-semibold text-xl md:text-2xl lg:text-[32px]">Plans that support
+            your growth</h1>
+          <p className="text-muted-foreground font-medium text-base md:text-lg mt-3 md:mt-4">
+            We couldn&apos;t load the latest plan pricing right now.
+          </p>
+        </header>
+        <div className="mt-10">
+          <FaildLoadData
+            text="Failed to load billing plans."
+            refetch={() => {
+              void refetchBillingPlanPricing();
+            }}
+          />
+        </div>
+      </>
+    );
+  }
+
   if (shouldCheckShopifyConnection && shopifyConnection && shopifyConnection.status !== "connected") {
     return <LoadingSpinner />;
   }
@@ -158,10 +204,10 @@ const Plans = () => {
           <TabsTrigger value="Yearly">Annually</TabsTrigger>
         </TabsList>
         <TabsContent value="Yearly">
-          <PlansList mode="Yearly" />
+          <PlansList plans={billingPlans} mode="Yearly" />
         </TabsContent>
         <TabsContent value="Monthly">
-          <PlansList mode="Monthly" />
+          <PlansList plans={billingPlans} mode="Monthly" />
         </TabsContent>
       </Tabs>
     </>

@@ -17,7 +17,16 @@ export type BillingPlan = {
   currency_symbol: string;
 };
 
+export type BillingPlanPricing = Pick<
+  BillingPlan,
+  "title" | "monthly" | "annually" | "durationFree" | "currency_symbol"
+>;
+
 export type BillingPlanMode = "Yearly" | "Monthly";
+
+export type TBillingPlansPricingResponse = {
+  plans: BillingPlanPricing[];
+};
 
 export type TStatusSubscription =
   | "Active"

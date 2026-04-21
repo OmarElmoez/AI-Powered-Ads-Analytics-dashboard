@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   addSeatApi,
   cancelSubscriptionApi,
+  getBillingPlanPricing,
   getInformationBilling,
   getShopifyConnection,
   getSubscriptionUser,
@@ -12,6 +13,7 @@ import {
   upgradeSubscriptionApi,
 } from "../services";
 import type {
+  TBillingPlansPricingResponse,
   TCancelSubscriptionResponse,
   TCheckoutResponse,
   TResponseBilling,
@@ -60,6 +62,35 @@ export const useGetInformationBilling = () => {
   });
 
   return { dataInformationBilling, isLoadingInformationBilling };
+};
+
+export const useBillingPlansPricing = (enabled = true) => {
+  const {
+    data: dataBillingPlanPricing,
+    isLoading: isLoadingBillingPlanPricing,
+    isError: isErrorBillingPlanPricing,
+    refetch: refetchBillingPlanPricing,
+  } = useQuery<TBillingPlansPricingResponse>({
+    queryKey: billingKeys.pricing(),
+    queryFn: () => getBillingPlanPricing(),
+    enabled,
+    meta: {
+      errorMessage: false,
+    },
+    staleTime: Infinity,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    retryOnMount: false,
+    retry: false,
+  });
+
+  return {
+    billingPlanPricing: dataBillingPlanPricing?.plans ?? [],
+    isLoadingBillingPlanPricing,
+    isErrorBillingPlanPricing,
+    refetchBillingPlanPricing,
+  };
 };
 
 export const useManageSubscription = () => {
