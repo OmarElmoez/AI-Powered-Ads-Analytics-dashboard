@@ -74,6 +74,8 @@ const ShopifyConnection = () => {
   const returnTo = searchParams.get("returnTo");
   const safeReturnTo = returnTo?.startsWith("/") ? returnTo : "/plans";
   const interval = searchParams.get("interval");
+  const connectionError = searchParams.get("error");
+  const failedShopDomain = searchParams.get("shop");
   const returnHref =
     interval === "Monthly" || interval === "Yearly"
       ? `${safeReturnTo}?interval=${interval}`
@@ -162,6 +164,16 @@ const ShopifyConnection = () => {
 
   const statusMeta = STATUS_META[shopifyConnection.status];
   const reasonText = shopifyConnection.reason ? REASON_TEXT[shopifyConnection.reason] : null;
+  const connectionErrorText =
+    connectionError === "shop_already_connected"
+      ? failedShopDomain
+        ? `${failedShopDomain} is already connected to another brand. Disconnect it there first or choose a different store.`
+        : "This Shopify store is already connected to another brand. Disconnect it there first or choose a different store."
+      : connectionError === "missing_install_context"
+        ? "Your Shopify install session expired before the connection could finish. Try connecting the store again."
+        : connectionError
+          ? "Shopify could not complete the connection for this brand."
+          : null;
   const handleDisconnect = () => {
     disconnectShopify.mutate(undefined, {
       onSuccess: async () => {
@@ -200,6 +212,15 @@ const ShopifyConnection = () => {
           </CardHeader>
 
           <CardContent className="space-y-4">
+            {connectionErrorText && (
+              <Alert className="border-red-300 bg-red-50 text-red-900 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-200">
+                <AlertTitle>Shopify connection failed</AlertTitle>
+                <AlertDescription>
+                  <p>{connectionErrorText}</p>
+                </AlertDescription>
+              </Alert>
+            )}
+
             <Alert>
               <AlertTitle>{statusMeta.title}</AlertTitle>
               <AlertDescription>
