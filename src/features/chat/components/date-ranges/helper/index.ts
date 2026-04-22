@@ -421,8 +421,12 @@ export function finalFormat(
             return `Last quarter`
         }
 
-        if ((finalTypeLast === "Months") && !include && (finalLastValue === "1" || finalLastValue === "12")) {
+        if ((finalTypeLast === "Months") && !include && (finalLastValue === "1")) {
             return `Last month`
+        }
+
+        if ((finalTypeLast === "Months") && !include && (finalLastValue === "12")) {
+            return `Last 12 month`
         }
     }
 
