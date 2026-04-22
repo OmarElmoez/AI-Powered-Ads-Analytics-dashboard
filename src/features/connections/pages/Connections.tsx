@@ -103,12 +103,18 @@ const Connections = () => {
   const [isDisconnect, setIsDisconnect] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const debouncedQuery = useDebounce(searchQuery);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const rawPlatform = searchParams.get("platform");
   const connection_error = searchParams.get("error");
+  const shopDomain = searchParams.get("shop");
   const [selectedIntegratorEmail, setSelectedIntegratorEmail] = useState("");
 
-  const platform = rawPlatform?.split("?")[0] as TPlatform;
+  const platformFromQuery = rawPlatform?.split("?")[0];
+  const platform: TPlatform | undefined =
+    platformFromQuery === "google" || platformFromQuery === "meta"
+      ? platformFromQuery
+      : undefined;
+  const isShopifyRedirect = platformFromQuery === "shopify";
 
   const google = useConnectPlatform("google");
   const meta = useConnectPlatform("meta");
@@ -143,6 +149,39 @@ const Connections = () => {
     !!shopifySubscription &&
     (shopifySubscription.cancelAtPeriodEnd ||
       shopifySubscription.status === "Canceled");
+
+  useEffect(() => {
+    if (!isShopifyRedirect || !connection_error) {
+      return;
+    }
+
+    if (connection_error === "shop_already_connected") {
+      toast.error(
+        shopDomain
+          ? `${shopDomain} is already connected to another brand.`
+          : "This Shopify store is already connected to another brand.",
+      );
+    } else if (connection_error === "missing_install_context") {
+      toast.error(
+        "Your Shopify install session expired. Please try connecting the store again.",
+      );
+    } else {
+      toast.error("Failed to connect Shopify.");
+    }
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("platform");
+    nextParams.delete("connected");
+    nextParams.delete("error");
+    nextParams.delete("shop");
+    setSearchParams(nextParams, { replace: true });
+  }, [
+    connection_error,
+    isShopifyRedirect,
+    searchParams,
+    setSearchParams,
+    shopDomain,
+  ]);
 
   useEffect(() => {
     if (isFetchingAccountsError) {
@@ -182,6 +221,10 @@ const Connections = () => {
   }, []);
 
   const handleConfirmDialog = async () => {
+    if (!platform) {
+      return;
+    }
+
     const res = await confirmAccount({
       adAccountId: selectedAccountId,
       platform,

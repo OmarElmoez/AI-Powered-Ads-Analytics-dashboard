@@ -72,12 +72,16 @@ export const useDisconnectShopify = () => {
 }
 
 export const usePlatformAccounts = (
-  platform: TPlatform,
+  platform: TPlatform | undefined,
   connection_error: string | null
 ) =>
   useQuery({
     queryKey: ['platformAccounts', platform],
     queryFn: async () => {
+      if (!platform) {
+        return [];
+      }
+
       if (connection_error) {
         throw new Error(`You canceled the ${platform} connection`)
       }
