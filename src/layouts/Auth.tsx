@@ -6,17 +6,17 @@ const Slider = lazy(() => import("@/features/auth/components/Slider.tsx"));
 
 const AuthLayout = () => {
   return (
-    <main className="min-h-screen flex justify-between">
+    <main className="flex justify-between ">
       <section
         className={cn(
-          "pt-10 px-4 w-full lg:max-w-[670px] mx-auto flex flex-col",
+          "px-4 w-full lg:w-[670px] lg:max-w-[49%] mx-auto py-10",
         )}
       >
-          <Outlet/>
+        <Outlet/>
       </section>
-      <aside className="hidden lg:block w-[730px]">
+      <aside className="hidden lg:block w-[49%] sticky top-0 h-screen ">
         <Suspense fallback={<SliderSkeleton />}>
-          <Slider/>
+          <Slider />
         </Suspense>
       </aside>
     </main>

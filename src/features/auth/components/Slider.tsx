@@ -29,7 +29,7 @@ const Slider = () => {
   }, [emblaApi])
 
   return (
-    <section className="h-screen relative w-full">
+    <section className="h-screen relative w-full ">
       <Carousel
         plugins={[plugin.current]}
         opts={{
@@ -47,7 +47,7 @@ const Slider = () => {
               <img
                 src={item.image}
                 alt="platform image"
-                className="h-screen"
+                className="h-screen w-full"
               />
             </CarouselItem>
           ))}

@@ -45,7 +45,7 @@ const SetupWorkSpace = () => {
       <p className="mt-2 text-muted-foreground mb-6">
         Enter the details of your workspace. You can change them later in your workspace settings.
       </p>
-      <form className="my-auto" onSubmit={handleSubmit(onSubmit)}>
+      <form className="mt-18" onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className='flex flex-col gap-12'>
           <Controller
             name="name"
