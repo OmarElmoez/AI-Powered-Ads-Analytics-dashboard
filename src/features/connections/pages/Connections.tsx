@@ -698,7 +698,7 @@ const Connections = () => {
                           ? "Cancellation scheduled"
                           : shopifySubscription
                             ? "Cancel Subscription"
-                            : "No Subscription"
+                            : "Cancel Subscription"
                       : "Disconnect"}
                   </Button>
                 </TableCell>
