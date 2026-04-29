@@ -26,14 +26,17 @@ export const inviteMemberAgencyToBrands = async (data:TInviteMemberAgencyToBrand
     return res.data;
 }
 
-export const setBrandProfile = async (data: brandProfileValues): Promise<{message: string, success: boolean}> => {
-    const res = await apiClient.patch('brands/brand-profile', data)
+const brandHeader = (brandId?: string | null) =>
+    brandId ? { headers: { "x-brand-id": brandId } } : undefined;
+
+export const setBrandProfile = async (data: brandProfileValues, brandId?: string | null): Promise<{message: string, success: boolean}> => {
+    const res = await apiClient.patch('brands/brand-profile', data, brandHeader(brandId))
     return res.data;
 }
 
-export const getBrandProfile = async (): Promise<brandProfileReceivedValues> => {
+export const getBrandProfile = async (brandId?: string | null): Promise<brandProfileReceivedValues> => {
     return zRequest(
       getBrandProfileSchema,
-      apiClient.get('brands/brand-profile')
+      apiClient.get('brands/brand-profile', brandHeader(brandId))
     )
 }

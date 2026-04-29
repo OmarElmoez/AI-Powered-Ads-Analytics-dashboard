@@ -43,6 +43,7 @@ export const collaborationKeys = {
 export const brandsKeys = {
     all: ["brands"],
     allBrands: () => [...brandsKeys.all, 'all-brands'],
+    brandProfile: (brandId: string | null | undefined) => [...brandsKeys.all, 'brand-profile', brandId ?? 'default'],
 }
 
 export const agencyTeamKeys = {

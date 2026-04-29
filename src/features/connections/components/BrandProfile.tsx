@@ -12,8 +12,11 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator.tsx";
+import { useAuthStore } from "@/features/auth/store";
 import { getBrandProfile, setBrandProfile } from "@/features/brands/services";
+import { useBrandStore } from "@/features/brands/store";
 import { useChat } from "@/features/chat/hooks/useChat.ts";
+import { brandsKeys } from "@/lib/query-keys";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { DollarSign, Info } from "lucide-react";
@@ -31,10 +34,17 @@ const removeCommas = (value: string) => {
 const BrandProfile = () => {
   const { setInformAI } = useChat();
   const queryClient = useQueryClient();
+  const user = useAuthStore((state) => state.user);
+  const brandIdConnection = useBrandStore(
+    (state) => state.selectBrandForConnection,
+  );
+  const profileBrandId =
+    user?.organization_type === "Brand" ? user?.brandId : brandIdConnection;
 
   const { data: brandProfile } = useQuery<brandProfileReceivedValues>({
-    queryKey: ["brand-profile"],
-    queryFn: getBrandProfile,
+    queryKey: brandsKeys.brandProfile(profileBrandId),
+    queryFn: () => getBrandProfile(profileBrandId),
+    enabled: !!profileBrandId,
   });
   const {
     handleSubmit,
@@ -70,16 +80,20 @@ const BrandProfile = () => {
       googleBudget: modifiedGoogleBudget,
       metaBudget: modifiedMetaBudget,
     };
-    await setBrandProfile(formattedData).then((r) => {
+    await setBrandProfile(formattedData, profileBrandId).then((r) => {
       if (r.success) {
         toast.success(r.message);
         setInformAI(true);
-        queryClient.invalidateQueries({ queryKey: ["brand-profile"] });
+        queryClient.invalidateQueries({
+          queryKey: brandsKeys.brandProfile(profileBrandId),
+        });
       } else {
         toast.error(r.message);
       }
     });
   };
+
+  if (!profileBrandId) return null;
 
   return (
     <section className="mt-20">

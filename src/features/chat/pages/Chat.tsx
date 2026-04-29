@@ -4,7 +4,9 @@ import { useAuthStore } from "@/features/auth/store";
 import MonthlyBudgetDialog from "@/features/brands/components/MonthlyBudgetDialog";
 import { useGetBrands } from "@/features/brands/hooks";
 import { getBrandProfile } from "@/features/brands/services";
+import { useBrandStore } from "@/features/brands/store";
 import ChatInput from "@/features/chat/components/ChatInput.tsx";
+import { brandsKeys } from "@/lib/query-keys";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -29,6 +31,9 @@ const ChatPage = () => {
   const metricDataOpen = useChatStore((s) => s.metricDataOpen);
   const { brands, isLoadingBrands } = useGetBrands();
   const user = useAuthStore((s) => s.user);
+  const selectBrand = useBrandStore((s) => s.selectBrand);
+  const profileBrandId =
+    user?.organization_type === "Brand" ? user?.brandId : selectBrand?.id;
   const { enableBrandProfile } = useFlags();
   const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection()
   useEffect(() => {
@@ -42,9 +47,9 @@ const ChatPage = () => {
   }, [chatId]);
 
   const { data: brandProfile } = useQuery({
-    queryKey: ["brand-profile"],
-    queryFn: getBrandProfile,
-    enabled: enableBrandProfile
+    queryKey: brandsKeys.brandProfile(profileBrandId),
+    queryFn: () => getBrandProfile(profileBrandId),
+    enabled: enableBrandProfile && !!profileBrandId
   })
 
   if (isLoadingBrands || isLoadingPlatformConnections) return <LoadingSpinner />;
@@ -115,7 +120,12 @@ const ChatPage = () => {
           />
         </div>
       </div>
-      {brandProfile && <MonthlyBudgetDialog brandProfile={brandProfile} />}
+      {brandProfile && (
+        <MonthlyBudgetDialog
+          brandId={profileBrandId}
+          brandProfile={brandProfile}
+        />
+      )}
     </div>
   );
 };

@@ -21,7 +21,9 @@ const applyInterceptors = (instance: AxiosInstance) => {
 
       const url = config.url ?? "";
       const method = config.method?.toLowerCase();
-      const isSpecialEndpoint = url.includes("connection");
+      const isSpecialEndpoint =
+        url.includes("connection") || url.includes("brand-profile");
+      const isShopifyEndpoint = url.startsWith("/shopify");
 
       if (accessToken) {
         config.headers.Authorization = `Bearer ${accessToken}`;
@@ -30,7 +32,14 @@ const applyInterceptors = (instance: AxiosInstance) => {
       const skipBrandLogic = method === "get" && url === "/connection";
 
       if (user?.organization_type === "Agency" && !skipBrandLogic) {
-        if (isSpecialEndpoint) {
+        const existingBrandHeader =
+          config.headers["x-brand-id"] || config.headers["X-Brand-Id"];
+
+        if (existingBrandHeader) {
+          return config;
+        }
+
+        if (isSpecialEndpoint || isShopifyEndpoint) {
           config.headers["x-brand-id"] = brandIdConnection;
         } else if (brandIdChat) {
           config.headers["x-brand-id"] = brandIdChat;

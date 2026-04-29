@@ -28,10 +28,11 @@ import type {
   brandProfileValues,
 } from "@/features/connections/schemas/brand-profile";
 import brandProfileSchema from "@/features/connections/schemas/brand-profile";
+import { brandsKeys } from "@/lib/query-keys";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronUp, DollarSign, Info } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { setBrandProfile } from "../services";
@@ -41,8 +42,10 @@ const removeCommas = (value: string) => {
 };
 
 const MonthlyBudgetDialog = ({
+  brandId,
   brandProfile,
 }: {
+  brandId?: string | null;
   brandProfile: brandProfileReceivedValues;
 }) => {
   const [isOpen, setIsOpen] = useState(
@@ -51,6 +54,10 @@ const MonthlyBudgetDialog = ({
   const [isPerformanceOpen, setIsPerformanceOpen] = useState(true);
   const { setInformAI } = useChat();
   const queryClient = useQueryClient();
+
+  useEffect(() => {
+    setIsOpen(brandProfile?.requiresMonthlyUpdate ?? false);
+  }, [brandId, brandProfile?.requiresMonthlyUpdate]);
 
   const {
     handleSubmit,
@@ -90,11 +97,13 @@ const MonthlyBudgetDialog = ({
       googleBudget: modifiedGoogleBudget,
       metaBudget: modifiedMetaBudget,
     };
-    await setBrandProfile(formattedData).then((r) => {
+    await setBrandProfile(formattedData, brandId).then((r) => {
       if (r.success) {
         toast.success(r.message);
         setInformAI(true);
-        queryClient.invalidateQueries({ queryKey: ["brand-profile"] });
+        queryClient.invalidateQueries({
+          queryKey: brandsKeys.brandProfile(brandId),
+        });
         setIsOpen(false);
       } else {
         toast.error(r.message);
