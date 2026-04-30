@@ -23,7 +23,7 @@ type ChatStore = {
     setPlatform: (platform: string) => void;
     setCurrentConversation: (conversation: Partial<{ label: string; messages: TMessages[]; isSummarization: boolean; }>) => void;
     setMessages: (messages: TMessages[]) => void;
-    updateLastMessage: (updater: (last: TMessages) => TMessages) => void;
+    updateMessageByTurnId: (turnId: string, updater: (message: TMessages) => TMessages) => void;
     setisNewConversition: (val: boolean) => void;
     setInformAI: (val: boolean) => void;
     setEnableSystemPrompt: (val: boolean) => void;
@@ -64,18 +64,23 @@ export const useChatStore = create<ChatStore>((set) => ({
         })),
 
 
-    updateLastMessage: (updater) =>
+    updateMessageByTurnId: (turnId, updater) =>
         set((state) => {
-            const last = state.currentConversation.messages[state.currentConversation.messages.length - 1];
-            if (!last) return state;
-            const updated = updater(last);
+            const messageIndex = state.currentConversation.messages.findIndex(
+                (message) => message.turnId === turnId,
+            );
+
+            if (messageIndex < 0) {
+                return state;
+            }
+
+            const updatedMessages = [...state.currentConversation.messages];
+            updatedMessages[messageIndex] = updater(updatedMessages[messageIndex]);
+
             return {
                 currentConversation: {
                     ...state.currentConversation,
-                    messages: [
-                        ...state.currentConversation.messages.slice(0, -1),
-                        updated,
-                    ],
+                    messages: updatedMessages,
                 },
             };
         }),

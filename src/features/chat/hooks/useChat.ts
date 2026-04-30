@@ -16,6 +16,7 @@ import { useDateStore } from "../store/dateRange";
 
 export type TMessages = {
   id: string,
+  turnId?: string,
   user: string;
   ai: {
     text?: string | null,
@@ -38,7 +39,7 @@ export const useChat = () => {
   const {
     currentConversation,
     setMessages,
-    updateLastMessage,
+    updateMessageByTurnId,
     setisNewConversition,
     setCurrentConversation,
     enableSystemPrompt,
@@ -87,10 +88,12 @@ export const useChat = () => {
     const controller = new AbortController();
     controllerRef.current = controller;
     scrollRef.current = true;
+    const turnId = crypto.randomUUID();
     setMessages([
       ...currentConversation.messages,
       {
         user: question,
+        turnId,
         ai: [{ text: null, chart: null, id: crypto.randomUUID() }],
         isLoading: true,
         useTool: false,
@@ -110,7 +113,7 @@ export const useChat = () => {
         model,
         currentInformAI,
         (token) => {
-          updateLastMessage((last) => ({
+          updateMessageByTurnId(turnId, (last) => ({
             ...last,
             ai: [
               ...last.ai.slice(0, -1),
@@ -125,7 +128,7 @@ export const useChat = () => {
           }));
         },
         (content) => {
-          updateLastMessage((last) => ({
+          updateMessageByTurnId(turnId, (last) => ({
             ...last,
             useTool: true,
             isLoading: false,
@@ -134,7 +137,7 @@ export const useChat = () => {
         },
 
         (chart) => {
-          updateLastMessage((last) => ({
+          updateMessageByTurnId(turnId, (last) => ({
             ...last,
             ai: [
               ...last.ai,
@@ -172,7 +175,7 @@ export const useChat = () => {
         });
       }
 
-      updateLastMessage((last) => ({
+      updateMessageByTurnId(turnId, (last) => ({
         ...last,
         isLoading: false,
         useTool: false,
@@ -180,7 +183,7 @@ export const useChat = () => {
       }));
     } catch (err) {
       setStatus("ready");
-      updateLastMessage((last) => ({
+      updateMessageByTurnId(turnId, (last) => ({
         ...last,
         isLoading: false,
         useTool: false,

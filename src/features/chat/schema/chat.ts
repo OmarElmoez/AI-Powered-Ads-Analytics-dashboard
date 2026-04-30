@@ -25,11 +25,13 @@ const chartSchema = z.object({
 const textMessageSchema = z.object({
     role: z.enum(["user", "assistant"]),
     content: z.string(),
+    turnId: z.string().optional(),
 });
 
 const chartMessageSchema = z.object({
     role: z.literal("assistant"),
     chart: chartSchema,
+    turnId: z.string().optional(),
 });
 
 export const messageSchema = z.union([
