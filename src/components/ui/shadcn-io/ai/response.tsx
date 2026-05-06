@@ -241,6 +241,14 @@ const components: Options['components'] = {
       {children}
     </a>
   ),
+  p: ({ node, children, className, ...props }) => (
+    <p
+      className={cn('my-4 leading-7', className)}
+      {...(props as any)}
+    >
+      {children}
+    </p>
+  ),
   h1: ({ node, children, className, ...props }) => (
     <h1
       className={cn('mt-6 mb-2 font-semibold text-3xl', className)}
