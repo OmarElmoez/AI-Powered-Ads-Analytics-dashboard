@@ -25,7 +25,7 @@ const ChatPage = () => {
   const [question, setQuestion] = useState("");
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const { sendMessage, status, controllerRef } = useChat();
+  const { sendMessage, retryMessage, status, controllerRef } = useChat();
   const [openMoreSuggestions, setOpenMoreSuggestions] = useState(false);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
   const metricDataOpen = useChatStore((s) => s.metricDataOpen);
@@ -63,7 +63,7 @@ const ChatPage = () => {
     <div className={cn("flex flex-col justify-between h-full ")}>
       <div className="flex flex-col gap-2">
         {metricDataOpen && <MetricsChart />}
-        {chatId && <ResponseChat />}
+        {chatId && <ResponseChat retryMessage={retryMessage} />}
       </div>
 
       <div className="max-w-full">

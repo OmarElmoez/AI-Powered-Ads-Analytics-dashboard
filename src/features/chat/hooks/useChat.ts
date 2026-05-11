@@ -26,7 +26,10 @@ export type TMessages = {
   isLoading: boolean,
   useTool: boolean,
   isFinished: boolean,
-  messageTool: string
+  messageTool: string,
+  error?: string | null,
+  retryQuestion?: string,
+  retryPromptId?: string,
 }
 
 
@@ -55,6 +58,18 @@ export const useChat = () => {
     "submitted" | "streaming" | "ready" | "error"
   >("ready");
   const { toggleEnableSystemMasterPrompt } = useFlags();
+
+  const getStreamErrorMessage = (error: unknown) => {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      return "";
+    }
+
+    if (error instanceof Error && error.message.trim()) {
+      return error.message;
+    }
+
+    return "The response stopped before it finished. Please retry.";
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -99,11 +114,15 @@ export const useChat = () => {
         useTool: false,
         isFinished: false,
         messageTool: "",
+        error: null,
+        retryQuestion: question,
+        retryPromptId: promptId,
         id: crypto.randomUUID(),
       },
     ]);
 
     setStatus("submitted");
+    let handledStreamError = false;
 
     try {
       setStatus("streaming");
@@ -125,6 +144,7 @@ export const useChat = () => {
             ],
             isLoading: false,
             useTool: false,
+            error: null,
           }));
         },
         (content) => {
@@ -152,6 +172,16 @@ export const useChat = () => {
           setCurrentConversation({
             isSummarization: true,
           });
+        },
+        (errorMessage) => {
+          handledStreamError = true;
+          updateMessageByTurnId(turnId, (last) => ({
+            ...last,
+            isLoading: false,
+            useTool: false,
+            isFinished: true,
+            error: errorMessage,
+          }));
         },
         finalStartDate,
         finalEndDate,
@@ -183,16 +213,22 @@ export const useChat = () => {
       }));
     } catch (err) {
       setStatus("ready");
+      const errorMessage = getStreamErrorMessage(err);
       updateMessageByTurnId(turnId, (last) => ({
         ...last,
         isLoading: false,
         useTool: false,
         isFinished: true,
+        error: handledStreamError || !errorMessage ? last.error : errorMessage,
       }));
     }
   };
 
-  return { sendMessage, status, controllerRef, setInformAI };
+  const retryMessage = async (message: TMessages) => {
+    await sendMessage(message.retryQuestion || message.user, message.retryPromptId);
+  };
+
+  return { sendMessage, retryMessage, status, controllerRef, setInformAI };
 };
 
 export const useChatHistory = () => {
