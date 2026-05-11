@@ -21,6 +21,15 @@ export const createBrandByagency = async (data: TSetupBrandByAgencyValues) => {
 }
 
 
+export const deleteBrand = async (
+  id: string,
+) => {
+    const res = await apiClient.delete(`/agency/brands/${id}`);
+    return res.data
+}
+
+
+
 export const inviteMemberAgencyToBrands = async (data:TInviteMemberAgencyToBrand , brandId: string | undefined) => {
     const res = await apiClient.post(`/seats/brand/${brandId}/agency-invite`, data)
     return res.data;

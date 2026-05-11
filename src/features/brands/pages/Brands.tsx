@@ -14,7 +14,6 @@ const Brands = () => {
                 </Button>
             </header>
             <h4 className="text-sm text-muted-foreground">Manage all your brands in one place </h4>
-
             <section className="mt-3">
                 <TableBrands />
             </section>

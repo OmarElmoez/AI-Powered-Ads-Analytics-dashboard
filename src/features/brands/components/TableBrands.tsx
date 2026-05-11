@@ -8,10 +8,12 @@ import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { useBrandStore } from "../store"
 import { useAuthStore } from "@/features/auth/store"
+import { useState } from "react"
+import DialogDeleteBrand from "./DialogDeleteBrand"
 
 
 const TableBrands = () => {
-
+    const [openDialogDelete, setOpenDialogDelete] = useState<null | string>(null);
     const { brands, isErrorBrands, errorBrands, refetchBrands, isLoadingBrands } = useGetBrands();
     const { user } = useAuthStore()
     const setSelectBrandForConnection = useBrandStore((state) => state?.setSelectBrandForConnection);
@@ -79,6 +81,17 @@ const TableBrands = () => {
                                     </Link>
                                     : ""}
 
+                                {brand?.status === "Active" && user?.role === "Owner" ?
+
+                                    <Button
+                                        variant={"destructive"}
+                                        className="border"
+                                        onClick={() =>  setOpenDialogDelete(brand?.brandId)}
+                                    >
+                                        Remove
+                                    </Button>
+
+                                    : ""}
 
                             </TableCell>
                         </TableRow>
@@ -94,6 +107,10 @@ const TableBrands = () => {
                 </TableBody>
             </Table>
 
+            <DialogDeleteBrand
+                openDialogDelete={openDialogDelete}
+                setOpenDialogDelete={setOpenDialogDelete}
+            />
         </div>
     )
 }
