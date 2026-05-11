@@ -25,6 +25,7 @@ export const streamMessage = async (
     onTool: (content: string) => void,
     onChart: (chart: string) => void,
     onSummarization: () => void,
+    onError: (message: string) => void,
     finalStartDate: Date,
     finalEndDate: Date,
     toggleEnableSystemMasterPrompt: boolean,
@@ -70,12 +71,45 @@ export const streamMessage = async (
         signal
     });
 
-    if (!res.body) return;
+    if (!res.ok) {
+        throw new Error(`Request failed with status ${res.status}. Please retry.`);
+    }
+
+    if (!res.body) {
+        throw new Error("The server did not return a response stream. Please retry.");
+    }
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let done = false;
     let buffer = "";
+    let streamErrored = false;
+
+    const getContentText = (content: unknown) => {
+        if (typeof content === "string" && content.trim()) return content;
+        return "The response stopped before it finished. Please retry.";
+    };
+
+    const handleStreamEvent = (parsed: any) => {
+        if (parsed?.type === "error" || (parsed?.node === "system" && parsed?.type === "error")) {
+            streamErrored = true;
+            onError(getContentText(parsed?.content));
+            return;
+        }
+
+        if (parsed.type === "token" && (parsed.node === "model_request" || parsed.node === "image")) {
+            onToken(parsed.content);
+        }
+        if (parsed.node === "tool") {
+            onTool(parsed.content)
+        }
+        if (parsed.node === "chart") {
+            onChart(parsed.content)
+        }
+        if (parsed.node === "SummarizationMiddleware.before_model") {
+            onSummarization();
+        }
+    };
 
     while (!done) {
         const { value, done: doneReading } = await reader.read();
@@ -93,18 +127,7 @@ export const streamMessage = async (
             if (!json) continue;
             try {
                 const parsed = JSON.parse(json);
-                if (parsed.type === "token" && (parsed.node === "model_request" || parsed.node === "image")) {
-                    onToken(parsed.content);
-                }
-                if (parsed.node === "tool") {
-                    onTool(parsed.content)
-                }
-                if (parsed.node === "chart") {
-                    onChart(parsed.content)
-                }
-                if (parsed.node === "SummarizationMiddleware.before_model") {
-                    onSummarization();
-                }
+                handleStreamEvent(parsed);
             } catch (err) {
                 console.warn("Invalid JSON chunk, waiting for more data:", json); 
             }
@@ -114,12 +137,14 @@ export const streamMessage = async (
     if (buffer.trim()) {
         try {
             const parsed = JSON.parse(buffer.replace("data:", "").trim());
-            if (parsed.type === "token") {
-                onToken(parsed.content);
-            }
+            handleStreamEvent(parsed);
         } catch (err) {
             console.warn("Invalid final JSON chunk:", buffer);
         }
+    }
+
+    if (streamErrored) {
+        throw new Error("The response stream ended with an error.");
     }
 };
 

@@ -15,8 +15,15 @@ import FaildLoadData from "@/components/shared/FaildLoadData";
 import ActionChatQuestion from "./ActionChatQuestion";
 import ActionsChatResponse from "./ActionsChatResponse";
 import { hydrateConversationTurns } from "../../utils/conversation";
+import type { TMessages } from "../../hooks/useChat";
+import { Button } from "@/components/ui/button";
+import { RotateCcw } from "lucide-react";
 
-const ResponseChat = () => {
+type ResponseChatProps = {
+  retryMessage?: (message: TMessages) => void | Promise<void>;
+};
+
+const ResponseChat = ({ retryMessage }: ResponseChatProps) => {
 
   const currentConversation = useChatStore((s) => s.currentConversation);
   const setMessages = useChatStore((s) => s.setMessages);
@@ -93,7 +100,29 @@ const ResponseChat = () => {
 
                 {item?.useTool && <ThinkingAnimationResponse text={item?.messageTool} />}
                 {item?.isLoading && <AnimationResponse />}
-                {!item?.isLoading && item?.isFinished &&
+                {item?.error && (
+                  <div className="mt-3 max-w-3xl rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-foreground">
+                    <p className="font-medium text-destructive">
+                      The response stopped before finishing.
+                    </p>
+                    <p className="mt-1 text-muted-foreground">
+                      {item.error}
+                    </p>
+                    {retryMessage && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="mt-3 gap-2"
+                        onClick={() => retryMessage(item)}
+                      >
+                        <RotateCcw className="size-4" />
+                        Retry
+                      </Button>
+                    )}
+                  </div>
+                )}
+                {!item?.error && !item?.isLoading && item?.isFinished &&
                   <ActionsChatResponse item={item} index={index} />
                 }
               </div>

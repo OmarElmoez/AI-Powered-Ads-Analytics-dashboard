@@ -24,6 +24,8 @@ const createTurn = (user = "", turnId?: string): TMessages => ({
   useTool: false,
   isFinished: false,
   messageTool: "",
+  error: null,
+  retryQuestion: user,
 });
 
 const appendAssistantSegment = (turn: TMessages, message: ConversationMessage) => {
