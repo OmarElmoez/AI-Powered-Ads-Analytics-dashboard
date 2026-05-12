@@ -23,6 +23,7 @@ import {
   useState,
   type Dispatch,
   type FormEventHandler,
+  type MouseEvent as ReactMouseEvent,
   type RefObject,
   type SetStateAction,
 } from "react";
@@ -75,8 +76,9 @@ const ChatInput = ({
     setQuestion("");
   };
 
-  const handleStopStream = () => {
+  const handleStopStream = (event?: ReactMouseEvent) => {
     if (status !== "streaming" || !controllerRef) return;
+    event?.preventDefault();
     controllerRef.current?.abort();
   };
 
@@ -215,8 +217,9 @@ const ChatInput = ({
             placeholder="Write your question..."
             className="min-h-0 py-4 placeholder:text-sm! translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
-          <PromptInputToolbar className="p-0" onClick={handleStopStream}>
+          <PromptInputToolbar className="p-0">
             <PromptInputSubmit
+              onClick={handleStopStream}
               disabled={!question && status != "streaming"}
               status={status}
               className="rounded-full"
