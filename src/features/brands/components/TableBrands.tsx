@@ -81,7 +81,7 @@ const TableBrands = () => {
                                     </Link>
                                     : ""}
 
-                                {brand?.status === "Active" && user?.role === "Owner" ?
+                                {user?.role === "Owner" ?
 
                                     <Button
                                         variant={"destructive"}

@@ -30,7 +30,7 @@ const BrandsDropdown = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!brands || brands?.filter((item) => item?.status === "Active").length === 0 || selectBrand) return;
+    if (!brands || brands?.filter((item) => item?.status === "Active").length === 0 || (selectBrand && brands?.find((brand) => brand.brandId === selectBrand.id))) return;
     const firstBrand = brands?.filter((item) => item?.status === "Active")[0];
     setSelectBrand(firstBrand?.brand)
   }, [brands])
@@ -70,7 +70,7 @@ const BrandsDropdown = () => {
           <CommandList>
             <CommandEmpty>No brands found.</CommandEmpty>
             <CommandGroup>
-              {brands?.filter((item) => item?.status === "Active")?.map((brand) => (
+              {brands?.map((brand) => (
                 <CommandItem
                   key={brand.brandId}
                   value={brand.brand.name}
