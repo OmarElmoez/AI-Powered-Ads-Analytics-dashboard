@@ -70,7 +70,7 @@ const BrandsDropdown = () => {
           <CommandList>
             <CommandEmpty>No brands found.</CommandEmpty>
             <CommandGroup>
-              {brands?.map((brand) => (
+              {brands?.filter((item) => item?.status === "Active")?.map((brand) => (
                 <CommandItem
                   key={brand.brandId}
                   value={brand.brand.name}
