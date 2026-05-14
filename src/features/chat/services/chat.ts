@@ -16,6 +16,29 @@ export const getAiModels = async ({ signal }: { signal: AbortSignal }) => {
 }
 
 
+export const stopStream = (threadId: string) => {
+    if (!threadId) return;
+    const accessToken = useAuthStore.getState().accessToken;
+    const selectedBrand = useBrandStore.getState().selectBrand;
+    try {
+        void fetch(`${import.meta.env.VITE_API_URL}/agent/stop`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${accessToken}`,
+                "x-brand-id": selectedBrand?.id || "",
+            },
+            body: JSON.stringify({ threadId }),
+            keepalive: true,
+        }).catch(() => {
+            // fire-and-forget; backend abort still works without the marker
+        });
+    } catch {
+        // fire-and-forget
+    }
+};
+
+
 export const streamMessage = async (
     message: string,
     chatId: string,

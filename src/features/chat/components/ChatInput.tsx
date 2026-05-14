@@ -28,6 +28,7 @@ import {
   type SetStateAction,
 } from "react";
 import { useSearchParams } from "react-router-dom";
+import { stopStream } from "../services/chat";
 import { useChatStore } from "../store/chat";
 import SuggestionsPopver from "./suggestions/SuggestionsPopver";
 
@@ -79,6 +80,12 @@ const ChatInput = ({
   const handleStopStream = (event?: ReactMouseEvent) => {
     if (status !== "streaming" || !controllerRef) return;
     event?.preventDefault();
+    if (chatId) {
+      // Tell the backend this close is an intentional user stop so its
+      // Stream close log can record closeReason=user_stop instead of
+      // closeReason=client_closed (network/tab/refresh).
+      stopStream(chatId);
+    }
     controllerRef.current?.abort();
   };
 
