@@ -1,4 +1,5 @@
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
+import { ShopifySyncBanner } from "@/components/shared/ShopifySyncBanner";
 import { Button } from "@/components/ui/button.tsx";
 import { useAuthStore } from "@/features/auth/store";
 import MonthlyBudgetDialog from "@/features/brands/components/MonthlyBudgetDialog";
@@ -109,6 +110,7 @@ const ChatPage = () => {
             </article>
           }
           {!chatId && <Suggestions sendMessage={sendMessage} setOpenMoreSuggestions={setOpenMoreSuggestions} />}
+          <ShopifySyncBanner />
           <ChatInput
             question={question}
             setQuestion={setQuestion}
