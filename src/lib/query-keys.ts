@@ -30,7 +30,8 @@ export const billingKeys = {
     all: ["billing"],
     informationBilling: () => [...billingKeys.all, "information-billing"],
     pricing: () => [...billingKeys.all, "pricing"],
-    shopifyConnection: (brandId: string | null | undefined) => [...billingKeys.all, "shopify-connection", brandId]
+    shopifyConnection: (brandId: string | null | undefined) => [...billingKeys.all, "shopify-connection", brandId],
+    shopifySyncStatus: (brandId: string | null | undefined) => [...billingKeys.all, "shopify-sync-status", brandId],
 }
 
 

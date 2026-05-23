@@ -167,3 +167,62 @@ export type TShopifyConnection = {
   connectionId: string | null;
   connectionCount: number;
 };
+
+// ---------------------------------------------------------------------------
+// Shopify sync (backfill) types — used by GET /shopify-connection/sync-status
+// See ATMK-Shopify-Backfill-Plan.md §8 + §9.
+// ---------------------------------------------------------------------------
+
+/**
+ * Lifecycle status of a brand's Shopify data sync.
+ *
+ *  - `not_connected` — no Shopify Connection row at all.
+ *  - `not_started`   — connected but backfill has never run.
+ *  - `backfilling`   — initial backfill in flight (FE polls + shows banner).
+ *  - `resyncing`     — explicit manual or webhook-triggered resync in flight.
+ *  - `ready`         — fully synced; tools read from DB.
+ *  - `error`         — sync hit a fatal error; manual resync required.
+ *  - `inactive`      — app uninstalled, data retained per policy.
+ */
+export type TShopifySyncStatus =
+  | "not_connected"
+  | "not_started"
+  | "backfilling"
+  | "ready"
+  | "error"
+  | "resyncing"
+  | "inactive";
+
+export type TShopifyEntityState = "pending" | "running" | "done" | "error";
+
+export type TShopifyEntityProgress = {
+  state: TShopifyEntityState;
+  rowsProcessed: number;
+  estimatedTotal: number | null;
+  lastError: string | null;
+};
+
+/**
+ * Per-entity progress map. Each of the four entities backfilled by Phase 1+
+ * has its own row. Null entries are equivalent to `pending`.
+ */
+export type TShopifyEntityProgressMap = {
+  orders?: TShopifyEntityProgress;
+  customers?: TShopifyEntityProgress;
+  products?: TShopifyEntityProgress;
+  inventory?: TShopifyEntityProgress;
+};
+
+/**
+ * Response shape from GET /shopify-connection/sync-status.
+ * Polled every 5s by `useShopifyBackfillStatus()` while status is
+ * `backfilling | resyncing`. Polling stops on terminal states.
+ */
+export type TShopifySyncStatusResponse = {
+  status: TShopifySyncStatus;
+  shopDomain: string | null;
+  progress: TShopifyEntityProgressMap | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  lastError: string | null;
+};

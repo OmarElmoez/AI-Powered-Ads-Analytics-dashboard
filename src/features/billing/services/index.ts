@@ -5,6 +5,7 @@ import type {
   TResponseBilling,
   TSeatActionResponse,
   TShopifyConnection,
+  TShopifySyncStatusResponse,
   TSubscriptionUser,
 } from "../types";
 
@@ -54,6 +55,12 @@ export const getShopifyConnection = async (): Promise<TShopifyConnection> => {
   const res = await apiClient.get("/shopify/connection");
   return res.data;
 };
+
+export const getShopifySyncStatus =
+  async (): Promise<TShopifySyncStatusResponse> => {
+    const res = await apiClient.get("/shopify-connection/sync-status");
+    return res.data;
+  };
 
 export const addSeatApi = async (
   quantity = 1,
