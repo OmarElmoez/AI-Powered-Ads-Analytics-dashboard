@@ -226,3 +226,20 @@ export type TShopifySyncStatusResponse = {
   completedAt: string | null;
   lastError: string | null;
 };
+
+/**
+ * Literal union of the four entities backfilled by the orchestrator.
+ * Used to drive ordering + labels in the Settings sync detail view.
+ */
+export type TShopifyEntity = keyof TShopifyEntityProgressMap;
+
+/**
+ * Response shape from POST /shopify-connection/resync. The BE returns a
+ * structured outcome rather than throwing for "already running" — the FE
+ * surfaces the `message` in a toast.
+ */
+export type TShopifyResyncResponse = {
+  status?: TShopifySyncStatus;
+  message?: string;
+  brandId?: string;
+};

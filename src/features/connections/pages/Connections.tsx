@@ -9,6 +9,7 @@ import { MetaLogo, ShopifyLogo, GoogleAdsLogo } from "@/assets";
 import { Button } from "@/components/ui/button.tsx";
 import { useEffect, useState } from "react";
 import LoadingSpinner from "@/components/shared/LoadingSpinner.tsx";
+import ShopifySyncDetail from "@/features/connections/components/ShopifySyncDetail";
 import {
   Table,
   TableBody,
@@ -498,6 +499,9 @@ const Connections = () => {
           </CardFooter>
         </Card>
       </header>
+
+      {/* ==================== SHOPIFY SYNC DETAIL (plan §8.4) ==================== */}
+      {connectionState.shopify && <ShopifySyncDetail />}
 
       {/* ==================== DIALOG ==================== */}
       <Dialog

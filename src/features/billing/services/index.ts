@@ -5,6 +5,7 @@ import type {
   TResponseBilling,
   TSeatActionResponse,
   TShopifyConnection,
+  TShopifyResyncResponse,
   TShopifySyncStatusResponse,
   TSubscriptionUser,
 } from "../types";
@@ -61,6 +62,16 @@ export const getShopifySyncStatus =
     const res = await apiClient.get("/shopify-connection/sync-status");
     return res.data;
   };
+
+/**
+ * Trigger a full Shopify resync for the caller's brand.
+ * Backed by the Phase 1 admin endpoint exposed to any user with brand
+ * access (decision §16). x-brand-id header is auto-injected by apiClient.
+ */
+export const resyncShopify = async (): Promise<TShopifyResyncResponse> => {
+  const res = await apiClient.post("/shopify-connection/resync");
+  return res.data;
+};
 
 export const addSeatApi = async (
   quantity = 1,

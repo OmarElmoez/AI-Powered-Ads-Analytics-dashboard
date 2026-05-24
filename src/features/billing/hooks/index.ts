@@ -10,6 +10,7 @@ import {
   getShopifyConnection,
   getSubscriptionUser,
   removeSeatApi,
+  resyncShopify,
   upgradeSubscriptionApi,
 } from "../services";
 import type {
@@ -19,8 +20,14 @@ import type {
   TResponseBilling,
   TSeatActionResponse,
   TShopifyConnection,
+  TShopifyResyncResponse,
+  TShopifySyncStatusResponse,
   TSubscriptionUser,
 } from "../types";
+
+// Re-export the standalone Phase-0 hook so callers can import it from the
+// barrel alongside the other billing hooks (cleaner import lines).
+export { useShopifyBackfillStatus } from "./useShopifyBackfillStatus";
 
 export const useSubscription = () => {
   const { isLoggin, user } = useAuthStore();
@@ -247,6 +254,60 @@ export const useCancelSubscription = () => {
       ]);
     },
     meta: {
+      errorMessage: false,
+    },
+  });
+};
+
+/**
+ * Trigger a Shopify resync for the current brand. Optimistically flips the
+ * sync-status cache to `resyncing` so the banner + Settings card switch
+ * instantly without waiting for the next 5s poll. On error: rolls back to
+ * the previous status. Always invalidates on settle so the next poll cycle
+ * picks up the canonical server state.
+ *
+ * Available to any user with brand access (plan decision §16) — no role
+ * gate here; the BE controller does authentication.
+ */
+export const useResyncShopify = () => {
+  const queryClient = useQueryClient();
+  const { user } = useAuthStore();
+
+  return useMutation<
+    TShopifyResyncResponse,
+    Error,
+    void,
+    { previous: TShopifySyncStatusResponse | undefined }
+  >({
+    mutationFn: () => resyncShopify(),
+    onMutate: async () => {
+      const queryKey = billingKeys.shopifySyncStatus(user?.brandId);
+      await queryClient.cancelQueries({ queryKey });
+      const previous =
+        queryClient.getQueryData<TShopifySyncStatusResponse>(queryKey);
+      if (previous) {
+        queryClient.setQueryData<TShopifySyncStatusResponse>(queryKey, {
+          ...previous,
+          status: "resyncing",
+        });
+      }
+      return { previous };
+    },
+    onError: (_err, _vars, ctx) => {
+      if (ctx?.previous) {
+        queryClient.setQueryData(
+          billingKeys.shopifySyncStatus(user?.brandId),
+          ctx.previous,
+        );
+      }
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({
+        queryKey: billingKeys.shopifySyncStatus(user?.brandId),
+      });
+    },
+    meta: {
+      disableSuccessToast: true,
       errorMessage: false,
     },
   });
