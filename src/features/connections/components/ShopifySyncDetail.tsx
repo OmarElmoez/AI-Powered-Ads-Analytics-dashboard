@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { ShopifyLogo } from "@/assets";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ import type {
 } from "@/features/billing/types";
 import { isApiError } from "@/lib/api-helper";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/providers/Theme";
 
 type StatusMeta = {
   label: string;
@@ -100,6 +102,7 @@ const truncate = (value: string, max: number): string =>
   value.length > max ? `${value.slice(0, max).trimEnd()}…` : value;
 
 const ShopifySyncDetail = ({ enabled = true }: { enabled?: boolean }) => {
+  const { theme } = useTheme();
   const { syncStatus, isLoadingSyncStatus, isErrorSyncStatus } =
     useShopifyBackfillStatus(enabled);
   const resync = useResyncShopify();
@@ -138,8 +141,23 @@ const ShopifySyncDetail = ({ enabled = true }: { enabled?: boolean }) => {
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-lines-boarders bg-background px-4 py-3">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
+      <div className="mt-6 space-y-2">
+        <div className="flex items-center gap-2">
+          <ShopifyLogo
+            className="w-4 h-4 shrink-0"
+            fill={theme === "dark" ? "white" : ""}
+          />
+          <h3 className="text-sm font-medium leading-none">
+            Shopify store data sync
+          </h3>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Local mirror of {syncStatus.shopDomain ?? "your connected Shopify store"}.
+          Resync re-pulls all orders, customers, products, and inventory from
+          scratch.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-lines-boarders bg-background px-4 py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
           <Badge
             variant="outline"
             className={cn("shrink-0 gap-1.5", statusMeta.badgeClassName)}
@@ -194,6 +212,7 @@ const ShopifySyncDetail = ({ enabled = true }: { enabled?: boolean }) => {
             "Resync Shopify data"
           )}
         </Button>
+        </div>
       </div>
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
