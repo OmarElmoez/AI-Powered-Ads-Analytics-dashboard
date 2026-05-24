@@ -75,27 +75,102 @@ const STATUS_META: Record<TShopifySyncStatus, StatusMeta> = {
 const formatNumber = (value: number): string =>
   new Intl.NumberFormat("en-US").format(value);
 
+const ALL_SYNC_ENTITIES = [
+  "orders",
+  "customers",
+  "products",
+  "inventory",
+] as const satisfies readonly (keyof TShopifyEntityProgressMap)[];
+
+const ENTITY_LABEL_SHORT: Record<(typeof ALL_SYNC_ENTITIES)[number], string> = {
+  orders: "orders",
+  customers: "customers",
+  products: "products",
+  inventory: "inventory",
+};
+
+type OverallProgress = {
+  /** 0–100 integer. Monotonic-forward across the lifetime of a single sync. */
+  percent: number;
+  /** Count of entities currently in `done` state. */
+  entitiesDone: number;
+  /** Always 4 (orders / customers / products / inventory). */
+  totalEntities: number;
+  /** The first entity currently in `running` state, if any. */
+  activeEntity: (typeof ALL_SYNC_ENTITIES)[number] | null;
+  /** rowsProcessed of `activeEntity`, when one is running. */
+  activeRowsProcessed: number;
+  /** estimatedTotal of `activeEntity`, when reported by Shopify. Null while
+   *  the bulk-op is still pre-stream / before its first batch. */
+  activeEstimatedTotal: number | null;
+};
+
 /**
  * Compute an overall progress percent across all backfilling entities.
- * Returns null if there is nothing meaningful to plot yet (no entity
- * has an estimatedTotal). Capped at 100.
+ *
+ * Strategy: average each entity's own % completion across the fixed set of
+ * 4 entities. Each entity contributes 0–100% of its own quarter:
+ *
+ *   - state=done                            → 100%
+ *   - state=running, estimatedTotal known   → clamp(rowsProcessed/total) × 99
+ *     (clamped at 99 so a still-running entity never reads as fully done)
+ *   - state=running, no estimate yet        → 0%
+ *   - state=pending / error / missing       → 0%
+ *
+ * This is MONOTONIC-FORWARD over the lifetime of one sync — each entity's
+ * contribution only grows. Replaces the prior sum-of-rows / sum-of-estimates
+ * math which jumped backwards every time a new entity's bulk-op completed
+ * and added its estimatedTotal to the denominator (see Mohamed's screenshot
+ * 2026-05-24 showing the bar going 100% → 87%).
  */
 const computeOverallProgress = (
   progress: TShopifyEntityProgressMap | null | undefined,
-): { processed: number; estimated: number; percent: number } | null => {
+): OverallProgress | null => {
   if (!progress) return null;
-  let processed = 0;
-  let estimated = 0;
-  for (const entity of Object.values(progress)) {
-    if (!entity) continue;
-    processed += entity.rowsProcessed ?? 0;
-    if (entity.estimatedTotal && entity.estimatedTotal > 0) {
-      estimated += entity.estimatedTotal;
+  let percentSum = 0;
+  let entitiesDone = 0;
+  let activeEntity: (typeof ALL_SYNC_ENTITIES)[number] | null = null;
+  let activeRowsProcessed = 0;
+  let activeEstimatedTotal: number | null = null;
+
+  for (const entity of ALL_SYNC_ENTITIES) {
+    const p = progress[entity];
+    if (!p) continue;
+    if (p.state === "done") {
+      percentSum += 100;
+      entitiesDone += 1;
+      continue;
     }
+    if (p.state === "running") {
+      if (!activeEntity) {
+        activeEntity = entity;
+        activeRowsProcessed = p.rowsProcessed ?? 0;
+        activeEstimatedTotal =
+          p.estimatedTotal && p.estimatedTotal > 0
+            ? p.estimatedTotal
+            : null;
+      }
+      if (p.estimatedTotal && p.estimatedTotal > 0) {
+        const rows = p.rowsProcessed ?? 0;
+        const raw = (rows / p.estimatedTotal) * 100;
+        // Clamp at 99 — a still-running entity should never read as 100%
+        // (only `state=done` earns the final point).
+        percentSum += Math.max(0, Math.min(99, raw));
+      }
+      continue;
+    }
+    // pending / error / unknown → 0% contribution
   }
-  if (estimated === 0) return null;
-  const percent = Math.min(100, Math.round((processed / estimated) * 100));
-  return { processed, estimated, percent };
+
+  const percent = Math.min(100, Math.round(percentSum / ALL_SYNC_ENTITIES.length));
+  return {
+    percent,
+    entitiesDone,
+    totalEntities: ALL_SYNC_ENTITIES.length,
+    activeEntity,
+    activeRowsProcessed,
+    activeEstimatedTotal,
+  };
 };
 
 const truncate = (value: string, max: number): string =>
@@ -181,9 +256,33 @@ const ShopifySyncDetail = ({ enabled = true }: { enabled?: boolean }) => {
                 />
               </div>
               <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                {progressInfo
-                  ? `${formatNumber(progressInfo.processed)} / ~${formatNumber(progressInfo.estimated)} (${progressInfo.percent}%)`
-                  : "Starting…"}
+                {progressInfo ? (
+                  <>
+                    <span>{progressInfo.percent}%</span>
+                    {progressInfo.activeEntity ? (
+                      <>
+                        <span className="px-1.5 opacity-40">·</span>
+                        <span>
+                          {ENTITY_LABEL_SHORT[progressInfo.activeEntity]}
+                          {progressInfo.activeEstimatedTotal
+                            ? ` ${formatNumber(
+                                progressInfo.activeRowsProcessed,
+                              )} / ~${formatNumber(
+                                progressInfo.activeEstimatedTotal,
+                              )}`
+                            : ""}
+                        </span>
+                        <span className="px-1.5 opacity-40">·</span>
+                        <span>
+                          {progressInfo.entitiesDone}/
+                          {progressInfo.totalEntities} done
+                        </span>
+                      </>
+                    ) : null}
+                  </>
+                ) : (
+                  "Starting…"
+                )}
               </span>
             </div>
           )}
