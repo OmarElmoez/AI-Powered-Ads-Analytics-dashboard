@@ -36,8 +36,12 @@ const POLL_INTERVAL_MS = 5000;
 export const useShopifyBackfillStatus = (enabled = true) => {
   const { isLoggin, user } = useAuthStore();
 
-  const isUserEligible =
-    !!isLoggin && user?.organization_type === "Brand" && !!user?.brandId;
+  // Allow both Brand owners and Agency users (with an active brand context) to
+  // see the Shopify sync bar. Previously gated to Brand only — but Agency users
+  // managing a brand's connections from /settings/data-sources also need to
+  // see backfill state and trigger /resync. Removing the org-type check is
+  // safe because the BE endpoint already scopes to the request's active brand.
+  const isUserEligible = !!isLoggin && !!user?.brandId;
 
   const query = useQuery<TShopifySyncStatusResponse>({
     queryKey: billingKeys.shopifySyncStatus(user?.brandId),
