@@ -1,4 +1,5 @@
 import { useAuthStore } from "@/features/auth/store";
+import { useBrandStore } from "@/features/brands/store";
 import { billingKeys } from "@/lib/query-keys";
 import { useQuery } from "@tanstack/react-query";
 import { getShopifySyncStatus } from "../services";
@@ -35,16 +36,33 @@ const POLL_INTERVAL_MS = 5000;
  */
 export const useShopifyBackfillStatus = (enabled = true) => {
   const { isLoggin, user } = useAuthStore();
+  // Agency users keep the active brand context in useBrandStore. The Connections
+  // page uses `selectBrandForConnection`, the chat header uses `selectBrand`.
+  // We try both so the hook works from either surface (Settings ▶ Data Sources
+  // and Chat ▶ Sync banner).
+  const selectBrandForConnection = useBrandStore(
+    (s) => s.selectBrandForConnection,
+  );
+  const selectBrandChat = useBrandStore((s) => s.selectBrand?.id ?? null);
 
   // Allow both Brand owners and Agency users (with an active brand context) to
-  // see the Shopify sync bar. Previously gated to Brand only — but Agency users
-  // managing a brand's connections from /settings/data-sources also need to
-  // see backfill state and trigger /resync. Removing the org-type check is
-  // safe because the BE endpoint already scopes to the request's active brand.
-  const isUserEligible = !!isLoggin && !!user?.brandId;
+  // see the Shopify sync bar. Previously gated to `user.organization_type ===
+  // "Brand"` — but Agency users managing a brand's connections from
+  // /settings/data-sources also need to see backfill state and trigger
+  // /resync. Resolve the active brand the same way Connections.tsx does
+  // (line 130): Brand users use `user.brandId`, Agency users use the
+  // brand-store fallback. The axios interceptor (`src/lib/axios.ts`) injects
+  // the same brand into the `x-brand-id` request header, so the BE endpoint
+  // sees the correct brand regardless of org-type.
+  const activeBrandId =
+    user?.organization_type === "Brand"
+      ? user?.brandId ?? null
+      : selectBrandForConnection ?? selectBrandChat;
+
+  const isUserEligible = !!isLoggin && !!activeBrandId;
 
   const query = useQuery<TShopifySyncStatusResponse>({
-    queryKey: billingKeys.shopifySyncStatus(user?.brandId),
+    queryKey: billingKeys.shopifySyncStatus(activeBrandId),
     queryFn: () => getShopifySyncStatus(),
     enabled: enabled && isUserEligible,
     meta: {
