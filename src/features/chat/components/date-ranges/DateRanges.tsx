@@ -114,9 +114,9 @@ export default function DateRanges() {
 
 
     function applyPreset(p: Preset) {
-        if (p.typeLast === "Days" || p.typeLast === "Hours" || p.typeLast === "Minutes") {
+        if (p.typeLast === "Hours" || p.typeLast === "Minutes") {
             setInclude(true)
-        } else if (p.typeLast === "Months" || p.typeLast === "Weeks" || p.typeLast === "Quarters" || p.typeLast === "Years") {
+        } else if (p.typeLast === "Days" || p.typeLast === "Months" || p.typeLast === "Weeks" || p.typeLast === "Quarters" || p.typeLast === "Years") {
             setInclude(false)
         }
         if (!p.getRange) return
