@@ -65,7 +65,7 @@ const ChatInput = ({
     (s) => s.currentConversation.isSummarization,
   );
   const chatId = searchParams.get("chatId");
-  const { toggleEnableSystemMasterPrompt } = useFlags();
+  const { toggleEnableSystemMasterPrompt , enableModelSelection } = useFlags();
   const { state, isMobile } = useSidebar();
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     if (status === "streaming") {
@@ -203,6 +203,7 @@ const ChatInput = ({
             openMoreSuggestions && "rounded-t-none",
           )}
         >
+        {enableModelSelection &&
             <PromptInputModelSelect value={model} onValueChange={setModel}>
               <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
                 <PromptInputModelSelectValue />
@@ -215,7 +216,7 @@ const ChatInput = ({
                 ))}
               </PromptInputModelSelectContent>
             </PromptInputModelSelect>
-
+        }
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string> } }) =>
               setQuestion(e.target.value)
