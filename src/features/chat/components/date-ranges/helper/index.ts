@@ -407,7 +407,7 @@ export function finalFormat(
             return "Last 12 hours"
         }
 
-        if (finalTypeLast === "Days" && include && (finalLastValue === "7" || finalLastValue === "30" || finalLastValue === "90" || finalLastValue === "365")) {
+        if (finalTypeLast === "Days" && !include && (finalLastValue === "7" || finalLastValue === "30" || finalLastValue === "90" || finalLastValue === "365")) {
             return `Last ${finalLastValue} days`
         }
 
