@@ -1,6 +1,7 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   PromptInput,
   PromptInputModelSelect,
@@ -16,7 +17,7 @@ import { useSidebar } from "@/components/ui/sidebar";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { useFlags } from "launchdarkly-react-client-sdk";
-import { ArrowDown, Cpu, X } from "lucide-react";
+import { ArrowDown, Cpu, Plus, X } from "lucide-react";
 import {
   useEffect,
   useRef,
@@ -193,6 +194,7 @@ const ChatInput = ({
               openMoreSuggestions={openMoreSuggestions}
               setOpenMoreSuggestions={setOpenMoreSuggestions}
             />
+
           )}
         </div>
 
@@ -217,6 +219,24 @@ const ChatInput = ({
               </PromptInputModelSelectContent>
             </PromptInputModelSelect>
         }
+          {!chatId && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full shrink-0"
+                    onClick={() => setOpenMoreSuggestions(true)}
+                  >
+                    <Plus />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Prompt Library</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string> } }) =>
               setQuestion(e.target.value)
@@ -225,7 +245,8 @@ const ChatInput = ({
             placeholder={chatId ? 'Reply...' : "Ready when you are..."}
             className="min-h-0 py-4 placeholder:text-sm! translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
-          <PromptInputToolbar className="p-0">
+          <PromptInputToolbar>
+            <div />
             <PromptInputSubmit
               onClick={handleStopStream}
               disabled={!question && status != "streaming"}
