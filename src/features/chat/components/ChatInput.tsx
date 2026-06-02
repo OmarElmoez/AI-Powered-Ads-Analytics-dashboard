@@ -222,7 +222,7 @@ const ChatInput = ({
               setQuestion(e.target.value)
             }
             value={question}
-            placeholder="Write your question..."
+            placeholder={chatId ? 'Reply...' : "Ready when you are..."}
             className="min-h-0 py-4 placeholder:text-sm! translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
           <PromptInputToolbar className="p-0">
