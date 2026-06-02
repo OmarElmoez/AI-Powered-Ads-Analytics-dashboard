@@ -12,7 +12,6 @@ import { useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, ChevronUp, Info, TrendingDown, TrendingUpIcon } from "lucide-react"
 import FaildLoadData from "@/components/shared/FaildLoadData"
-import NotConnectedMetrics from "./NotConnectedMetrics"
 import { useGetPlatformsConnection } from "@/features/connections/hooks"
 import { useChatStore } from "../../store/chat"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -26,7 +25,7 @@ const MetricsCards = () => {
   const { metrics, isLoading, isError, refetch, errorMatrics } = useMetrices();
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
-  const { dataPlatformConnections, isLoadingPlatformConnections } = useGetPlatformsConnection();
+  const { isLoadingPlatformConnections } = useGetPlatformsConnection();
   const firstItemMetric = metrics?.data[0];
 
   useEffect(() => {

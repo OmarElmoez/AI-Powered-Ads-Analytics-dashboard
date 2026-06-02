@@ -8,7 +8,6 @@ import { inviteAcceptSchema, type TInviteAccept } from "../schema";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import PasswordInput from "@/features/auth/components/PasswordInput";
 import { Input } from "@/components/ui/input";
-import FileUpload from "@/features/auth/components/FileUpload";
 import { useEffect } from "react";
 const Invitations = () => {
     const { dataTokenInvitation, isLoadingDataTokenInvitation, isErrorDataTokenInvitation } = useGetTokenInvitation();
