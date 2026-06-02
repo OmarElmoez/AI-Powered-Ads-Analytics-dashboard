@@ -80,8 +80,18 @@ const SuggestionsPopver = ({
             items: availableCategories.map((item) => ({
                 key: item.name,
                 title: item.displayName,
-                active: (selectedCategories.includes(item.name) && selectedCategories.length === 1) || (item.name === "all" && selectedCategories.length > 1),
-                onClick: item.name === "all" ? () => { setSelectedCategories(allCategoriesEnableFilter) } : () => { setSelectedCategories([item.name]) }
+                active: item.name === "all"
+                    ? selectedCategories.length === allCategoriesEnableFilter.length
+                    : selectedCategories.includes(item.name),
+                onClick: item.name === "all"
+                    ? () => { setSelectedCategories(allCategoriesEnableFilter) }
+                    : () => {
+                        setSelectedCategories(prev =>
+                            prev.includes(item.name)
+                                ? prev.length > 1 ? prev.filter(c => c !== item.name) : prev
+                                : [...prev, item.name]
+                        )
+                    }
             }))
         },
         {
