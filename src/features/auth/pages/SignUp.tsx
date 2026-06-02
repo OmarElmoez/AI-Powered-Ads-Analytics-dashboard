@@ -124,7 +124,7 @@ const SignUp = () => {
           <p className='text-sub-heading font-medium text-sm'>
             Already have an account? <Link to="sign-in" className='underline'>Log in</Link>
           </p>
-          <p>By proceeding, you agree to our <Link to="/terms-of-service" className="underline font-semibold">Terms of Service</Link> and <Link to="/privacy-policy" className="underline font-semibold">Privacy Policy</Link></p>
+          <p className='w-2/3 text-center'>By continuing, you confirm that you have reviewed and agreed to Automatik’s <Link to="/terms-of-service" className="font-semibold">Terms of Service</Link> and <Link to="/privacy-policy" className="font-semibold">Privacy Policy</Link> which will govern your use of Automatik. Upon commencing a paid subscription your credit card will be charged or you will be invoiced, and your fees may vary based on usage.</p>
         </footer >
       </div>
     </section>
