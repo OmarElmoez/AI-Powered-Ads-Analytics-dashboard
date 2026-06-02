@@ -12,6 +12,7 @@ import ShareChat from "./ShareChat";
 import MetricsCards from "../Metrics/MetricsCards";
 import { useScrollNavbar } from "../../hooks/useScrollNavbar";
 import DateRanges from "../date-ranges/DateRanges";
+import { useGetBrands } from "@/features/brands/hooks";
 
 
 
@@ -40,6 +41,7 @@ const Header = () => {
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { show, isFixed } = useScrollNavbar();
+  const { brands } = useGetBrands();
 
 
   const positionHeader = () => {
@@ -78,7 +80,7 @@ const Header = () => {
 
           <div className="flex items-center gap-2 ">
 
-            <DateRanges />
+            {(user?.organization_type === "Agency" && !brands) && <DateRanges />}
             {chatId && <ShareChat />}
             <ToggleTheme />
           </div>

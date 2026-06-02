@@ -43,12 +43,12 @@ const MetricsCards = () => {
     )
 
 
-  if (!dataPlatformConnections || dataPlatformConnections?.length === 0)
-    return (
-      <section>
-        <NotConnectedMetrics />
-      </section>
-    )
+  // if (!dataPlatformConnections || dataPlatformConnections?.length === 0)
+  //   return (
+  //     <section>
+  //       <NotConnectedMetrics />
+  //     </section>
+  //   )
 
   if (isError) {
     return (

@@ -15,7 +15,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import MetricsChart from "../components/Metrics/MetricsChart";
 import NotHaveBrands from "../components/NotHaveBrands";
 import ResponseChat from "../components/response-chat/ResponseChat";
-import Suggestions from "../components/suggestions/Suggestions";
 import WelcomMessages from "../components/WelcomMessages";
 import { useChat } from "../hooks/useChat";
 import { useChatStore } from "../store/chat";
