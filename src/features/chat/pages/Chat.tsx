@@ -109,7 +109,7 @@ const ChatPage = () => {
               </Link>
             </article>
           }
-          {!chatId && <Suggestions sendMessage={sendMessage} />}
+          {/* {!chatId && <Suggestions sendMessage={sendMessage} />} */}
           <ShopifySyncBanner />
           <ChatInput
             question={question}
