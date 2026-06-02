@@ -46,6 +46,7 @@ export type TSubscriptionPlan =
 
 export type TCheckoutVariables = {
   interval: "Monthly" | "Yearly";
+  promoCode?: string;
 };
 
 export type TUpgradeVariables = {
@@ -125,6 +126,26 @@ export type TResponseBilling = {
 
 export type TCheckoutResponse = {
   url: string;
+};
+
+/**
+ * Response from POST /shopify/promo/preview. READ-ONLY — previewing a code
+ * does not consume/claim it. `percent` is the discount percentage when valid.
+ */
+export type TPromoPreviewResponse = {
+  valid: boolean;
+  percent?: number;
+  reason?: string;
+};
+
+/**
+ * Ephemeral applied-promo state held in React state on the Plans page.
+ * Intentionally NOT persisted (no localStorage / query cache) so a full
+ * refresh clears it and prices return to base.
+ */
+export type AppliedPromo = {
+  code: string;
+  percent: number;
 };
 
 export type TCancelSubscriptionResponse = {
