@@ -142,9 +142,10 @@ const DialogInviteMember = ({ availableSeats }: { availableSeats: number }) => {
             {showBillingAlert && (
               <div className="rounded-lg border border-yellow-300 bg-yellow-50 dark:bg-transparent p-4 text-sm">
                 <p className="text-yellow-800 dark:text-yellow-600 mb-1">
-                  Adding this member will increase your subscription cost. Do
-                  you want to continue?
+                  Adding a team member unlocks full workspace access for $129/month.
                 </p>
+                <p className="text-yellow-800 dark:text-yellow-600 mb-1">
+                  Same data, same prompts, same answers, like giving everyone a senior ecommerce strategist on call. Ready to continue?                </p>
                 {!agreeBilling && (
                   <Button
                     type="button"
