@@ -182,7 +182,7 @@ const Invitations = () => {
                                     )}
                                 />
 
-                                <Controller
+                                {/* <Controller
                                     name="logo"
                                     control={form.control}
                                     render={({ field, fieldState }) => (
@@ -193,7 +193,7 @@ const Invitations = () => {
                                             />
                                         </Field>
                                     )}
-                                />
+                                /> */}
                             </>
                         }
 
