@@ -7,13 +7,30 @@ import { useMatch } from "react-router-dom";
 import ActionPlans from "./ActionPlans";
 import ActionBilling from "./ActionBilling";
 import { Badge } from "@/components/ui/badge";
+import { getDiscountedPrice } from "../constants";
 
 
-const PlanCard = ({ plan, mode, currentSubscription }: { plan: BillingPlan, mode: BillingPlanMode, currentSubscription?: TSubscriptionUser }) => {
+const PlanCard = ({
+  plan,
+  mode,
+  currentSubscription,
+  discountPercent,
+  appliedPromoCode,
+}: {
+  plan: BillingPlan;
+  mode: BillingPlanMode;
+  currentSubscription?: TSubscriptionUser;
+  discountPercent?: number;
+  appliedPromoCode?: string;
+}) => {
   const isMatch = useMatch("/plans");
   const isAnnually = mode === 'Yearly';
 
   const currentPlan = !isMatch && currentSubscription && currentSubscription.planType === plan.title && currentSubscription?.billingInterval === mode;
+
+  const basePrice = isAnnually ? plan.annually.current_price : plan.monthly.price;
+  const hasDiscount = !!discountPercent && discountPercent > 0;
+  const discountedPrice = getDiscountedPrice(basePrice, discountPercent);
 
 
   return (
@@ -36,18 +53,26 @@ const PlanCard = ({ plan, mode, currentSubscription }: { plan: BillingPlan, mode
       <CardContent className="px-0 flex flex-col flex-1 gap-[30px]">
         <section className="">
           <div className="flex items-end gap-2 justify-center">
-            <span className="text-black-1 text-4xl font-semibold">{`${plan.currency_symbol}${isAnnually ? plan.annually.current_price : plan.monthly.price}`}</span>
+            {hasDiscount && (
+              <span className="text-muted-foreground text-2xl font-medium line-through">{`${plan.currency_symbol}${basePrice}`}</span>
+            )}
+            <span className="text-black-1 text-4xl font-semibold">{`${plan.currency_symbol}${hasDiscount ? discountedPrice : basePrice}`}</span>
             <div className="text-sub-heading font-medium">
               <span className="text-sm text-muted-foreground"> {`${isAnnually ? plan.annually.text : plan.monthly.text}`}</span>
             </div>
           </div>
+          {hasDiscount && (
+            <p className="text-green-600 text-center mt-1 text-sm font-medium">
+              Promo applied: {discountPercent}% off
+            </p>
+          )}
           <p className="text-muted-foreground text-center mt-2 text-lg">
             + {plan.currency_symbol}{isAnnually ? plan?.annually?.addtianalUser : plan?.monthly?.addtianalUser} per additional user
           </p>
         </section>
 
         {isMatch ? (
-          <ActionPlans mode={mode} plan={plan} />
+          <ActionPlans mode={mode} plan={plan} promoCode={appliedPromoCode} />
         ) : (
           <ActionBilling
             mode={mode}

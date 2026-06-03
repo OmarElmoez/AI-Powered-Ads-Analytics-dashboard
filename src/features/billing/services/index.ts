@@ -2,6 +2,7 @@ import { apiClient } from "@/lib/axios";
 import type {
   TBillingPlansPricingResponse,
   TCancelSubscriptionResponse,
+  TPromoPreviewResponse,
   TResponseBilling,
   TSeatActionResponse,
   TShopifyConnection,
@@ -10,11 +11,29 @@ import type {
   TSubscriptionUser,
 } from "../types";
 
-export const createCheckoutApi = async (interval: "Monthly" | "Yearly") => {
+export const createCheckoutApi = async (
+  interval: "Monthly" | "Yearly",
+  promoCode?: string,
+) => {
+  const trimmedPromoCode = promoCode?.trim();
   const res = await apiClient.post("/shopify/create-checkout-session", {
     interval: interval,
     successUrl: `${import.meta.env.VITE_FRONT_URL}/success-payment`,
     cancelUrl: `${import.meta.env.VITE_FRONT_URL}/plans`,
+    ...(trimmedPromoCode ? { promoCode: trimmedPromoCode } : {}),
+  });
+  return res.data;
+};
+
+/**
+ * READ-ONLY promo preview. Does NOT consume/claim the code. Used to compute
+ * the live, ephemeral discount shown on the plans page before checkout.
+ */
+export const previewPromoApi = async (
+  code: string,
+): Promise<TPromoPreviewResponse> => {
+  const res = await apiClient.post("/shopify/promo/preview", {
+    code: code.trim(),
   });
   return res.data;
 };

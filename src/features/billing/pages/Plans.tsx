@@ -1,8 +1,10 @@
 import PlansList from "@/features/billing/components/PlansList";
+import PromoCodeInput from "@/features/billing/components/PromoCodeInput";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/features/auth/store";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import type { AppliedPromo } from "../types";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   useBillingPlansPricing,
@@ -59,6 +61,11 @@ const Plans = () => {
     isErrorShopifyConnection,
     refetchShopifyConnection
   } = useShopifyConnection(shouldCheckShopifyConnection);
+
+  // Ephemeral applied-promo state. Intentionally NOT persisted (no
+  // localStorage / sessionStorage / query cache) so a full page refresh
+  // clears it and prices return to base.
+  const [appliedPromo, setAppliedPromo] = useState<AppliedPromo | null>(null);
 
   const navigate = useNavigate()
   const shopifyConnectionHref = `/plans/shopify?${new URLSearchParams({
@@ -198,16 +205,32 @@ const Plans = () => {
         )}
       </header>
 
+      <PromoCodeInput
+        appliedPromo={appliedPromo}
+        onApply={setAppliedPromo}
+        onRemove={() => setAppliedPromo(null)}
+      />
+
       <Tabs key={billingInterval} defaultValue={billingInterval} className="mt-10 items-center">
         <TabsList >
           <TabsTrigger value="Monthly">Monthly</TabsTrigger>
           <TabsTrigger value="Yearly">Annually</TabsTrigger>
         </TabsList>
         <TabsContent value="Yearly">
-          <PlansList plans={billingPlans} mode="Yearly" />
+          <PlansList
+            plans={billingPlans}
+            mode="Yearly"
+            discountPercent={appliedPromo?.percent}
+            appliedPromoCode={appliedPromo?.code}
+          />
         </TabsContent>
         <TabsContent value="Monthly">
-          <PlansList plans={billingPlans} mode="Monthly" />
+          <PlansList
+            plans={billingPlans}
+            mode="Monthly"
+            discountPercent={appliedPromo?.percent}
+            appliedPromoCode={appliedPromo?.code}
+          />
         </TabsContent>
       </Tabs>
     </>

@@ -20,6 +20,24 @@ export const BILLING_PLAN_METADATA: BillingPlanMetadata[] = [
   },
 ];
 
+/**
+ * Apply an ephemeral promo discount to a base price.
+ * Returns round(base * (1 - percent/100), 2). When `percent` is falsy or the
+ * base is not a finite number, the base price is returned unchanged so the UI
+ * stays backwards compatible with no promo applied.
+ */
+export const getDiscountedPrice = (
+  basePrice: number,
+  percent?: number,
+): number => {
+  if (!percent || percent <= 0 || !Number.isFinite(basePrice)) {
+    return basePrice;
+  }
+
+  const discounted = basePrice * (1 - percent / 100);
+  return Math.round(discounted * 100) / 100;
+};
+
 export const mergeBillingPlans = (
   pricingPlans: BillingPlanPricing[],
 ): BillingPlan[] => {
