@@ -80,7 +80,7 @@ const Header = () => {
 
           <div className="flex items-center gap-2 ">
 
-            {(user?.organization_type === "Agency" && !brands) ? "" : <DateRanges />}
+            {(user?.organization_type === "Agency" && !brands?.length) ? "" : <DateRanges />}
             {chatId && <ShareChat />}
             <ToggleTheme />
           </div>

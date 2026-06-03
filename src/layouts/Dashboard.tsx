@@ -44,7 +44,7 @@ const DashboardLayout = () => {
   }, [postHog, user?.email, user?.id]);
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={true}>
       <AppSidebar />
       <DashboardContent />
     </SidebarProvider>
