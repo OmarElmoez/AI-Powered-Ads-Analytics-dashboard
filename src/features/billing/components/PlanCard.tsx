@@ -45,7 +45,6 @@ const PlanCard = ({
       )}
       <CardHeader className="px-0">
         <CardTitle className="text-black-1 text-xl border-2 text-center py-4">{plan.title}</CardTitle>
-        <CardDescription className="text-base text-sub-heading h-12">{plan.description}</CardDescription>
       </CardHeader>
 
 

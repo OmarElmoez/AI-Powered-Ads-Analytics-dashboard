@@ -2,13 +2,12 @@ import type { BillingPlan, BillingPlanPricing } from "../types";
 
 type BillingPlanMetadata = Pick<
   BillingPlan,
-  "title" | "description" | "features" | "isRecommended"
+  "title" | "features" | "isRecommended"
 >;
 
 export const BILLING_PLAN_METADATA: BillingPlanMetadata[] = [
   {
     title: "Base",
-    description: "For brands under $2.5M/year",
     features: [
       "Up to 3 users",
       "AI answers across all marketing platforms",

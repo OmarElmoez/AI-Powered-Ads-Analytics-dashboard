@@ -1,6 +1,5 @@
 export type BillingPlan = {
   title: string;
-  description: string;
   monthly: {
     price: number;
     text: string;
