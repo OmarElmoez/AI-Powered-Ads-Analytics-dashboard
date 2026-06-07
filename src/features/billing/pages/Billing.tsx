@@ -190,6 +190,13 @@ const Billing = () => {
                 plans={billingPlans}
                 mode="Yearly"
                 currentSubscription={dataInformationBilling?.subscription}
+                discountPercent={
+                  dataInformationBilling?.subscription?.billingInterval ===
+                  "Yearly"
+                    ? dataInformationBilling?.subscription?.discountPercent ??
+                      undefined
+                    : undefined
+                }
               />
             </TabsContent>
             <TabsContent value="Monthly">
@@ -197,6 +204,13 @@ const Billing = () => {
                 plans={billingPlans}
                 mode="Monthly"
                 currentSubscription={dataInformationBilling?.subscription}
+                discountPercent={
+                  dataInformationBilling?.subscription?.billingInterval ===
+                  "Monthly"
+                    ? dataInformationBilling?.subscription?.discountPercent ??
+                      undefined
+                    : undefined
+                }
               />
             </TabsContent>
           </Tabs>

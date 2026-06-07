@@ -3,11 +3,19 @@ import { isApiError } from "@/lib/api-helper";
 import { toast } from "sonner";
 import { useAddSeat, useRemoveSeat } from "../hooks";
 import type { TResponseBilling } from "../types";
+import { getDiscountedPrice } from "../constants";
 
 const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
   const addSeatMutation = useAddSeat();
   const removeSeatMutation = useRemoveSeat();
   const { seatManagement, shopify, subscription } = billing;
+  const currency = shopify.recurringCurrency || "USD";
+  const discountPercent = subscription.discountPercent ?? undefined;
+  const hasDiscount =
+    !!discountPercent && discountPercent > 0 && !!shopify.recurringPrice;
+  const billedAmount = hasDiscount
+    ? getDiscountedPrice(Number(shopify.recurringPrice), discountPercent)
+    : shopify.recurringPrice || "0";
   const canRemoveSeat =
     seatManagement.totalSeats > seatManagement.includedSeats;
   const intervalLabel =
@@ -127,8 +135,13 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
             {seatManagement.currentApprovedSeats}
           </h4>
           <p className="text-sm text-muted-foreground">
-            {shopify.recurringCurrency || "USD"} {shopify.recurringPrice || "0"}{" "}
-            billed for the current cycle
+            {hasDiscount && (
+              <span className="line-through mr-1">
+                {currency} {shopify.recurringPrice}
+              </span>
+            )}
+            {currency} {billedAmount} billed for the current cycle
+            {hasDiscount ? ` (${discountPercent}% off)` : ""}
           </p>
         </div>
         {pendingPlanChange && (

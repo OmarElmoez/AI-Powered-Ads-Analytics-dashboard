@@ -14,14 +14,22 @@ import { useCancelSubscription, useManageSubscription } from "../hooks";
 import SeatManagement from "./SeatManagement";
 import type { TResponseBilling } from "../types";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
+import { getDiscountedPrice } from "../constants";
 
 const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
   const { subscription, paymentMethod, shopify } = billing;
   const manageSubscriptionMutation = useManageSubscription();
   const cancelSubscriptionMutation = useCancelSubscription();
   const [openCancelDialog, setOpenCancelDialog] = useState(false);
+  const currency = shopify.recurringCurrency || "USD";
+  const discountPercent = subscription.discountPercent ?? undefined;
+  const hasDiscount =
+    !!discountPercent && discountPercent > 0 && !!shopify.recurringPrice;
+  const discountedTotal = hasDiscount
+    ? getDiscountedPrice(Number(shopify.recurringPrice), discountPercent)
+    : null;
   const total = shopify.recurringPrice
-    ? `${shopify.recurringCurrency || "USD"} ${shopify.recurringPrice}`
+    ? `${currency} ${shopify.recurringPrice}`
     : "Managed in Shopify";
   const isCancellationScheduled =
     subscription.cancelAtPeriodEnd || subscription.status === "Canceled";
@@ -108,7 +116,18 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
 
         <div className="flex flex-col gap-3 items-center">
           <p className="text-muted-foreground">Total</p>
-          <h4 className="font-medium text-lg md:text-xl">{total}</h4>
+          {hasDiscount ? (
+            <h4 className="font-medium text-lg md:text-xl flex items-baseline gap-2">
+              <span className="line-through text-muted-foreground text-base">
+                {currency} {shopify.recurringPrice}
+              </span>
+              <span>
+                {currency} {discountedTotal}
+              </span>
+            </h4>
+          ) : (
+            <h4 className="font-medium text-lg md:text-xl">{total}</h4>
+          )}
         </div>
       </article>
 

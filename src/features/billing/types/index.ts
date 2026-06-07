@@ -68,6 +68,7 @@ export type TSubscriptionUser = {
   cancelAtPeriodEnd: boolean;
   shopifyCurrentApprovedSeats?: number | null;
   shopifyPendingApprovedSeats?: number | null;
+  discountPercent?: number | null;
 };
 
 export type TInvoice = {
