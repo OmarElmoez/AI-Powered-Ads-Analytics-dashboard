@@ -59,6 +59,10 @@ const BrandProfile = () => {
       targetROAS: brandProfile ? String(brandProfile.targetROAS) : "",
       targetMER: brandProfile ? String(brandProfile.targetMER) : "",
       targetCPA: brandProfile ? String(brandProfile.targetCPA) : "",
+      marginPercent:
+        brandProfile?.marginPercent != null
+          ? String(brandProfile.marginPercent)
+          : "",
     },
   });
 
@@ -80,6 +84,11 @@ const BrandProfile = () => {
       googleBudget: modifiedGoogleBudget,
       metaBudget: modifiedMetaBudget,
     };
+    // Blank margin = "use the system default" → omit it so the backend does not
+    // coerce an empty value into a 0% override.
+    if (!formattedData.marginPercent || formattedData.marginPercent.trim() === "") {
+      delete formattedData.marginPercent;
+    }
     await setBrandProfile(formattedData, profileBrandId).then((r) => {
       if (r.success) {
         toast.success(r.message);
@@ -283,6 +292,40 @@ const BrandProfile = () => {
                     />
                     <InputGroupAddon align="inline-end">x</InputGroupAddon>
                   </InputGroup>
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="marginPercent"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field
+                  data-invalid={fieldState.invalid}
+                  className="gap-2 flex-1"
+                >
+                  <FieldLabel
+                    htmlFor={field.name}
+                    className="text-sm font-semibold text-gray-700 min-w-max"
+                  >
+                    Contribution Margin
+                  </FieldLabel>
+                  <InputGroup>
+                    <InputGroupInput
+                      {...field}
+                      id={field.name}
+                      aria-invalid={fieldState.invalid}
+                      placeholder="e.g. 40"
+                    />
+                    <InputGroupAddon align="inline-end">%</InputGroupAddon>
+                  </InputGroup>
+                  <FieldDescription>
+                    Gross margin used for the LTV:CAC metric. Leave blank to use
+                    the system default.
+                  </FieldDescription>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
