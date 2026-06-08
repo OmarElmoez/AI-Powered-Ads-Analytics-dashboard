@@ -111,6 +111,15 @@ export type TResponseBilling = {
       recurringPrice: string | null;
       recurringCurrency: string | null;
     } | null;
+    // Usage-based seat model fields. Only present for usage-model
+    // subscriptions; absent (undefined) for the legacy approval-based model,
+    // so non-usage responses still type-check unchanged.
+    usageModel?: boolean;
+    seatUnitPrice?: number;
+    extraSeats?: number;
+    currentCycleSeatCharge?: number;
+    seatCapSeats?: number;
+    seatCapRemainingSeats?: number;
   };
   seatManagement: {
     includedSeats: number;

@@ -22,6 +22,7 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
     subscription.billingInterval === "Yearly" ? "annual" : "monthly";
   const pendingPlanChange = shopify.pendingChange;
   const isPendingPlanApproval = shopify.pendingChange?.status === "PENDING";
+  const isUsageModel = shopify.usageModel === true;
 
   const handleSeatActionSuccess = (
     data: { billingUrl?: string; message?: string },
@@ -42,7 +43,10 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
   const handleAddSeat = () => {
     addSeatMutation.mutate(1, {
       onSuccess: (data) => {
-        handleSeatActionSuccess(data, "Seat added successfully.");
+        handleSeatActionSuccess(
+          data,
+          "Seat added — you'll be charged a prorated amount for the rest of this billing cycle.",
+        );
       },
       onError: (error) => {
         if (isApiError(error) && typeof error.billingUrl === "string") {
@@ -121,6 +125,36 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
           </h4>
         </div>
       </article>
+
+      {isUsageModel && (
+        <article className="grid grid-cols-1 md:grid-cols-2 gap-4 border rounded-md px-6 py-6">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-muted-foreground">
+              Seats billed this cycle
+            </p>
+            <h4 className="text-lg font-medium">
+              {currency} {shopify.currentCycleSeatCharge ?? 0}
+            </h4>
+            {typeof shopify.seatUnitPrice === "number" && (
+              <p className="text-sm text-muted-foreground">
+                {currency} {shopify.seatUnitPrice} per extra seat, charged as
+                usage
+              </p>
+            )}
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-muted-foreground">Seat cap</p>
+            <h4 className="text-lg font-medium">
+              {shopify.seatCapRemainingSeats ?? 0} of {shopify.seatCapSeats ?? 0}{" "}
+              remaining
+            </h4>
+            <p className="text-sm text-muted-foreground">
+              Adding a seat charges a prorated amount immediately. Reaching the
+              cap requires a Shopify re-approval.
+            </p>
+          </div>
+        </article>
+      )}
 
       <article
         className={`grid gap-4 border rounded-md px-6 py-6 ${

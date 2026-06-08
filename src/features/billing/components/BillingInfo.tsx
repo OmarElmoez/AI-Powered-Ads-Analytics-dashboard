@@ -38,6 +38,7 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
   const showPendingPlanChange = !!shopify.pendingChange;
   const isPendingPlanApproval =
     shopify.pendingChange?.status === "PENDING";
+  const isUsageModel = shopify.usageModel === true;
 
   const handleCancelSubscription = () => {
     if (isCancellationScheduled || cancelSubscriptionMutation.isPending) {
@@ -127,6 +128,12 @@ const BillingInfo = ({ billing }: { billing: TResponseBilling }) => {
             </h4>
           ) : (
             <h4 className="font-medium text-lg md:text-xl">{total}</h4>
+          )}
+          {isUsageModel && (
+            <p className="text-muted-foreground text-xs text-center">
+              Base plan only. Extra seats are billed separately via usage as
+              you add them.
+            </p>
           )}
         </div>
       </article>
