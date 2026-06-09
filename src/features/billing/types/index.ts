@@ -115,7 +115,12 @@ export type TResponseBilling = {
     // subscriptions; absent (undefined) for the legacy approval-based model,
     // so non-usage responses still type-check unchanged.
     usageModel?: boolean;
+    // seatUnitPrice = discounted (charged) per-seat rate. seatUnitPriceOriginal =
+    // full rate, seatDiscountPercent = active promo % on seats (null when none) —
+    // used to render the strike-through + "(X% off)" like the base plan.
     seatUnitPrice?: number;
+    seatUnitPriceOriginal?: number;
+    seatDiscountPercent?: number | null;
     extraSeats?: number;
     currentCycleSeatCharge?: number;
     seatCapSeats?: number;

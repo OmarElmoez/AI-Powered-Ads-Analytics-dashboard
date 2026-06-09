@@ -156,8 +156,18 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
             </h4>
             {typeof shopify.seatUnitPrice === "number" && (
               <p className="text-sm text-muted-foreground">
+                {!!shopify.seatDiscountPercent &&
+                  shopify.seatDiscountPercent > 0 &&
+                  typeof shopify.seatUnitPriceOriginal === "number" && (
+                    <span className="line-through mr-1">
+                      {currency} {shopify.seatUnitPriceOriginal}
+                    </span>
+                  )}
                 {currency} {shopify.seatUnitPrice} per extra seat, charged as
                 usage
+                {!!shopify.seatDiscountPercent && shopify.seatDiscountPercent > 0
+                  ? ` (${shopify.seatDiscountPercent}% off)`
+                  : ""}
               </p>
             )}
           </div>
