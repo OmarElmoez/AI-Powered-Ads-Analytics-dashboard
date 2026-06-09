@@ -191,8 +191,13 @@ const Billing = () => {
                 mode="Yearly"
                 currentSubscription={dataInformationBilling?.subscription}
                 discountPercent={
-                  dataInformationBilling?.subscription?.discountPercent ??
-                  undefined
+                  // The active subscription's discount applies only to its own
+                  // billing interval, so only show it on the matching card.
+                  dataInformationBilling?.subscription?.billingInterval ===
+                  "Yearly"
+                    ? dataInformationBilling?.subscription?.discountPercent ??
+                      undefined
+                    : undefined
                 }
               />
             </TabsContent>
@@ -202,8 +207,11 @@ const Billing = () => {
                 mode="Monthly"
                 currentSubscription={dataInformationBilling?.subscription}
                 discountPercent={
-                  dataInformationBilling?.subscription?.discountPercent ??
-                  undefined
+                  dataInformationBilling?.subscription?.billingInterval ===
+                  "Monthly"
+                    ? dataInformationBilling?.subscription?.discountPercent ??
+                      undefined
+                    : undefined
                 }
               />
             </TabsContent>
