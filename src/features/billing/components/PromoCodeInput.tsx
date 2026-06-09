@@ -4,9 +4,25 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { previewPromoApi } from "../services";
 import { isApiError } from "@/lib/api-helper";
-import type { AppliedPromo } from "../types";
+import type { AppliedPromo, BillingPlanMode } from "../types";
 
 const INVALID_PROMO_MESSAGE = "Invalid, expired, or already used code";
+
+// The BE returns discountType as "monthly" | "yearly"; the plan cards use the
+// "Monthly" | "Yearly" mode. Map at the boundary so the discount only shows on
+// the matching tab.
+const toPlanMode = (discountType?: "monthly" | "yearly"): BillingPlanMode =>
+  discountType === "yearly" ? "Yearly" : "Monthly";
+
+const describeApplied = (promo: AppliedPromo): string => {
+  const planLabel = promo.mode === "Yearly" ? "yearly" : "monthly";
+  if (!promo.durationIntervals || promo.durationIntervals <= 0) {
+    return `${promo.percent}% off the ${planLabel} plan`;
+  }
+  const unit = promo.mode === "Yearly" ? "year" : "month";
+  const plural = promo.durationIntervals === 1 ? "" : "s";
+  return `${promo.percent}% off the ${planLabel} plan for ${promo.durationIntervals} ${unit}${plural}`;
+};
 
 type PromoCodeInputProps = {
   appliedPromo: AppliedPromo | null;
@@ -37,8 +53,14 @@ const PromoCodeInput = ({
       const result = await previewPromoApi(trimmed);
 
       if (result.valid && typeof result.percent === "number") {
-        onApply({ code: trimmed, percent: result.percent });
-        toast.success(`Promo applied: ${result.percent}% off`);
+        const applied: AppliedPromo = {
+          code: trimmed,
+          percent: result.percent,
+          mode: toPlanMode(result.discountType),
+          durationIntervals: result.durationIntervals ?? null,
+        };
+        onApply(applied);
+        toast.success(`Promo applied: ${describeApplied(applied)}`);
         setCode("");
       } else {
         toast.error(INVALID_PROMO_MESSAGE);
@@ -59,7 +81,7 @@ const PromoCodeInput = ({
         <p className="text-sm font-medium text-main-heading">
           Promo applied:{" "}
           <span className="font-semibold">{appliedPromo.code}</span> —{" "}
-          {appliedPromo.percent}% off
+          {describeApplied(appliedPromo)}
         </p>
         <Button variant="link" size="sm" onClick={onRemove}>
           Remove promo code

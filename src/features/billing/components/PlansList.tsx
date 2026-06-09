@@ -11,12 +11,14 @@ const PlansList = ({
   mode,
   currentSubscription,
   discountPercent,
+  discountDurationIntervals,
   appliedPromoCode,
 }: {
   plans: BillingPlan[];
   mode: BillingPlanMode;
   currentSubscription?: TSubscriptionUser;
   discountPercent?: number;
+  discountDurationIntervals?: number | null;
   appliedPromoCode?: string;
 }) => {
   return (
@@ -27,6 +29,7 @@ const PlansList = ({
           mode={mode}
           currentSubscription={currentSubscription}
           discountPercent={discountPercent}
+          discountDurationIntervals={discountDurationIntervals}
           appliedPromoCode={appliedPromoCode}
           key={plan.title}
         />

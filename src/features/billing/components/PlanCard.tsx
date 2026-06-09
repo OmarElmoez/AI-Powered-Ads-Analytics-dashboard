@@ -15,12 +15,14 @@ const PlanCard = ({
   mode,
   currentSubscription,
   discountPercent,
+  discountDurationIntervals,
   appliedPromoCode,
 }: {
   plan: BillingPlan;
   mode: BillingPlanMode;
   currentSubscription?: TSubscriptionUser;
   discountPercent?: number;
+  discountDurationIntervals?: number | null;
   appliedPromoCode?: string;
 }) => {
   const isMatch = useMatch("/plans");
@@ -31,6 +33,18 @@ const PlanCard = ({
   const basePrice = isAnnually ? plan.annually.current_price : plan.monthly.price;
   const hasDiscount = !!discountPercent && discountPercent > 0;
   const discountedPrice = getDiscountedPrice(basePrice, discountPercent);
+
+  // Friendly "for N months/years" suffix when the promo is time-limited. The
+  // card's mode is the matching interval (gated in Plans.tsx), so the unit
+  // follows it: Monthly -> months, Yearly -> years. Blank when unlimited.
+  const discountDurationLabel =
+    hasDiscount &&
+    typeof discountDurationIntervals === "number" &&
+    discountDurationIntervals > 0
+      ? ` for ${discountDurationIntervals} ${isAnnually ? "year" : "month"}${
+          discountDurationIntervals === 1 ? "" : "s"
+        }`
+      : "";
 
 
   return (
@@ -62,7 +76,7 @@ const PlanCard = ({
           </div>
           {hasDiscount && (
             <p className="text-green-600 text-center mt-1 text-sm font-medium">
-              Promo applied: {discountPercent}% off
+              Promo applied: {discountPercent}% off{discountDurationLabel}
             </p>
           )}
           <p className="text-muted-foreground text-center mt-2 text-lg">

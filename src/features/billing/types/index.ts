@@ -144,6 +144,11 @@ export type TCheckoutResponse = {
 export type TPromoPreviewResponse = {
   valid: boolean;
   percent?: number;
+  // Which plan interval the code applies to ("monthly" | "yearly") and how many
+  // billing cycles the discount lasts (null = forever). Used to show the
+  // discount only on the matching plan card.
+  discountType?: "monthly" | "yearly";
+  durationIntervals?: number | null;
   reason?: string;
 };
 
@@ -155,6 +160,12 @@ export type TPromoPreviewResponse = {
 export type AppliedPromo = {
   code: string;
   percent: number;
+  // The plan card this code applies to (mapped from the BE discountType). The
+  // discount is only shown / usable on the matching interval tab.
+  mode: BillingPlanMode;
+  // Billing cycles the discount lasts (months for Monthly, years for Yearly).
+  // null = forever while subscribed.
+  durationIntervals: number | null;
 };
 
 export type TCancelSubscriptionResponse = {

@@ -220,16 +220,34 @@ const Plans = () => {
           <PlansList
             plans={billingPlans}
             mode="Yearly"
-            discountPercent={appliedPromo?.percent}
-            appliedPromoCode={appliedPromo?.code}
+            discountPercent={
+              appliedPromo?.mode === "Yearly" ? appliedPromo.percent : undefined
+            }
+            discountDurationIntervals={
+              appliedPromo?.mode === "Yearly"
+                ? appliedPromo.durationIntervals
+                : undefined
+            }
+            appliedPromoCode={
+              appliedPromo?.mode === "Yearly" ? appliedPromo.code : undefined
+            }
           />
         </TabsContent>
         <TabsContent value="Monthly">
           <PlansList
             plans={billingPlans}
             mode="Monthly"
-            discountPercent={appliedPromo?.percent}
-            appliedPromoCode={appliedPromo?.code}
+            discountPercent={
+              appliedPromo?.mode === "Monthly" ? appliedPromo.percent : undefined
+            }
+            discountDurationIntervals={
+              appliedPromo?.mode === "Monthly"
+                ? appliedPromo.durationIntervals
+                : undefined
+            }
+            appliedPromoCode={
+              appliedPromo?.mode === "Monthly" ? appliedPromo.code : undefined
+            }
           />
         </TabsContent>
       </Tabs>
