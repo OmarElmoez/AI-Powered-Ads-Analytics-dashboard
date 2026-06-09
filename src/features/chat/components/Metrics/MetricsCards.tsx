@@ -8,9 +8,9 @@ import { useEffect, useState } from "react"
 import { useMetrices } from "../../hooks/useMertics"
 import SkeletonCard from "@/components/shared/SkeletonCard"
 import { cn } from "@/lib/utils"
-import { useSearchParams } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { ChevronDown, ChevronUp, Info, TrendingDown, TrendingUpIcon } from "lucide-react"
+import { ChevronDown, ChevronUp, Info, Lock, TrendingDown, TrendingUpIcon } from "lucide-react"
 import FaildLoadData from "@/components/shared/FaildLoadData"
 import { useGetPlatformsConnection } from "@/features/connections/hooks"
 import { useChatStore } from "../../store/chat"
@@ -24,6 +24,7 @@ const MetricsCards = () => {
   const [expandMatrics, setExpandMatrics] = useState<boolean>(false);
   const { metrics, isLoading, isError, refetch, errorMatrics } = useMetrices();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const chatId = searchParams.get("chatId");
   const { isLoadingPlatformConnections } = useGetPlatformsConnection();
   const firstItemMetric = metrics?.data[0];
@@ -110,6 +111,10 @@ const MetricsCards = () => {
                 metricDataOpen === item?.metric && "border border-muted-foreground"
               )}
               onClick={() => {
+                if (item?.locked) {
+                  navigate("/settings/data-sources")
+                  return
+                }
                 setMetricDataOpen(item?.metric)
               }}
             >
@@ -148,7 +153,11 @@ const MetricsCards = () => {
 
                     <p className="text-sm leading-6">
                       <span className="font-semibold">Value: </span>
-                      <span>{formatNumber(item?.value, item?.unit)}</span>
+                      <span>
+                        {item?.locked
+                          ? "Set your Gross Margin % in Data Sources to unlock LTV:CAC."
+                          : formatNumber(item?.value, item?.unit)}
+                      </span>
                     </p>
                   </PopoverContent>
                 </Popover>
@@ -157,26 +166,35 @@ const MetricsCards = () => {
                 "flex items-center justify-between gap-2 -mt-7",
                 chatId ? "px-4 " : "px-4 md:px-6"
               )}>
-                <div className={cn(
-                  "text-xs sm:text-md font-bold truncate",
-                  chatId ? "md:text-[16px]" : "md:text-xl"
-                )}>
-                  {formatNumber(item?.value, item?.unit)}
-                </div>
-                {compareOption !== "No comparison" &&
-                  <div className="flex gap-1 sm:gap-2 items-center">
-                    {
-                      percentageCompare > 0 ?
-                        <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
-                        percentageCompare < 0 ?
-                          <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> : ""
-                    }
-
-                    <p className="text-xs text-muted-foreground">
-                      {percentageCompare > 0 ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
-                    </p>
+                {item?.locked ? (
+                  <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-primary truncate">
+                    <Lock className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">Set your Gross Margin %</span>
                   </div>
-                }
+                ) : (
+                  <>
+                    <div className={cn(
+                      "text-xs sm:text-md font-bold truncate",
+                      chatId ? "md:text-[16px]" : "md:text-xl"
+                    )}>
+                      {formatNumber(item?.value, item?.unit)}
+                    </div>
+                    {compareOption !== "No comparison" &&
+                      <div className="flex gap-1 sm:gap-2 items-center">
+                        {
+                          percentageCompare > 0 ?
+                            <TrendingUpIcon className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> :
+                            percentageCompare < 0 ?
+                              <TrendingDown className={cn(`w-3 h-3 sm:h-4 sm:w-4`, isIncrease ? `text-green-500` : `text-red-500`)} /> : ""
+                        }
+
+                        <p className="text-xs text-muted-foreground">
+                          {percentageCompare > 0 ? "+" : ""}{percentageCompare && percentageCompare?.toFixed(2)}%
+                        </p>
+                      </div>
+                    }
+                  </>
+                )}
               </CardContent>
             </Card>
           )

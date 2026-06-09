@@ -16,6 +16,9 @@ const metricItemSchema = z.object({
     type: z.string(),
     unit: z.string(),
     comparison: comparisonSchema,
+    // When true, the metric is gated (e.g. LTV:CAC before the brand sets its
+    // margin %). The UI shows a CTA instead of the value.
+    locked: z.boolean().optional(),
 });
 
 export const metricsSchema = z.object({
