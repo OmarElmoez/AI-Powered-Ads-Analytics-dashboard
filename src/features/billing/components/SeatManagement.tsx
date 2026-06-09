@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { isApiError } from "@/lib/api-helper";
 import { toast } from "sonner";
@@ -24,6 +25,24 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
   const isPendingPlanApproval = shopify.pendingChange?.status === "PENDING";
   const isUsageModel = shopify.usageModel === true;
 
+  // Once we hand off to Shopify (full-page redirect) keep the action buttons
+  // locked so a second click can't fire another seat request / charge during
+  // the async navigation window.
+  const [isRedirecting, setIsRedirecting] = useState(false);
+
+  const beginShopifyRedirect = (url: string) => {
+    // Flag so the app forwards the merchant back to billing after approval:
+    // appSubscriptionLineItemUpdate (the cap raise) has no returnUrl, so Shopify
+    // otherwise returns them to the app's default URL (home).
+    try {
+      sessionStorage.setItem("atmk_return_to_billing", "1");
+    } catch {
+      /* sessionStorage unavailable — non-fatal */
+    }
+    setIsRedirecting(true);
+    window.location.href = url;
+  };
+
   const handleSeatActionSuccess = (
     data: { billingUrl?: string; message?: string },
     fallbackMessage: string,
@@ -36,7 +55,7 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
     );
 
     if (data.billingUrl) {
-      window.location.href = data.billingUrl;
+      beginShopifyRedirect(data.billingUrl);
     }
   };
 
@@ -54,7 +73,7 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
             error.message ||
               "Redirecting to Shopify to confirm the seat change.",
           );
-          window.location.href = error.billingUrl;
+          beginShopifyRedirect(error.billingUrl);
           return;
         }
 
@@ -208,15 +227,21 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
         <Button
           type="button"
           onClick={handleAddSeat}
-          disabled={addSeatMutation.isPending}
+          disabled={addSeatMutation.isPending || isRedirecting}
         >
-          {addSeatMutation.isPending ? "Adding..." : "Add seat"}
+          {isRedirecting
+            ? "Redirecting…"
+            : addSeatMutation.isPending
+              ? "Adding..."
+              : "Add seat"}
         </Button>
         <Button
           type="button"
           variant="outline"
           onClick={handleRemoveSeat}
-          disabled={removeSeatMutation.isPending || !canRemoveSeat}
+          disabled={
+            removeSeatMutation.isPending || !canRemoveSeat || isRedirecting
+          }
         >
           {removeSeatMutation.isPending ? "Removing..." : "Remove seat"}
         </Button>
