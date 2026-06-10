@@ -24,6 +24,11 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
   const pendingPlanChange = shopify.pendingChange;
   const isPendingPlanApproval = shopify.pendingChange?.status === "PENDING";
   const isUsageModel = shopify.usageModel === true;
+  // Annual plans: pure annual base subscription; extra seats are billed via
+  // Shopify ONE-TIME purchases (no usage line, no spending cap, anchor never
+  // moves). A purchase awaiting merchant approval is surfaced as a banner.
+  const isAnnualSeatModel = shopify.annualSeatModel === true;
+  const pendingSeatApproval = shopify.pendingSeatApproval ?? null;
 
   // Once we hand off to Shopify (full-page redirect) keep the action buttons
   // locked so a second click can't fire another seat request / charge during
@@ -145,17 +150,71 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
         </div>
       </article>
 
-      {isUsageModel && (shopify.reclaimableSeats ?? 0) > 0 && (
-        <article className="flex flex-col gap-2 border rounded-md px-6 py-5 bg-muted/40">
-          <p className="text-sm text-muted-foreground">Reclaimable seats</p>
-          <h4 className="text-lg font-medium">
-            {shopify.reclaimableSeats}{" "}
-            {shopify.reclaimableSeats === 1 ? "seat" : "seats"}
-          </h4>
+      {isAnnualSeatModel && pendingSeatApproval && (
+        <article className="flex flex-col gap-2 border border-blue-200 bg-blue-50 dark:bg-blue-950/30 dark:border-blue-900 rounded-md px-6 py-5">
+          <p className="text-sm font-medium">
+            A seat charge is awaiting your approval in Shopify
+            {typeof pendingSeatApproval.seats === "number"
+              ? ` (to reach ${pendingSeatApproval.seats} seats)`
+              : ""}
+            .
+          </p>
           <p className="text-sm text-muted-foreground">
-            You already paid for these this cycle. Re-add them at no extra
-            charge. Once reclaimable seats reach 0, new seats are billed
-            normally.
+            Your plan price and renewal date stay the same. The seats activate
+            once you approve the charge.
+          </p>
+          {pendingSeatApproval.url && (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-fit"
+              onClick={() => beginShopifyRedirect(pendingSeatApproval.url!)}
+              disabled={isRedirecting}
+            >
+              {isRedirecting ? "Redirecting..." : "Complete approval in Shopify"}
+            </Button>
+          )}
+        </article>
+      )}
+
+      {(isUsageModel || isAnnualSeatModel) &&
+        (shopify.reclaimableSeats ?? 0) > 0 && (
+          <article className="flex flex-col gap-2 border rounded-md px-6 py-5 bg-muted/40">
+            <p className="text-sm text-muted-foreground">Reclaimable seats</p>
+            <h4 className="text-lg font-medium">
+              {shopify.reclaimableSeats}{" "}
+              {shopify.reclaimableSeats === 1 ? "seat" : "seats"}
+            </h4>
+            <p className="text-sm text-muted-foreground">
+              You already paid for these this{" "}
+              {isAnnualSeatModel ? "year" : "cycle"}. Re-add them at no extra
+              charge. Once reclaimable seats reach 0, new seats are billed
+              normally.
+            </p>
+          </article>
+        )}
+
+      {isAnnualSeatModel && (
+        <article className="flex flex-col gap-2 border rounded-md px-6 py-5">
+          <p className="text-sm text-muted-foreground">Extra seats</p>
+          {typeof shopify.seatUnitPrice === "number" && (
+            <h4 className="text-lg font-medium">
+              {!!shopify.seatDiscountPercent &&
+                shopify.seatDiscountPercent > 0 &&
+                typeof shopify.seatUnitPriceOriginal === "number" && (
+                  <span className="line-through mr-2 text-muted-foreground">
+                    {currency} {shopify.seatUnitPriceOriginal}
+                  </span>
+                )}
+              {currency} {shopify.seatUnitPrice} per seat / year
+              {!!shopify.seatDiscountPercent && shopify.seatDiscountPercent > 0
+                ? ` (${shopify.seatDiscountPercent}% off)`
+                : ""}
+            </h4>
+          )}
+          <p className="text-sm text-muted-foreground">
+            Adding a seat charges a prorated one-time amount you approve in
+            Shopify. Your plan price and renewal date never change.
           </p>
         </article>
       )}

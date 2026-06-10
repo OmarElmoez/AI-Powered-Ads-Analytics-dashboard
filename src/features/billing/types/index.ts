@@ -126,6 +126,14 @@ export type TResponseBilling = {
     currentCycleSeatCharge?: number;
     seatCapSeats?: number;
     seatCapRemainingSeats?: number;
+    // Annual plans: seats billed via Shopify one-time purchases (no usage
+    // line / no cap). pendingSeatApproval = a charge awaiting merchant
+    // approval; the seats activate once it is approved.
+    annualSeatModel?: boolean;
+    pendingSeatApproval?: {
+      seats: number | null;
+      url: string | null;
+    } | null;
   };
   seatManagement: {
     includedSeats: number;
