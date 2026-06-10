@@ -24,10 +24,11 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
   const pendingPlanChange = shopify.pendingChange;
   const isPendingPlanApproval = shopify.pendingChange?.status === "PENDING";
   const isUsageModel = shopify.usageModel === true;
-  // Annual plans: pure annual base subscription; extra seats are billed via
-  // Shopify ONE-TIME purchases (no usage line, no spending cap, anchor never
-  // moves). A purchase awaiting merchant approval is surfaced as a banner.
-  const isAnnualSeatModel = shopify.annualSeatModel === true;
+  // One-time seat model (monthly + yearly): pure recurring base subscription;
+  // extra seats are billed via Shopify ONE-TIME purchases (no usage line, no
+  // spending cap, the renewal anchor never moves). A purchase awaiting
+  // merchant approval is surfaced as a banner.
+  const isOneTimeSeatModel = shopify.oneTimeSeatModel === true;
   const pendingSeatApproval = shopify.pendingSeatApproval ?? null;
 
   // Once we hand off to Shopify (full-page redirect) keep the action buttons
@@ -150,7 +151,7 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
         </div>
       </article>
 
-      {isAnnualSeatModel && pendingSeatApproval && (
+      {isOneTimeSeatModel && pendingSeatApproval && (
         <article className="flex flex-col gap-2 border border-blue-200 bg-blue-50 dark:bg-blue-950/30 dark:border-blue-900 rounded-md px-6 py-5">
           <p className="text-sm font-medium">
             A seat charge is awaiting your approval in Shopify
@@ -177,24 +178,7 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
         </article>
       )}
 
-      {(isUsageModel || isAnnualSeatModel) &&
-        (shopify.reclaimableSeats ?? 0) > 0 && (
-          <article className="flex flex-col gap-2 border rounded-md px-6 py-5 bg-muted/40">
-            <p className="text-sm text-muted-foreground">Reclaimable seats</p>
-            <h4 className="text-lg font-medium">
-              {shopify.reclaimableSeats}{" "}
-              {shopify.reclaimableSeats === 1 ? "seat" : "seats"}
-            </h4>
-            <p className="text-sm text-muted-foreground">
-              You already paid for these this{" "}
-              {isAnnualSeatModel ? "year" : "cycle"}. Re-add them at no extra
-              charge. Once reclaimable seats reach 0, new seats are billed
-              normally.
-            </p>
-          </article>
-        )}
-
-      {isAnnualSeatModel && (
+      {isOneTimeSeatModel && (
         <article className="flex flex-col gap-2 border rounded-md px-6 py-5">
           <p className="text-sm text-muted-foreground">Extra seats</p>
           {typeof shopify.seatUnitPrice === "number" && (
@@ -206,7 +190,8 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
                     {currency} {shopify.seatUnitPriceOriginal}
                   </span>
                 )}
-              {currency} {shopify.seatUnitPrice} per seat / year
+              {currency} {shopify.seatUnitPrice} per seat /{" "}
+              {intervalLabel === "annual" ? "year" : "30 days"}
               {!!shopify.seatDiscountPercent && shopify.seatDiscountPercent > 0
                 ? ` (${shopify.seatDiscountPercent}% off)`
                 : ""}
@@ -214,7 +199,8 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
           )}
           <p className="text-sm text-muted-foreground">
             Adding a seat charges a prorated one-time amount you approve in
-            Shopify. Your plan price and renewal date never change.
+            Shopify. Your plan price and renewal date never change. Removing a
+            seat takes effect at your next renewal.
           </p>
         </article>
       )}
@@ -246,14 +232,14 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
             )}
           </div>
           <div className="flex flex-col gap-2">
-            <p className="text-sm text-muted-foreground">New seat cap</p>
+            <p className="text-sm text-muted-foreground">Seat cap</p>
             <h4 className="text-lg font-medium">
               {shopify.seatCapRemainingSeats ?? 0} of {shopify.seatCapSeats ?? 0}{" "}
               remaining
             </h4>
             <p className="text-sm text-muted-foreground">
-              New seats (beyond reclaimable) charge a prorated amount
-              immediately. Reaching the cap requires a Shopify re-approval.
+              Adding a seat charges a prorated amount immediately. Reaching the
+              cap requires a Shopify re-approval.
             </p>
           </div>
         </article>
