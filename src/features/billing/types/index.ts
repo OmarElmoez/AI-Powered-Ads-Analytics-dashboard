@@ -122,6 +122,7 @@ export type TResponseBilling = {
     seatUnitPriceOriginal?: number;
     seatDiscountPercent?: number | null;
     extraSeats?: number;
+    reclaimableSeats?: number;
     currentCycleSeatCharge?: number;
     seatCapSeats?: number;
     seatCapRemainingSeats?: number;

@@ -145,6 +145,21 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
         </div>
       </article>
 
+      {isUsageModel && (shopify.reclaimableSeats ?? 0) > 0 && (
+        <article className="flex flex-col gap-2 border rounded-md px-6 py-5 bg-muted/40">
+          <p className="text-sm text-muted-foreground">Reclaimable seats</p>
+          <h4 className="text-lg font-medium">
+            {shopify.reclaimableSeats}{" "}
+            {shopify.reclaimableSeats === 1 ? "seat" : "seats"}
+          </h4>
+          <p className="text-sm text-muted-foreground">
+            You already paid for these this cycle. Re-add them at no extra
+            charge. Once reclaimable seats reach 0, new seats are billed
+            normally.
+          </p>
+        </article>
+      )}
+
       {isUsageModel && (
         <article className="grid grid-cols-1 md:grid-cols-2 gap-4 border rounded-md px-6 py-6">
           <div className="flex flex-col gap-2">
@@ -172,14 +187,14 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
             )}
           </div>
           <div className="flex flex-col gap-2">
-            <p className="text-sm text-muted-foreground">Seat cap</p>
+            <p className="text-sm text-muted-foreground">New seat cap</p>
             <h4 className="text-lg font-medium">
               {shopify.seatCapRemainingSeats ?? 0} of {shopify.seatCapSeats ?? 0}{" "}
               remaining
             </h4>
             <p className="text-sm text-muted-foreground">
-              Adding a seat charges a prorated amount immediately. Reaching the
-              cap requires a Shopify re-approval.
+              New seats (beyond reclaimable) charge a prorated amount
+              immediately. Reaching the cap requires a Shopify re-approval.
             </p>
           </div>
         </article>
