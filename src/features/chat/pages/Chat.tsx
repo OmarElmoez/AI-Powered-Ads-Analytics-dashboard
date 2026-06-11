@@ -3,6 +3,7 @@ import { ShopifySyncBanner } from "@/components/shared/ShopifySyncBanner";
 import { Button } from "@/components/ui/button.tsx";
 import { useAuthStore } from "@/features/auth/store";
 import MonthlyBudgetDialog from "@/features/brands/components/MonthlyBudgetDialog";
+import PendingSeatApprovalDialog from "@/features/billing/components/PendingSeatApprovalDialog";
 import { useGetBrands } from "@/features/brands/hooks";
 import { getBrandProfile } from "@/features/brands/services";
 import { useBrandStore } from "@/features/brands/store";
@@ -127,6 +128,11 @@ const ChatPage = () => {
           brandProfile={brandProfile}
         />
       )}
+      {/* Suppressed while the month-end budget dialog is up so the two
+          blocking dialogs never stack; it shows on the next render pass. */}
+      <PendingSeatApprovalDialog
+        suppressed={brandProfile?.requiresMonthlyUpdate === true}
+      />
     </div>
   );
 };

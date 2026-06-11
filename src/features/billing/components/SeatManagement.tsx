@@ -173,6 +173,11 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
           <p className="text-sm text-muted-foreground">
             Your plan price and renewal date stay the same. The seats activate
             once you approve the charge.
+            {seatManagement.restrictedSeats > 0
+              ? ` ${seatManagement.restrictedSeats} team member${
+                  seatManagement.restrictedSeats === 1 ? " is" : "s are"
+                } restricted until then.`
+              : ""}
           </p>
           {pendingSeatApproval.url && (
             <Button
