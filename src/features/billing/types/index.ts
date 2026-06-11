@@ -69,6 +69,8 @@ export type TSubscriptionUser = {
   shopifyCurrentApprovedSeats?: number | null;
   shopifyPendingApprovedSeats?: number | null;
   discountPercent?: number | null;
+  // Remaining billing cycles on a time-limited discount (null = forever / none).
+  discountRemainingIntervals?: number | null;
 };
 
 export type TInvoice = {

@@ -17,6 +17,16 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
   const billedAmount = hasDiscount
     ? getDiscountedPrice(Number(shopify.recurringPrice), discountPercent)
     : shopify.recurringPrice || "0";
+  // Remaining billing cycles on a time-limited discount (null = forever).
+  const discountRemainingCycles = subscription.discountRemainingIntervals ?? null;
+  const discountCyclesLabel =
+    hasDiscount &&
+    typeof discountRemainingCycles === "number" &&
+    discountRemainingCycles > 0
+      ? ` · ${discountRemainingCycles} ${
+          subscription.billingInterval === "Yearly" ? "year" : "month"
+        }${discountRemainingCycles === 1 ? "" : "s"} of discount left`
+      : "";
   const canRemoveSeat =
     seatManagement.totalSeats > seatManagement.includedSeats;
   const intervalLabel =
@@ -264,7 +274,7 @@ const SeatManagement = ({ billing }: { billing: TResponseBilling }) => {
               </span>
             )}
             {currency} {billedAmount} billed for the current cycle
-            {hasDiscount ? ` (${discountPercent}% off)` : ""}
+            {hasDiscount ? ` (${discountPercent}% off${discountCyclesLabel})` : ""}
           </p>
         </div>
         {pendingPlanChange && (
