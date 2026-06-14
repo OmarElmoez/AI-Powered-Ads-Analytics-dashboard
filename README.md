@@ -1,73 +1,136 @@
-# React + TypeScript + Vite
+# AUTOMATIK Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AUTOMATIK is a React + TypeScript single-page application for ecommerce brands and agencies. It provides an AI-assisted workspace for chat-based analysis, connected data sources, Shopify synchronization, collaboration, brand management, and subscription billing.
 
-Currently, two official plugins are available:
+## What It Does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Auth flow for sign up, sign in, password reset, organization setup, and role-based access
+- AI chat workspace with platform selection, date ranges, shareable conversations, and response exports
+- Metrics and charts for ecommerce performance analysis
+- Brand and agency management flows for multi-tenant account structures
+- Collaboration invites for brand members and agency team members
+- Billing flows, plan selection, and Shopify-backed seat management
+- Data source connections for Shopify, Meta, and Google Ads
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript
+- Vite
+- React Router
+- TanStack Query
+- Zustand
+- Tailwind CSS 4
+- shadcn/ui and Radix UI primitives
+- Playwright for end-to-end testing
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `src/features` - feature-based application modules
+- `src/components` - shared UI and layout components
+- `src/routes` - route definitions and access guards
+- `src/lib` - API clients, query keys, and utilities
+- `tests` - Playwright end-to-end tests
+- `specs` - test plans and product notes
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Requirements
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js 20 or newer
+- npm
+- Access to the backend API and prompt API used by the app
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Create or update `.env` in the project root.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Start the development server:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Vite will start on the default local port, usually `http://localhost:5173`.
+
+## Environment Variables
+
+The frontend expects these variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | Main application API base URL |
+| `VITE_API_URL_PROMPT` | Prompt/chat-related API base URL |
+| `VITE_FRONT_URL` | Public frontend URL used in redirects |
+| `VITE_LD_CLIENT_ID` | LaunchDarkly client-side ID |
+| `VITE_PUBLIC_POSTHOG_KEY` | PostHog client key |
+| `VITE_PUBLIC_POSTHOG_HOST` | PostHog host URL |
+| `DATABASE_URL` | Used by Playwright test helpers |
+
+Example:
+
+```env
+VITE_API_URL=https://dev.appapi.tryautomatik.com
+VITE_API_URL_PROMPT=https://dev.promptsapi.tryautomatik.com
+VITE_FRONT_URL=http://localhost:5173
+VITE_LD_CLIENT_ID=your-launchdarkly-client-id
+VITE_PUBLIC_POSTHOG_KEY=your-posthog-key
+VITE_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+DATABASE_URL=postgresql://user:pass@host:5432/dbname
+```
+
+## Available Scripts
+
+```bash
+npm run dev      # Start the Vite dev server
+npm run build    # Type-check and create a production build
+npm run lint     # Run ESLint
+npm run preview  # Preview the production build locally
+```
+
+## Testing
+
+Playwright tests live in `tests/`.
+
+Run them with:
+
+```bash
+npx playwright test
+```
+
+If you want the HTML report:
+
+```bash
+npx playwright show-report
+```
+
+## Docker
+
+Build and run the app with Docker:
+
+```bash
+docker compose up --build
+```
+
+The container serves the built app through Nginx.
+
+## Deployment Notes
+
+- The app is configured for environment-based deployments through Bitbucket pipelines.
+- The production build is generated with `npm run build`.
+- Routing is handled client-side, so the Nginx config must fall back to `index.html`.
+
+## App Overview
+
+The main user experience is centered around:
+
+- a dashboard chat interface for analysis and prompting
+- brand selection and data-source awareness
+- role-based settings pages for billing, collaborations, brands, and agency team management
+- invite and acceptance flows for both brand and agency users
+
+If you are extending the app, keep the feature-based layout intact and add new functionality under the relevant `src/features/<domain>` module.
