@@ -1,18 +1,17 @@
-import type { Brand } from "@/features/brands/store";
-import type { Range } from "react-date-range";
+
 
 export const chatKeys = {
     all: ['chat'],
-    allPrompts: (page: number, selectedCategory: string | null) => [
+    allPrompts: (selectedCategories: string[], selectedSubCategories: string[]) => [
         ...chatKeys.all,
         "all-prompts",
-        page,
-        selectedCategory,
+        selectedCategories,
+        selectedSubCategories
     ],
     intialPrompts: () => [...chatKeys.all, 'initial-prompts'],
     aiModels: () => [...chatKeys.all, 'ai-models'],
-    metrics: (platform: string | null, rangeFrom: Range[], rangeTo: Range[], selectBrand: Brand) => [...chatKeys.all, 'metrics', platform, rangeFrom, rangeTo, selectBrand],
-    metricChart: (rangeFrom: Range[], rangeTo: Range[], metric: string | null) => [...chatKeys.all, 'metricChart', rangeFrom, rangeTo, metric],
+    metrics: () => [...chatKeys.all, 'metrics'],
+    metricChart: () => [...chatKeys.all, 'metricChart'],
     chatHistory: (selectBrand: string | undefined) => [...chatKeys.all, 'chat-history', selectBrand],
     getConversitions: (chatId: string | null) => [...chatKeys.all, 'get-conversition', chatId],
     getConversitionsShare: (chatId: string | undefined) => [...chatKeys.all, 'get-conversition-share', chatId]
@@ -30,7 +29,9 @@ export const authKeys = {
 export const billingKeys = {
     all: ["billing"],
     informationBilling: () => [...billingKeys.all, "information-billing"],
-    shopifyConnection: (brandId: string | null | undefined) => [...billingKeys.all, "shopify-connection", brandId]
+    pricing: () => [...billingKeys.all, "pricing"],
+    shopifyConnection: (brandId: string | null | undefined) => [...billingKeys.all, "shopify-connection", brandId],
+    shopifySyncStatus: (brandId: string | null | undefined) => [...billingKeys.all, "shopify-sync-status", brandId],
 }
 
 
@@ -44,6 +45,7 @@ export const collaborationKeys = {
 export const brandsKeys = {
     all: ["brands"],
     allBrands: () => [...brandsKeys.all, 'all-brands'],
+    brandProfile: (brandId: string | null | undefined) => [...brandsKeys.all, 'brand-profile', brandId ?? 'default'],
 }
 
 export const agencyTeamKeys = {

@@ -78,7 +78,19 @@ export type TResponseInviteUser = {
     expiresAt: string,
     acceptedAt: null,
     createdAt: string,
-    updatedAt: string
+    updatedAt: string,
+    message?: string,
+    billingUrl?: string,
+    currentApprovedSeats?: number,
+    nextCycleApprovedSeats?: number,
+}
+
+export type TDeleteMemberResponse = {
+    success: boolean,
+    message: string,
+    billingUrl?: string,
+    currentApprovedSeats?: number,
+    nextCycleApprovedSeats?: number,
 }
 
 

@@ -2,7 +2,6 @@ import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar.tsx";
 import ToggleTheme from "@/components/ToggleTheme.tsx";
 import BrandsDropdown from "@/features/chat/components/header/BrandsDropdown";
 import PlatformSelect from "@/features/chat/components/header/PlatformSelect";
-import DateRanges from "@/features/chat/components/header/DateRanges";
 import { Link, useMatch, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -12,6 +11,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import ShareChat from "./ShareChat";
 import MetricsCards from "../Metrics/MetricsCards";
 import { useScrollNavbar } from "../../hooks/useScrollNavbar";
+import DateRanges from "../date-ranges/DateRanges";
+import { useGetBrands } from "@/features/brands/hooks";
+
 
 
 const ToolipOpenSidebar = () => {
@@ -39,6 +41,7 @@ const Header = () => {
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { show, isFixed } = useScrollNavbar();
+  const { brands } = useGetBrands();
 
 
   const positionHeader = () => {
@@ -76,8 +79,9 @@ const Header = () => {
           </div>
 
           <div className="flex items-center gap-2 ">
+
+            {(user?.organization_type === "Agency" && !brands?.length) ? "" : <DateRanges />}
             {chatId && <ShareChat />}
-            <DateRanges />
             <ToggleTheme />
           </div>
         </nav>

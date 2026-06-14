@@ -72,12 +72,16 @@ export const useDisconnectShopify = () => {
 }
 
 export const usePlatformAccounts = (
-  platform: TPlatform,
+  platform: TPlatform | undefined,
   connection_error: string | null
 ) =>
   useQuery({
     queryKey: ['platformAccounts', platform],
     queryFn: async () => {
+      if (!platform) {
+        return [];
+      }
+
       if (connection_error) {
         throw new Error(`You canceled the ${platform} connection`)
       }
@@ -110,7 +114,7 @@ export const useDebounce = <T>(value: T, delay = 500) => {
 
 export const useGetPlatformsConnection = () => {
   const { isLoggin, user } = useAuthStore();
-    const selectBrand = useBrandStore((state) => state?.selectBrand);
+  const selectBrand = useBrandStore((state) => state?.selectBrand);
   const keys = user?.organization_type === "Brand" ? ["accountsPlatformsConnection"] : ["accountsPlatformsConnection", selectBrand]
   const enable = user?.organization_type === "Brand" ? isLoggin : (isLoggin && !!selectBrand)
   const { data: dataPlatformConnections, isLoading: isLoadingPlatformConnections } = useQuery({

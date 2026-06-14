@@ -1,8 +1,14 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   PromptInput,
+  PromptInputModelSelect,
+  PromptInputModelSelectContent,
+  PromptInputModelSelectItem,
+  PromptInputModelSelectTrigger,
+  PromptInputModelSelectValue,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputToolbar,
@@ -11,17 +17,19 @@ import { useSidebar } from "@/components/ui/sidebar";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { useFlags } from "launchdarkly-react-client-sdk";
-import { ArrowDown, Cpu, X } from "lucide-react";
+import { ArrowDown, Cpu, Plus, X } from "lucide-react";
 import {
   useEffect,
   useRef,
   useState,
   type Dispatch,
   type FormEventHandler,
+  type MouseEvent as ReactMouseEvent,
   type RefObject,
   type SetStateAction,
 } from "react";
 import { useSearchParams } from "react-router-dom";
+import { stopStream } from "../services/chat";
 import { useChatStore } from "../store/chat";
 import SuggestionsPopver from "./suggestions/SuggestionsPopver";
 
@@ -47,6 +55,8 @@ const ChatInput = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [showButton, setShowButton] = useState(false);
   const [searchParams] = useSearchParams();
+  const model = useChatStore(s => s.model);
+  const setModel = useChatStore(s => s.setModel);
   const setCurrentConversation = useChatStore((s) => s.setCurrentConversation);
   const enableSystemPrompt = useChatStore((s) => s.enableSystemPrompt);
   const setEnableSystemPrompt = useChatStore((s) => s.setEnableSystemPrompt);
@@ -56,7 +66,7 @@ const ChatInput = ({
     (s) => s.currentConversation.isSummarization,
   );
   const chatId = searchParams.get("chatId");
-  const { toggleEnableSystemMasterPrompt } = useFlags();
+  const { toggleEnableSystemMasterPrompt , enableModelSelection } = useFlags();
   const { state, isMobile } = useSidebar();
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     if (status === "streaming") {
@@ -68,8 +78,15 @@ const ChatInput = ({
     setQuestion("");
   };
 
-  const handleStopStream = () => {
+  const handleStopStream = (event?: ReactMouseEvent) => {
     if (status !== "streaming" || !controllerRef) return;
+    event?.preventDefault();
+    if (chatId) {
+      // Tell the backend this close is an intentional user stop so its
+      // Stream close log can record closeReason=user_stop instead of
+      // closeReason=client_closed (network/tab/refresh).
+      stopStream(chatId);
+    }
     controllerRef.current?.abort();
   };
 
@@ -177,6 +194,7 @@ const ChatInput = ({
               openMoreSuggestions={openMoreSuggestions}
               setOpenMoreSuggestions={setOpenMoreSuggestions}
             />
+
           )}
         </div>
 
@@ -187,16 +205,50 @@ const ChatInput = ({
             openMoreSuggestions && "rounded-t-none",
           )}
         >
+        {enableModelSelection &&
+            <PromptInputModelSelect value={model} onValueChange={setModel}>
+              <PromptInputModelSelectTrigger className='truncate  md:overflow-visible'>
+                <PromptInputModelSelectValue />
+              </PromptInputModelSelectTrigger>
+              <PromptInputModelSelectContent>
+                {["claude-sonnet-4-6", "claude-opus-4-7"]?.map((model) => (
+                  <PromptInputModelSelectItem key={model} value={model}>
+                    {model}
+                  </PromptInputModelSelectItem>
+                ))}
+              </PromptInputModelSelectContent>
+            </PromptInputModelSelect>
+        }
+          {!chatId && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full shrink-0"
+                    onClick={() => setOpenMoreSuggestions(true)}
+                  >
+                    <Plus />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Prompt Library</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
           <PromptInputTextarea
             onChange={(e: { target: { value: SetStateAction<string> } }) =>
               setQuestion(e.target.value)
             }
             value={question}
-            placeholder="Write your question..."
+            placeholder={chatId ? 'Reply...' : "Ready when you are..."}
             className="min-h-0 py-4 placeholder:text-sm! translate-y-0.5 md:translate-y-0 md:placeholder:text-base"
           />
-          <PromptInputToolbar className="p-0" onClick={handleStopStream}>
+          <PromptInputToolbar>
+            <div />
             <PromptInputSubmit
+              onClick={handleStopStream}
               disabled={!question && status != "streaming"}
               status={status}
               className="rounded-full"

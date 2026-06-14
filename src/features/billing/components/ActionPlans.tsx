@@ -7,14 +7,14 @@ import { isApiError } from "@/lib/api-helper";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 
-const ActionPlans = ({ mode, plan }: { mode: BillingPlanMode, plan: BillingPlan }) => {
+const ActionPlans = ({ mode, plan, promoCode }: { mode: BillingPlanMode, plan: BillingPlan, promoCode?: string }) => {
   const navigate = useNavigate();
   const checkoutMutation = useMutation<
     TCheckoutResponse,
     Error,
     TCheckoutVariables
   >({
-    mutationFn: ({ interval }) => createCheckoutApi(interval),
+    mutationFn: ({ interval, promoCode }) => createCheckoutApi(interval, promoCode),
     meta: {
       disableSuccessToast: true,
       errorMessage: false,
@@ -68,7 +68,8 @@ const ActionPlans = ({ mode, plan }: { mode: BillingPlanMode, plan: BillingPlan 
   const handleCheckout = async () => {
     const interval = mode
     checkoutMutation.mutate({
-      interval
+      interval,
+      promoCode,
     });
   }
 

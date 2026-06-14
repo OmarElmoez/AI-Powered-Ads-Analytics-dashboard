@@ -16,21 +16,21 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import { useGetBrands } from "@/features/brands/hooks"
 import { useBrandStore } from "@/features/brands/store"
 
 const BrandsDropdown = () => {
   const [open, setOpen] = useState(false)
-
   const { selectBrand, setSelectBrand } = useBrandStore();
 
   const [searchParams] = useSearchParams();
   const chatId = searchParams.get("chatId");
   const { brands } = useGetBrands();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    if (!brands || brands?.filter((item) => item?.status === "Active").length === 0 || selectBrand) return;
+    if (!brands || brands?.filter((item) => item?.status === "Active").length === 0 || (selectBrand && brands?.find((brand) => brand.brandId === selectBrand.id))) return;
     const firstBrand = brands?.filter((item) => item?.status === "Active")[0];
     setSelectBrand(firstBrand?.brand)
   }, [brands])
@@ -77,6 +77,9 @@ const BrandsDropdown = () => {
                   onSelect={() => {
                     setSelectBrand(brand?.brand);
                     setOpen(false);
+                    if (chatId) {
+                      navigate("/")
+                    }
                   }}
                 >
                   {brand.brand.name}

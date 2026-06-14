@@ -12,19 +12,24 @@ import {
   streamMessage,
 } from "../services/chat";
 import { useChatStore } from "../store/chat";
+import { useDateStore } from "../store/dateRange";
 
 export type TMessages = {
-    id: string,
+  id: string,
+  turnId?: string,
   user: string;
   ai: {
-        text?: string | null,
-        chart?: any | null,
-        id: string
-    }[]
-    isLoading: boolean,
-    useTool: boolean,
-    isFinished: boolean,
-    messageTool: string
+    text?: string | null,
+    chart?: any | null,
+    id: string
+  }[]
+  isLoading: boolean,
+  useTool: boolean,
+  isFinished: boolean,
+  messageTool: string,
+  error?: string | null,
+  retryQuestion?: string,
+  retryPromptId?: string,
 }
 
 
@@ -32,17 +37,19 @@ export const useChat = () => {
   const selectBrand = useBrandStore((state) => state?.selectBrand?.id);
   const controllerRef = useRef<AbortController | null>(null);
   const queryClient = useQueryClient();
+  const { finalStartDate, finalEndDate } = useDateStore()
+
   const {
-    rangeFrom,
     currentConversation,
     setMessages,
-    updateLastMessage,
+    updateMessageByTurnId,
     setisNewConversition,
     setCurrentConversation,
     enableSystemPrompt,
     enableMasterPrompt,
     informAI,
-    setInformAI,
+    model,
+    setInformAI
   } = useChatStore();
   const [searchParams, setSearchParams] = useSearchParams();
   const scrollRef = useRef(false);
@@ -51,6 +58,18 @@ export const useChat = () => {
     "submitted" | "streaming" | "ready" | "error"
   >("ready");
   const { toggleEnableSystemMasterPrompt } = useFlags();
+
+  const getStreamErrorMessage = (error: unknown) => {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      return "";
+    }
+
+    if (error instanceof Error && error.message.trim()) {
+      return error.message;
+    }
+
+    return "The response stopped before it finished. Please retry.";
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -84,29 +103,36 @@ export const useChat = () => {
     const controller = new AbortController();
     controllerRef.current = controller;
     scrollRef.current = true;
+    const turnId = crypto.randomUUID();
     setMessages([
       ...currentConversation.messages,
       {
         user: question,
+        turnId,
         ai: [{ text: null, chart: null, id: crypto.randomUUID() }],
         isLoading: true,
         useTool: false,
         isFinished: false,
         messageTool: "",
+        error: null,
+        retryQuestion: question,
+        retryPromptId: promptId,
         id: crypto.randomUUID(),
       },
     ]);
 
     setStatus("submitted");
+    let handledStreamError = false;
 
     try {
       setStatus("streaming");
       await streamMessage(
         question,
         chatId,
+        model,
         currentInformAI,
         (token) => {
-          updateLastMessage((last) => ({
+          updateMessageByTurnId(turnId, (last) => ({
             ...last,
             ai: [
               ...last.ai.slice(0, -1),
@@ -118,10 +144,11 @@ export const useChat = () => {
             ],
             isLoading: false,
             useTool: false,
+            error: null,
           }));
         },
         (content) => {
-          updateLastMessage((last) => ({
+          updateMessageByTurnId(turnId, (last) => ({
             ...last,
             useTool: true,
             isLoading: false,
@@ -130,7 +157,7 @@ export const useChat = () => {
         },
 
         (chart) => {
-          updateLastMessage((last) => ({
+          updateMessageByTurnId(turnId, (last) => ({
             ...last,
             ai: [
               ...last.ai,
@@ -146,7 +173,18 @@ export const useChat = () => {
             isSummarization: true,
           });
         },
-        rangeFrom,
+        (errorMessage) => {
+          handledStreamError = true;
+          updateMessageByTurnId(turnId, (last) => ({
+            ...last,
+            isLoading: false,
+            useTool: false,
+            isFinished: true,
+            error: errorMessage,
+          }));
+        },
+        finalStartDate,
+        finalEndDate,
         toggleEnableSystemMasterPrompt,
         enableSystemPrompt,
         enableMasterPrompt,
@@ -167,7 +205,7 @@ export const useChat = () => {
         });
       }
 
-      updateLastMessage((last) => ({
+      updateMessageByTurnId(turnId, (last) => ({
         ...last,
         isLoading: false,
         useTool: false,
@@ -175,16 +213,22 @@ export const useChat = () => {
       }));
     } catch (err) {
       setStatus("ready");
-      updateLastMessage((last) => ({
+      const errorMessage = getStreamErrorMessage(err);
+      updateMessageByTurnId(turnId, (last) => ({
         ...last,
         isLoading: false,
         useTool: false,
         isFinished: true,
+        error: handledStreamError || !errorMessage ? last.error : errorMessage,
       }));
     }
   };
 
-  return { sendMessage, status, controllerRef, setInformAI };
+  const retryMessage = async (message: TMessages) => {
+    await sendMessage(message.retryQuestion || message.user, message.retryPromptId);
+  };
+
+  return { sendMessage, retryMessage, status, controllerRef, setInformAI };
 };
 
 export const useChatHistory = () => {

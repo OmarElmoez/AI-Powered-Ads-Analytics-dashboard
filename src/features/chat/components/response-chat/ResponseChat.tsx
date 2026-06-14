@@ -1,7 +1,7 @@
 import { Message, MessageContent } from "@/components/ui/shadcn-io/ai/message"
 import { Response } from "@/components/ui/shadcn-io/ai/response"
 import {  AnimationResponse, ThinkingAnimationResponse } from "../AnimationResponse";
-import { useGetConversitions, type TMessages } from "../../hooks/useChat";
+import { useGetConversitions } from "../../hooks/useChat";
 import LogoCollapse from '@/assets/collapse-logo.svg'
 import { useEffect } from "react";
 import ChartChat from "./ChartChat";
@@ -14,8 +14,16 @@ import { getInitials } from "@/components/nav-user";
 import FaildLoadData from "@/components/shared/FaildLoadData";
 import ActionChatQuestion from "./ActionChatQuestion";
 import ActionsChatResponse from "./ActionsChatResponse";
+import { hydrateConversationTurns } from "../../utils/conversation";
+import type { TMessages } from "../../hooks/useChat";
+import { Button } from "@/components/ui/button";
+import { RotateCcw } from "lucide-react";
 
-const ResponseChat = () => {
+type ResponseChatProps = {
+  retryMessage?: (message: TMessages) => void | Promise<void>;
+};
+
+const ResponseChat = ({ retryMessage }: ResponseChatProps) => {
 
   const currentConversation = useChatStore((s) => s.currentConversation);
   const setMessages = useChatStore((s) => s.setMessages);
@@ -32,52 +40,12 @@ const ResponseChat = () => {
 
   useEffect(() => {
     if (!conversition?.messages || isLoadingConversition) return;
-    const result: TMessages[] = [];
-    let current: TMessages | null = null;
     setCurrentConversation({
       label: conversition?.label,
     });
-    for (let i = 0; i < conversition.messages.length; i++) {
-      const msg = conversition.messages[i];
+    setMessages(hydrateConversationTurns(conversition.messages));
 
-      if (msg.role === "user") {
-        if (current) {
-          current.isFinished = true;
-          result.push(current);
-        }
-
-        current = {
-          id: crypto.randomUUID(),
-          user: msg.content,
-          ai: [],
-          isLoading: false,
-          useTool: false,
-          isFinished: false,
-          messageTool: "",
-        };
-        continue;
-      }
-
-
-      if (msg.role === "assistant" && current) {
-        current.ai.push({
-          id: crypto.randomUUID(),
-          text: "content" in msg ? msg.content : null,
-          chart: "chart" in msg ? msg.chart : null,
-        });
-
-        const nextMsg = conversition.messages[i + 1];
-        if (!nextMsg || nextMsg.role === "user") {
-          current.isFinished = true;
-          result.push(current);
-          current = null;
-        }
-      }
-    }
-
-    setMessages(result);
-
-  }, [conversition]);
+  }, [conversition, isLoadingConversition, setCurrentConversation, setMessages]);
 
   if (isLoadingConversition)
     return (
@@ -92,7 +60,7 @@ const ResponseChat = () => {
   return (
     <div className="flex flex-col gap-4 min-h-[80vh]  pt-0 w-full  pb-56">
       {currentConversation?.messages?.map((item, index) => (
-        <div key={item.id}>
+        <div key={item.turnId ?? item.id}>
           <div className="flex flex-col">
             <Message from="user">
               <Avatar className="h-10 w-10 rounded-full">
@@ -110,35 +78,57 @@ const ResponseChat = () => {
             <ActionChatQuestion item={item?.user} />
           </div>
 
+          {(item?.ai?.length > 0 || item?.useTool || item?.isLoading) && (
+            <Message from="assistant" className="relative items-start">
+              <div
+                className="flex flex-col"
+                id={`pdf-message-${index}`}
+              >
+                {item?.ai?.map((item, idx) => {
+                  if (item?.text !== null)
+                    return (
+                      <Response key={item.id}>
+                        {item.text}
+                      </Response>
+                    );
 
+                  if (item?.chart !== null)
+                    return (
+                      <ChartChat key={item.id} chart={item?.chart} id={`index-chart-${index}-${idx}`} />
+                    )
+                })}
 
-          <Message from="assistant" className="relative items-start">
-            <div
-              className="flex flex-col"
-              id={`pdf-message-${index}`}
-            >
-              {item?.ai?.map((item, idx) => {
-                if (item?.text !== null)
-                  return (
-                    <Response key={item.id}>
-                      {item.text}
-                    </Response>
-                  );
-
-                if (item?.chart !== null)
-                  return (
-                    <ChartChat key={item.id} chart={item?.chart} id={`index-chart-${index}-${idx}`} />
-                  )
-              })}
-
-              {item?.useTool && <ThinkingAnimationResponse text={item?.messageTool} />}
-              {item?.isLoading && <AnimationResponse />}
-              {!item?.isLoading && item?.isFinished &&
-                <ActionsChatResponse item={item} index={index} />
-              }
-            </div>
-            <img src={LogoCollapse} alt="AI" />
-          </Message>
+                {item?.useTool && <ThinkingAnimationResponse text={item?.messageTool} />}
+                {item?.isLoading && <AnimationResponse />}
+                {item?.error && (
+                  <div className="mt-3 max-w-3xl rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-foreground">
+                    <p className="font-medium text-destructive">
+                      The response stopped before finishing.
+                    </p>
+                    <p className="mt-1 text-muted-foreground">
+                      {item.error}
+                    </p>
+                    {retryMessage && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="mt-3 gap-2"
+                        onClick={() => retryMessage(item)}
+                      >
+                        <RotateCcw className="size-4" />
+                        Retry
+                      </Button>
+                    )}
+                  </div>
+                )}
+                {!item?.error && !item?.isLoading && item?.isFinished &&
+                  <ActionsChatResponse item={item} index={index} />
+                }
+              </div>
+              <img src={LogoCollapse} alt="AI" />
+            </Message>
+          )}
 
         </div>
       ))}

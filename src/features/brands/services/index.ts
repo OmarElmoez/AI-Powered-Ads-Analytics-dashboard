@@ -21,19 +21,31 @@ export const createBrandByagency = async (data: TSetupBrandByAgencyValues) => {
 }
 
 
+export const deleteBrand = async (
+  id: string,
+) => {
+    const res = await apiClient.delete(`/agency/brands/${id}`);
+    return res.data
+}
+
+
+
 export const inviteMemberAgencyToBrands = async (data:TInviteMemberAgencyToBrand , brandId: string | undefined) => {
     const res = await apiClient.post(`/seats/brand/${brandId}/agency-invite`, data)
     return res.data;
 }
 
-export const setBrandProfile = async (data: brandProfileValues): Promise<{message: string, success: boolean}> => {
-    const res = await apiClient.patch('brands/brand-profile', data)
+const brandHeader = (brandId?: string | null) =>
+    brandId ? { headers: { "x-brand-id": brandId } } : undefined;
+
+export const setBrandProfile = async (data: brandProfileValues, brandId?: string | null): Promise<{message: string, success: boolean}> => {
+    const res = await apiClient.patch('brands/brand-profile', data, brandHeader(brandId))
     return res.data;
 }
 
-export const getBrandProfile = async (): Promise<brandProfileReceivedValues> => {
+export const getBrandProfile = async (brandId?: string | null): Promise<brandProfileReceivedValues> => {
     return zRequest(
       getBrandProfileSchema,
-      apiClient.get('brands/brand-profile')
+      apiClient.get('brands/brand-profile', brandHeader(brandId))
     )
 }

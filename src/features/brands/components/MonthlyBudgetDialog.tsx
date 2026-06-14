@@ -28,6 +28,7 @@ import type {
   brandProfileValues,
 } from "@/features/connections/schemas/brand-profile";
 import brandProfileSchema from "@/features/connections/schemas/brand-profile";
+import { brandsKeys } from "@/lib/query-keys";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronUp, DollarSign, Info } from "lucide-react";
@@ -41,13 +42,13 @@ const removeCommas = (value: string) => {
 };
 
 const MonthlyBudgetDialog = ({
+  brandId,
   brandProfile,
 }: {
+  brandId?: string | null;
   brandProfile: brandProfileReceivedValues;
 }) => {
-  const [isOpen, setIsOpen] = useState(
-    () => brandProfile?.requiresMonthlyUpdate ?? false,
-  );
+  const isOpen = brandProfile?.requiresMonthlyUpdate ?? false;
   const [isPerformanceOpen, setIsPerformanceOpen] = useState(true);
   const { setInformAI } = useChat();
   const queryClient = useQueryClient();
@@ -90,12 +91,20 @@ const MonthlyBudgetDialog = ({
       googleBudget: modifiedGoogleBudget,
       metaBudget: modifiedMetaBudget,
     };
-    await setBrandProfile(formattedData).then((r) => {
+    await setBrandProfile(formattedData, brandId).then((r) => {
       if (r.success) {
         toast.success(r.message);
         setInformAI(true);
-        queryClient.invalidateQueries({ queryKey: ["brand-profile"] });
-        setIsOpen(false);
+        queryClient.setQueryData<brandProfileReceivedValues | undefined>(
+          brandsKeys.brandProfile(brandId),
+          (currentBrandProfile) =>
+            currentBrandProfile
+              ? { ...currentBrandProfile, requiresMonthlyUpdate: false }
+              : currentBrandProfile,
+        );
+        queryClient.invalidateQueries({
+          queryKey: brandsKeys.brandProfile(brandId),
+        });
       } else {
         toast.error(r.message);
       }
@@ -105,26 +114,27 @@ const MonthlyBudgetDialog = ({
   return (
     <Dialog open={isOpen}>
       <DialogContent
-        className="max-w-[800px]! p-10 rounded-3xl border-none shadow-2xl"
+        className="max-w-[800px]! p-6 sm:p-10 rounded-3xl border-none shadow-2xl max-h-[90vh] overflow-y-auto"
         showCloseButton={false}
       >
-        <div className="flex flex-col items-center text-center space-y-5 mb-8">
+        <div className="flex flex-col items-center text-center space-y-4 sm:space-y-5 mb-6 sm:mb-8">
           <div className="bg-slate-100 p-3 rounded-full">
             <Info className="w-6 h-6 text-slate-600" strokeWidth={2} />
           </div>
           <DialogHeader className="space-y-3">
-            <DialogTitle className="text-[28px] font-bold text-[#1a1a1a] tracking-tight">
-              Update Your Monthly Budgets
+            <DialogTitle className="text-[24px] sm:text-[28px] font-bold text-[#1a1a1a] tracking-tight">
+              Update Your Monthly Budgets and KPIs
             </DialogTitle>
-            <DialogDescription className="text-slate-500 text-base leading-relaxed max-w-[480px] mx-auto">
-              A new month has started. Please update your ad budgets so ATMK can
-              provide accurate recommendations.
+            <DialogDescription className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-[480px] mx-auto">
+              New month, fresh numbers. Confirm your ad budgets and performance
+              targets so every recommendation stays tied to what you're
+              actually working toward.
             </DialogDescription>
           </DialogHeader>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          <FieldGroup className="grid grid-cols-3 gap-5">
+          <FieldGroup className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
             <Controller
               name="metaBudget"
               control={control}
@@ -201,10 +211,10 @@ const MonthlyBudgetDialog = ({
             <CollapsibleTrigger asChild>
               <Button
                 variant="ghost"
-                className="w-full flex justify-between items-center px-5 py-4 h-auto bg-[#fcfcfd] hover:bg-[#fcfcfd] text-slate-800"
+                className="w-full flex justify-between items-center px-4 sm:px-5 py-4 h-auto bg-[#fcfcfd] hover:bg-[#fcfcfd] text-slate-800"
               >
                 <span className="font-bold text-[15px]">
-                  Performance Targets (Optional)
+                  KPIs & Performance Targets (Optional, but recommended)
                 </span>
                 <ChevronUp
                   className={`w-5 h-5 transition-transform ${isPerformanceOpen ? "" : "rotate-180"}`}
@@ -212,8 +222,8 @@ const MonthlyBudgetDialog = ({
               </Button>
             </CollapsibleTrigger>
 
-            <CollapsibleContent className="px-5 py-3 bg-slate-50 border-t">
-              <FieldGroup className="grid grid-cols-2 gap-5">
+            <CollapsibleContent className="px-4 sm:px-5 py-3 bg-slate-50 border-t">
+              <FieldGroup className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <Controller
                   name="targetROAS"
                   control={control}
@@ -274,7 +284,7 @@ const MonthlyBudgetDialog = ({
                 />
               </FieldGroup>
 
-              <div className="w-1/2 pr-2 mt-3">
+              <div className="w-full sm:w-1/2 pr-0 sm:pr-2 mt-3">
                 <Controller
                   name="targetMER"
                   control={control}

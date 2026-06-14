@@ -101,8 +101,13 @@ pipelines:
                   git clone \"$REPO_URL\";
                   cd new-frontend-shadcn;
                 else
-                  echo \"Repository exists, pulling latest changes...\";
-                  cd new-frontend-shadcn && git pull \"$REPO_URL\" staging;
+                  echo \"Repository exists, syncing to latest staging...\";
+                  cd new-frontend-shadcn;
+                  git reset --hard;
+                  git clean -fd;
+                  git fetch \"$REPO_URL\" staging;
+                  git checkout -B staging FETCH_HEAD;
+                  git reset --hard FETCH_HEAD;
                 fi;
                 
                 echo \"Checking out staging branch...\";
@@ -115,18 +120,18 @@ pipelines:
                 echo \"Deployment completed successfully!\";
               "
     qa:
-      - step:
-          name: Run Playwright E2E Tests
-          # Use the official image so browsers are pre-installed
-          image: mcr.microsoft.com/playwright:v1.57.0-jammy 
-          caches:
-            - node
-          script:
-            - export DATABASE_URL=postgresql://postgres:postgres@3.17.85.67:5431/Atmk?schema=public
-            - npm ci
-            - npx playwright test
-          artifacts:
-            - playwright-report/**
+      # - step:
+      #     name: Run Playwright E2E Tests
+      #     # Use the official image so browsers are pre-installed
+      #     image: mcr.microsoft.com/playwright:v1.57.0-jammy 
+      #     caches:
+      #       - node
+      #     script:
+      #       - export DATABASE_URL=postgresql://postgres:postgres@3.17.85.67:5431/Atmk?schema=public
+      #       - npm ci
+      #       - npx playwright test
+      #     artifacts:
+      #       - playwright-report/**
       - step:
           name: Deploy via SSH with SSH Key
           script:

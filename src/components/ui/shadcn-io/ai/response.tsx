@@ -4,6 +4,7 @@ import { isValidElement, memo, useState } from 'react';
 import ReactMarkdown, { type Options } from 'react-markdown';
 // import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
+import remarkBreaks from 'remark-breaks';
 // import remarkMath from 'remark-math';
 import { CodeBlock, CodeBlockCopyButton } from './code-block';
 import 'katex/dist/katex.min.css';
@@ -240,6 +241,14 @@ const components: Options['components'] = {
       {children}
     </a>
   ),
+  p: ({ node, children, className, ...props }) => (
+    <p
+      className={cn('my-4 leading-7', className)}
+      {...(props as any)}
+    >
+      {children}
+    </p>
+  ),
   h1: ({ node, children, className, ...props }) => (
     <h1
       className={cn('mt-6 mb-2 font-semibold text-3xl', className)}
@@ -411,7 +420,7 @@ export const Response = memo(
           defaultOrigin={defaultOrigin}
           // rehypePlugins={[rehypeKatex]}
           // remarkPlugins={[remarkGfm, remarkMath]}
-          remarkPlugins={[remarkGfm]}
+          remarkPlugins={[remarkGfm, remarkBreaks]}
           {...options}
         >
           {parsedChildren}

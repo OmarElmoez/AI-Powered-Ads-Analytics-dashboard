@@ -10,6 +10,7 @@ type BrandState = {
     selectBrandForConnection: string | null;
     setSelectBrandForConnection: (brandId: string) => void;
 
+    resetBrandState: () => void;
     resetBrandConnection: () => void;
 };
 
@@ -23,6 +24,9 @@ export const useBrandStore = create<BrandState>()(
             setSelectBrandForConnection: (brandId) =>
                 set({ selectBrandForConnection: brandId }),
 
+            resetBrandState: () =>
+                set({ selectBrand: null, selectBrandForConnection: null }),
+
             resetBrandConnection: () =>
                 set({ selectBrandForConnection: null }),
         }),
@@ -30,6 +34,7 @@ export const useBrandStore = create<BrandState>()(
             name: "brand-session-store",
             storage: createJSONStorage(() => sessionStorage),
             partialize: (state) => ({
+                selectBrand: state.selectBrand,
                 selectBrandForConnection: state.selectBrandForConnection,
             }),
         }

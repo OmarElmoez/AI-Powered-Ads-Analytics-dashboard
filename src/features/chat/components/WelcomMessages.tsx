@@ -4,10 +4,13 @@ import { useSearchParams } from "react-router-dom";
 
 const welcomeMessages = [
     "Ready when you are.",
+    "What are we working on?",
+    "Let's make moves.",
+    "Let's go.",
+    "Ask away.",
+    "What can I help with?",
     "How can I help you today?",
     "Ask me anything.",
-    "Let's get started 🚀",
-    "What’s on your mind?"
 ];
 
 const WelcomMessages = () => {

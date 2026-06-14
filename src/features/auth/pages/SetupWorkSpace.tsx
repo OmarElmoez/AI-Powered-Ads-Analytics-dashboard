@@ -1,7 +1,6 @@
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field.tsx";
 import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input.tsx";
-import FileUpload from "@/features/auth/components/FileUpload.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useParams } from "react-router-dom";
@@ -45,22 +44,22 @@ const SetupWorkSpace = () => {
       <p className="mt-2 text-muted-foreground mb-6">
         Enter the details of your workspace. You can change them later in your workspace settings.
       </p>
-      <form className="my-auto" onSubmit={handleSubmit(onSubmit)}>
+      <form className="mt-18" onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className='flex flex-col gap-12'>
           <Controller
             name="name"
             control={control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="name" data-required={true}>
-                  Workspace Name
+                <FieldLabel htmlFor="name" data-required={true} className="capitalize">
+                  {workspace} Name
                 </FieldLabel>
-                <Input id="name" aria-invalid={fieldState.invalid} placeholder="Enter workspace name" {...field} />
+                <Input id="name" aria-invalid={fieldState.invalid} placeholder={`Enter ${workspace} name`} {...field} />
               </Field>
             )}
           />
 
-          <Controller
+          {/* <Controller
             name="logo"
             control={control}
             render={({ field, fieldState }) => (
@@ -71,7 +70,7 @@ const SetupWorkSpace = () => {
                 />
               </Field>
             )}
-          />
+          /> */}
         </FieldGroup>
         <Button
           type="submit"

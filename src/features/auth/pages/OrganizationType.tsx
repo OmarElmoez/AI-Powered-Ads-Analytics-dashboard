@@ -46,7 +46,7 @@ const OrganizationType = () => {
   return (
     <>
       <TopBarUser />
-      <form onSubmit={handleSubmit(onSubmit)} className="my-auto">
+      <form onSubmit={handleSubmit(onSubmit)} className="h-full flex flex-col items-center justify-center">
         <FieldGroup>
           <FieldLegend>Select your account type</FieldLegend>
           <Controller

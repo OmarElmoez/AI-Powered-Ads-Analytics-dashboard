@@ -4,18 +4,33 @@ export const CATEGORY = [
         displayName: "All"
     },
     {
-        name: "meta",
-        displayName: "Meta"
+        name: "cross-channel",
+        displayName: "Cross-channel"
     },
     {
-        name: "shopify",
-        displayName: "Shopify"
+        name: "shopify-performance",
+        displayName: "Shopify (performance)"
     },
     {
         name: "google",
         displayName: "Google"
     },
+    {
+        name: "meta",
+        displayName: "Meta"
+    },
+    {
+        name: "shopify-merch-planning",
+        displayName: "Shopify (Merch&Planning)"
+    },
+    {
+        name: "email",
+        displayName: "Email"
+    },
 ]
+
+
+export const SUB_CATEGORIES_PROMPT = ["All", "Monitor", "Diagnose", "Optimize", "Plan", "Audit"]
 
 
 export const CARD_COLORS = [
@@ -29,3 +44,7 @@ export const CARD_COLORS = [
     "bg-[#185FC51A] text-[#185FC5]",
     "bg-[#FEEFD2] text-[#9A5514]",
 ];
+
+export const formatDateChannel = () => {
+    return "yyyy-MM-dd'T'HH:mm:ssXXX" 
+}
